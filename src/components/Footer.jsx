@@ -68,6 +68,7 @@ export const Footer = () => {
               <li><Link href="/gallery" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Gallery</Link></li>
               <li><Link href="/about" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">About &amp; Price Table</Link></li>
               <li><Link href="/venue" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Venue &amp; Metro Guide</Link></li>
+              <li><Link href="/turf-in-uttara" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Football Turf in Uttara</Link></li>
             </ul>
           </div>
 

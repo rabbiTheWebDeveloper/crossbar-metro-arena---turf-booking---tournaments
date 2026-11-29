@@ -55,6 +55,6 @@ export const fetchLastModified = () => quiet('lastModified', async () => {
         const doc = await Model.findOne().sort({ updatedAt: -1 }).select('updatedAt').lean();
         return doc?.updatedAt ? new Date(doc.updatedAt) : null;
     };
-    const [events, products, gallery] = await Promise.all([latest(Tournament), latest(Product), latest(GalleryPhoto)]);
-    return { events, products, gallery };
-}, { events: null, products: null, gallery: null });
+    const [events, products, gallery, settings] = await Promise.all([latest(Tournament), latest(Product), latest(GalleryPhoto), latest(Setting)]);
+    return { events, products, gallery, settings };
+}, { events: null, products: null, gallery: null, settings: null });

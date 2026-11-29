@@ -15,6 +15,7 @@ export default async function sitemap() {
     const routes = [
         { path: '/', lastModified: now, priority: 1, changeFrequency: 'daily' },
         { path: '/booking', lastModified: now, priority: 0.9, changeFrequency: 'hourly' },
+        { path: '/turf-in-uttara', lastModified: latest(mod.settings), priority: 0.9, changeFrequency: 'weekly' },
         { path: '/events', lastModified: latest(mod.events), priority: 0.8, changeFrequency: 'weekly' },
         { path: '/results', lastModified: now, priority: 0.8, changeFrequency: 'daily' },
         { path: '/matches', lastModified: now, priority: 0.7, changeFrequency: 'daily' },

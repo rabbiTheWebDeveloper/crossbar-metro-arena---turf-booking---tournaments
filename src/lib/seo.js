@@ -29,7 +29,9 @@ export const siteConfig = {
     keywords: [
         'crossbar metro arena', 'bookcrossbar.com', 'turf booking dhaka', 'football turf dhaka', 'football turf uttara',
         'turf uttara', 'uttara metro center turf', 'futsal dhaka', 'football ground rent dhaka', 'turf tournament bangladesh',
-        '7v7 football turf dhaka', '5v5 turf dhaka', 'floodlit turf dhaka', 'online turf booking bangladesh', 'artificial turf football dhaka'
+        '7v7 football turf dhaka', '5v5 turf dhaka', 'floodlit turf dhaka', 'online turf booking bangladesh', 'artificial turf football dhaka',
+        'uttara turf', 'best turf in uttara', 'best turf in dhaka', 'best turf in bangladesh', 'turf near uttara metro station',
+        'উত্তরা টার্ফ', 'টার্ফ বুকিং', 'ঢাকার সেরা টার্ফ'
     ],
     locale: 'en_US',
     language: 'en',

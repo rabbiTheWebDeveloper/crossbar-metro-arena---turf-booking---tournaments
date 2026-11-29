@@ -6,6 +6,7 @@ import { Investor } from '@/models/investor-model';
 import { Customer } from '@/models/customer-model';
 import { requireAuth, requireSuperAdminDelete, isObjectId, invalidateLiveUserCache } from '@/lib/apiAuth';
 import { syncCustomerFromUser } from '@/lib/customers';
+import { ensureInvestorForUser, investorSyncNote } from '@/lib/investorAccess';
 import { ACCOUNT_ROLES, VALID_POSITIONS, EMAIL_RE, forbidden, invalid, isPrivileged, sameUser, canEditAccount, isLastActiveAdmin, findStaffRole, withStaffRoleNames } from '@/lib/userAdmin';
 
 const notFound = () => NextResponse.json({ error: 'Account not found' }, { status: 404 });
@@ -116,7 +117,9 @@ export async function PATCH(request, { params }) {
         await user.save();
         invalidateLiveUserCache(String(user._id));
         await syncCustomerFromUser(user, { previousPhone }); // no-op unless this is a player account
-        return NextResponse.json({ success: true, message: 'Account updated', user: await present(user) });
+        // Turning an account into an investor also gives it a partner record (or links the existing one)
+        const investorSync = wantsRoleChange ? await ensureInvestorForUser(user) : null;
+        return NextResponse.json({ success: true, message: `Account updated.${investorSyncNote(investorSync)}`, user: await present(user), investor: investorSync ? investorSync.investor.toJSON() : null });
     } catch (err) {
         return errorResponse(err, 'PATCH /api/users/[id]');
     }

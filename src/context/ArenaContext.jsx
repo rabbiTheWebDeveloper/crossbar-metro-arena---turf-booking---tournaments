@@ -641,17 +641,22 @@ export const ArenaProvider = ({ children }) => {
         const r = await api('/api/users?includeDisabled=1');
         if (r.ok) setUsers(unwrap(r.data, 'users') || []);
     }, []);
+    /** Add or replace one partner in the shared investor list (after an investor login gets its record). */
+    const mergeInvestor = useCallback((inv) => {
+        setInvestors(prev => (prev.some(i => i.id === inv.id) ? prev.map(i => (i.id === inv.id ? inv : i)) : [...prev, inv]));
+    }, []);
     const handleAdminUpdateUser = useCallback(async (id, patch) => {
         const r = await api(`/api/users/${id}`, { method: 'PATCH', body: patch });
         if (!r.ok) throw new Error(r.error);
         setUsers(prev => prev.map(u => (u.id === id ? r.data.user : u)));
+        if (r.data.investor) mergeInvestor(r.data.investor);
         return r.data.user;
-    }, []);
+    }, [mergeInvestor]);
     const handleCreateUser = useCallback(async (data) => {
         const r = await api('/api/users', { method: 'POST', body: data });
-        if (r.ok && r.data.user) { setUsers(prev => [r.data.user, ...prev]); showNotice('success', r.data.message || 'Account created'); return { ok: true, user: r.data.user }; }
+        if (r.ok && r.data.user) { setUsers(prev => [r.data.user, ...prev]); if (r.data.investor) mergeInvestor(r.data.investor); showNotice('success', r.data.message || 'Account created'); return { ok: true, user: r.data.user }; }
         return { ok: false, error: r.error };
-    }, [showNotice]);
+    }, [showNotice, mergeInvestor]);
     /** Permanently remove a login (admin only). Bookings and payouts made by the person are kept. */
     const handleDeleteUser = useCallback(async (id) => {
         const r = await api(`/api/users/${id}?permanent=1`, { method: 'DELETE' });
