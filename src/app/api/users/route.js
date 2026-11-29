@@ -7,6 +7,7 @@ import { ACCOUNT_ROLES, VALID_POSITIONS, EMAIL_RE, forbidden, invalid, isPrivile
 import { syncCustomerFromUser } from '@/lib/customers';
 import { ensureInvestorForUser, investorSyncNote } from '@/lib/investorAccess';
 import { safeSendWelcomeEmail } from '@/utils/mail';
+import { stampCreateAuditOnly } from '@/lib/audit';
 
 /** GET /api/users  (admin, or staff with the players / investors permission) */
 export async function GET(request) {
@@ -79,10 +80,11 @@ export async function POST(request) {
 
         const user = new User({
             name, phone, password, email, role, staffRoleId,
-            ...(VALID_POSITIONS.includes(body.playingPosition) ? { playingPosition: body.playingPosition } : {})
+            ...(VALID_POSITIONS.includes(body.playingPosition) ? { playingPosition: body.playingPosition } : {}),
+            ...stampCreateAuditOnly(actor, 'Admin')
         });
         await user.save(); // password is hashed by the pre-save hook
-        await syncCustomerFromUser(user, { source: 'manual' }); // player accounts also join the customer list
+        await syncCustomerFromUser(user, { source: 'manual', actor }); // player accounts also join the customer list
         const investorSync = await ensureInvestorForUser(user); // investor accounts get their partner record
         await safeSendWelcomeEmail({
             toEmail: user.email,
