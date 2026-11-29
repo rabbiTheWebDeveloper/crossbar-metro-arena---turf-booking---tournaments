@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { setAuthCookies, getAuthUserFromRequest } from '@/lib/serverAuth';
 import { rateLimit } from '@/lib/apiAuth';
 import { parseLoginIdentifier, authenticateLogin } from '@/service/auth-service';
+import { needsAccountSetup } from '@/service/account-setup-service';
 
 export async function POST(request) {
     try {
@@ -35,6 +36,13 @@ export async function POST(request) {
         if (idLimited) return idLimited;
 
         const result = await authenticateLogin({ identifier: rawIdentifier, password });
+        if (!result.ok && result.status === 401 && await needsAccountSetup(rawIdentifier).catch(() => false)) {
+            // Booked with us but never set a password: point them to the set-password step
+            return NextResponse.json({
+                error: 'You have booked with us but have not set a password yet. Tap "Set your password" to get a code and create one.',
+                needsSetup: true
+            }, { status: 401 });
+        }
         if (!result.ok) {
             return NextResponse.json({ error: result.error }, { status: result.status });
         }

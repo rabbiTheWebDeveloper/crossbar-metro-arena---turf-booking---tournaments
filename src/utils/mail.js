@@ -199,6 +199,12 @@ const OTP_EMAIL_COPY = {
         heading: 'Reset Your Password',
         intro: 'to reset the password for your Crossbar Metro Arena account',
         ignore: 'If you did not request a password reset, you can safely ignore this email. Your password will remain unchanged.'
+    },
+    'account-setup': {
+        subject: 'Crossbar Metro Arena — Set Your Password',
+        heading: 'Set Your Account Password',
+        intro: 'to set a password and open your Crossbar Metro Arena customer account',
+        ignore: 'If you did not ask to set a password, you can safely ignore this email. No account will be created.'
     }
 };
 

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useArena, cleanPhone } from '@/context/ArenaContext';
 import { resolvePostLoginPath } from '@/lib/permissions';
 import { ForgotPasswordFlow } from '@/components/ForgotPasswordFlow';
+import { SetupPasswordFlow } from '@/components/SetupPasswordFlow';
 import {
     Phone, Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck, CheckCircle2,
     AlertCircle, Sparkles, Zap, UserCheck, TrendingUp, X, LogOut
@@ -33,6 +34,37 @@ function LoginForm() {
     const [switchingOut, setSwitchingOut] = useState(false);
     const [, startTransition] = useTransition();
     const [showForgotHelp, setShowForgotHelp] = useState(false);
+    const [showSetup, setShowSetup] = useState(false);
+    const [needsSetup, setNeedsSetup] = useState(false);
+
+    /** After a successful sign-in: greet and open the right dashboard. */
+    const openDashboard = (user) => {
+        const dest = resolvePostLoginPath(user, callbackUrl);
+        const roleLabel = user?.role === 'admin'
+            ? 'Admin Desk'
+            : user?.role === 'staff'
+                ? `${user.staffRoleName || 'Staff'} Dashboard`
+                : user?.role === 'investor'
+                    ? 'Investor Portal'
+                    : 'Customer Panel';
+        setSuccess(`Welcome back, ${user?.name || 'Member'}! Opening ${roleLabel}…`);
+        startTransition(() => {
+            router.replace(dest);
+            router.refresh();
+        });
+    };
+
+    /** Called by SetupPasswordFlow once the new password is saved: sign in with it straight away. */
+    const signInAfterSetup = async (newIdentifier, newPassword) => {
+        setIdentifier(newIdentifier);
+        setPassword('');
+        setError('');
+        setNeedsSetup(false);
+        const res = await login(newIdentifier, newPassword);
+        setShowSetup(false);
+        if (res.success) openDashboard(res.user);
+        else setError(res.message || 'Your password was set. Please sign in with it now.');
+    };
 
     const isEmailInput = identifier.includes('@') || /[a-zA-Z]/.test(identifier);
 
@@ -62,24 +94,14 @@ function LoginForm() {
             return;
         }
         setIsSubmitting(true);
+        setNeedsSetup(false);
         try {
             const res = await login(normalized, password);
             if (res.success) {
-                const dest = resolvePostLoginPath(res.user, callbackUrl);
-                const roleLabel = res.user?.role === 'admin'
-                    ? 'Admin Desk'
-                    : res.user?.role === 'staff'
-                        ? `${res.user.staffRoleName || 'Staff'} Dashboard`
-                        : res.user?.role === 'investor'
-                            ? 'Investor Portal'
-                            : 'Customer Panel';
-                setSuccess(`Welcome back, ${res.user?.name || 'Member'}! Opening ${roleLabel}…`);
-                startTransition(() => {
-                    router.replace(dest);
-                    router.refresh();
-                });
+                openDashboard(res.user);
             } else {
                 setError(res.message || 'Sign in failed. Please check your credentials and try again.');
+                setNeedsSetup(Boolean(res.needsSetup));
             }
         } catch {
             setError('Something went wrong while signing in. Please try again.');
@@ -177,7 +199,12 @@ function LoginForm() {
 
         {error && (<div role="alert" className="mb-5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5"/>
-            <span className="flex-1 font-medium leading-relaxed">{error}</span>
+            <div className="flex-1 space-y-2">
+              <span className="block font-medium leading-relaxed">{error}</span>
+              {needsSetup && (<button type="button" onClick={() => setShowSetup(true)} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] uppercase tracking-wider cursor-pointer">
+                  Set your password
+                </button>)}
+            </div>
           </div>)}
 
         {success && (<div role="status" className="mb-5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2.5">
@@ -265,6 +292,12 @@ function LoginForm() {
               Create Customer Account →
             </Link>
           </p>
+          <p className="text-xs text-slate-400">
+            Booked with us before but no password?{' '}
+            <button type="button" onClick={() => setShowSetup(true)} className="text-emerald-400 hover:text-emerald-300 font-bold hover:underline transition-colors ml-1 cursor-pointer">
+              Set your password →
+            </button>
+          </p>
           <p className="text-[11.5px] text-slate-500">
             Investor, staff and admin accounts are created by the arena admin.
           </p>
@@ -290,6 +323,25 @@ function LoginForm() {
                 setPassword('');
               }}
               onBackToLogin={() => setShowForgotHelp(false)}
+            />
+          </div>
+        </div>)}
+
+      {showSetup && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
+            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <h3 id="setup-title" className="text-sm font-bold text-white font-display">Set your password</h3>
+              <button type="button" onClick={() => setShowSetup(false)} className="text-slate-400 hover:text-white p-1 cursor-pointer" aria-label="Close">
+                <X className="w-4 h-4"/>
+              </button>
+            </div>
+            <SetupPasswordFlow
+              initialIdentifier={identifier}
+              whatsappUrl={siteSettings.whatsappUrl}
+              onDone={signInAfterSetup}
+              onHasAccount={(id) => { if (id) setIdentifier(id); setShowSetup(false); setError(''); setNeedsSetup(false); }}
+              onBackToLogin={() => setShowSetup(false)}
             />
           </div>
         </div>)}

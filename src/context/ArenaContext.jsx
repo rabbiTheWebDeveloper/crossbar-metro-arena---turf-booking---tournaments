@@ -538,7 +538,7 @@ export const ArenaProvider = ({ children }) => {
             loadRealBackendData(r.data.user);
             return { success: true, message: r.data.message, user: r.data.user };
         }
-        return { success: false, message: r.error || 'Login failed' };
+        return { success: false, message: r.error || 'Login failed', needsSetup: Boolean(r.data?.needsSetup) };
     }, [loadRealBackendData]);
 
     const signup = useCallback(async (data) => {
