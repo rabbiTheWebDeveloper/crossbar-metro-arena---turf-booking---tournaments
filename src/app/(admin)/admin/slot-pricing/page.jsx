@@ -4,6 +4,7 @@ import { useArena } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import { Clock, Save, CheckCircle2, ShieldCheck, Award, Plus, Pencil, Trash2, Sparkles, Eye, EyeOff, X, RotateCcw, Loader2 } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
@@ -224,6 +225,8 @@ export default function AdminSlotPricingPage() {
           <div className="h-32 rounded-3xl bg-[#0c131a] border border-white/5"/>
           <div className="h-96 rounded-3xl bg-[#0c131a] border border-white/5"/>
         </div>) : (
+      <div className="space-y-6">
+        <BookingStatusControl />
       <form onSubmit={handleSave} className="space-y-6">
 
         {/* Arena Rules & Policy Settings */}
@@ -538,7 +541,8 @@ export default function AdminSlotPricingPage() {
           </button>
         </div>
 
-      </form>)}
+      </form>
+      </div>)}
 
       {/* ADD / EDIT EQUIPMENT ADD-ON MODAL */}
       {addonModal && (

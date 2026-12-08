@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useArena, todayDhaka, collectedAmount } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
 import { permissionLabel } from '@/lib/permissions';
+import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import {
     ShoppingBag, Star, Download, Upload, ChevronRight, AlertCircle, Award,
     CalendarCheck, Wallet, BarChart3, TrendingUp, Clock, ArrowUpRight,
@@ -397,6 +398,9 @@ export default function AdminTodayPage() {
 
     return (
         <div className="space-y-6 animate-fade-in font-sans">
+
+            {/* ONLINE BOOKING STATUS CONTROL */}
+            <BookingStatusControl />
 
             {/* 4 TOP KPI METRIC CARDS */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">

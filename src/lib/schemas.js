@@ -161,7 +161,9 @@ export const SETTINGS_SCHEMA = {
     bookingWindowDays: { type: 'int', min: 1, max: 365, label: 'Booking window (days)' },
     cancellationHours: { type: 'int', min: 0, max: 168, label: 'Cancellation window (hours)' },
     weekendDays: { type: 'stringArray', maxItems: 7, itemMax: 10, label: 'Weekend days' },
-    approveResultsFirst: { type: 'bool', label: 'Approve results first' }
+    approveResultsFirst: { type: 'bool', label: 'Approve results first' },
+    bookingEnabled: { type: 'bool', label: 'Online booking status' },
+    bookingClosedUntil: { type: 'date', label: 'Booking closed through date' }
 };
 
 /** The 12-slot price table. Returns { value } (cleaned) or { error }. */

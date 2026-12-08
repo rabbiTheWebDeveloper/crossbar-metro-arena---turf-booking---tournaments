@@ -5,6 +5,7 @@ import { useArena, todayDhaka } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
 import { buildBookingInvoice } from '@/lib/invoice';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import { XCircle, CalendarDays, FileText } from 'lucide-react';
 
 const DEFAULT_WEEKEND_DAYS = ['Friday', 'Saturday'];
@@ -185,6 +186,9 @@ export default function AdminSchedulePage() {
     };
 
     return (<div className="space-y-6 animate-fade-in font-sans">
+
+      {/* ONLINE BOOKING ON / OFF TOGGLE */}
+      <BookingStatusControl compact />
 
       {/* DATE STRIP + DATE PICKER */}
       <div className="flex flex-col lg:flex-row lg:items-center gap-3">

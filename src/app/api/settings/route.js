@@ -7,7 +7,8 @@ import { readJson, validate, badRequest, errorResponse } from '@/lib/validate';
 import { SETTINGS_SCHEMA, validateSlotPrices, isDayName } from '@/lib/schemas';
 import { isEpsConfigured } from '@/service/eps-service';
 
-const PRICING_KEYS = ['slotPrices', 'morningSlotPrice', 'afternoonSlotPrice', 'eveningSlotPrice', 'weekendSurcharge', 'advanceAmount', 'holdMinutes', 'bookingWindowDays', 'cancellationHours', 'weekendDays', 'approveResultsFirst'];
+const BOOKING_STATUS_KEYS = ['bookingEnabled', 'bookingClosedUntil'];
+const PRICING_KEYS = ['slotPrices', 'morningSlotPrice', 'afternoonSlotPrice', 'eveningSlotPrice', 'weekendSurcharge', 'advanceAmount', 'holdMinutes', 'bookingWindowDays', 'cancellationHours', 'weekendDays', 'approveResultsFirst', ...BOOKING_STATUS_KEYS];
 
 /** Split one Setting document into the two shapes the client uses. */
 function shape(settings, paymentGateways) {
@@ -38,8 +39,8 @@ export async function GET() {
 
 export async function PUT(request) {
     try {
-        // Venue details need the settings permission; prices and booking rules need the pricing permission
-        const { user, denied } = await requirePermission(request, ['settings', 'pricing']);
+        // Venue details need settings; prices/rules need pricing; booking on/off toggle also allows bookings permission
+        const { user, denied } = await requirePermission(request, ['settings', 'pricing', 'bookings']);
         if (denied) return denied;
 
         const { body: raw, error: jsonError } = await readJson(request);
@@ -52,9 +53,15 @@ export async function PUT(request) {
         const { data, error } = validate(merged, SETTINGS_SCHEMA, { partial: true });
         if (error) return badRequest(error);
 
-        const touchesPricing = merged.slotPrices !== undefined || Object.keys(data).some(k => PRICING_KEYS.includes(k));
-        const touchesVenue = Object.keys(data).some(k => !PRICING_KEYS.includes(k));
-        if ((touchesPricing && !can(user, 'pricing')) || (touchesVenue && !can(user, 'settings'))) {
+        const keys = Object.keys(data);
+        const touchesBookingStatus = keys.some(k => BOOKING_STATUS_KEYS.includes(k));
+        const touchesPricingOnly = merged.slotPrices !== undefined || keys.some(k => PRICING_KEYS.includes(k) && !BOOKING_STATUS_KEYS.includes(k));
+        const touchesVenue = keys.some(k => !PRICING_KEYS.includes(k));
+        if (
+            (touchesPricingOnly && !can(user, 'pricing')) ||
+            (touchesVenue && !can(user, 'settings')) ||
+            (touchesBookingStatus && !can(user, ['bookings', 'pricing', 'settings']))
+        ) {
             return NextResponse.json({ error: 'You do not have permission to change those settings.' }, { status: 403 });
         }
 

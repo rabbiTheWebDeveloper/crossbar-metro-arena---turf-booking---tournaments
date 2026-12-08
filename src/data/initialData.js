@@ -102,7 +102,9 @@ export const DEFAULT_PRICING = {
     bookingWindowDays: 60,
     cancellationHours: 24,
     weekendDays: ['Friday', 'Saturday'],
-    approveResultsFirst: false
+    approveResultsFirst: false,
+    bookingEnabled: true,
+    bookingClosedUntil: ''
 };
 export const INITIAL_USERS = [];
 export const INITIAL_BOOKINGS = [];

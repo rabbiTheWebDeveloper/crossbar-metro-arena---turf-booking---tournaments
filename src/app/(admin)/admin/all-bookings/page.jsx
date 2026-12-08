@@ -4,6 +4,7 @@ import { useArena, todayDhaka } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
 import { buildBookingInvoice, buildTokenInvoice } from '@/lib/invoice';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import { Search, XCircle, FileText, Receipt, Download, Pencil, ChevronLeft, ChevronRight } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
@@ -190,6 +191,9 @@ export default function AdminAllBookingsPage() {
     };
 
     return (<div className="space-y-4 animate-fade-in font-sans">
+
+      {/* ONLINE BOOKING ON / OFF TOGGLE */}
+      <BookingStatusControl compact />
 
       {/* SEARCH AND FILTER BAR */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

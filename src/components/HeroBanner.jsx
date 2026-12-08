@@ -2,6 +2,7 @@
 import React, { useMemo } from 'react';
 import { CrossbarLogo } from './CrossbarLogo';
 import { useArena, todayDhaka } from '../context/ArenaContext';
+import { isDateClosedForBooking } from '../lib/dateUtils';
 import { Calendar, Users, Trophy, Sparkles, Shield, Clock, Train, ChevronRight, Swords, Flag } from 'lucide-react';
 
 const TOTAL_DAILY_SLOTS = 12;
@@ -11,12 +12,14 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
     const today = todayDhaka();
 
     const stats = useMemo(() => {
-        const takenToday = bookings.filter(b => b.date === today && b.paymentStatus !== 'cancelled').length;
+        const takenToday = isDateClosedForBooking(today, pricing)
+            ? TOTAL_DAILY_SLOTS
+            : bookings.filter(b => b.date === today && b.paymentStatus !== 'cancelled').length;
         const slotsLeft = Math.max(0, TOTAL_DAILY_SLOTS - takenToday);
         const published = matchResults.filter(m => m.status === 'published').length;
         const openChallenges = challenges.filter(c => (c.status || 'open') === 'open').length;
         return { slotsLeft, published, openChallenges };
-    }, [bookings, matchResults, challenges, today]);
+    }, [bookings, matchResults, challenges, today, pricing]);
 
     const openTournament = useMemo(() => {
         const list = tournaments.filter(t => ['open', 'fast_filling'].includes(t.status) && (!t.registrationDeadline || t.registrationDeadline >= today));

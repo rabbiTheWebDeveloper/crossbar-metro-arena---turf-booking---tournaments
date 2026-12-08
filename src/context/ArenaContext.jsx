@@ -173,6 +173,8 @@ export const ArenaProvider = ({ children }) => {
             setPricing(prev => ({
                 ...prev,
                 ...p,
+                bookingEnabled: p.bookingEnabled !== false,
+                bookingClosedUntil: typeof p.bookingClosedUntil === 'string' ? p.bookingClosedUntil : (prev.bookingClosedUntil || ''),
                 slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === 12 ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
                 weekendDays: Array.isArray(p.weekendDays) && p.weekendDays.length ? p.weekendDays : (prev.weekendDays || ['Friday', 'Saturday'])
             }));
@@ -701,13 +703,18 @@ export const ArenaProvider = ({ children }) => {
 
     // ---- Bookings ----
     const refreshBookings = useCallback(async () => {
-        const [pub, mine] = await Promise.all([api('/api/bookings'), role === 'player' ? api('/api/bookings?mine=1') : Promise.resolve({ ok: false })]);
+        const [pub, mine, settingsRes] = await Promise.all([
+            api('/api/bookings'),
+            role === 'player' ? api('/api/bookings?mine=1') : Promise.resolve({ ok: false }),
+            api('/api/settings')
+        ]);
+        if (settingsRes.ok) applySettings(settingsRes.data);
         if (pub.ok) {
             const map = new Map((unwrap(pub.data, 'bookings') || []).map(b => [b.id, b]));
             if (mine.ok) (unwrap(mine.data, 'bookings') || []).forEach(b => map.set(b.id, b));
             setBookings([...map.values()]);
         }
-    }, [role]);
+    }, [role, applySettings]);
 
     /** Admin counter / walk-in booking. Server computes price unless courtPrice is given. */
     const handleBookingSuccess = useCallback(async (newBooking) => {
@@ -909,6 +916,24 @@ export const ArenaProvider = ({ children }) => {
         const r = await api('/api/settings', { method: 'PUT', body: newConfig });
         if (r.ok) { applySettings(r.data); showNotice('success', 'Pricing saved'); return { ok: true }; }
         showNotice('error', r.error); return { ok: false, error: r.error };
+    }, [applySettings, showNotice]);
+
+    const handleSaveBookingStatus = useCallback(async ({ bookingEnabled, bookingClosedUntil }) => {
+        const payload = { bookingEnabled: Boolean(bookingEnabled) };
+        if (bookingClosedUntil !== undefined) payload.bookingClosedUntil = String(bookingClosedUntil || '').trim();
+        const r = await api('/api/settings', { method: 'PUT', body: payload });
+        if (r.ok) {
+            applySettings(r.data);
+            const msg = payload.bookingEnabled
+                ? 'Online booking is now ON — all open slots are available'
+                : payload.bookingClosedUntil
+                    ? `Online booking paused through ${payload.bookingClosedUntil} — slots after that remain open`
+                    : 'Online booking is now OFF — all slots show as booked';
+            showNotice('success', msg);
+            return { ok: true };
+        }
+        showNotice('error', r.error);
+        return { ok: false, error: r.error };
     }, [applySettings, showNotice]);
 
     const handleSaveSiteSettings = useCallback(async (settings) => {
@@ -1234,7 +1259,7 @@ export const ArenaProvider = ({ children }) => {
         refreshRoles, handleSaveRole, handleDeleteRole,
         handleBookingSuccess, startOnlinePayment, lookupBooking, handlePlaceSlotHold, handleReleaseSlotHold, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
         handleCreateRecurringBookings, handleUpdateSeriesSchedule, handleCancelSeries, refreshBookings,
-        handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveSiteSettings,
+        handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveBookingStatus, handleSaveSiteSettings,
         handleCreateBookingAddOn, handleUpdateBookingAddOn, handleDeleteBookingAddOn, handleRestoreDefaultBookingAddOns,
         handleCreateInvoice, handleUpdateInvoice, handleDeleteInvoice,
         handleAddExpense, handleDeleteExpense,
@@ -1260,7 +1285,7 @@ export const ArenaProvider = ({ children }) => {
         refreshRoles, handleSaveRole, handleDeleteRole,
         handleBookingSuccess, startOnlinePayment, lookupBooking, handlePlaceSlotHold, handleReleaseSlotHold, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
         handleCreateRecurringBookings, handleUpdateSeriesSchedule, handleCancelSeries, refreshBookings,
-        handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveSiteSettings,
+        handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveBookingStatus, handleSaveSiteSettings,
         handleCreateBookingAddOn, handleUpdateBookingAddOn, handleDeleteBookingAddOn, handleRestoreDefaultBookingAddOns,
         handleCreateInvoice, handleUpdateInvoice, handleDeleteInvoice,
         handleAddExpense, handleDeleteExpense,

@@ -81,6 +81,23 @@ export function formatIsoDate(iso, opts = { weekday: 'short', day: 'numeric', mo
     return Number.isNaN(d.getTime()) ? String(iso || '') : d.toLocaleDateString('en-GB', opts);
 }
 
+/**
+ * Whether online customer booking is closed for `dateIso` (YYYY-MM-DD) under the current arena config.
+ *  - `bookingEnabled !== false` (default ON): false (all dates follow normal booking availability).
+ *  - `bookingEnabled === false` (OFF):
+ *      - With a valid `bookingClosedUntil` (YYYY-MM-DD): dates `<= bookingClosedUntil` are closed
+ *        (shown as Booked), while dates `> bookingClosedUntil` remain open for purchase.
+ *      - Without `bookingClosedUntil`: all dates are closed (shown as Booked).
+ */
+export function isDateClosedForBooking(dateIso, config) {
+    if (!config || config.bookingEnabled !== false) return false;
+    const until = String(config.bookingClosedUntil || '').trim();
+    if (isIsoDate(until)) {
+        return String(dateIso || '') <= until;
+    }
+    return true;
+}
+
 /** Bangladeshi mobile number check on a cleaned (digits-only, 01XXXXXXXXX) phone. */
 export const BD_PHONE_REGEX = /^01[3-9]\d{8}$/;
 export function isValidBdPhone(raw) {

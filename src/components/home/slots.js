@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { COURTS, SCHEDULE_SLOTS_DEFINITION } from '../../data/initialData';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
-import { addDaysIso, isWeekendDate, nowDhakaMinutes, parseLocalDate, timeToMinutes } from '../../lib/dateUtils';
+import { addDaysIso, isDateClosedForBooking, isWeekendDate, nowDhakaMinutes, parseLocalDate, timeToMinutes } from '../../lib/dateUtils';
 
 /** Booking statuses that occupy a slot (same list the booking page and the server use). */
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -92,6 +92,7 @@ export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
     const dayPrices = defs.map(d => Number(weekend ? d.weekendPrice : d.weekdayPrice) || 0);
     const maxPrice = Math.max(...dayPrices);
     const hasPeak = maxPrice > Math.min(...dayPrices); // a flat price list has no peak rate
+    const closedByAdmin = isDateClosedForBooking(date, pricing);
     return defs.map((def) => {
         const price = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
         const booking = (bookings || []).find(b => b.date === date && Number(b.slotNumber) === Number(def.slotNumber) && ACTIVE_STATUSES.includes(b.paymentStatus));
@@ -100,6 +101,7 @@ export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
         let status = 'available';
         if (booking && booking.paymentStatus === 'pending_payment') status = 'on_hold';
         else if (booking) status = 'booked';
+        else if (closedByAdmin) status = 'booked';
         else if (passed) status = 'time_passed';
         else if (hold) status = 'on_hold';
         return {
@@ -116,7 +118,8 @@ export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
             weekdayPrice: Number(def.weekdayPrice),
             weekendPrice: Number(def.weekendPrice),
             isPeak: hasPeak && price === maxPrice,
-            status
+            status,
+            closedByAdmin: !booking && closedByAdmin
         };
     });
 }

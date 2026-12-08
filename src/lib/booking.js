@@ -3,6 +3,9 @@ import { Setting } from '@/models/setting-model';
 import { Booking } from '@/models/booking-model';
 import { BookingAddOn } from '@/models/booking-addon-model';
 import { SCHEDULE_SLOTS_DEFINITION, BOOKING_ADDONS } from '@/data/initialData';
+import { isDateClosedForBooking } from './dateUtils';
+
+export { isDateClosedForBooking };
 
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -51,7 +54,9 @@ export async function loadPricing() {
         advanceAmount: settings.advanceAmount ?? 500,
         holdMinutes: settings.holdMinutes ?? 10,
         bookingWindowDays: settings.bookingWindowDays ?? 60,
-        cancellationHours: settings.cancellationHours ?? 24
+        cancellationHours: settings.cancellationHours ?? 24,
+        bookingEnabled: settings.bookingEnabled !== false,
+        bookingClosedUntil: settings.bookingClosedUntil || ''
     };
 }
 

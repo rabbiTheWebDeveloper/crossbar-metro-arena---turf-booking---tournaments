@@ -8,7 +8,7 @@ import { optionalAuth, cleanPhone, rateLimit } from '@/lib/apiAuth';
 import { applyUpdateAudit, stampCreate } from '@/lib/audit';
 import {
     loadPricing, slotDefinition, slotPrice, resolveAddOns, validateBookingDate,
-    generateBookingCode, expireStaleHolds, findActiveBooking
+    generateBookingCode, expireStaleHolds, findActiveBooking, isDateClosedForBooking, isIsoDate
 } from '@/lib/booking';
 
 /**
@@ -66,6 +66,12 @@ export async function POST(request) {
 
         const dateError = validateBookingDate(pb.date, pricing.bookingWindowDays);
         if (dateError) return NextResponse.json({ error: dateError }, { status: 400 });
+        if (isDateClosedForBooking(pb.date, pricing)) {
+            const msg = pricing.bookingClosedUntil && isIsoDate(pricing.bookingClosedUntil)
+                ? `Online booking is currently closed through ${pricing.bookingClosedUntil}. Slots after ${pricing.bookingClosedUntil} are open for booking.`
+                : 'Online booking is currently paused by the arena. Please try again later or contact the arena desk.';
+            return NextResponse.json({ error: msg }, { status: 403 });
+        }
         const def = slotDefinition(pricing.slotPrices, slotNumber);
         if (!def) return NextResponse.json({ error: 'Invalid slot number.' }, { status: 400 });
 

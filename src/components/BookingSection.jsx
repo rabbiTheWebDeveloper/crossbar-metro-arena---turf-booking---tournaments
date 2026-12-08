@@ -6,7 +6,7 @@ import { Calendar, Clock, Sparkles, Timer, ArrowRight, RefreshCw, ChevronLeft, C
 import { BookingModal } from './BookingModal';
 import {
     parseLocalDate, toIsoLocal, addDaysIso, isWeekendDate, weekendDaysLabel,
-    nowDhakaMinutes, timeToMinutes
+    nowDhakaMinutes, timeToMinutes, isDateClosedForBooking
 } from '../lib/dateUtils';
 
 const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -98,13 +98,14 @@ export const BookingSection = ({ hideHeading = false }) => {
         const days = [];
         for (let d = 1; d <= daysInCurrentMonth; d++) {
             const iso = toIsoLocal(new Date(year, month, d));
-            const bookedCount = bookings.filter(b => b.date === iso && ACTIVE_STATUSES.includes(b.paymentStatus)).length;
+            const closedByAdmin = isDateClosedForBooking(iso, pricing);
+            const bookedCount = closedByAdmin ? 12 : bookings.filter(b => b.date === iso && ACTIVE_STATUSES.includes(b.paymentStatus)).length;
             const freeSlots = Math.max(0, 12 - bookedCount);
             const statusColor = freeSlots === 0 ? 'full' : freeSlots <= 6 ? 'few' : 'many';
             days.push({ dayNum: d, iso, freeSlots, statusColor, disabled: iso < todayStr || iso > maxDateStr });
         }
         return { firstDayIndex, days };
-    }, [calendarMonth, bookings, todayStr, maxDateStr]);
+    }, [calendarMonth, bookings, todayStr, maxDateStr, pricing]);
 
     const monthBounds = useMemo(() => {
         const first = parseLocalDate(todayStr);
@@ -129,6 +130,7 @@ export const BookingSection = ({ hideHeading = false }) => {
         const nowMins = nowDhakaMinutes();
         const isPastDate = selectedDate < todayStr;
         const isToday = selectedDate === todayStr;
+        const closedByAdmin = isDateClosedForBooking(selectedDate, pricing);
         const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return defs.map((def) => {
             const price = isWeekendSelected ? Number(def.weekendPrice) : Number(def.weekdayPrice);
@@ -148,6 +150,8 @@ export const BookingSection = ({ hideHeading = false }) => {
                 status = 'booked';
                 bookedTeam = existingBooking.teamName;
                 bookingId = existingBooking.id;
+            } else if (closedByAdmin) {
+                status = 'booked';
             } else if (isPassed) {
                 status = 'time_passed';
             } else if (activeHold) {
@@ -171,13 +175,14 @@ export const BookingSection = ({ hideHeading = false }) => {
                 weekendPrice: Number(def.weekendPrice),
                 isPeak: def.period === 'evening',
                 status,
+                closedByAdmin: !existingBooking && closedByAdmin,
                 bookedTeam,
                 bookingId,
                 holdExpiresAt
             };
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedDate, todayStr, isWeekendSelected, pricing.slotPrices, bookings, slotHolds, primaryCourt.id, clockTick]);
+    }, [selectedDate, todayStr, isWeekendSelected, pricing, bookings, slotHolds, primaryCourt.id, clockTick]);
 
     const filteredSlots = useMemo(() => (selectedPeriod === 'all' ? slots : slots.filter(s => s.period === selectedPeriod)), [slots, selectedPeriod]);
     const availableCount = slots.filter(s => s.status === 'available').length;
@@ -374,9 +379,11 @@ export const BookingSection = ({ hideHeading = false }) => {
                   </div>
 
                   {isBooked && (<div className="mt-3 p-2.5 rounded-xl bg-white/5 border border-white/5 text-xs">
-                      <div className="text-[11px] uppercase text-slate-400 font-semibold">Booked by Squad:</div>
+                      <div className="text-[11px] uppercase text-slate-400 font-semibold">
+                        {slot.closedByAdmin ? 'Slot Status:' : 'Booked by Squad:'}
+                      </div>
                       <div className="text-white font-bold truncate mt-0.5">
-                        {slot.bookedTeam || 'Confirmed Squad'}
+                        {slot.closedByAdmin ? 'Booked' : (slot.bookedTeam || 'Confirmed Squad')}
                       </div>
                     </div>)}
 

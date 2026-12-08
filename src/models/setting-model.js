@@ -49,6 +49,9 @@ const SettingSchema = new Schema({
     cancellationHours: { type: Number, default: 24 },
     weekendDays: { type: [String], default: ['Friday', 'Saturday'] },
     approveResultsFirst: { type: Boolean, default: false },
+    // Online booking status control: true (default) = open normally; false = paused (all dates, or through bookingClosedUntil inclusive)
+    bookingEnabled: { type: Boolean, default: true },
+    bookingClosedUntil: { type: String, trim: true, default: '' },
     // EPS Payment Gateway configuration (never exposed in public toJSON; managed via admin /api/settings/payment)
     epsUsername: { type: String, trim: true, default: '' },
     epsPassword: { type: String, default: '' },
