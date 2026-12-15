@@ -1,9 +1,5 @@
 import { v2 as cloudinary } from "cloudinary";
 
-const FALLBACK_CLOUD_NAME = "dbfkavpxa";
-const FALLBACK_API_KEY = "498137587259741";
-const FALLBACK_API_SECRET = "Jxxwumb3uemykHkXtfVdSzRMqxw";
-
 function cleanEnvValue(value) {
   if (!value || typeof value !== "string") return "";
   return value.trim().replace(/^['"]+|['"]+$/g, "").trim();
@@ -13,7 +9,7 @@ function resolveCloudName() {
   const raw = cleanEnvValue(
     process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
   );
-  if (!raw) return FALLBACK_CLOUD_NAME;
+  if (!raw) return "";
 
   // A valid Cloudinary cloud_name contains only alphanumeric characters, hyphens, or underscores.
   // If a full URL or malformed path with "/" was accidentally set in production env vars,
@@ -31,23 +27,27 @@ function resolveCloudName() {
     return urlMatch[1];
   }
 
-  console.warn(
-    `[Cloudinary] Invalid cloud_name in environment ("${raw}"). Falling back to default cloud_name.`
-  );
-  return FALLBACK_CLOUD_NAME;
+  console.warn(`[Cloudinary] Invalid cloud_name in environment ("${raw}").`);
+  return "";
 }
 
 const cloudName = resolveCloudName();
-const apiKey =
-  cleanEnvValue(process.env.CLOUDINARY_API_KEY || process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY) ||
-  FALLBACK_API_KEY;
-const apiSecret = cleanEnvValue(process.env.CLOUDINARY_API_SECRET) || FALLBACK_API_SECRET;
+const apiKey = cleanEnvValue(
+  process.env.CLOUDINARY_API_KEY || process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY
+);
+const apiSecret = cleanEnvValue(process.env.CLOUDINARY_API_SECRET);
 
-cloudinary.config({
-  cloud_name: cloudName,
-  api_key: apiKey,
-  api_secret: apiSecret,
-  secure: true,
-});
+if (cloudName && apiKey && apiSecret) {
+  cloudinary.config({
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    secure: true,
+  });
+}
+
+export function isCloudinaryConfigured() {
+  return Boolean(cloudName && apiKey && apiSecret);
+}
 
 export default cloudinary;

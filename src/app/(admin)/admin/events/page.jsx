@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { useArena } from '@/context/ArenaContext';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import AdminImageUpload from '@/components/admin/AdminImageUpload';
 import { Plus, Pencil, Trash2, Lock, Unlock } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
@@ -280,10 +281,16 @@ export default function AdminEventsPage() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-slate-300 mb-1">Banner Image URL</label>
-                <input type="url" placeholder="https://... (ImageKit / Cloudinary)" value={form.bannerUrl} onChange={e => set('bannerUrl', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-[12px]"/>
-              </div>
+              <AdminImageUpload
+                label="Banner Image"
+                value={form.bannerUrl}
+                onChange={(url) => set('bannerUrl', url)}
+                folder="events"
+                placeholder="https://res.cloudinary.com/..."
+                helperText="Recommended wide banner (3:1). Upload directly or paste a public image URL."
+                aspectClass="aspect-[3/1]"
+                accent="lime"
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>

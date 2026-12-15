@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { useArena } from '@/context/ArenaContext';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import AdminImageUpload from '@/components/admin/AdminImageUpload';
 import { Plus, Eye, EyeOff, Trash2, Star } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
@@ -277,11 +278,16 @@ export default function AdminProductsPage() {
                 <textarea rows={2} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Short description shown in the shop" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white resize-none"/>
               </div>
 
-              <div>
-                <label className="block text-slate-300 mb-1">Image URL</label>
-                <input type="url" value={form.image} onChange={e => set('image', e.target.value)} placeholder="https://... (ImageKit / Cloudinary / Unsplash)" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-[12px]"/>
-                {!editingProduct && !form.image.trim() && <span className="text-[10px] text-slate-500">Leave blank to use the default placeholder image.</span>}
-              </div>
+              <AdminImageUpload
+                label="Product Image"
+                value={form.image}
+                onChange={(url) => set('image', url)}
+                folder="products"
+                placeholder="https://res.cloudinary.com/..."
+                helperText={!editingProduct && !form.image.trim() ? 'Upload an image or leave blank to use the default placeholder.' : 'Upload directly to Cloudinary or paste a public image URL.'}
+                aspectClass="aspect-[4/3]"
+                accent="lime"
+              />
 
               <div className="grid grid-cols-2 gap-2">
                 <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">

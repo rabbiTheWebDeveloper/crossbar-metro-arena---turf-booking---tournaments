@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useArena } from '@/context/ArenaContext';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import AdminImageUpload from '@/components/admin/AdminImageUpload';
 import { Camera, Plus, Search, Eye, Star, Trash2, Edit3, Copy, Check, ExternalLink, Layers, Image as ImageIcon, X, ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react';
 
 const ALBUMS = ['Matches', 'Arena', 'Tournaments', 'Facilities', 'Night Floodlights', 'Community'];
@@ -36,7 +37,6 @@ export default function AdminGalleryManager() {
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formError, setFormError] = useState('');
-    const [previewFailed, setPreviewFailed] = useState(false);
     // Form state
     const [form, setForm] = useState(emptyForm());
     const set = (k, v) => setForm(prev => ({ ...prev, [k]: v }));
@@ -57,7 +57,7 @@ export default function AdminGalleryManager() {
     const featuredCount = galleryPhotos.filter(p => p.featured).length;
     const albumCount = new Set(galleryPhotos.map(p => p.album)).size;
 
-    const handleOpenAdd = () => { setEditingPhoto(null); setForm(emptyForm()); setFormError(''); setPreviewFailed(false); setShowAddModal(true); };
+    const handleOpenAdd = () => { setEditingPhoto(null); setForm(emptyForm()); setFormError(''); setShowAddModal(true); };
     const handleOpenEdit = (photo) => {
         setEditingPhoto(photo);
         setForm({
@@ -71,7 +71,6 @@ export default function AdminGalleryManager() {
             tags: (photo.tags || []).join(', ')
         });
         setFormError('');
-        setPreviewFailed(false);
         setShowAddModal(true);
     };
 
@@ -82,7 +81,7 @@ export default function AdminGalleryManager() {
         const title = form.title.trim();
         const url = form.url.trim();
         if (!title) { setFormError('Photo title is required.'); return; }
-        if (!HTTPS_RE.test(url)) { setFormError('Paste a public https:// image URL (e.g. from ImageKit or Cloudinary). File uploads and data: URLs are not supported.'); return; }
+        if (!HTTPS_RE.test(url)) { setFormError('Please upload an image or paste a valid public https:// image URL.'); return; }
         const tags = form.tags.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
         const payload = {
             ...(editingPhoto ? { id: editingPhoto.id } : {}),
@@ -366,25 +365,24 @@ export default function AdminGalleryManager() {
                 </div>
                 <div>
                   <h3 className="text-lg font-black text-white font-display">{editingPhoto ? 'Edit Photo' : 'Add Photo'}</h3>
-                  <p className="text-[12px] text-slate-400">Paste a public image URL. Host images on ImageKit, Cloudinary or similar first.</p>
+                  <p className="text-[12px] text-slate-400">Upload an image directly to Cloudinary or paste a public https:// URL.</p>
                 </div>
               </div>
               <button type="button" onClick={() => setShowAddModal(false)} className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer transition-colors" aria-label="Close">✕</button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-              <div className="space-y-1.5">
-                <label className="font-bold text-slate-300">Image URL (https) *</label>
-                <input type="url" required value={form.url} onChange={e => { set('url', e.target.value); setPreviewFailed(false); }} placeholder="https://ik.imagekit.io/... or https://res.cloudinary.com/..." className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 px-3 text-white text-xs font-mono outline-none"/>
-                <p className="text-[11px] text-slate-500">Direct file uploads are not supported here. Upload to your image host, then paste the public https link.</p>
-              </div>
-
-              {form.url.trim() && (<div className="p-2.5 rounded-2xl bg-black/60 border border-white/10 space-y-1">
-                  <div className="text-[11px] font-mono text-slate-400">Preview</div>
-                  <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900 border border-white/5 flex items-center justify-center">
-                    {previewFailed ? (<span className="text-[11px] text-rose-300">Could not load this image. Check the URL is public.</span>) : (<img src={form.url.trim()} alt="Preview" className="w-full h-full object-cover" onError={() => setPreviewFailed(true)}/>)}
-                  </div>
-                </div>)}
+              <AdminImageUpload
+                label="Gallery Photo"
+                value={form.url}
+                onChange={(url) => set('url', url)}
+                folder="gallery"
+                required
+                placeholder="https://res.cloudinary.com/..."
+                helperText="Upload directly from your device or paste a public https:// image URL."
+                aspectClass="aspect-video"
+                accent="emerald"
+              />
 
               <div className="space-y-1.5">
                 <label className="font-bold text-slate-300">Photo Title *</label>
