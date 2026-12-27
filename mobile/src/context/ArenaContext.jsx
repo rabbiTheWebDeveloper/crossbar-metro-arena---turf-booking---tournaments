@@ -11,7 +11,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { api, unwrap, upsert, clearSession, loadToken } from '../lib/api';
 import { STORAGE_KEYS, readJson, writeJson, activeHolds, makeHold } from '../lib/storage';
-import { DEFAULT_PRICING, VENUE_INFO, SCHEDULE_SLOTS_DEFINITION } from '../data/initialData';
+import { DEFAULT_PRICING, VENUE_INFO, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../data/initialData';
 import { cleanPhone } from '../lib/phone';
 import { dhakaDate, todayDhakaIso } from '../lib/dateUtils';
 import { isObjectId, formatNumber } from '../lib/format';
@@ -104,7 +104,7 @@ export const ArenaProvider = ({ children }) => {
             setPricing(prev => ({
                 ...prev,
                 ...p,
-                slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === 12 ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
+                slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === SLOT_COUNT ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
                 weekendDays: Array.isArray(p.weekendDays) && p.weekendDays.length ? p.weekendDays : (prev.weekendDays || ['Friday', 'Saturday'])
             }));
         }

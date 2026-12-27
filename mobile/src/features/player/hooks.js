@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useArena, cleanPhone } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { kickoffDate } from '@/lib/dateUtils';
 import { confirm } from '@/components/ui';
 
-/** The 12 slot definitions currently configured by the arena (falls back to the built-in list). */
+/** The slot definitions currently configured by the arena (falls back to the built-in list). */
 export function useSlotOptions() {
     const { pricing } = useArena();
     return useMemo(
-        () => (Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
+        () => (Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
         [pricing?.slotPrices]
     );
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Swords } from 'lucide-react-native';
 import { useArena } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { Sheet, Input, Select, DateField, Button, Notice, Row, AppText, Chip } from '@/components/ui';
 import { todayDhakaIso, isIsoDate } from '@/lib/dateUtils';
 import { LEVELS, FORMATS, LOOKING_FOR, COST_SHARES } from './matchdayUtils';
@@ -16,7 +16,7 @@ export function PostChallengeSheet({ visible, onClose, onPosted }) {
     const { currentUser, pricing, myTeams, handleAddChallenge, showNotice } = useArena();
     const today = todayDhakaIso();
     const slotOptions = useMemo(
-        () => (pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION).map(s => s.displayTime),
+        () => (pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION).map(s => s.displayTime),
         [pricing?.slotPrices]
     );
 

@@ -1,11 +1,11 @@
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { isWeekendDate, formatTime12 } from '@/lib/dateUtils';
 
-/** The 12 slot definitions with the admin's prices (falls back to the built-in schedule). */
-export const getSlotList = (pricing) => (pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION);
+/** The slot definitions with the admin's prices (falls back to the built-in schedule). */
+export const getSlotList = (pricing) => (pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION);
 
 /**
- * The 12 slots of one play date: each definition plus its active (non-cancelled) booking and the
+ * The slots of one play date: each definition plus its active (non-cancelled) booking and the
  * list price for that day (weekend rule applied).
  */
 export function buildDaySlots(bookings, pricing, date) {

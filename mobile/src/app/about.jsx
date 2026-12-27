@@ -23,11 +23,11 @@ export default function AboutScreen() {
                 eyebrowIcon={Info}
                 title="Crossbar Metro"
                 highlight="Arena & Pitches"
-                description="Built for football lovers right next to Uttara Center Metro Station. 12 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking."
+                description="Built for football lovers right next to Uttara Center Metro Station. 13 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking."
                 stats={[
                     { label: 'Location', value: 'Sector 17, Uttara', icon: MapPin },
                     { label: 'Metro Station', value: 'Uttara Center MRT-6', icon: Train },
-                    { label: 'Daily Slots', value: '12 Slots (90 Min)', icon: Clock },
+                    { label: 'Daily Slots', value: '13 Slots (90 Min)', icon: Clock },
                     { label: 'Turf Spec', value: '50mm Shock-Pad', icon: ShieldCheck }
                 ]}
             />

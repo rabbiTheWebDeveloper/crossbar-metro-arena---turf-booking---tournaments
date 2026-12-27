@@ -77,13 +77,13 @@ describe('validate() & schemas', () => {
         expect(res.error).toMatch(/real calendar date/i);
     });
 
-    it('validates the 12-slot schedule pricing table', () => {
+    it('validates the 13-slot schedule pricing table', () => {
         const ok = validateSlotPrices(SCHEDULE_SLOTS_DEFINITION);
         expect(ok.error).toBeUndefined();
-        expect(ok.value).toHaveLength(12);
+        expect(ok.value).toHaveLength(13);
 
         const bad = validateSlotPrices(SCHEDULE_SLOTS_DEFINITION.slice(0, 5));
-        expect(bad.error).toMatch(/12 slots/i);
+        expect(bad.error).toMatch(/13 slots/i);
     });
 
     it('validates dynamic turf equipment add-ons and supports empty or disabled items', () => {

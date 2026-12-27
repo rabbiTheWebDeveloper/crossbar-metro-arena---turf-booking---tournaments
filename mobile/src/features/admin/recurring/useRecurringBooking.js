@@ -51,7 +51,7 @@ export function useRecurringBooking({ onCreated, onFeedback } = {}) {
     const setPriceMode = (mode) => { setPreview(null); setPriceModeState(mode); };
     const setCustomPrice = (value) => { setPreview(null); setCustomPriceState(value); };
 
-    // The 12 slots with the admin's current prices
+    // The slots with the admin's current prices
     const slotDefs = useMemo(() => {
         const prices = pricing?.slotPrices?.length ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return SCHEDULE_SLOTS_DEFINITION.map(def => ({ ...def, ...(prices.find(p => Number(p.slotNumber) === def.slotNumber) || {}) }));

@@ -5,7 +5,7 @@ import { useArena } from '@/context/ArenaContext';
 import { AdminScreen } from '@/features/admin/AdminScreen';
 import { RulesCard } from '@/features/admin/slot-pricing/RulesCard';
 import { PriceMatrix } from '@/features/admin/slot-pricing/PriceMatrix';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { AppText, Badge, Button, Heading, Loading, Notice, Row } from '@/components/ui';
 import { DAY_NAMES } from '@/lib/dateUtils';
 
@@ -28,7 +28,7 @@ export default function AdminSlotPricingScreen() {
     // Sync the form from the server-loaded pricing (not just once on mount)
     useEffect(() => {
         if (!pricing) return;
-        setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
+        setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
         setRules({
             advanceAmount: String(nonNeg(pricing.advanceAmount ?? 500)),
             holdMinutes: String(nonNeg(pricing.holdMinutes ?? 10)),

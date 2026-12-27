@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useMemo } from 'react';
 import { useArena, todayDhaka } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { buildBookingInvoice, buildTokenInvoice } from '@/lib/invoice';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
@@ -75,7 +75,7 @@ export default function AdminAllBookingsPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const slotDefs = useMemo(
-        () => (pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
+        () => (pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
         [pricing]
     );
 

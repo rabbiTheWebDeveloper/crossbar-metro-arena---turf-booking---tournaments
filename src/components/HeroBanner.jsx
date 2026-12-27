@@ -62,7 +62,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 shadow-[0_0_8px_#4cbf02]"/>
             </span>
             <span className="font-extrabold text-emerald-400 tracking-wider text-[12px] sm:text-xs uppercase">
-              12 daily slots · 90 mins each{advance > 0 ? ` · ৳${advance.toLocaleString()} advance` : ''}
+              13 daily slots · 90 mins each{advance > 0 ? ` · ৳${advance.toLocaleString()} advance` : ''}
             </span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[12px] sm:text-xs font-semibold backdrop-blur-md">
@@ -87,7 +87,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto mb-7 sm:mb-9 leading-relaxed px-3 page-enter-3">
-            12 fixed 90-minute slots every day, {siteSettings.openingHours ? siteSettings.openingHours.replace(/ every day$/i, '').toLowerCase() : '6:30 AM to 12:30 AM'}. Pick any date up to {windowDays} days ahead and pay online with bKash, Nagad or card{advance > 0 ? (<> with just a <strong className="text-emerald-400">৳{advance.toLocaleString()} advance</strong></>) : ''} or the full amount. One slot, one team: no double booking.
+            13 fixed 90-minute slots every day, {siteSettings.openingHours ? siteSettings.openingHours.replace(/ every day$/i, '').toLowerCase() : '6:00 AM to 1:30 AM'}. Pick any date up to {windowDays} days ahead and pay online with bKash, Nagad or card{advance > 0 ? (<> with just a <strong className="text-emerald-400">৳{advance.toLocaleString()} advance</strong></>) : ''} or the full amount. One slot, one team: no double booking.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10 sm:mb-12 w-full max-w-md sm:max-w-none mx-auto page-enter-3">

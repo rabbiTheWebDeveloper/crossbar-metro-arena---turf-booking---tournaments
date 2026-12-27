@@ -36,7 +36,7 @@ export function HomeHero({ today, onBook, onSquad, onTournaments, onResults, onM
 
     const advance = Number(pricing.advanceAmount || 0);
     const windowDays = Number(pricing.bookingWindowDays || 60);
-    const hours = venue.openingHours ? String(venue.openingHours).replace(/ every day$/i, '').toLowerCase() : '6 AM to 12 AM';
+    const hours = venue.openingHours ? String(venue.openingHours).replace(/ every day$/i, '').toLowerCase() : '6 AM to 1:30 AM';
 
     const liveStats = [
         { icon: Clock, label: "Today's open slots", value: isLoadingData ? '…' : `${stats.slotsLeft} / ${TOTAL_DAILY_SLOTS}`, tone: stats.slotsLeft > 0 ? 'brand' : 'warning', onPress: onBook },
@@ -59,7 +59,7 @@ export function HomeHero({ today, onBook, onSquad, onTournaments, onResults, onM
                         <View style={styles.pill}>
                             <PulseDot />
                             <AppText size="xs" weight="900" tone="brand" upper style={{ flexShrink: 1 }}>
-                                {`12 daily slots · 90 mins each${advance > 0 ? ` · ${formatMoney(advance)} advance` : ''}`}
+                                {`13 daily slots · 90 mins each${advance > 0 ? ` · ${formatMoney(advance)} advance` : ''}`}
                             </AppText>
                         </View>
                         <Badge icon={Train} label={String(venue.metroStation || 'Uttara Center Metro Station')} />
@@ -71,7 +71,7 @@ export function HomeHero({ today, onBook, onSquad, onTournaments, onResults, onM
                     </Heading>
 
                     <AppText size="sm" tone="soft">
-                        {`12 fixed 90-minute slots every day, ${hours}. Pick any date up to ${windowDays} days ahead and pay online with bKash, Nagad or card`}
+                        {`13 fixed 90-minute slots every day, ${hours}. Pick any date up to ${windowDays} days ahead and pay online with bKash, Nagad or card`}
                         {advance > 0 ? ' with just a ' : ''}
                         {advance > 0 ? <AppText size="sm" weight="800" tone="brand">{`${formatMoney(advance)} advance`}</AppText> : null}
                         {' or the full amount. One slot, one team: no double booking.'}

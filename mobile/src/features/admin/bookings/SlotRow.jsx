@@ -9,7 +9,7 @@ import { slotStartLabel } from './slots';
 import { BookingStatusBadge, BookingOriginBadge } from './BookingBadges';
 
 /**
- * One of the 12 slots of a day (Today and Schedule screens).
+ * One of the slots of a day (Today and Schedule screens).
  *   slot: a row from buildDaySlots() -> { slotNumber, startTime, displayTime, price, booking }
  *   onPress(booking): open the booking            onWalkIn(slot): book the free slot at the counter
  *   onCollect(booking) / onMarkPlayed(booking): inline quick actions

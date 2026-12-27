@@ -34,7 +34,7 @@ export function ArenaFooter({ go }) {
             <View style={{ gap: spacing.md }}>
                 <CrossbarLogo size="md" />
                 <AppText size="sm" tone="muted">
-                    {`${businessName} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. 12 daily 90-minute slots, bookable up to ${pricing.bookingWindowDays || 60} days ahead with a ${formatMoney(pricing.advanceAmount || 0)} online advance.`}
+                    {`${businessName} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. 13 daily 90-minute slots, bookable up to ${pricing.bookingWindowDays || 60} days ahead with a ${formatMoney(pricing.advanceAmount || 0)} online advance.`}
                 </AppText>
                 <Row gap={6} align="flex-start">
                     <Train size={14} color={colors.brand} style={{ marginTop: 1 }} />

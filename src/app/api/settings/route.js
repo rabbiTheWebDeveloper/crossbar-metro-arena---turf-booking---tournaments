@@ -73,7 +73,7 @@ export async function PUT(request) {
             if (checked.error) return badRequest(checked.error);
             slotPrices = checked.value;
         } else if (merged.slotPrices !== undefined && !Array.isArray(merged.slotPrices)) {
-            return badRequest('Slot prices must be a list of 12 slots.');
+            return badRequest('Slot prices must be a list of slots.');
         }
 
         await connectToDatabase();

@@ -43,15 +43,15 @@ describe('online booking status toggle (ON / OFF + cutoff date)', () => {
             bookingClosedUntil: '2026-12-20'
         };
 
-        // On the 15th and 20th: all 12 slots show as booked
+        // On the 15th and 20th: all 13 slots show as booked
         const on15th = buildSlots({ date: '2026-12-15', today: '2026-12-08', bookings: [], slotHolds: [], pricing });
-        expect(on15th).toHaveLength(12);
+        expect(on15th).toHaveLength(13);
         expect(on15th.every(s => s.status === 'booked' && s.closedByAdmin === true)).toBe(true);
 
         const on20th = buildSlots({ date: '2026-12-20', today: '2026-12-08', bookings: [], slotHolds: [], pricing });
         expect(on20th.every(s => s.status === 'booked' && s.closedByAdmin === true)).toBe(true);
 
-        // On the 21st with one real booking on Slot 9: Slot 9 is booked, other 11 are available
+        // On the 21st with one real booking on Slot 9: Slot 9 is booked, other 12 are available
         const realBookings = [
             { id: 'b1', date: '2026-12-21', slotNumber: 9, paymentStatus: 'paid_advance', teamName: 'Uttara FC' }
         ];
@@ -59,7 +59,7 @@ describe('online booking status toggle (ON / OFF + cutoff date)', () => {
         const slot9 = on21st.find(s => s.slotNumber === 9);
         expect(slot9.status).toBe('booked');
         expect(slot9.closedByAdmin).toBe(false);
-        expect(on21st.filter(s => s.status === 'available')).toHaveLength(11);
+        expect(on21st.filter(s => s.status === 'available')).toHaveLength(12);
 
         // Toggling back ON immediately reopens the 15th and 20th
         const reopenedPricing = { ...pricing, bookingEnabled: true };

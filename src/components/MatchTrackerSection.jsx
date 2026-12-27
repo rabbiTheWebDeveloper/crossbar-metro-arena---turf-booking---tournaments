@@ -2,7 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { Calendar, Clock, Users, Shield, Plus, Flame, CheckCircle, Swords, AlertCircle, X, Phone } from 'lucide-react';
 import { useArena, todayDhaka } from '../context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '../data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../data/initialData';
 
 const CONFIRMED_STATES = ['confirmed_unpaid', 'paid_advance', 'paid_full'];
 
@@ -40,7 +40,7 @@ export const MatchTrackerSection = ({ bookings, challenges, onBookSlotClick, hid
 
     const fixtures = useMemo(() => upcomingFixtures(bookingList, today), [bookingList, today]);
     const openChallenges = useMemo(() => (challengeList || []).filter(c => (c.status || 'open') === 'open'), [challengeList]);
-    const slotOptions = (pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION).map(s => s.displayTime);
+    const slotOptions = (pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION).map(s => s.displayTime);
     const myIds = useMemo(() => new Set((myChallenges || []).map(c => c.id)), [myChallenges]);
 
     const requireLogin = () => {

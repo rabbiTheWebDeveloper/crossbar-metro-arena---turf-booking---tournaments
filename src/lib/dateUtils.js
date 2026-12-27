@@ -75,6 +75,35 @@ export function timeToMinutes(hhmm) {
     return (h || 0) * 60 + (m || 0);
 }
 
+/** "18:30" -> "06:30 PM", "24:00" -> "12:00 AM" */
+export function formatTime12(hhmm) {
+    const mins = timeToMinutes(hhmm);
+    const h24 = Math.floor(mins / 60) % 24;
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${String(h12).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')} ${h24 < 12 ? 'AM' : 'PM'}`;
+}
+
+/** Slot start times: "06:00" … "23:59", or "24:00" … "28:59" for a kick-off after midnight. */
+export const SLOT_START_REGEX = /^([01]\d|2[0-8]):[0-5]\d$/;
+
+/**
+ * A kick-off between midnight and 5 AM belongs to the evening before it, so it is stored past 24:00:
+ * "00:00" -> "24:00", "00:30" -> "24:30". Every other time is returned unchanged.
+ */
+export function toSlotStart(hhmm) {
+    const mins = timeToMinutes(hhmm);
+    if (mins >= 300) return hhmm;
+    return `${Math.floor(mins / 60) + 24}:${String(mins % 60).padStart(2, '0')}`;
+}
+
+/** True when the slot kicks off after midnight, i.e. on the calendar day after its play date. */
+export const isAfterMidnight = (startTime) => timeToMinutes(startTime) >= 1440;
+
+/** Kick-off as a real Date in Dhaka time (+06:00). A start of "24:00" or later is the next calendar day. */
+export function kickoffDate(dateIso, startTime = '00:00') {
+    return new Date(new Date(`${dateIso}T00:00:00+06:00`).getTime() + timeToMinutes(startTime) * 60000);
+}
+
 /** Human-friendly date, e.g. "Fri, 30 Oct 2026". */
 export function formatIsoDate(iso, opts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) {
     const d = parseLocalDate(iso);

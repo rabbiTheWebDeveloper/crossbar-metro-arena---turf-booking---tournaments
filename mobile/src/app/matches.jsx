@@ -73,7 +73,7 @@ export default function MatchesScreen() {
     };
 
     const goBooking = () => openTab('/booking');
-    const kickoffWindow = String(siteSettings?.openingHours || '6 AM – 12 AM').replace(/\s*\(Midnight\)/i, '').replace(/ Every Day/i, '');
+    const kickoffWindow = String(siteSettings?.openingHours || '6 AM – 1:30 AM').replace(/\s*\(Midnight\)/i, '').replace(/ Every Day/i, '');
     const booting = !isInitialized || (isLoadingData && (bookings || []).length === 0 && (challenges || []).length === 0);
 
     const tabOptions = [

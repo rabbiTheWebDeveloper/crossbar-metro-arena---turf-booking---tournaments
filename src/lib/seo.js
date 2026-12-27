@@ -8,7 +8,7 @@
  * breadcrumb + WebPage schema so Google gets a clean entity graph:
  *   Organization -> WebSite -> WebPage -> (Event | Product | ImageGallery | FAQPage)
  */
-import { VENUE_INFO, VENUE_COORDINATES, COURTS, SCHEDULE_SLOTS_DEFINITION } from '../data/initialData';
+import { VENUE_INFO, VENUE_COORDINATES, COURTS, SCHEDULE_SLOTS_DEFINITION, sectionLabel } from '../data/initialData';
 
 const BASE_URL = (process.env.NEXT_PUBLIC_BASE_URL || 'https://bookcrossbar.com').replace(/\/+$/, '');
 
@@ -25,7 +25,7 @@ export const siteConfig = {
     /** Keep under ~60 characters: it is the home page <title> and the social-card fallback. */
     defaultTitle: 'Football Turf Booking in Uttara, Dhaka | Crossbar Metro Arena',
     description:
-        'Book 90-minute floodlit football turf slots online at Crossbar Metro Arena, Sector 17 Uttara, Dhaka. 12 slots a day, pay the advance with bKash, Nagad or card, register for tournaments and post match results.',
+        'Book 90-minute floodlit football turf slots online at Crossbar Metro Arena, Sector 17 Uttara, Dhaka. 13 slots a day, pay the advance with bKash, Nagad or card, register for tournaments and post match results.',
     keywords: [
         'crossbar metro arena', 'bookcrossbar.com', 'turf booking dhaka', 'football turf dhaka', 'football turf uttara',
         'turf uttara', 'uttara metro center turf', 'futsal dhaka', 'football ground rent dhaka', 'turf tournament bangladesh',
@@ -161,9 +161,9 @@ export function parseDateRange(text) {
 
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-/** "6:30 AM – 12:30 AM Every Day" -> { opens: '06:30', closes: '00:30' } (a closing time before the opening time means "after midnight") */
+/** "6:00 AM – 1:30 AM Every Day" -> { opens: '06:00', closes: '01:30' } (a closing time before the opening time means "after midnight") */
 function parseOpeningHours(text) {
-    const fallback = { opens: '06:30', closes: '00:30' };
+    const fallback = { opens: '06:00', closes: '01:30' };
     const m = String(text || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*(?:–|—|-|to)\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
     if (!m) return fallback;
     const to24 = (h, min, ap) => {
@@ -517,7 +517,7 @@ export function bookingServiceSchema(slotPrices = SCHEDULE_SLOTS_DEFINITION, adv
         '@id': `${siteConfig.url}/booking#service`,
         name: '90-minute football turf slot booking',
         serviceType: 'Sports facility rental',
-        description: `Online booking for 12 fixed 90-minute floodlit football turf slots per day at Crossbar Metro Arena, Uttara, Dhaka. Pay a BDT ${advance} advance or the full amount with bKash, Nagad or card.`,
+        description: `Online booking for ${prices.length} fixed 90-minute floodlit football turf slots per day at Crossbar Metro Arena, Uttara, Dhaka. Pay a BDT ${advance} advance or the full amount with bKash, Nagad or card.`,
         provider: { '@id': ids.venue },
         areaServed: { '@type': 'City', name: 'Dhaka' },
         url: `${siteConfig.url}/booking`,
@@ -527,7 +527,7 @@ export function bookingServiceSchema(slotPrices = SCHEDULE_SLOTS_DEFINITION, adv
             itemListElement: prices.map(s => ({
                 '@type': 'Offer',
                 name: `Slot ${s.slotNumber}: ${s.displayTime}`,
-                category: s.period,
+                category: sectionLabel(s.period),
                 priceCurrency: siteConfig.priceCurrency,
                 priceSpecification: [
                     { '@type': 'UnitPriceSpecification', name: 'Weekday (Sun - Thu)', price: s.weekdayPrice, priceCurrency: siteConfig.priceCurrency, unitText: '90 minutes' },

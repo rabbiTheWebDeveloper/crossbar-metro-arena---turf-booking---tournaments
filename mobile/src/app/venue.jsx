@@ -11,7 +11,7 @@ export default function VenueScreen() {
     const openTab = useOpenTab();
     const { venue } = useVenueContacts();
     const goBooking = () => openTab('/booking');
-    const openLabel = String(venue.openingHours || '6 AM – 12 AM').replace(/\s*\(Midnight\)/i, '').replace(/ Every Day/i, '');
+    const openLabel = String(venue.openingHours || '6 AM – 1:30 AM').replace(/\s*\(Midnight\)/i, '').replace(/ Every Day/i, '');
 
     return (
         <Screen back title="Metro & Venue" subtitle="MRT Line-6 · Sector 17, Uttara">

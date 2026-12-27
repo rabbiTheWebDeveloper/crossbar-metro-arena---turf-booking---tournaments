@@ -19,7 +19,7 @@ import { formatMoney } from '@/lib/format';
 
 const fmtK = (n) => `${n < 0 ? '-' : ''}৳${(Math.abs(n) / 1000).toFixed(1)}k`;
 
-/** Arena Desk home: today's 12 slots, cash collected, pending work and month charts. */
+/** Arena Desk home: today's slots, cash collected, pending work and month charts. */
 export default function AdminTodayScreen() {
     const router = useRouter();
     const { bookings, pricing, currentMonthFinance, calculateMonthlyFinance, isLoadingData, loadError } = useArena();

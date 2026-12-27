@@ -3,7 +3,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
-import { addDaysIso, isWeekendDate, weekendDaysLabel } from '../../lib/dateUtils';
+import { addDaysIso, isAfterMidnight, isWeekendDate, weekendDaysLabel } from '../../lib/dateUtils';
+import { SLOT_COUNT } from '../../data/initialData';
 import { TurfWeatherWidget } from '../TurfWeatherWidget';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
 import { PERIODS, PRIMARY_COURT, bdt, clock12, dayParts, longDate, periodSummary, periodTiers } from './slots';
@@ -51,7 +52,7 @@ const SummaryRow = ({ label, value, mono }) => (
 );
 
 /**
- * "Pick your slot": date strip, the day's 12 kick-offs grouped by period, and the booking summary
+ * "Pick your slot": date strip, the day's kick-offs grouped by period, and the booking summary
  * that opens the checkout (squad details, add-ons, EPS payment).
  *   date / onDateChange: selected day (YYYY-MM-DD)      period / onPeriodChange: 'all' | period key
  */
@@ -154,13 +155,13 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                         {period !== 'all' ? (
                             <div className="mt-6 flex flex-wrap items-center gap-3 text-[14px] text-paper/65">
                                 <span>Showing {PERIODS.find(p => p.key === period)?.label.toLowerCase()} kick-offs only.</span>
-                                <button type="button" onClick={() => onPeriodChange('all')} className="font-semibold text-neon underline-offset-4 hover:underline cursor-pointer">Show all 12 slots</button>
+                                <button type="button" onClick={() => onPeriodChange('all')} className="font-semibold text-neon underline-offset-4 hover:underline cursor-pointer">Show all {slots.length} slots</button>
                             </div>
                         ) : null}
 
                         {!ready ? (
                             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                                {Array.from({ length: 12 }, (_, i) => <span key={i} className="h-[80px] rounded-xl border border-hairline bg-panel animate-pulse" />)}
+                                {Array.from({ length: SLOT_COUNT }, (_, i) => <span key={i} className="h-[80px] rounded-xl border border-hairline bg-panel animate-pulse" />)}
                             </div>
                         ) : groups.map(group => (
                             <div key={group.key} className="mt-10">
@@ -191,6 +192,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                             <dl className="mt-6 space-y-5">
                                 <SummaryRow label="Pitch" value={pitchLabel} />
                                 <SummaryRow label="Date" value={ready ? longDate(date) : '—'} />
+                                {selected && isAfterMidnight(selected.startTime) ? <SummaryRow label="After midnight" value={`Starts ${longDate(addDaysIso(date, 1))}`} /> : null}
                                 <SummaryRow label="Kick-off" value={selected ? selected.displayTime : 'Choose a slot'} />
                                 <SummaryRow label="Duration" value={`${selected?.durationMinutes || 90} minutes`} />
                             </dl>

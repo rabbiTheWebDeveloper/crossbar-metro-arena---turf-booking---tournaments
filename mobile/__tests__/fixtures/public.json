@@ -16,7 +16,7 @@
    "facebookUrl": "https://www.facebook.com/crossbarmetroarena",
    "instagramUrl": "https://www.instagram.com/crossbarmetroarena",
    "website": "bookcrossbar.com",
-   "openingHours": "6:00 AM – 12:00 AM (Midnight) Every Day",
+   "openingHours": "6:00 AM – 1:30 AM Every Day",
    "aboutText": "Crossbar Metro Arena is Dhaka’s landmark sports destination, built with FIFA-standard shock-pad turf and stadium floodlights. Situated right beside Uttara Center Metro Station on MRT Line-6.",
    "slotPrices": [
     {
@@ -24,72 +24,88 @@
      "startTime": "06:00",
      "endTime": "07:30",
      "displayTime": "06:00 AM – 07:30 AM",
-     "period": "morning",
-     "weekdayPrice": 2000,
-     "weekendPrice": 2500
+     "period": "early_morning",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4000,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4500
     },
     {
      "slotNumber": 2,
      "startTime": "07:30",
      "endTime": "09:00",
      "displayTime": "07:30 AM – 09:00 AM",
-     "period": "morning",
-     "weekdayPrice": 2000,
-     "weekendPrice": 2500
+     "period": "early_morning",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4000,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4500
     },
     {
      "slotNumber": 3,
      "startTime": "09:00",
      "endTime": "10:30",
      "displayTime": "09:00 AM – 10:30 AM",
-     "period": "morning",
-     "weekdayPrice": 2200,
-     "weekendPrice": 2700
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 4,
      "startTime": "10:30",
      "endTime": "12:00",
      "displayTime": "10:30 AM – 12:00 PM",
-     "period": "morning",
-     "weekdayPrice": 2200,
-     "weekendPrice": 2700
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 5,
      "startTime": "12:00",
      "endTime": "13:30",
      "displayTime": "12:00 PM – 01:30 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2400,
-     "weekendPrice": 2900
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 6,
      "startTime": "13:30",
      "endTime": "15:00",
      "displayTime": "01:30 PM – 03:00 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2400,
-     "weekendPrice": 2900
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 7,
      "startTime": "15:00",
      "endTime": "16:30",
      "displayTime": "03:00 PM – 04:30 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2600,
-     "weekendPrice": 3200
+     "period": "midday",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5500
     },
     {
      "slotNumber": 8,
      "startTime": "16:30",
      "endTime": "18:00",
      "displayTime": "04:30 PM – 06:00 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2800,
-     "weekendPrice": 3400
+     "period": "midday",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5500
     },
     {
      "slotNumber": 9,
@@ -97,8 +113,10 @@
      "endTime": "19:30",
      "displayTime": "06:00 PM – 07:30 PM",
      "period": "evening",
-     "weekdayPrice": 3200,
-     "weekendPrice": 3800
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 10,
@@ -106,8 +124,10 @@
      "endTime": "21:00",
      "displayTime": "07:30 PM – 09:00 PM",
      "period": "evening",
-     "weekdayPrice": 3500,
-     "weekendPrice": 4000
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 11,
@@ -115,17 +135,32 @@
      "endTime": "22:30",
      "displayTime": "09:00 PM – 10:30 PM",
      "period": "evening",
-     "weekdayPrice": 3500,
-     "weekendPrice": 4000
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 12,
      "startTime": "22:30",
      "endTime": "24:00",
      "displayTime": "10:30 PM – 12:00 AM",
-     "period": "evening",
-     "weekdayPrice": 3000,
-     "weekendPrice": 3600
+     "period": "night",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5000
+    },
+    {
+     "slotNumber": 13,
+     "startTime": "24:00",
+     "endTime": "01:30",
+     "displayTime": "12:00 AM – 01:30 AM",
+     "period": "night",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5000
     }
    ],
    "morningSlotPrice": 2200,
@@ -153,72 +188,88 @@
      "startTime": "06:00",
      "endTime": "07:30",
      "displayTime": "06:00 AM – 07:30 AM",
-     "period": "morning",
-     "weekdayPrice": 2000,
-     "weekendPrice": 2500
+     "period": "early_morning",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4000,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4500
     },
     {
      "slotNumber": 2,
      "startTime": "07:30",
      "endTime": "09:00",
      "displayTime": "07:30 AM – 09:00 AM",
-     "period": "morning",
-     "weekdayPrice": 2000,
-     "weekendPrice": 2500
+     "period": "early_morning",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4000,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4500
     },
     {
      "slotNumber": 3,
      "startTime": "09:00",
      "endTime": "10:30",
      "displayTime": "09:00 AM – 10:30 AM",
-     "period": "morning",
-     "weekdayPrice": 2200,
-     "weekendPrice": 2700
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 4,
      "startTime": "10:30",
      "endTime": "12:00",
      "displayTime": "10:30 AM – 12:00 PM",
-     "period": "morning",
-     "weekdayPrice": 2200,
-     "weekendPrice": 2700
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 5,
      "startTime": "12:00",
      "endTime": "13:30",
      "displayTime": "12:00 PM – 01:30 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2400,
-     "weekendPrice": 2900
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 6,
      "startTime": "13:30",
      "endTime": "15:00",
      "displayTime": "01:30 PM – 03:00 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2400,
-     "weekendPrice": 2900
+     "period": "morning_noon",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 3500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 4000
     },
     {
      "slotNumber": 7,
      "startTime": "15:00",
      "endTime": "16:30",
      "displayTime": "03:00 PM – 04:30 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2600,
-     "weekendPrice": 3200
+     "period": "midday",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5500
     },
     {
      "slotNumber": 8,
      "startTime": "16:30",
      "endTime": "18:00",
      "displayTime": "04:30 PM – 06:00 PM",
-     "period": "afternoon",
-     "weekdayPrice": 2800,
-     "weekendPrice": 3400
+     "period": "midday",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5500
     },
     {
      "slotNumber": 9,
@@ -226,8 +277,10 @@
      "endTime": "19:30",
      "displayTime": "06:00 PM – 07:30 PM",
      "period": "evening",
-     "weekdayPrice": 3200,
-     "weekendPrice": 3800
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 10,
@@ -235,8 +288,10 @@
      "endTime": "21:00",
      "displayTime": "07:30 PM – 09:00 PM",
      "period": "evening",
-     "weekdayPrice": 3500,
-     "weekendPrice": 4000
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 11,
@@ -244,17 +299,32 @@
      "endTime": "22:30",
      "displayTime": "09:00 PM – 10:30 PM",
      "period": "evening",
-     "weekdayPrice": 3500,
-     "weekendPrice": 4000
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 5500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 7000
     },
     {
      "slotNumber": 12,
      "startTime": "22:30",
      "endTime": "24:00",
      "displayTime": "10:30 PM – 12:00 AM",
-     "period": "evening",
-     "weekdayPrice": 3000,
-     "weekendPrice": 3600
+     "period": "night",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5000
+    },
+    {
+     "slotNumber": 13,
+     "startTime": "24:00",
+     "endTime": "01:30",
+     "displayTime": "12:00 AM – 01:30 AM",
+     "period": "night",
+     "weekdayActualPrice": 0,
+     "weekdayPrice": 4500,
+     "weekendActualPrice": 0,
+     "weekendPrice": 5000
     }
    ],
    "morningSlotPrice": 2200,

@@ -30,7 +30,7 @@ const SECTIONS = [
         fields: [
             { key: 'businessName', label: 'Business name', max: 100, required: true },
             { key: 'tagline', label: 'Tagline', max: 160 },
-            { key: 'openingHours', label: 'Opening hours', max: 120, placeholder: 'e.g. 6:30 AM – 12:30 AM Every Day', wide: true },
+            { key: 'openingHours', label: 'Opening hours', max: 120, placeholder: 'e.g. 6:00 AM – 1:30 AM Every Day', wide: true },
             { key: 'aboutText', label: 'About the arena', max: 2000, multiline: true, rows: 4, wide: true }
         ]
     },

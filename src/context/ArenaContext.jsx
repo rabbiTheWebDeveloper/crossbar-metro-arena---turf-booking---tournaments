@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { getActiveSlotHolds, placeSlotHold, releaseSlotHold, saveCurrentUser, getStoredSMSLogs, logSMSNotification } from '../utils/storage';
-import { DEFAULT_PRICING, VENUE_INFO, SCHEDULE_SLOTS_DEFINITION, BOOKING_ADDONS } from '../data/initialData';
+import { DEFAULT_PRICING, VENUE_INFO, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '../data/initialData';
 import { cleanPhone } from '../lib/phone';
 import { hasPermission } from '../lib/permissions';
 import { downloadInvoicePdf } from '../lib/invoicePdf';
@@ -175,7 +175,7 @@ export const ArenaProvider = ({ children }) => {
                 ...p,
                 bookingEnabled: p.bookingEnabled !== false,
                 bookingClosedUntil: typeof p.bookingClosedUntil === 'string' ? p.bookingClosedUntil : (prev.bookingClosedUntil || ''),
-                slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === 12 ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
+                slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === SLOT_COUNT ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
                 weekendDays: Array.isArray(p.weekendDays) && p.weekendDays.length ? p.weekendDays : (prev.weekendDays || ['Friday', 'Saturday'])
             }));
         }

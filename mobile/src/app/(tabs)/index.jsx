@@ -36,7 +36,7 @@ export default function HomeScreen() {
     }, [router]);
     const goBooking = useCallback(() => go('/booking'), [go]);
 
-    // Today's 12 slots with their live status
+    // Today's slots with their live status
     const todaySlots = useMemo(
         () => buildDaySlots({ date: today, bookings, slotHolds, pricing, today, nowMinutes }),
         [today, bookings, slotHolds, pricing, nowMinutes]

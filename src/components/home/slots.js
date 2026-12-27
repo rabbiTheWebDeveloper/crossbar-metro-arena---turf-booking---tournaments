@@ -1,17 +1,14 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { COURTS, SCHEDULE_SLOTS_DEFINITION } from '../../data/initialData';
+import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, SLOT_SECTIONS } from '../../data/initialData';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
 import { addDaysIso, isDateClosedForBooking, isWeekendDate, nowDhakaMinutes, parseLocalDate, timeToMinutes } from '../../lib/dateUtils';
 
 /** Booking statuses that occupy a slot (same list the booking page and the server use). */
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
 
-export const PERIODS = [
-    { key: 'morning', label: 'Morning' },
-    { key: 'afternoon', label: 'Afternoon' },
-    { key: 'evening', label: 'Evening' }
-];
+/** The five sections of the day (early morning … night). */
+export const PERIODS = SLOT_SECTIONS;
 
 export const PRIMARY_COURT = COURTS[0];
 
@@ -49,12 +46,12 @@ export function maxDiscount(pricing) {
     ), 0);
 }
 
-/** The admin's 12 slot definitions (falls back to the built-in schedule). */
+/** The admin's slot definitions (falls back to the built-in schedule). */
 export function slotDefinitions(pricing) {
-    return Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    return Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
 }
 
-/** { morning: { range: '6:30 AM – 12:30 PM', weekdayMin, weekdayMax, weekdayMinActual, weekendMin, weekendMax, count }, … } */
+/** { early_morning: { range: '6 AM – 9 AM', weekdayMin, weekdayMax, weekdayMinActual, weekendMin, weekendMax, count }, … } */
 export function periodSummary(pricing) {
     const out = {};
     for (const { key } of PERIODS) {
@@ -75,15 +72,17 @@ export function periodSummary(pricing) {
     return out;
 }
 
-/** Rank the periods by price so they can be labelled Off-peak / Standard / Peak from real rates. */
+/** Label each section from its real weekday rates: the cheapest is Off-peak, the dearest is Peak, the rest Standard. */
 export function periodTiers(pricing) {
     const summary = periodSummary(pricing);
-    const ranked = Object.keys(summary).sort((a, b) => summary[a].weekdayMin - summary[b].weekdayMin || summary[a].weekdayMax - summary[b].weekdayMax);
-    const names = ranked.length === 3 ? ['Off-peak', 'Standard', 'Peak'] : ranked.map(() => 'Standard');
-    return Object.fromEntries(ranked.map((key, i) => [key, names[i]]));
+    const rates = Object.values(summary).map(s => s.weekdayMax);
+    const low = Math.min(...rates);
+    const high = Math.max(...rates);
+    const tierOf = (rate) => (low === high ? 'Standard' : rate === high ? 'Peak' : rate === low ? 'Off-peak' : 'Standard');
+    return Object.fromEntries(Object.keys(summary).map(key => [key, tierOf(summary[key].weekdayMax)]));
 }
 
-/** Builds the 12 slots of one date with their live status and price. */
+/** Builds the slots of one date with their live status and price. */
 export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
     const now = Date.now();
     const nowMins = nowDhakaMinutes();
@@ -190,7 +189,7 @@ export function openingWindow(pricing) {
     const defs = slotDefinitions(pricing);
     const open = timeToMinutes(defs[0].startTime);
     const end = timeToMinutes(defs[defs.length - 1].endTime);
-    // the last slot may finish after midnight ("00:30"): count that as the same arena day
+    // the last slot may finish after midnight ("01:30"): count that as the same arena day
     const close = end <= open ? end + 1440 : end;
     return { open, close, openLabel: clockShort(defs[0].startTime), closeLabel: clockShort(defs[defs.length - 1].endTime) };
 }

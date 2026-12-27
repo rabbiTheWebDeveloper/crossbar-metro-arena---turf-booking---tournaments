@@ -5,11 +5,11 @@
 export const BOOKING_FAQ = [
     {
         q: 'How do I book a football turf slot at Crossbar Metro Arena?',
-        a: 'Open the Book a Slot page, pick a date up to 60 days ahead, choose one of the 12 daily 90-minute slots and pay online. You can pay a small advance (currently BDT 500) or the full amount with bKash, Nagad or any Visa/Mastercard through SSLCommerz. Your digital match pass is issued instantly.'
+        a: 'Open the Book a Slot page, pick a date up to 60 days ahead, choose one of the 13 daily 90-minute slots and pay online. You can pay a small advance (currently BDT 500) or the full amount with bKash, Nagad or any Visa/Mastercard through SSLCommerz. Your digital match pass is issued instantly.'
     },
     {
         q: 'How much does a 90-minute turf slot cost in Uttara?',
-        a: 'During the grand-opening launch offer, weekday slots (Sunday to Thursday) cost BDT 2,500 to BDT 5,500 and weekend slots (Friday and Saturday) cost BDT 3,000 to BDT 6,500 per 90 minutes, up to BDT 2,000 below the regular price. The full 12-slot rate card, with regular and offer prices, is published on the About page and inside the booking engine.'
+        a: 'Weekday slots (Sunday to Thursday) cost BDT 3,500 to BDT 5,500 and weekend slots (Friday and Saturday) cost BDT 4,000 to BDT 7,000 per 90 minutes, depending on the time of day. The full 13-slot rate card is published on the About page and inside the booking engine.'
     },
     {
         q: 'Can I cancel or reschedule my turf booking?',
@@ -32,7 +32,7 @@ export const ABOUT_FAQ = [
     },
     {
         q: 'What are the opening hours of the turf?',
-        a: 'The arena is open every day from 6:30 AM to 12:30 AM. The day is divided into 12 fixed 90-minute slots, starting at 6:30 AM and ending at 12:30 AM, so there is always a clear kickoff and finish time.'
+        a: 'The arena is open every day from 6:00 AM to 1:30 AM. The day is divided into 13 fixed 90-minute slots, starting at 6:00 AM and ending at 1:30 AM, so there is always a clear kickoff and finish time.'
     },
     {
         q: 'What size is the pitch and what format can we play?',

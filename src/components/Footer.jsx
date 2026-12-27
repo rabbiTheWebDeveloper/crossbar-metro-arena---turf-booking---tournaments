@@ -33,7 +33,7 @@ export const Footer = () => {
               <CrossbarLogo variant="stacked" size="md"/>
             </Link>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed mt-2">
-              {siteSettings.businessName || 'Crossbar Metro Arena'} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. 12 daily 90-minute slots, bookable up to {pricing.bookingWindowDays || 60} days ahead with a ৳{Number(pricing.advanceAmount || 0).toLocaleString()} online advance.
+              {siteSettings.businessName || 'Crossbar Metro Arena'} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. 13 daily 90-minute slots, bookable up to {pricing.bookingWindowDays || 60} days ahead with a ৳{Number(pricing.advanceAmount || 0).toLocaleString()} online advance.
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 pt-1">
               <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
@@ -61,7 +61,7 @@ export const Footer = () => {
             <div className="text-white font-bold uppercase tracking-wider font-mono text-xs">Arena Pages</div>
             <ul className="space-y-0.5 md:space-y-2">
               <li><Link href="/" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Home</Link></li>
-              <li><Link href="/booking" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-emerald-400 font-medium">Book a Slot (12 slots · 90 min)</Link></li>
+              <li><Link href="/booking" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-emerald-400 font-medium">Book a Slot (13 slots · 90 min)</Link></li>
               <li><Link href="/results" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Match Results &amp; Standings</Link></li>
               <li><Link href="/matches" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Fixtures &amp; Squad Challenges</Link></li>
               <li><Link href="/events" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Events &amp; Tournaments</Link></li>

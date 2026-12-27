@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useMemo, useRef } from 'react';
 import { useArena } from '../context/ArenaContext';
-import { COURTS, SCHEDULE_SLOTS_DEFINITION } from '../data/initialData';
+import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../data/initialData';
 import { isWeekendDate, formatIsoDate } from '../lib/dateUtils';
 import { X, AlertTriangle, ExternalLink, Loader2, ShieldCheck, MessageCircle, Phone, Lock } from 'lucide-react';
 
@@ -41,7 +41,7 @@ export const SSLCommerzModal = () => {
     // Client-side estimate shown before the server quote arrives (server amounts replace it)
     const estimate = useMemo(() => {
         if (!pb) return null;
-        const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+        const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         const def = defs.find(d => Number(d.slotNumber) === Number(pb.slotNumber)) || {};
         const weekend = isWeekendDate(pb.date, pricing.weekendDays);
         const courtPrice = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;

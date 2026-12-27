@@ -1,7 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useArena } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, sectionLabel } from '@/data/initialData';
+import { SLOT_START_REGEX, formatTime12, toSlotStart } from '@/lib/dateUtils';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
@@ -10,14 +11,13 @@ export const dynamic = 'force-dynamic';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const nonNeg = (v) => Math.max(0, Number(v) || 0);
-const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-/** "18:30" -> "06:30 PM" */
-const to12 = (hhmm) => {
-    const [h, m] = String(hhmm || '00:00').split(':').map(Number);
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    return `${String(h12).padStart(2, '0')}:${String(m || 0).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
+const displayRange = (start, end) => `${formatTime12(start)} – ${formatTime12(end)}`;
+/** Stored time -> value for <input type="time">, which stops at 23:59 ("24:00" -> "00:00"). */
+const toTimeInput = (hhmm) => {
+    const [h, m] = String(hhmm || '').split(':');
+    return Number(h) >= 24 ? `${String(Number(h) - 24).padStart(2, '0')}:${m}` : hhmm;
 };
-const displayRange = (start, end) => `${to12(start)} – ${to12(end)}`;
 
 export default function AdminSlotPricingPage() {
     const {
@@ -53,7 +53,7 @@ export default function AdminSlotPricingPage() {
     // Sync the form from the server-loaded pricing (not just once on mount)
     useEffect(() => {
         if (!pricing) return;
-        setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
+        setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
         setAdvanceAmount(nonNeg(pricing.advanceAmount ?? 500));
         setHoldMinutes(nonNeg(pricing.holdMinutes ?? 10));
         setBookingWindowDays(nonNeg(pricing.bookingWindowDays ?? 60));
@@ -74,8 +74,9 @@ export default function AdminSlotPricingPage() {
         touch();
         setSlotPrices(prev => prev.map(item => {
             if (item.slotNumber !== slotNum) return item;
-            const next = { ...item, [field]: val };
-            if (HHMM_RE.test(next.startTime) && HHMM_RE.test(next.endTime)) next.displayTime = displayRange(next.startTime, next.endTime);
+            // a kick-off after midnight is stored past 24:00 so it stays on the evening's play date
+            const next = { ...item, [field]: field === 'startTime' && HHMM_RE.test(val) ? toSlotStart(val) : val };
+            if (SLOT_START_REGEX.test(next.startTime) && HHMM_RE.test(next.endTime)) next.displayTime = displayRange(next.startTime, next.endTime);
             return next;
         }));
     };
@@ -161,7 +162,7 @@ export default function AdminSlotPricingPage() {
         const priceFields = ['weekdayPrice', 'weekendPrice', 'weekdayActualPrice', 'weekendActualPrice'];
         const badSlot = slotPrices.find(s => priceFields.some(f => Number(s[f] || 0) < 0 || Number.isNaN(Number(s[f] || 0))));
         if (badSlot) { setError(`Slot ${badSlot.slotNumber}: prices must be numbers of ৳0 or more.`); return; }
-        const badTime = slotPrices.find(s => !HHMM_RE.test(String(s.startTime || '')) || !HHMM_RE.test(String(s.endTime || '')));
+        const badTime = slotPrices.find(s => !SLOT_START_REGEX.test(String(s.startTime || '')) || !HHMM_RE.test(String(s.endTime || '')));
         if (badTime) { setError(`Slot ${badTime.slotNumber}: enter a start and end time.`); return; }
         // An "actual" price below the offer price would show customers a price rise as a discount
         const upsideDown = slotPrices.find(s => (nonNeg(s.weekdayActualPrice) > 0 && nonNeg(s.weekdayActualPrice) < nonNeg(s.weekdayPrice)) || (nonNeg(s.weekendActualPrice) > 0 && nonNeg(s.weekendActualPrice) < nonNeg(s.weekendPrice)));
@@ -210,7 +211,7 @@ export default function AdminSlotPricingPage() {
             Slot Pricing, Rules &amp; Turf Equipment Add-Ons
           </h2>
           <p className="text-xs text-slate-400">
-            Configure the 12 daily slot rates, booking hold rules, and Optional Turf Equipment Add-Ons shown on the public website checkout.
+            Configure the {SLOT_COUNT} daily slot rates, booking hold rules, and Optional Turf Equipment Add-Ons shown on the public website checkout.
           </p>
           {pricing && <RecordAuditMeta record={pricing} compact className="mt-1.5" fallbackCreatedBy="Admin" />}
         </div>
@@ -292,12 +293,12 @@ export default function AdminSlotPricingPage() {
           </div>
         </div>
 
-        {/* 24-Slot Pricing Table */}
+        {/* Slot Pricing Table */}
         <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Clock className="w-4 h-4 text-lime-400"/>
-              <span>12 Slot Schedule &amp; Price List (per 90 minutes)</span>
+              <span>{SLOT_COUNT} Slot Schedule &amp; Price List (per 90 minutes)</span>
             </h3>
             <span className="text-[11px] font-mono text-slate-500">Weekday: {weekdayLabel} · Weekend: {weekendLabel}</span>
           </div>
@@ -305,12 +306,12 @@ export default function AdminSlotPricingPage() {
           <div className="p-3 rounded-2xl bg-[#080d12] border border-white/5 text-[12px] text-slate-400 leading-relaxed">
             <strong className="text-slate-200">Offer price</strong> is what the customer is charged. <strong className="text-slate-200">Actual price</strong> is the regular rate: when it is higher, the booking pages show it struck through next to the offer price. Set the actual price to 0 (or equal to the offer price) to end the offer for that slot.
             {maxDiscount > 0
-                ? <span className="block mt-1 text-lime-300 font-semibold">Launch offer is live: customers see &quot;up to ৳{maxDiscount.toLocaleString()} off&quot;.</span>
+                ? <span className="block mt-1 text-lime-300 font-semibold">Offer is live: customers see &quot;up to ৳{maxDiscount.toLocaleString()} off&quot;.</span>
                 : <span className="block mt-1 text-slate-500">No offer is running: only one price is shown per slot.</span>}
             <span className="block mt-1 text-slate-500">Changing a time applies to new bookings; existing bookings keep the time they were made for.</span>
           </div>
 
-          {/* MOBILE / TABLET APP CARDS FOR 12 SLOTS */}
+          {/* MOBILE / TABLET APP SLOT CARDS */}
           <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
             {slotPrices.map(slot => (
               <div key={slot.slotNumber} className="p-3.5 rounded-2xl bg-[#080d12] border border-white/10 space-y-3 text-xs">
@@ -319,7 +320,7 @@ export default function AdminSlotPricingPage() {
                     <span className="px-2 py-0.5 rounded-lg bg-lime-400/15 border border-lime-400/30 text-lime-300 font-mono font-bold text-[11px]">
                       Slot {slot.slotNumber}
                     </span>
-                    <span className="text-[11px] uppercase text-slate-400 font-semibold">{slot.period}</span>
+                    <span className="text-[11px] uppercase text-slate-400 font-semibold">{sectionLabel(slot.period)}</span>
                   </div>
                   <span className="font-mono text-[11px] text-white font-bold">{slot.displayTime}</span>
                 </div>
@@ -327,11 +328,11 @@ export default function AdminSlotPricingPage() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-[10px] uppercase font-mono text-slate-500 mb-1">Start</label>
-                    <input type="time" step={900} value={slot.startTime} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
+                    <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
                   </div>
                   <div>
                     <label className="block text-[10px] uppercase font-mono text-slate-500 mb-1">End</label>
-                    <input type="time" step={900} value={slot.endTime === '24:00' ? '00:00' : slot.endTime} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
+                    <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
                   </div>
                 </div>
 
@@ -365,7 +366,7 @@ export default function AdminSlotPricingPage() {
                   <th className="py-2.5 px-3">Slot</th>
                   <th className="py-2.5 px-3">Start</th>
                   <th className="py-2.5 px-3">End</th>
-                  <th className="py-2.5 px-3">Period</th>
+                  <th className="py-2.5 px-3">Section</th>
                   <th className="py-2.5 px-3">Weekday Actual (৳)</th>
                   <th className="py-2.5 px-3 text-lime-300">Weekday Offer (৳)</th>
                   <th className="py-2.5 px-3">Weekend Actual (৳)</th>
@@ -378,14 +379,14 @@ export default function AdminSlotPricingPage() {
                       Slot {slot.slotNumber}
                     </td>
                     <td className="py-2 px-3">
-                      <input type="time" step={900} value={slot.startTime} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
+                      <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
                     </td>
                     <td className="py-2 px-3">
-                      <input type="time" step={900} value={slot.endTime === '24:00' ? '00:00' : slot.endTime} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
+                      <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
                       <div className="text-[10px] text-slate-500 font-sans mt-0.5 whitespace-nowrap">{slot.displayTime}</div>
                     </td>
                     <td className="py-2 px-3 uppercase text-[11px] text-slate-400 font-sans">
-                      {slot.period}
+                      {sectionLabel(slot.period)}
                     </td>
                     <td className="py-2 px-3">
                       <input type="number" min={0} step={50} value={slot.weekdayActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayActualPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekday actual price`} className="w-24 bg-[#080d12] border border-white/10 rounded-lg px-2.5 py-1 text-slate-300 font-mono text-xs"/>

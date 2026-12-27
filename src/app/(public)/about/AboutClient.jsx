@@ -5,15 +5,17 @@ import { VenueLocationSection } from '../../../components/VenueLocationSection';
 import { ArenaFaq } from '../../../components/ArenaFaq';
 import { ABOUT_FAQ } from '../../../data/faq';
 import { useArena } from '../../../context/ArenaContext';
+import { sectionLabel } from '../../../data/initialData';
 import { Info, MapPin, Train, ShieldCheck, Clock, CheckCircle2, Calendar } from 'lucide-react';
 import Link from 'next/link';
 export default function AboutPage() {
     const { pricing, activeBookingAddOns } = useArena();
+    const hasOffer = pricing.slotPrices.some(s => Number(s.weekdayActualPrice) > Number(s.weekdayPrice) || Number(s.weekendActualPrice) > Number(s.weekendPrice));
     return (<>
-      <PageHero crumb="About Venue" eyebrow="Dhaka's Premier Sports Destination" eyebrowIcon={Info} title="Crossbar Metro" highlight="Arena & Pitches" description="Built for football lovers right next to Uttara Center Metro Station. 12 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking." stats={[
+      <PageHero crumb="About Venue" eyebrow="Dhaka's Premier Sports Destination" eyebrowIcon={Info} title="Crossbar Metro" highlight="Arena & Pitches" description="Built for football lovers right next to Uttara Center Metro Station. 13 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking." stats={[
             { label: 'Location', value: 'Sector 17, Uttara', icon: MapPin },
             { label: 'Metro Station', value: 'Uttara Center MRT-6', icon: Train },
-            { label: 'Daily Slots', value: '12 Slots (90 Min)', icon: Clock },
+            { label: 'Daily Slots', value: '13 Slots (90 Min)', icon: Clock },
             { label: 'Turf Spec', value: '50mm Shock-Pad', icon: ShieldCheck }
         ]}/>
 
@@ -83,7 +85,7 @@ export default function AboutPage() {
                 Full 12-Slot Price Table · Weekday vs Weekend
               </h2>
               <p className="text-xs text-slate-400">
-                Weekday (Sun – Thu) &amp; Weekend (Fri &amp; Sat), per 90 minutes. Struck-through figures are the regular price; you pay the launch-offer price beside them. Lock in your slot with just ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance.
+                Weekday (Sun – Thu) &amp; Weekend (Fri &amp; Sat), per 90 minutes.{hasOffer ? ' Struck-through figures are the regular price; you pay the offer price beside them.' : ''} Lock in your slot with just ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance.
               </p>
             </div>
 
@@ -109,7 +111,7 @@ export default function AboutPage() {
                     <td className="py-3 px-4 font-bold text-white">#{s.slotNumber}</td>
                     <td className="py-3 px-4 font-sans font-bold text-white">{s.displayTime}</td>
                     <td className="py-3 px-4 font-sans uppercase text-[11px] font-bold text-slate-400">
-                      {s.period}
+                      {sectionLabel(s.period)}
                     </td>
                     <td className="py-3 px-4 text-slate-200 font-bold whitespace-nowrap">
                       {Number(s.weekdayActualPrice) > Number(s.weekdayPrice) && (<s className="mr-2 font-normal text-slate-500">৳{Number(s.weekdayActualPrice).toLocaleString()}</s>)}

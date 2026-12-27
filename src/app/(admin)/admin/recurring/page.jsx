@@ -2,7 +2,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { toIsoLocal, parseLocalDate } from '@/lib/dateUtils';
 import { useArena, todayDhaka } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_SECTIONS, sectionLabel } from '@/data/initialData';
 import { cleanPhone, isValidBdPhone } from '@/lib/phone';
 import { formatMoney } from '@/data/finance';
 import { buildBulkSeriesInvoice, buildBookingInvoice } from '@/lib/invoice';
@@ -89,7 +89,7 @@ export default function AdminRecurringBookingsPage() {
     const [weekdays, setWeekdays] = useState([5]); // Friday default
     const [specificDates, setSpecificDates] = useState([todayStr]);
     const [newSpecificDate, setNewSpecificDate] = useState(todayStr);
-    const [slotPeriodFilter, setSlotPeriodFilter] = useState('all'); // all | morning | afternoon | evening
+    const [slotPeriodFilter, setSlotPeriodFilter] = useState('all'); // 'all' | section key
     const [slotNumbers, setSlotNumbers] = useState([10]);
 
     const [teamName, setTeamName] = useState('');
@@ -755,10 +755,8 @@ export default function AdminRecurringBookingsPage() {
               </div>
               <div className="flex flex-wrap gap-1 text-[11px]">
                 {[
-                  ['all', 'All (12)'],
-                  ['morning', 'Morning'],
-                  ['afternoon', 'Afternoon'],
-                  ['evening', 'Evening / Night']
+                  ['all', `All (${slotDefs.length})`],
+                  ...SLOT_SECTIONS.map(s => [s.key, s.label])
                 ].map(([k, lbl]) => (
                   <button
                     key={k}
@@ -790,7 +788,7 @@ export default function AdminRecurringBookingsPage() {
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span className={`text-[10px] font-mono uppercase font-bold ${on ? 'text-slate-900' : 'text-emerald-400'}`}>
-                        Slot #{s.slotNumber} · {s.period}
+                        Slot #{s.slotNumber} · {sectionLabel(s.period)}
                       </span>
                     </div>
                     <div className="text-xs font-black font-mono mt-0.5">{s.displayTime}</div>

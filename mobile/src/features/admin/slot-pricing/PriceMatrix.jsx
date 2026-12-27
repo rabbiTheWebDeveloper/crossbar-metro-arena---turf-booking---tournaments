@@ -3,11 +3,12 @@ import { View, StyleSheet } from 'react-native';
 import { Clock } from 'lucide-react-native';
 import { AppText, Card, Input, Label, Mono, Row } from '@/components/ui';
 import { colors, fonts, spacing } from '@/theme';
+import { sectionLabel } from '@/data/initialData';
 
 const digits = (text) => String(text || '').replace(/[^0-9]/g, '');
 
 /**
- * The 12-slot schedule with its 24 editable rates (weekday + weekend price per slot).
+ * The slot schedule with its editable rates (weekday + weekend price per slot).
  *   slotPrices: [{ slotNumber, displayTime, period, weekdayPrice, weekendPrice }]
  *   onChange(slotNumber, 'weekdayPrice' | 'weekendPrice', value)
  */
@@ -16,7 +17,7 @@ export function PriceMatrix({ slotPrices, onChange, weekdayLabel, weekendLabel }
         <Card style={{ gap: spacing.sm }}>
             <Row gap={8}>
                 <Clock size={16} color={colors.brand} />
-                <Label tone="default">12 slot schedule matrix (all 24 rates)</Label>
+                <Label tone="default">{`${slotPrices.length} slot schedule matrix (all ${slotPrices.length * 2} rates)`}</Label>
             </Row>
             <AppText size="xs" tone="dim">{`Weekday: ${weekdayLabel} · Weekend: ${weekendLabel}`}</AppText>
 
@@ -31,7 +32,7 @@ export function PriceMatrix({ slotPrices, onChange, weekdayLabel, weekendLabel }
                     <View style={{ flex: 1.25 }}>
                         <AppText size="sm" weight="800">{`Slot ${slot.slotNumber}`}</AppText>
                         <Mono size={10} tone="soft" weight="600">{slot.displayTime}</Mono>
-                        <AppText size="xxs" tone="muted" upper>{String(slot.period || '')}</AppText>
+                        <AppText size="xxs" tone="muted" upper>{sectionLabel(slot.period)}</AppText>
                     </View>
                     <Input
                         type="number"

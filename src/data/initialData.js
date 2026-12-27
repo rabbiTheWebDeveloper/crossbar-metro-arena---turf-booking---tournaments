@@ -37,7 +37,7 @@ export const VENUE_INFO = {
     facebook: 'https://www.facebook.com/crossbarmetroarena',
     instagramUrl: 'https://www.instagram.com/crossbarmetroarena',
     website: 'bookcrossbar.com',
-    openingHours: '6:30 AM – 12:30 AM Every Day',
+    openingHours: '6:00 AM – 1:30 AM Every Day',
     aboutText: 'Crossbar Metro Arena is Dhaka’s landmark sports destination, built with FIFA-standard shock-pad turf and stadium floodlights. Situated right beside Uttara Center Metro Station on MRT Line-6.'
 };
 // Single Ground definition for Crossbar Metro Arena
@@ -50,7 +50,7 @@ export const COURTS = [
         format: '7 vs 7',
         dimensions: '120ft x 75ft (FIFA Standard Small-Sided)',
         turfType: '50mm Monofilament Shock-Pad Artificial Grass with Cool-Infill',
-        dayPrice: 2500,
+        dayPrice: 3500,
         nightPrice: 5500,
         recommendedPlayers: '10 - 16 Players (5v5 to 8v8)',
         features: [
@@ -62,35 +62,49 @@ export const COURTS = [
         ]
     }
 ];
+/** The five sections of the arena day, in playing order. `key` is what a slot stores as its `period`. */
+export const SLOT_SECTIONS = [
+    { key: 'early_morning', label: 'Early Morning' },
+    { key: 'morning_noon', label: 'Morning & Noon' },
+    { key: 'midday', label: 'Midday' },
+    { key: 'evening', label: 'Evening' },
+    { key: 'night', label: 'Night' }
+];
+/** 'morning_noon' -> 'Morning & Noon' */
+export const sectionLabel = (key) => SLOT_SECTIONS.find(s => s.key === key)?.label || String(key || '');
 /**
- * The 12 daily slots (90 minutes each, 06:30 AM to 12:30 AM) with the grand-opening launch-offer prices.
- *   weekdayPrice / weekendPrice              -> what the customer pays (the "offer price")
- *   weekdayActualPrice / weekendActualPrice  -> the regular price, shown struck through while it is higher
+ * The 13 daily slots (90 minutes each, 06:00 AM to 01:30 AM).
+ *   weekdayPrice / weekendPrice              -> what the customer pays
+ *   weekdayActualPrice / weekendActualPrice  -> regular price, shown struck through while it is higher (0 = no offer)
+ * A kick-off after midnight belongs to the evening before it, so its start is written past 24:00
+ * ("24:00" on a Friday = Saturday 12:00 AM, sold at Friday's rate).
  * Bump SLOT_SCHEDULE_VERSION whenever these defaults change: the stored settings are replaced once
  * with this list the next time the server reads them (see models/setting-model.js).
  */
-export const SLOT_SCHEDULE_VERSION = 2;
+export const SLOT_SCHEDULE_VERSION = 3;
 export const SCHEDULE_SLOTS_DEFINITION = [
-    { slotNumber: 1, startTime: '06:30', endTime: '08:00', displayTime: '06:30 AM – 08:00 AM', period: 'morning', weekdayActualPrice: 5000, weekdayPrice: 4000, weekendActualPrice: 5500, weekendPrice: 4500 },
-    { slotNumber: 2, startTime: '08:00', endTime: '09:30', displayTime: '08:00 AM – 09:30 AM', period: 'morning', weekdayActualPrice: 5000, weekdayPrice: 4000, weekendActualPrice: 5500, weekendPrice: 4500 },
-    { slotNumber: 3, startTime: '09:30', endTime: '11:00', displayTime: '09:30 AM – 11:00 AM', period: 'morning', weekdayActualPrice: 5000, weekdayPrice: 4000, weekendActualPrice: 5000, weekendPrice: 3000 },
-    { slotNumber: 4, startTime: '11:00', endTime: '12:30', displayTime: '11:00 AM – 12:30 PM', period: 'morning', weekdayActualPrice: 4500, weekdayPrice: 2500, weekendActualPrice: 5000, weekendPrice: 3000 },
-    { slotNumber: 5, startTime: '12:30', endTime: '14:00', displayTime: '12:30 PM – 02:00 PM', period: 'afternoon', weekdayActualPrice: 4500, weekdayPrice: 2500, weekendActualPrice: 5000, weekendPrice: 3000 },
-    { slotNumber: 6, startTime: '14:00', endTime: '15:30', displayTime: '02:00 PM – 03:30 PM', period: 'afternoon', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 7, startTime: '15:30', endTime: '17:00', displayTime: '03:30 PM – 05:00 PM', period: 'afternoon', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 8, startTime: '17:00', endTime: '18:30', displayTime: '05:00 PM – 06:30 PM', period: 'afternoon', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 9, startTime: '18:30', endTime: '20:00', displayTime: '06:30 PM – 08:00 PM', period: 'evening', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 10, startTime: '20:00', endTime: '21:30', displayTime: '08:00 PM – 09:30 PM', period: 'evening', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 11, startTime: '21:30', endTime: '23:00', displayTime: '09:30 PM – 11:00 PM', period: 'evening', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 },
-    { slotNumber: 12, startTime: '23:00', endTime: '00:30', displayTime: '11:00 PM – 12:30 AM', period: 'evening', weekdayActualPrice: 6000, weekdayPrice: 5500, weekendActualPrice: 7000, weekendPrice: 6500 }
+    { slotNumber: 1, startTime: '06:00', endTime: '07:30', displayTime: '06:00 AM – 07:30 AM', period: 'early_morning', weekdayActualPrice: 0, weekdayPrice: 4000, weekendActualPrice: 0, weekendPrice: 4500 },
+    { slotNumber: 2, startTime: '07:30', endTime: '09:00', displayTime: '07:30 AM – 09:00 AM', period: 'early_morning', weekdayActualPrice: 0, weekdayPrice: 4000, weekendActualPrice: 0, weekendPrice: 4500 },
+    { slotNumber: 3, startTime: '09:00', endTime: '10:30', displayTime: '09:00 AM – 10:30 AM', period: 'morning_noon', weekdayActualPrice: 0, weekdayPrice: 3500, weekendActualPrice: 0, weekendPrice: 4000 },
+    { slotNumber: 4, startTime: '10:30', endTime: '12:00', displayTime: '10:30 AM – 12:00 PM', period: 'morning_noon', weekdayActualPrice: 0, weekdayPrice: 3500, weekendActualPrice: 0, weekendPrice: 4000 },
+    { slotNumber: 5, startTime: '12:00', endTime: '13:30', displayTime: '12:00 PM – 01:30 PM', period: 'morning_noon', weekdayActualPrice: 0, weekdayPrice: 3500, weekendActualPrice: 0, weekendPrice: 4000 },
+    { slotNumber: 6, startTime: '13:30', endTime: '15:00', displayTime: '01:30 PM – 03:00 PM', period: 'morning_noon', weekdayActualPrice: 0, weekdayPrice: 3500, weekendActualPrice: 0, weekendPrice: 4000 },
+    { slotNumber: 7, startTime: '15:00', endTime: '16:30', displayTime: '03:00 PM – 04:30 PM', period: 'midday', weekdayActualPrice: 0, weekdayPrice: 4500, weekendActualPrice: 0, weekendPrice: 5500 },
+    { slotNumber: 8, startTime: '16:30', endTime: '18:00', displayTime: '04:30 PM – 06:00 PM', period: 'midday', weekdayActualPrice: 0, weekdayPrice: 4500, weekendActualPrice: 0, weekendPrice: 5500 },
+    { slotNumber: 9, startTime: '18:00', endTime: '19:30', displayTime: '06:00 PM – 07:30 PM', period: 'evening', weekdayActualPrice: 0, weekdayPrice: 5500, weekendActualPrice: 0, weekendPrice: 7000 },
+    { slotNumber: 10, startTime: '19:30', endTime: '21:00', displayTime: '07:30 PM – 09:00 PM', period: 'evening', weekdayActualPrice: 0, weekdayPrice: 5500, weekendActualPrice: 0, weekendPrice: 7000 },
+    { slotNumber: 11, startTime: '21:00', endTime: '22:30', displayTime: '09:00 PM – 10:30 PM', period: 'evening', weekdayActualPrice: 0, weekdayPrice: 5500, weekendActualPrice: 0, weekendPrice: 7000 },
+    { slotNumber: 12, startTime: '22:30', endTime: '24:00', displayTime: '10:30 PM – 12:00 AM', period: 'night', weekdayActualPrice: 0, weekdayPrice: 4500, weekendActualPrice: 0, weekendPrice: 5000 },
+    { slotNumber: 13, startTime: '24:00', endTime: '01:30', displayTime: '12:00 AM – 01:30 AM', period: 'night', weekdayActualPrice: 0, weekdayPrice: 4500, weekendActualPrice: 0, weekendPrice: 5000 }
 ];
+export const SLOT_COUNT = SCHEDULE_SLOTS_DEFINITION.length;
 export const BOOKING_ADDONS = [
     { id: 'referee', name: 'Certified Match Referee', price: 500, description: 'Official referee for 90 minutes match', enabled: true },
     { id: 'bibs', name: 'Numbered Team Bibs (Set of 14)', price: 200, description: 'Two colored sets of match bibs', enabled: true },
     { id: 'ball', name: 'Extra FIFA Match Ball', price: 150, description: 'Official tournament spec match ball', enabled: true },
     { id: 'water', name: 'Chilled Water & Electrolyte Pack', price: 400, description: 'Cold mineral water bottles for both squads', enabled: true }
 ];
-// All 12-slot pricing matrix + configurable rules
+// All 13-slot pricing matrix + configurable rules
 export const DEFAULT_PRICING = {
     morningSlotPrice: 4000,
     afternoonSlotPrice: 5500,

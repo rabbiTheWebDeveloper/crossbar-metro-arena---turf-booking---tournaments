@@ -12,7 +12,7 @@ so bookings, payments, tournaments, shop orders and the admin / investor portals
 
 | Area | Screens |
 | --- | --- |
-| Public | Home, Book a Slot (12-slot matrix, add-ons, SSLCommerz checkout), Match Day (results, standings), Matches & challenges, Events / tournaments + team registration, Shop + cart + pickup reservation, Gallery, Squad builder, Venue, About / FAQ |
+| Public | Home, Book a Slot (13-slot matrix, add-ons, SSLCommerz checkout), Match Day (results, standings), Matches & challenges, Events / tournaments + team registration, Shop + cart + pickup reservation, Gallery, Squad builder, Venue, About / FAQ |
 | Account | Login, Register, Player dashboard (bookings, passes, teams, results, challenges, orders, profile) |
 | Admin (Arena Desk) | Today, Schedule, All bookings, Fixed weekly slots, Financial report, Investors, Slot pricing, Refunds, Shop orders, Products, Registrations, Players, Events, Match results, Gallery, walk-in booking, JSON backup |
 | Investor | Overview, Bookings, Expenses, Payouts |

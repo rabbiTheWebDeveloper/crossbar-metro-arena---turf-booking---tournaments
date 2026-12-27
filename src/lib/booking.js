@@ -2,10 +2,10 @@ import crypto from 'crypto';
 import { Setting } from '@/models/setting-model';
 import { Booking } from '@/models/booking-model';
 import { BookingAddOn } from '@/models/booking-addon-model';
-import { SCHEDULE_SLOTS_DEFINITION, BOOKING_ADDONS } from '@/data/initialData';
-import { isDateClosedForBooking } from './dateUtils';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
+import { isDateClosedForBooking, kickoffDate } from './dateUtils';
 
-export { isDateClosedForBooking };
+export { isDateClosedForBooking, kickoffDate };
 
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -33,18 +33,13 @@ export function isWeekend(dateIso, weekendDays = ['Friday', 'Saturday']) {
     return weekendDays.includes(DAY_NAMES[parseLocalDate(dateIso).getDay()]);
 }
 
-/** Kick-off as a real Date in Dhaka time (+06:00). */
-export function kickoffDate(dateIso, startTime = '00:00') {
-    return new Date(`${dateIso}T${startTime}:00+06:00`);
-}
-
 export async function loadPricing() {
     await BookingAddOn.ensureSeeded();
     const [settings, addOnDocs] = await Promise.all([
         Setting.getOrCreateSettings(),
         BookingAddOn.find({ enabled: { $ne: false } }).sort({ sortOrder: 1, createdAt: 1 })
     ]);
-    const slotPrices = settings.slotPrices && settings.slotPrices.length === 12 ? settings.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slotPrices = settings.slotPrices && settings.slotPrices.length === SLOT_COUNT ? settings.slotPrices : SCHEDULE_SLOTS_DEFINITION;
     const bookingAddOns = addOnDocs.map(doc => doc.toJSON());
     return {
         settings,
@@ -219,8 +214,8 @@ export function resolveRequestedSessions(raw, data = {}) {
             if (!isIsoDate(date)) {
                 return { error: `Session #${i + 1}: enter a valid date (YYYY-MM-DD).` };
             }
-            if (!Number.isInteger(slotNumber) || slotNumber < 1 || slotNumber > 12) {
-                return { error: `Session on ${date}: select a valid time slot (1–12).` };
+            if (!Number.isInteger(slotNumber) || slotNumber < 1 || slotNumber > SLOT_COUNT) {
+                return { error: `Session on ${date}: select a valid time slot (1–${SLOT_COUNT}).` };
             }
             const key = `${date}#${slotNumber}`;
             if (seen.has(key)) continue;
@@ -236,7 +231,7 @@ export function resolveRequestedSessions(raw, data = {}) {
 
     const slotNumbers = Array.isArray(raw?.slotNumbers) ? raw.slotNumbers : [];
     const slots = [...new Set(slotNumbers.map(Number))]
-        .filter(n => Number.isInteger(n) && n >= 1 && n <= 12)
+        .filter(n => Number.isInteger(n) && n >= 1 && n <= SLOT_COUNT)
         .sort((a, b) => a - b);
     if (slots.length === 0) {
         return { error: 'Select at least one time slot.' };

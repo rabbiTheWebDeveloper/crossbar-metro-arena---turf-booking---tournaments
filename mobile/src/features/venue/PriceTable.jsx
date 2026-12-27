@@ -3,10 +3,11 @@ import { View, StyleSheet } from 'react-native';
 import { Calendar } from 'lucide-react-native';
 import { Card, AppText, Heading, Label, Mono, Badge, Button } from '@/components/ui';
 import { colors, spacing } from '@/theme';
+import { sectionLabel } from '@/data/initialData';
 import { formatMoney } from '@/lib/format';
 import { slotDefinitions, advanceSetting } from '@/features/booking/slots';
 
-/** Official rate card: the 12 slots with their weekday and weekend prices. */
+/** Official rate card: the slots with their weekday and weekend prices. */
 export function PriceTable({ pricing, onBook }) {
     const slots = slotDefinitions(pricing);
     const advance = formatMoney(advanceSetting(pricing));
@@ -15,7 +16,7 @@ export function PriceTable({ pricing, onBook }) {
         <View style={{ gap: spacing.md }}>
             <View style={{ gap: spacing.sm }}>
                 <Badge tone="brand" icon={Calendar} label="Official Rate Card" />
-                <Heading level={2} upper>Full 12-Slot Price Table · Weekday vs Weekend</Heading>
+                <Heading level={2} upper>Full 13-Slot Price Table · Weekday vs Weekend</Heading>
                 <AppText size="xs" tone="muted">{`Weekday (Sun – Thu) & Weekend (Fri & Sat). Lock in your slot with just ${advance} advance.`}</AppText>
                 {onBook ? <Button title="Book Any Slot Now" size="sm" onPress={onBook} style={{ alignSelf: 'flex-start' }} /> : null}
             </View>
@@ -33,7 +34,7 @@ export function PriceTable({ pricing, onBook }) {
                                 <Mono size="sm" tone="muted">{`#${s.slotNumber} `}</Mono>
                                 {s.displayTime}
                             </AppText>
-                            <AppText size="xxs" tone="muted" weight="800" upper>{String(s.period || '')}</AppText>
+                            <AppText size="xxs" tone="muted" weight="800" upper>{sectionLabel(s.period)}</AppText>
                         </View>
                         <Mono size="sm" tone="soft" style={styles.priceCol}>{formatMoney(s.weekdayPrice)}</Mono>
                         <Mono size="sm" tone="brand" style={styles.priceCol}>{formatMoney(s.weekendPrice)}</Mono>

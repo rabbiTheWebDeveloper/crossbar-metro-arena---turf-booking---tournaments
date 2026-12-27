@@ -81,7 +81,7 @@ export default function ResultsPage() {
             { label: 'Matches Recorded', value: `${matchResults.length} Games`, icon: Calendar },
             { label: 'Registered Teams', value: `${teams.length} Squads`, icon: Users },
             { label: 'Top Scorer', value: topScorers[0] ? `${topScorers[0].name}` : 'No stats yet', icon: Award },
-            { label: 'Schedule', value: '12 Slots Daily', icon: Clock }
+            { label: 'Schedule', value: '13 Slots Daily', icon: Clock }
         ]}/>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">

@@ -13,7 +13,7 @@ const STATUS_META = {
 };
 
 /**
- * One of the 12 daily slots: time, live status, rate and the "Book slot" action.
+ * One of the daily slots: time, live status, rate and the "Book slot" action.
  *   slot: item from buildDaySlots()     rateLabel: "Weekday rate" / "Weekend rate (Fri/Sat)"
  */
 export function SlotCard({ slot, rateLabel, onBook }) {

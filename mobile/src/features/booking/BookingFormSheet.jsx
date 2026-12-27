@@ -3,10 +3,10 @@ import { View, Pressable, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Shield, Phone, User, Users, Timer, Check, ArrowRight } from 'lucide-react-native';
 import { useArena, cleanPhone } from '@/context/ArenaContext';
-import { BOOKING_ADDONS } from '@/data/initialData';
+import { BOOKING_ADDONS, sectionLabel } from '@/data/initialData';
 import { Sheet, Input, Select, Button, Notice, Row, AppText, Label, Mono, Divider, KeyValue } from '@/components/ui';
 import { colors, radius, spacing, tones } from '@/theme';
-import { formatIsoDate, BD_PHONE_REGEX } from '@/lib/dateUtils';
+import { addDaysIso, formatIsoDate, formatTime12, isAfterMidnight, BD_PHONE_REGEX } from '@/lib/dateUtils';
 import { formatMoney } from '@/lib/format';
 import { PRIMARY_COURT, MATCH_TYPES, advanceSetting, holdMinutesSetting, formatTimer } from './slots';
 
@@ -136,7 +136,7 @@ export function BookingFormSheet({ slot, selectedDate, onClose }) {
             visible
             onClose={handleClose}
             title={slot.displayTime}
-            subtitle={`Slot #${slot.slotNumber} · ${String(slot.period || '').toUpperCase()} · ${court.name}`}
+            subtitle={`Slot #${slot.slotNumber} · ${sectionLabel(slot.period).toUpperCase()} · ${court.name}`}
             full
             footer={(
                 <Button
@@ -159,6 +159,9 @@ export function BookingFormSheet({ slot, selectedDate, onClose }) {
                     <Mono size="sm" tone={timerTone.fg}>{formatTimer(secondsRemaining)}</Mono>
                 </View>
             </Row>
+            {isAfterMidnight(slot.startTime) ? (
+                <AppText size="xs" tone="warning">{`After midnight: kick-off is ${formatIsoDate(addDaysIso(selectedDate, 1))}, ${formatTime12(slot.startTime)}`}</AppText>
+            ) : null}
 
             {error ? <Notice type="error" message={error} /> : null}
 

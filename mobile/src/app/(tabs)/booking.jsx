@@ -6,6 +6,7 @@ import { useArena } from '@/context/ArenaContext';
 import { Screen, IconButton, Segmented, AppText, Notice } from '@/components/ui';
 import { spacing } from '@/theme';
 import { addDaysIso, isWeekendDate, weekendDaysLabel, formatIsoDate } from '@/lib/dateUtils';
+import { SLOT_COUNT, SLOT_SECTIONS } from '@/data/initialData';
 import { formatMoney } from '@/lib/format';
 import { BOOKING_FAQ } from '@/data/faq';
 import { PageIntro } from '@/features/venue/PageIntro';
@@ -21,15 +22,13 @@ import { BookingRules } from '@/features/booking/BookingRules';
 import { PaymentReturnBanner } from '@/features/booking/PaymentReturnBanner';
 
 const PERIOD_TABS = [
-    { value: 'all', label: 'All 12 Slots' },
-    { value: 'morning', label: 'Morning (Slots 1-4)' },
-    { value: 'afternoon', label: 'Afternoon (Slots 5-8)' },
-    { value: 'evening', label: 'Night Prime (Slots 9-12)' }
+    { value: 'all', label: `All ${SLOT_COUNT} Slots` },
+    ...SLOT_SECTIONS.map(s => ({ value: s.key, label: s.label }))
 ];
 
 const firstParam = (value) => String((Array.isArray(value) ? value[0] : value) || '');
 
-/** Book a Slot: date picker, the live 12-slot grid, booking lookup, weather, rules and FAQ. */
+/** Book a Slot: date picker, the live slot grid, booking lookup, weather, rules and FAQ. */
 export default function BookingScreen() {
     const router = useRouter();
     const params = useLocalSearchParams();
@@ -69,7 +68,7 @@ export default function BookingScreen() {
         router.setParams({ payment: undefined, bookingCode: undefined, tranId: undefined, reason: undefined });
     }, [paymentParam, bookingCodeParam, tranIdParam, reasonParam, router]);
 
-    // The 12 slots for the chosen day
+    // The slots for the chosen day
     const slots = useMemo(
         () => buildDaySlots({ date: selectedDate, bookings, slotHolds, pricing, today, nowMinutes }),
         [selectedDate, bookings, slotHolds, pricing, today, nowMinutes]
@@ -96,7 +95,7 @@ export default function BookingScreen() {
             <Screen
                 tab
                 title="Book a Slot"
-                subtitle="12 slots daily · 90 minutes each"
+                subtitle="13 slots daily · 90 minutes each"
                 scrollRef={scrollRef}
                 right={<IconButton icon={Search} onPress={scrollToFindBooking} accessibilityLabel="Find my booking" />}
             >
@@ -107,9 +106,9 @@ export default function BookingScreen() {
                     eyebrowIcon={Zap}
                     title="Reserve Your"
                     highlight="90-Min Turf Slot"
-                    description={`12 slots daily, 90 minutes each, from 6 AM to 12 AM. Pick any date up to ${windowDays} days ahead. Pay online with bKash, Nagad, or card via SSLCommerz (${advance} advance or full).`}
+                    description={`13 slots daily, 90 minutes each, from 6 AM to 1:30 AM. Pick any date up to ${windowDays} days ahead. Pay online with bKash, Nagad, or card via SSLCommerz (${advance} advance or full).`}
                     stats={[
-                        { label: 'Schedule', value: '12 Slots / Day', icon: Clock },
+                        { label: 'Schedule', value: '13 Slots / Day', icon: Clock },
                         { label: 'Match Time', value: '90 Mins', icon: Zap },
                         { label: 'Advance Window', value: `Up to ${windowDays} Days`, icon: Calendar },
                         { label: 'Payment Gateway', value: 'SSLCommerz', icon: Shield }

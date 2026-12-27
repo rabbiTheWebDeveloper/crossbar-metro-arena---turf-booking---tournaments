@@ -14,7 +14,7 @@ const statusLabel = (slot) => {
 };
 
 /**
- * Live strip of today's 12 slots with the next free slot called out.
+ * Live strip of today's slots with the next free slot called out.
  *   slots: buildDaySlots() for today     onBook: opens the booking tab
  */
 export function TodaySlotsStrip({ slots, today, onBook }) {
@@ -24,7 +24,7 @@ export function TodaySlotsStrip({ slots, today, onBook }) {
         <Card>
             <Row gap={spacing.sm} wrap>
                 <PulseDot />
-                <Label tone="white" style={{ flexShrink: 1 }}>Live Pitch Status · Today's 12 Slots</Label>
+                <Label tone="white" style={{ flexShrink: 1 }}>Live Pitch Status · Today's Slots</Label>
                 <Mono size="xs" tone="muted" weight="600">{`(${today})`}</Mono>
             </Row>
 

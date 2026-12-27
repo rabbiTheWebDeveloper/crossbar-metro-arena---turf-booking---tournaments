@@ -4,14 +4,10 @@ import { Check } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { weekendDaysLabel } from '../../lib/dateUtils';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
-import { bdt, maxDiscount, periodSummary, periodTiers } from './slots';
-
-/** Card order follows the design: cheapest, the featured prime-time card in the middle, then the rest. */
-const CARD_ORDER = ['morning', 'evening', 'afternoon'];
-const PERIOD_NAMES = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' };
+import { PERIODS, bdt, maxDiscount, periodSummary, periodTiers } from './slots';
 
 /**
- * "Pay for the slot. Nothing else." — one card per part of the day, priced from the admin's
+ * "Pay for the slot. Nothing else." — one card per section of the day, in playing order, priced from the admin's
  * slot matrix (weekday rate, with the weekend rate underneath).
  *   onBook(period): jump to the slot picker filtered to that period
  */
@@ -25,12 +21,14 @@ export function PricingSection({ onBook }) {
     const windowDays = Number(pricing.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60;
 
     const points = {
-        morning: [`Daylight kick-offs from ${summary.morning?.range.split(' – ')[0] || '6 AM'}`, `${summary.morning?.count || 4} slots of 90 minutes`, 'Good for training sessions'],
-        evening: ['Full floodlights', `${summary.evening?.count || 4} slots of 90 minutes`, `Book up to ${windowDays} days ahead`],
-        afternoon: ['Midday to sunset kick-offs', `${summary.afternoon?.count || 4} slots of 90 minutes`, 'Add a referee, bibs or water at checkout']
+        early_morning: ['Cool early kick-offs', 'Good for training sessions'],
+        morning_noon: ['Daylight kick-offs through noon', 'Add a referee, bibs or water at checkout'],
+        midday: ['Afternoon to sunset kick-offs', 'Add a referee, bibs or water at checkout'],
+        evening: ['Full floodlights', `Book up to ${windowDays} days ahead`],
+        night: ['Late kick-offs under full floodlights', `Book up to ${windowDays} days ahead`]
     };
 
-    const cards = CARD_ORDER.filter(key => summary[key]).map(key => ({ key, ...summary[key], tier: tiers[key], featured: tiers[key] === 'Peak' }));
+    const cards = PERIODS.filter(p => summary[p.key]).map(({ key, label }) => ({ key, label, ...summary[key], tier: tiers[key], featured: tiers[key] === 'Peak' }));
 
     return (
         <section id="pricing" className="scroll-mt-24 bg-paper text-ink">
@@ -51,17 +49,17 @@ export function PricingSection({ onBook }) {
                     </p>
                 </div>
 
-                <div className="mt-10 lg:mt-12 grid gap-6 lg:grid-cols-3">
-                    {cards.map(card => {
+                <div className="mt-10 lg:mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+                    {cards.map((card, i) => {
                         const dark = card.featured;
                         const from = card.weekdayMin !== card.weekdayMax;
                         return (
-                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-7 sm:p-8 ${dark ? 'border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
+                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-7 sm:p-8 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${dark ? 'border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
                                 <div className="flex items-center justify-between gap-3">
-                                    <h3 className="font-bigs text-[34px] font-bold uppercase leading-none">{card.tier}</h3>
+                                    <h3 className="font-bigs text-[34px] font-bold uppercase leading-none">{card.label}</h3>
                                     {dark ? <span className="rounded-md bg-neon-dim px-2.5 py-1 font-code text-[12px] tracking-[0.04em] text-ink">Prime time</span> : null}
                                 </div>
-                                <div className={`mt-9 font-code text-[12px] uppercase tracking-[0.16em] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>{PERIOD_NAMES[card.key]} · {card.range}</div>
+                                <div className={`mt-9 font-code text-[12px] uppercase tracking-[0.16em] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>{card.tier} · {card.range}</div>
                                 {card.weekdayMinActual > 0 ? (
                                     <div className={`mt-3 font-code text-[15px] ${dark ? 'text-paper/55' : 'text-ink/50'}`}>
                                         <s>{bdt(card.weekdayMinActual)}</s>
@@ -77,7 +75,7 @@ export function PricingSection({ onBook }) {
                                     {from ? `Up to ${bdt(card.weekdayMax)} on weekdays · ` : ''}{card.weekendMin === card.weekendMax ? bdt(card.weekendMin) : `${bdt(card.weekendMin)} – ${bdt(card.weekendMax).replace('BDT ', '')}`} on {weekendLabel}
                                 </div>
                                 <ul className="mt-8 space-y-3.5 text-[16px]">
-                                    {points[card.key].map(point => (
+                                    {[`${card.count} slots of 90 minutes`, ...points[card.key]].map(point => (
                                         <li key={point} className="flex items-start gap-3">
                                             <Check className={`mt-1 h-4 w-4 shrink-0 ${dark ? 'text-neon' : 'text-pitch'}`} strokeWidth={2.4} />
                                             <span>{point}</span>
@@ -85,7 +83,7 @@ export function PricingSection({ onBook }) {
                                     ))}
                                 </ul>
                                 <Button variant={dark ? 'neon' : 'ink'} onClick={() => onBook(card.key)} className="mt-9 w-full">
-                                    Book {PERIOD_NAMES[card.key].toLowerCase()} slot
+                                    Book {card.label.toLowerCase()} slot
                                 </Button>
                             </article>
                         );

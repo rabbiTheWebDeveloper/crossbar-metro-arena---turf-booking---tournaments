@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
 import { CrossbarLogo } from '../../components/CrossbarLogo';
-import { SCHEDULE_SLOTS_DEFINITION } from '../../data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../../data/initialData';
 import { canOpenAdminPath, canAccessPortal, getDefaultPortalForRole } from '../../lib/permissions';
 import {
     Clock, Calendar, Layers, TrendingUp, Users, Tag, AlertCircle, ShoppingBag,
@@ -117,7 +117,7 @@ export default function AdminLayout({ children }) {
     const [walkinError, setWalkinError] = useState('');
     const [walkinSubmitting, setWalkinSubmitting] = useState(false);
 
-    const slotList = pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slotList = pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
 
     useEffect(() => {
         const def = slotList.find(s => Number(s.slotNumber) === Number(walkinSlotNum)) || slotList[0];

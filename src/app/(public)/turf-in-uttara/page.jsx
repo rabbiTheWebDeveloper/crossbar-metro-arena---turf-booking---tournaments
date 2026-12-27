@@ -16,7 +16,7 @@ export const revalidate = 600;
 
 const PATH = '/turf-in-uttara';
 const title = 'Best Football Turf in Uttara, Dhaka';
-const description = 'Looking for the best football turf in Uttara? Crossbar Metro Arena is a floodlit 7v7 turf beside Uttara Center Metro Station, Sector 17, Dhaka. Open 6:30 AM to 12:30 AM, book online with bKash, Nagad or card.';
+const description = 'Looking for the best football turf in Uttara? Crossbar Metro Arena is a floodlit 7v7 turf beside Uttara Center Metro Station, Sector 17, Dhaka. Open 6:00 AM to 1:30 AM, book online with bKash, Nagad or card.';
 
 export const metadata = buildMetadata({
     title,
@@ -44,7 +44,7 @@ export default async function TurfInUttaraPage() {
         { icon: Train, title: 'Beside Uttara Center Metro', text: `Two minutes on foot from ${venue.metroStation || VENUE_INFO.metroStation}. Teams from Mirpur, Agargaon, Farmgate and Motijheel ride MRT Line-6 straight to the pitch and skip Dhaka traffic.` },
         { icon: Lightbulb, title: '400-lux LED floodlights', text: 'High-mast LED lights cover the whole pitch evenly, so night matches play like day with no dark corners or shadows.' },
         { icon: Ruler, title: 'Full 7v7 pitch', text: `${court.dimensions}, ${court.turfType}. Comfortable for ${court.recommendedPlayers}.` },
-        { icon: Clock, title: 'Open early to late', text: `${hours}. Twelve fixed 90-minute slots, so every booking has a clear kickoff and finish time.` },
+        { icon: Clock, title: 'Open early to late', text: `${hours}. Thirteen fixed 90-minute slots, so every booking has a clear kickoff and finish time.` },
         { icon: Wallet, title: 'Book online in a minute', text: `Pick a date up to 60 days ahead and pay a ${taka(advance)} advance or the full amount with bKash, Nagad or card. Your digital match pass arrives instantly.` },
         { icon: Car, title: 'Parking & changing rooms', text: 'Free guarded parking for cars and bikes, changing rooms, restrooms, covered dugouts and an in-house shop for balls and gear.' },
         { icon: Trophy, title: 'Tournaments & results', text: 'Regular 7v7 and 5v5 cups with prize pools, live match results and standings, and block bookings for corporate and school events.' },
@@ -60,7 +60,7 @@ export default async function TurfInUttaraPage() {
       <PageHero crumb="Turf in Uttara" eyebrow="Uttara · Sector 17 · Dhaka" eyebrowIcon={MapPin} title="Best Football Turf in" highlight="Uttara, Dhaka" description="Crossbar Metro Arena is a floodlit 7v7 football turf right beside Uttara Center Metro Station. FIFA-standard shock-pad grass, stadium lighting and online booking with bKash, open every day from early morning to past midnight." stats={[
             { label: 'From Metro', value: '2 min walk', icon: Train },
             { label: 'Floodlights', value: '400 lux', icon: Lightbulb },
-            { label: 'Open', value: '6:30 AM – 12:30 AM', icon: Clock },
+            { label: 'Open', value: '6:00 AM – 1:30 AM', icon: Clock },
             { label: 'Pitch', value: '7 vs 7', icon: Ruler }
         ]} actions={<>
           <Link href="/booking" className="btn-volt inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm">

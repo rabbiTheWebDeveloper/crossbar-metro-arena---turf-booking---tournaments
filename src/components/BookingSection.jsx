@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { COURTS, SCHEDULE_SLOTS_DEFINITION } from '../data/initialData';
+import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, SLOT_SECTIONS } from '../data/initialData';
 import { useArena, todayDhaka } from '../context/ArenaContext';
 import { Calendar, Clock, Sparkles, Timer, ArrowRight, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BookingModal } from './BookingModal';
@@ -124,14 +124,14 @@ export const BookingSection = ({ hideHeading = false }) => {
         setCalendarMonth({ year: Math.floor(next / 12), month: next % 12 });
     };
 
-    // The 12 slots for the chosen day
+    // The day's slots for the chosen date
     const slots = useMemo(() => {
         const now = Date.now();
         const nowMins = nowDhakaMinutes();
         const isPastDate = selectedDate < todayStr;
         const isToday = selectedDate === todayStr;
         const closedByAdmin = isDateClosedForBooking(selectedDate, pricing);
-        const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+        const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return defs.map((def) => {
             const price = isWeekendSelected ? Number(def.weekendPrice) : Number(def.weekdayPrice);
             const existingBooking = bookings.find(b => b.date === selectedDate && Number(b.slotNumber) === Number(def.slotNumber) && ACTIVE_STATUSES.includes(b.paymentStatus));
@@ -210,7 +210,7 @@ export const BookingSection = ({ hideHeading = false }) => {
                 Book a Slot · <span className="text-emerald-400">Fixed 90 Mins</span>
               </h2>
               <p className="text-sm text-slate-300 mt-2 max-w-2xl">
-                12 fixed 90-minute slots daily, {(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION)[0].displayTime.split(' – ')[0]} to {(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION)[11].displayTime.split(' – ')[1]}. No double bookings. Secure online with a ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance or full payment via bKash / Nagad / Cards.
+                {slots.length} fixed 90-minute slots daily, {slots[0].displayTime.split(' – ')[0]} to {slots[slots.length - 1].displayTime.split(' – ')[1]}. No double bookings. Secure online with a ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance or full payment via bKash / Nagad / Cards.
               </p>
             </div>
           </div>)}
@@ -324,10 +324,8 @@ export const BookingSection = ({ hideHeading = false }) => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
           <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-2xl border border-white/10 text-xs font-bold overflow-x-auto">
             {[
-                { id: 'all', label: 'All 12 Slots' },
-                { id: 'morning', label: 'Morning (Slots 1-4)' },
-                { id: 'afternoon', label: 'Afternoon (Slots 5-8)' },
-                { id: 'evening', label: 'Night Prime (Slots 9-12)' }
+                { id: 'all', label: `All ${slots.length} Slots` },
+                ...SLOT_SECTIONS.map(s => ({ id: s.key, label: s.label }))
             ].map(tab => (<button key={tab.id} type="button" onClick={() => setSelectedPeriod(tab.id)} className={`px-3 py-1.5 rounded-xl transition-colors whitespace-nowrap cursor-pointer ${selectedPeriod === tab.id
                 ? 'bg-emerald-500 text-slate-950 shadow-sm'
                 : 'text-slate-400 hover:text-white'}`}>
@@ -340,7 +338,7 @@ export const BookingSection = ({ hideHeading = false }) => {
           </div>
         </div>
 
-        {/* 3. THE 12 SLOTS GRID */}
+        {/* 3. THE SLOTS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filteredSlots.map(slot => {
               const isAvail = slot.status === 'available';

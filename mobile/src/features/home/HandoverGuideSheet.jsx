@@ -77,10 +77,10 @@ const TOPICS = [
         label: '5. 24 Slot Pricing Matrix',
         icon: ShieldCheck,
         title: 'How to Edit the 24 Slot Pricing Matrix',
-        intro: 'Crossbar Metro Arena operates 12 fixed slots daily with individual weekday and weekend pricing:',
+        intro: 'Crossbar Metro Arena operates 13 fixed slots daily with individual weekday and weekend pricing:',
         steps: [
             { text: 'Go to Admin Portal → Slot Pricing & Rules.' },
-            { text: 'Each of the 12 slots has its own Weekday Price (Sun–Thu) and Weekend Price (Fri–Sat).' },
+            { text: 'Each of the 13 slots has its own Weekday Price (Sun–Thu) and Weekend Price (Fri–Sat).' },
             { text: 'Edit any slot\'s price directly. You can set prime evening floodlight slots higher and morning slots lower.' },
             { text: 'You can also configure the Advance Amount (default ৳500), Hold Window (10 mins), and Cancellation Hours (24h).' },
             { text: 'Click "Save Pricing & Rules". Existing bookings are preserved; new bookings immediately reflect the updated prices.' }

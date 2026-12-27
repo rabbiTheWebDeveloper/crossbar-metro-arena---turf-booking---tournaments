@@ -84,7 +84,10 @@ export function timeToMinutes(hhmm) {
     return (h || 0) * 60 + (m || 0);
 }
 
-/** "18:30" -> "06:30 PM" */
+/** True when a slot kicks off after midnight ("24:00" or later), i.e. on the day after its play date. */
+export const isAfterMidnight = (startTime) => timeToMinutes(startTime) >= 1440;
+
+/** "18:30" -> "06:30 PM", "24:00" -> "12:00 AM" */
 export function formatTime12(hhmm) {
     const mins = timeToMinutes(hhmm);
     const h24 = Math.floor(mins / 60) % 24;

@@ -1,7 +1,8 @@
 'use client';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useArena, cleanPhone } from '../context/ArenaContext';
-import { formatIsoDate, BD_PHONE_REGEX } from '../lib/dateUtils';
+import { addDaysIso, formatIsoDate, formatTime12, isAfterMidnight, BD_PHONE_REGEX } from '../lib/dateUtils';
+import { sectionLabel } from '../data/initialData';
 import { X, Shield, Phone, User, Users, AlertCircle, Timer, Check, ArrowRight } from 'lucide-react';
 
 /**
@@ -115,7 +116,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-bold text-emerald-400 font-mono uppercase tracking-wider">
-                Slot #{slot.slotNumber} · {String(slot.period || '').toUpperCase()}
+                Slot #{slot.slotNumber} · {sectionLabel(slot.period).toUpperCase()}
               </span>
               <span className="text-white/20">·</span>
               <span className="text-xs text-slate-300 font-semibold">{court.name}</span>
@@ -126,6 +127,9 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
             <div className="text-xs text-slate-300 mt-0.5">
               Match date: <strong className="text-white">{formatIsoDate(selectedDate)}</strong>
             </div>
+            {isAfterMidnight(slot.startTime) && (<div className="text-xs text-amber-300 mt-0.5">
+              After midnight: kick-off is {formatIsoDate(addDaysIso(selectedDate, 1))}, {formatTime12(slot.startTime)}
+            </div>)}
           </div>
 
           <div className="flex items-center gap-3">

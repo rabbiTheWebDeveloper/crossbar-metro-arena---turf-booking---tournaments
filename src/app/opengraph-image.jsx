@@ -51,7 +51,7 @@ export default async function OpenGraphImage() {
               Floodlit Football Turf in Uttara, Dhaka
             </div>
             <div style={{ fontSize: 28, color: '#cbd5e1', maxWidth: 980, lineHeight: 1.35 }}>
-              12 daily 90-minute slots. Book online, pay with bKash, Nagad or card. 2 minutes from Uttara Center Metro Station.
+              13 daily 90-minute slots. Book online, pay with bKash, Nagad or card. 2 minutes from Uttara Center Metro Station.
             </div>
           </div>
 

@@ -1,7 +1,8 @@
 'use client';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useArena, cleanPhone, todayDhaka } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
+import { kickoffDate } from '@/lib/dateUtils';
 import { PageHero } from '@/components/PageHero';
 import { EmailVerificationBox } from '@/components/EmailVerificationBox';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
@@ -69,13 +70,13 @@ export default function CustomerDashboard() {
     } = useArena();
     const [activeTab, setActiveTab] = useState('overview');
     const openLogin = () => { setAuthModalInitialTab('login'); setShowAuthModal(true); };
-    const slotOptions = Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slotOptions = Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
     const today = todayDhaka();
 
     // ---- Bookings: upcoming vs past (Dhaka time) ----
     const kickoffOf = (b) => {
         const start = b?.startTime || slotOptions.find(s => s.slotNumber === b?.slotNumber)?.startTime || '00:00';
-        return new Date(`${b?.date}T${start}:00+06:00`);
+        return kickoffDate(b?.date, start);
     };
     const canCancelBooking = (b) => {
         const diffHours = (kickoffOf(b).getTime() - Date.now()) / (1000 * 60 * 60);

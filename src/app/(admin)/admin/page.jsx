@@ -2,7 +2,8 @@
 import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { useArena, todayDhaka, collectedAmount } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
+import { formatTime12 } from '@/lib/dateUtils';
 import { permissionLabel } from '@/lib/permissions';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import {
@@ -31,14 +32,6 @@ const dhakaDate = (iso) => {
     } catch {
         return String(iso).slice(0, 10);
     }
-};
-/** Convert "18:30" -> "06:30 PM", "00:30" -> "12:30 AM". */
-const formatTime12 = (hhmm) => {
-    const [hRaw, mRaw] = String(hhmm || '00:00').split(':').map(Number);
-    const h = Number.isFinite(hRaw) ? hRaw : 0;
-    const m = Number.isFinite(mRaw) ? mRaw : 0;
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
 };
 
 const PILL_COLORS = {
@@ -305,11 +298,11 @@ export default function AdminTodayPage() {
     const pendingRefundsCount = refunds.filter(r => r.status === 'pending').length;
     const pendingResultsCount = matchResults.filter(r => r.status === 'pending_approval').length;
 
-    // 12 Slots for Today
+    // Today's slots
     const todaySlots = useMemo(() => {
         const weekendDays = pricing?.weekendDays?.length ? pricing.weekendDays : ['Friday', 'Saturday'];
         const isWeekend = weekendDays.includes(DAY_NAMES[parseLocalDate(todayStr).getDay()]);
-        const slotList = pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+        const slotList = pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return slotList.map(def => {
             const b = bookings.find(item => item.date === todayStr && Number(item.slotNumber) === Number(def.slotNumber) && item.paymentStatus !== 'cancelled');
             const price = Number(isWeekend ? def.weekendPrice : def.weekdayPrice) || 0;

@@ -2,6 +2,8 @@
  * Input schemas for the admin / write API routes (see lib/validate.js for the rule syntax).
  * Keeping them here keeps route files small and lets POST and PATCH share one definition.
  */
+import { SLOT_COUNT, SLOT_SECTIONS } from '../data/initialData.js';
+import { SLOT_START_REGEX, toSlotStart } from './dateUtils.js';
 
 export const EXPENSE_CATEGORY_KEYS = ['turf_maintenance', 'floodlight_electricity', 'staff_wages', 'rent', 'equipment', 'marketing', 'other'];
 export const INCOME_SOURCE_KEYS = ['shop_sales', 'event_fees', 'sponsorship', 'other'];
@@ -97,7 +99,7 @@ export const MATCH_TYPES = ['friendly', 'competitive', 'practice', 'corporate'];
 /** Admin edits to an existing booking (money fields are clamped against the booking total in the route). */
 export const BOOKING_UPDATE_SCHEMA = {
     date: { type: 'date', label: 'Match date' },
-    slotNumber: { type: 'int', min: 1, max: 12, label: 'Time slot' },
+    slotNumber: { type: 'int', min: 1, max: SLOT_COUNT, label: 'Time slot' },
     courtPrice: { type: 'money', label: 'Slot price' },
     keepPrice: { type: 'bool' },
     collectedCash: { type: 'money', label: 'Collected cash' },
@@ -131,7 +133,7 @@ export const BULK_BOOKING_SCHEMA = {
 };
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const SLOT_PERIODS = ['morning', 'afternoon', 'evening'];
+const SLOT_PERIODS = SLOT_SECTIONS.map(s => s.key);
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$|^24:00$/;
 
 /** Arena settings + pricing rules (admin Settings and Slot Pricing pages). Every field is optional on update. */
@@ -166,29 +168,29 @@ export const SETTINGS_SCHEMA = {
     bookingClosedUntil: { type: 'date', label: 'Booking closed through date' }
 };
 
-/** The 12-slot price table. Returns { value } (cleaned) or { error }. */
+/** The daily slot price table. Returns { value } (cleaned) or { error }. */
 export function validateSlotPrices(slots) {
-    if (!Array.isArray(slots) || slots.length !== 12) return { error: 'Slot prices must contain exactly 12 slots.' };
+    if (!Array.isArray(slots) || slots.length !== SLOT_COUNT) return { error: `Slot prices must contain exactly ${SLOT_COUNT} slots.` };
     const seen = new Set();
     const out = [];
     for (const s of slots) {
         const n = Number(s?.slotNumber);
-        if (!Number.isInteger(n) || n < 1 || n > 12 || seen.has(n)) return { error: 'Slot numbers must be 1 to 12 with no repeats.' };
+        if (!Number.isInteger(n) || n < 1 || n > SLOT_COUNT || seen.has(n)) return { error: `Slot numbers must be 1 to ${SLOT_COUNT} with no repeats.` };
         seen.add(n);
-        if (!HHMM.test(String(s.startTime || '')) || !HHMM.test(String(s.endTime || ''))) return { error: `Slot ${n} needs start and end times like 18:00.` };
+        if (!SLOT_START_REGEX.test(String(s.startTime || '')) || !HHMM.test(String(s.endTime || ''))) return { error: `Slot ${n} needs start and end times like 18:00.` };
         const weekday = Number(s.weekdayPrice);
         const weekend = Number(s.weekendPrice);
         // Regular ("actual") prices are optional; blank or 0 means the slot has no struck-through price
         const weekdayActual = Number(s.weekdayActualPrice) || 0;
         const weekendActual = Number(s.weekendActualPrice) || 0;
         if (![weekday, weekend, weekdayActual, weekendActual].every(p => Number.isFinite(p) && p >= 0 && p <= 100000)) return { error: `Slot ${n} prices must be between 0 and 100000.` };
-        const period = SLOT_PERIODS.includes(s.period) ? s.period : undefined;
+        if (!SLOT_PERIODS.includes(s.period)) return { error: `Slot ${n} needs a section: ${SLOT_SECTIONS.map(x => x.label).join(', ')}.` };
         out.push({
             slotNumber: n,
-            startTime: s.startTime,
+            startTime: toSlotStart(s.startTime),
             endTime: s.endTime,
             displayTime: String(s.displayTime || '').slice(0, 40),
-            period,
+            period: s.period,
             weekdayPrice: weekday,
             weekendPrice: weekend,
             weekdayActualPrice: weekdayActual,

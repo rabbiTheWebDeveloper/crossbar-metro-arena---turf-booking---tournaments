@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Trophy, Trash2, Plus } from 'lucide-react-native';
 import { useArena } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { Sheet, Input, Select, DateField, Segmented, Stepper, Button, Notice, Row, AppText, Mono, Label, Field, Badge } from '@/components/ui';
 import { colors, radius, spacing } from '@/theme';
 import { todayDhakaIso, isIsoDate } from '@/lib/dateUtils';
@@ -19,7 +19,7 @@ export function SubmitResultSheet({ visible, onClose }) {
     const { teams, myTeams, pricing, isVisitor, promptLogin, handleSaveMatchResult } = useArena();
     const today = todayDhakaIso();
     const slotOptions = useMemo(
-        () => (Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
+        () => (Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION),
         [pricing?.slotPrices]
     );
     const otherTeams = useMemo(() => (teams || []).filter(t => !myTeams.some(m => m.id === t.id)), [teams, myTeams]);

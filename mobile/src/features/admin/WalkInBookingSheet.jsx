@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Calendar } from 'lucide-react-native';
 import { useArena } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { Sheet, Input, Select, DateField, Button, Notice, Row, AppText } from '@/components/ui';
 import { todayDhakaIso, isWeekendDate } from '@/lib/dateUtils';
 import { formatMoney } from '@/lib/format';
@@ -23,7 +23,7 @@ const METHODS = [
  */
 export function WalkInBookingSheet({ visible, onClose, initialDate, initialSlot }) {
     const { pricing, handleBookingSuccess, currentUser } = useArena();
-    const slotList = pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slotList = pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
 
     const [date, setDate] = useState(todayDhakaIso());
     const [slotNum, setSlotNum] = useState(10);

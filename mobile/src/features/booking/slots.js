@@ -4,12 +4,12 @@
  * before a payment starts, so these numbers are previews only.
  */
 import { useEffect, useState } from 'react';
-import { COURTS, SCHEDULE_SLOTS_DEFINITION, BOOKING_ADDONS } from '@/data/initialData';
+import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
 import { isWeekendDate, nowDhakaMinutes, timeToMinutes, todayDhakaIso } from '@/lib/dateUtils';
 
 /** Booking statuses that occupy a slot. */
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
-export const TOTAL_DAILY_SLOTS = 12;
+export const TOTAL_DAILY_SLOTS = SLOT_COUNT;
 export const PRIMARY_COURT = COURTS[0];
 
 export const MATCH_TYPES = [
@@ -20,7 +20,7 @@ export const MATCH_TYPES = [
 ];
 export const MATCH_TYPE_LABEL = { friendly: 'Friendly Scrimmage', competitive: 'Competitive Match', practice: 'Tactical Training', corporate: 'Corporate Game' };
 
-/** The 12 slot definitions with the admin's prices (falls back to the bundled defaults). */
+/** The slot definitions with the admin's prices (falls back to the bundled defaults). */
 export const slotDefinitions = (pricing) => (
     Array.isArray(pricing?.slotPrices) && pricing.slotPrices.length === TOTAL_DAILY_SLOTS ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION
 );
@@ -29,14 +29,14 @@ export const bookingWindowDays = (pricing) => (Number(pricing?.bookingWindowDays
 export const advanceSetting = (pricing) => (Number(pricing?.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500);
 export const holdMinutesSetting = (pricing) => (Number(pricing?.holdMinutes) > 0 ? Number(pricing.holdMinutes) : 10);
 
-/** Free slots (0..12) on a date, counting every active booking including payment holds. */
+/** Free slots on a date, counting every active booking including payment holds. */
 export function freeSlotsOn(date, bookings) {
     const booked = (bookings || []).filter(b => b.date === date && ACTIVE_STATUSES.includes(b.paymentStatus)).length;
     return Math.max(0, TOTAL_DAILY_SLOTS - booked);
 }
 
 /**
- * The 12 slots of a day with their live status:
+ * The slots of a day with their live status:
  *   available | on_hold (someone is paying) | booked | time_passed
  * `today` / `nowMinutes` are Dhaka wall-clock values (see useDhakaClock).
  */

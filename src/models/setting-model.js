@@ -1,12 +1,12 @@
 import mongoose, { Schema } from 'mongoose';
-import { SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, VENUE_INFO } from '../data/initialData.js';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
 import { AUDIT_SCHEMA_FIELDS } from '../lib/audit.js';
 const SlotPriceSchema = new Schema({
     slotNumber: { type: Number, required: true },
     startTime: { type: String, required: true },
     endTime: { type: String, required: true },
     displayTime: { type: String, required: true },
-    period: { type: String, enum: ['morning', 'afternoon', 'evening'], required: true },
+    period: { type: String, enum: SLOT_SECTIONS.map(s => s.key), required: true },
     // What the customer pays (the "offer price")
     weekdayPrice: { type: Number, required: true },
     weekendPrice: { type: Number, required: true },
@@ -100,11 +100,11 @@ SettingSchema.statics.getOrCreateSettings = async function () {
     if ((Number(doc.slotScheduleVersion) || 1) < SLOT_SCHEDULE_VERSION) {
         const previousVersion = Number(doc.slotScheduleVersion) || 1;
         doc.slotPrices = SCHEDULE_SLOTS_DEFINITION;
-        // Only replace the opening hours when they still read as the previous default
-        if (!doc.openingHours || /^6:00 AM\s*[–-]\s*12:00 AM/i.test(doc.openingHours)) doc.openingHours = VENUE_INFO.openingHours;
+        // Only replace the opening hours when they still read as one of the previous defaults
+        if (!doc.openingHours || /^(6:00 AM\s*[–-]\s*12:00 AM|6:30 AM\s*[–-]\s*12:30 AM)/i.test(doc.openingHours)) doc.openingHours = VENUE_INFO.openingHours;
         doc.slotScheduleVersion = SLOT_SCHEDULE_VERSION;
         await doc.save();
-        console.log(`✅ Slot schedule upgraded from v${previousVersion} to v${SLOT_SCHEDULE_VERSION} (new kick-off times and launch-offer prices)`);
+        console.log(`✅ Slot schedule upgraded from v${previousVersion} to v${SLOT_SCHEDULE_VERSION} (new kick-off times, sections and prices)`);
     }
     if (!doc.googleMapsUrl || doc.googleMapsUrl === 'https://maps.google.com/?q=23.8762,90.3792') {
         doc.googleMapsUrl = VENUE_INFO.googleMapsUrl;

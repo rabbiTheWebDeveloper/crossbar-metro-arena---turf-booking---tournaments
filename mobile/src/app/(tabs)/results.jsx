@@ -88,7 +88,7 @@ export default function MatchDayScreen() {
                     { label: 'Matches Recorded', value: `${publishedMatches.length} Games`, icon: Calendar },
                     { label: 'Registered Teams', value: `${(teams || []).length} Squads`, icon: Users },
                     { label: 'Top Scorer', value: topScorers[0] ? `${topScorers[0].name}` : 'No stats yet', icon: Award },
-                    { label: 'Schedule', value: '12 Slots Daily', icon: Clock }
+                    { label: 'Schedule', value: '13 Slots Daily', icon: Clock }
                 ]}
                 actions={<Button title="Post Match Result" icon={PlusCircle} size="sm" onPress={openPostResult} />}
             />

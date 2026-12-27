@@ -14,7 +14,7 @@ export function BookingRules({ pricing }) {
     const weekendLabel = weekendDaysLabel(pricing?.weekendDays);
 
     const guidelines = [
-        { icon: Clock, title: '12 Slots Daily (90 Mins Each)', text: 'Fixed 90-minute matches from 06:00 AM to 12:00 AM Midnight. No overlapping games. One slot, one team.' },
+        { icon: Clock, title: '13 Slots Daily (90 Mins Each)', text: 'Fixed 90-minute matches from 06:00 AM to 01:30 AM. No overlapping games. One slot, one team.' },
         { icon: Shield, title: `${advance} Advance or Full Payment`, text: `Secure your slot online with bKash, Nagad, or card via SSLCommerz. Choose a ${advance} advance (pay the rest at the counter) or 100% online.` },
         { icon: Calendar, title: `${windowDays}-Day Advance Booking Window`, text: `Pick any match date up to ${windowDays} days in advance. Weekend rates (${weekendLabel}) apply automatically.` },
         { icon: Footprints, title: 'Turf Footwear Guidelines', text: 'Turf shoes (TF) or rubber molded studs (AG) required. Metal studs strictly forbidden on 50mm shock-pad turf.' }

@@ -72,7 +72,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
     // after midnight the arena may still be finishing yesterday's last slot
     const isOpenNow = ready ? ((nowMins >= hours.open && nowMins < hours.close) || nowMins + 1440 < hours.close) : false;
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
-    const hoursOpen = Math.round((hours.close - hours.open) / 60);
+    const hoursOpen = Math.round((hours.close - hours.open) / 30) / 2; // to the half hour
 
     const dateOptions = useMemo(() => {
         const out = [];
@@ -92,7 +92,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
     const side = parseInt(PRIMARY_COURT.format, 10) || 7; // "7 vs 7" -> 7
     const slotMinutes = todaySlots[0]?.durationMinutes || 90;
     const stats = [
-        { value: String(todaySlots.length || 12), label: `Slots a day, ${slotMinutes} minutes each` },
+        { value: String(todaySlots.length), label: `Slots a day, ${slotMinutes} minutes each` },
         { value: `${hoursOpen} HRS`, label: `Open every day, ${hours.openLabel} to ${hours.closeLabel === '12 AM' ? 'midnight' : hours.closeLabel}` },
         { value: `${side}V${side}`, label: 'One floodlit pitch — the whole turf is yours' },
         { value: 'BDT 0', label: 'Booking fee. Pay only for the slot.' }

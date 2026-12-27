@@ -127,14 +127,14 @@ export const HandoverGuideModal = () => {
 
           {activeTopic === 'pricing' && (<div className="space-y-3">
               <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
-                How to Edit the 24 Slot Pricing Matrix
+                How to Edit the Slot Pricing Matrix
               </h4>
               <p>
-                Crossbar Metro Arena operates 12 fixed slots daily with individual weekday and weekend pricing:
+                Crossbar Metro Arena operates 13 fixed slots daily with individual weekday and weekend pricing:
               </p>
               <ol className="list-decimal pl-5 space-y-2">
                 <li>Go to <strong>Admin Portal → Slot Pricing &amp; Rules</strong>.</li>
-                <li>Each of the 12 slots has its own <strong>Weekday Price</strong> (Sun–Thu) and <strong>Weekend Price</strong> (Fri–Sat).</li>
+                <li>Each of the 13 slots has its own <strong>Weekday Price</strong> (Sun–Thu) and <strong>Weekend Price</strong> (Fri–Sat).</li>
                 <li>Edit any slot&apos;s price directly. You can set prime evening floodlight slots higher and morning slots lower.</li>
                 <li>You can also configure the <strong>Advance Amount</strong> (default ৳500), <strong>Hold Window</strong> (10 mins), and <strong>Cancellation Hours</strong> (24h).</li>
                 <li>Click <strong>&quot;Save Pricing &amp; Rules&quot;</strong>. Existing bookings are preserved; new bookings immediately reflect the updated prices.</li>

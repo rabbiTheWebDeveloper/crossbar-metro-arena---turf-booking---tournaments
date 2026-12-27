@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { AUDIT_ONLY_FIELDS } from '../lib/audit.js';
+import { SLOT_COUNT } from '../data/initialData.js';
 const BookingAddOnSchema = new Schema({
     id: { type: String, required: true },
     name: { type: String, required: true },
@@ -22,7 +23,7 @@ const BookingSchema = new Schema({
     courtId: { type: String, default: 'main-turf' },
     courtName: { type: String, default: 'Crossbar Metro Arena (Main Turf)' },
     date: { type: String, required: true, index: true }, // e.g. "2026-10-10"
-    slotNumber: { type: Number, required: true, min: 1, max: 12 },
+    slotNumber: { type: Number, required: true, min: 1, max: SLOT_COUNT },
     startTime: { type: String, required: true },
     endTime: { type: String, required: true },
     displayTime: { type: String, required: true },

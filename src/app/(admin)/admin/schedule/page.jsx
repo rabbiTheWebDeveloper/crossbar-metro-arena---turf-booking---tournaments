@@ -1,8 +1,8 @@
 'use client';
-import { toIsoLocal, parseLocalDate } from '@/lib/dateUtils';
+import { formatTime12, toIsoLocal, parseLocalDate } from '@/lib/dateUtils';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useArena, todayDhaka } from '@/context/ArenaContext';
-import { SCHEDULE_SLOTS_DEFINITION } from '@/data/initialData';
+import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { buildBookingInvoice } from '@/lib/invoice';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
@@ -13,13 +13,6 @@ export const dynamic = 'force-dynamic';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const PHONE_RE = /^01[3-9]\d{8}$/;
-const formatTime12 = (hhmm) => {
-    const [hRaw, mRaw] = String(hhmm || '00:00').split(':').map(Number);
-    const h = Number.isFinite(hRaw) ? hRaw : 0;
-    const m = Number.isFinite(mRaw) ? mRaw : 0;
-    const h12 = h % 12 === 0 ? 12 : h % 12;
-    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
-};
 
 const PILL = {
     cyan: 'bg-cyan-950/60 text-cyan-300 border-cyan-500/30',
@@ -49,7 +42,7 @@ export default function AdminSchedulePage() {
     const [selectedDate, setSelectedDate] = useState(todayStr);
     const [busyId, setBusyId] = useState(null);
 
-    const slotList = pricing?.slotPrices?.length === 12 ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slotList = pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
     const weekendDays = useMemo(() => (pricing?.weekendDays?.length ? pricing.weekendDays : DEFAULT_WEEKEND_DAYS), [pricing?.weekendDays]);
 
     // 14-day strip around today (6 before, 7 after)
@@ -229,9 +222,9 @@ export default function AdminSchedulePage() {
         </span>
       </div>
 
-      {/* 12 SLOTS SCHEDULE LIST */}
+      {/* SLOTS SCHEDULE LIST */}
       <div className="space-y-2">
-        {isLoadingData && bookings.length === 0 ? (Array.from({ length: 12 }).map((_, i) => <div key={i} className="h-16 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>))
+        {isLoadingData && bookings.length === 0 ? (Array.from({ length: SLOT_COUNT }).map((_, i) => <div key={i} className="h-16 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>))
         : scheduleSlots.map(slot => {
             const b = slot.booking;
             const isBooked = !!b;
