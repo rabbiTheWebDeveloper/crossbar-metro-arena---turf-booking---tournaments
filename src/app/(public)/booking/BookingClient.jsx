@@ -253,7 +253,7 @@ function FindMyBooking() {
 export default function BookingPage() {
     const { pricing } = useArena();
     const windowDays = Number(pricing.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60;
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);
     const gatewayLabel = 'EPS';
 

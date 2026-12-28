@@ -81,7 +81,7 @@ export const DEFAULT_PRICING = {
     eveningSlotPrice: 5500,
     weekendSurcharge: 1000,
     slotPrices: SCHEDULE_SLOTS_DEFINITION,
-    advanceAmount: 500,
+    advanceAmount: 1000,
     holdMinutes: 10,
     bookingWindowDays: 60,
     cancellationHours: 24,

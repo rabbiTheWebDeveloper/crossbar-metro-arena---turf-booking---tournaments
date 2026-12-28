@@ -26,7 +26,7 @@ export const slotDefinitions = (pricing) => (
 );
 
 export const bookingWindowDays = (pricing) => (Number(pricing?.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60);
-export const advanceSetting = (pricing) => (Number(pricing?.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500);
+export const advanceSetting = (pricing) => (Number(pricing?.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000);
 export const holdMinutesSetting = (pricing) => (Number(pricing?.holdMinutes) > 0 ? Number(pricing.holdMinutes) : 10);
 
 /** Free slots on a date, counting every active booking including payment holds. */

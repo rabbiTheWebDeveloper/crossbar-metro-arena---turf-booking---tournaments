@@ -27,7 +27,7 @@ export function AboutStory() {
                     Crossbar Metro Arena was established with a clear mission: to provide Dhaka’s footballers with an uncompromising, professional pitch experience. Situated adjacent to the MRT Line-6 viaduct at Sector 17 Uttara, players can step off the rapid transit train and onto FIFA-grade 50mm shock-pad grass in under two minutes.
                 </AppText>
                 <AppText size="sm" tone="soft">
-                    We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳500 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
+                    We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳1,000 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
                 </AppText>
                 <Row gap={spacing.sm} align="stretch">
                     {HIGHLIGHTS.map(h => (

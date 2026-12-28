@@ -34,7 +34,7 @@ export default function AboutPage() {
               Crossbar Metro Arena was established with a clear mission: to provide Dhaka’s footballers with an uncompromising, professional pitch experience. Situated adjacent to the MRT Line-6 viaduct at Sector 17 Uttara, players can step off the rapid transit train and onto FIFA-grade 50mm shock-pad grass in under two minutes.
             </p>
             <p className="text-sm text-slate-300 leading-relaxed">
-              We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳500 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
+              We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳1,000 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
@@ -85,7 +85,7 @@ export default function AboutPage() {
                 Full 12-Slot Price Table · Weekday vs Weekend
               </h2>
               <p className="text-xs text-slate-400">
-                Weekday (Sun – Thu) &amp; Weekend (Fri &amp; Sat), per 90 minutes.{hasOffer ? ' Struck-through figures are the regular price; you pay the offer price beside them.' : ''} Lock in your slot with just ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance.
+                Weekday (Sun – Thu) &amp; Weekend (Fri &amp; Sat), per 90 minutes.{hasOffer ? ' Struck-through figures are the regular price; you pay the offer price beside them.' : ''} Lock in your slot with just ৳{Number(pricing.advanceAmount || 1000).toLocaleString()} advance.
               </p>
             </div>
 
@@ -122,7 +122,7 @@ export default function AboutPage() {
                       ৳{Number(s.weekendPrice).toLocaleString()}
                     </td>
                     <td className="py-3 px-4 text-right text-slate-400 font-sans">
-                      ৳{pricing.advanceAmount || 500}
+                      ৳{Number(pricing.advanceAmount || 1000).toLocaleString()}
                     </td>
                   </tr>))}
               </tbody>

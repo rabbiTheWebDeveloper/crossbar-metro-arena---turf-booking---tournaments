@@ -46,7 +46,7 @@ export async function loadPricing() {
         slotPrices,
         bookingAddOns,
         weekendDays: settings.weekendDays && settings.weekendDays.length ? settings.weekendDays : ['Friday', 'Saturday'],
-        advanceAmount: settings.advanceAmount ?? 500,
+        advanceAmount: settings.advanceAmount ?? 1000,
         holdMinutes: settings.holdMinutes ?? 10,
         bookingWindowDays: settings.bookingWindowDays ?? 60,
         cancellationHours: settings.cancellationHours ?? 24,

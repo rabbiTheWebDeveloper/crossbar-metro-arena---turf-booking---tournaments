@@ -63,7 +63,7 @@ const SMS_TEMPLATES = [
     {
         id: 'weekend_promo',
         label: 'Weekend Booking',
-        text: 'Crossbar Metro Arena: Weekend turf slots are filling fast! Confirm your squad slot now with Tk 500 advance at bookcrossbar.com.'
+        text: 'Crossbar Metro Arena: Weekend turf slots are filling fast! Confirm your squad slot now with Tk 1,000 advance at bookcrossbar.com.'
     },
     {
         id: 'tournament',

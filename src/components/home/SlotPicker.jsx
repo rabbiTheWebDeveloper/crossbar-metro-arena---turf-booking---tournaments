@@ -98,7 +98,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
     };
 
     const holdMinutes = Number(pricing.holdMinutes) > 0 ? Number(pricing.holdMinutes) : 10;
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const cancelHours = Number(pricing.cancellationHours) > 0 ? Number(pricing.cancellationHours) : 24;
     const side = parseInt(PRIMARY_COURT.format, 10) || 7;
     const pitchLabel = `Main Turf · ${side}-a-side`;
@@ -205,12 +205,14 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                 ) : (
                                     <SummaryRow label={selected?.isPeak ? 'Peak slot rate' : ready && weekend ? 'Weekend slot rate' : 'Slot rate'} value={selected ? bdt(selected.price) : '—'} mono />
                                 )}
-                                <SummaryRow label="Booking fee" value="BDT 0" mono />
                             </dl>
                             <div className="mt-8 flex items-end justify-between gap-4">
                                 <span className="pb-1.5 text-[16px] font-medium text-paper">Total</span>
                                 <span className="font-bigs text-[48px] sm:text-[56px] font-bold leading-none text-neon">{selected ? bdt(selected.price) : 'BDT —'}</span>
                             </div>
+                            <dl className="mt-4">
+                                <SummaryRow label="Advance payment needed" value={isInitialized ? bdt(selected ? Math.min(advance, selected.price) : advance) : 'BDT —'} mono />
+                            </dl>
                             <Button onClick={continueToPayment} disabled={!selected} className="mt-6 w-full">
                                 {selected ? 'Continue to payment' : 'Pick a slot to continue'}
                             </Button>

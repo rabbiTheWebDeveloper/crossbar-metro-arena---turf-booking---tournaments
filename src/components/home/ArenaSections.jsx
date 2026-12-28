@@ -45,7 +45,7 @@ export function FacilitiesSection() {
 /** "From sofa to kick-off in three steps". */
 export function StepsSection() {
     const { pricing } = useArena();
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const steps = [
         { title: 'Pick your slot', text: 'Choose a date. Free slots show their price up front.' },
         { title: 'Pay to lock it', text: `Pay the ${bdt(advance)} advance or the full amount by bKash, Nagad or card. Your digital match pass is issued straight away.` },

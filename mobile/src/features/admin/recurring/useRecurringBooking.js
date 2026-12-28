@@ -57,7 +57,7 @@ export function useRecurringBooking({ onCreated, onFeedback } = {}) {
         return SCHEDULE_SLOTS_DEFINITION.map(def => ({ ...def, ...(prices.find(p => Number(p.slotNumber) === def.slotNumber) || {}) }));
     }, [pricing]);
 
-    const advanceAmount = Number(pricing?.advanceAmount) || 500;
+    const advanceAmount = Number(pricing?.advanceAmount) || 1000;
     const paidPerSlot = useMemo(() => {
         if (paidMode === 'none') return 0;
         if (paidMode === 'advance') return advanceAmount;

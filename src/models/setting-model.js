@@ -43,7 +43,7 @@ const SettingSchema = new Schema({
     afternoonSlotPrice: { type: Number, default: 2600 },
     eveningSlotPrice: { type: Number, default: 3500 },
     weekendSurcharge: { type: Number, default: 500 },
-    advanceAmount: { type: Number, default: 500 },
+    advanceAmount: { type: Number, default: 1000 },
     holdMinutes: { type: Number, default: 10 },
     bookingWindowDays: { type: Number, default: 60 },
     cancellationHours: { type: Number, default: 24 },

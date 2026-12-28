@@ -5,7 +5,7 @@
 export const BOOKING_FAQ = [
     {
         q: 'How do I book a football turf slot at Crossbar Metro Arena?',
-        a: 'Open the Book a Slot page, pick a date up to 60 days ahead, choose one of the 13 daily 90-minute slots and pay online. You can pay a small advance (currently BDT 500) or the full amount with bKash, Nagad or any Visa/Mastercard through EPS. Your digital match pass is issued instantly.'
+        a: 'Open the Book a Slot page, pick a date up to 60 days ahead, choose one of the 13 daily 90-minute slots and pay online. You can pay a small advance (currently BDT 1,000) or the full amount with bKash, Nagad or any Visa/Mastercard through EPS. Your digital match pass is issued instantly.'
     },
     {
         q: 'How much does a 90-minute turf slot cost in Uttara?',
@@ -41,7 +41,7 @@ export const UTTARA_TURF_FAQ = [
     },
     {
         q: 'Can I book an Uttara turf online with bKash?',
-        a: 'Yes. Open the Book a Slot page, choose a date up to 60 days ahead and one of the 13 daily slots, and pay a BDT 500 advance or the full amount with bKash, Nagad or any Visa or Mastercard. The digital match pass is issued instantly.'
+        a: 'Yes. Open the Book a Slot page, choose a date up to 60 days ahead and one of the 13 daily slots, and pay a BDT 1,000 advance or the full amount with bKash, Nagad or any Visa or Mastercard. The digital match pass is issued instantly.'
     },
     {
         q: 'Is the turf open late at night?',
@@ -53,7 +53,7 @@ export const UTTARA_TURF_FAQ = [
     },
     {
         q: 'উত্তরায় টার্ফ ভাড়া কত?',
-        a: 'প্রতি ৯০ মিনিটের স্লট সাপ্তাহিক দিনে (রবি থেকে বৃহস্পতি) ৩,৫০০ থেকে ৫,৫০০ টাকা এবং সাপ্তাহিক ছুটির দিনে (শুক্র ও শনি) ৪,০০০ থেকে ৭,০০০ টাকা। বিকাশ, নগদ বা কার্ডে অনলাইনে ৫০০ টাকা অগ্রিম দিয়ে বুক করা যায়।'
+        a: 'প্রতি ৯০ মিনিটের স্লট সাপ্তাহিক দিনে (রবি থেকে বৃহস্পতি) ৩,৫০০ থেকে ৫,৫০০ টাকা এবং সাপ্তাহিক ছুটির দিনে (শুক্র ও শনি) ৪,০০০ থেকে ৭,০০০ টাকা। বিকাশ, নগদ বা কার্ডে অনলাইনে ১,০০০ টাকা অগ্রিম দিয়ে বুক করা যায়।'
     }
 ];
 

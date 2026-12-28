@@ -17,7 +17,7 @@ export function PricingSection({ onBook }) {
     const tiers = useMemo(() => periodTiers(pricing), [pricing]);
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const windowDays = Number(pricing.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60;
 
     const points = {

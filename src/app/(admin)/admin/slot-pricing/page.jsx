@@ -32,7 +32,7 @@ export default function AdminSlotPricingPage() {
         isAdmin
     } = useArena();
     const [slotPrices, setSlotPrices] = useState(SCHEDULE_SLOTS_DEFINITION);
-    const [advanceAmount, setAdvanceAmount] = useState(500);
+    const [advanceAmount, setAdvanceAmount] = useState(1000);
     const [holdMinutes, setHoldMinutes] = useState(10);
     const [bookingWindowDays, setBookingWindowDays] = useState(60);
     const [cancellationHours, setCancellationHours] = useState(24);
@@ -54,7 +54,7 @@ export default function AdminSlotPricingPage() {
     useEffect(() => {
         if (!pricing) return;
         setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
-        setAdvanceAmount(nonNeg(pricing.advanceAmount ?? 500));
+        setAdvanceAmount(nonNeg(pricing.advanceAmount ?? 1000));
         setHoldMinutes(nonNeg(pricing.holdMinutes ?? 10));
         setBookingWindowDays(nonNeg(pricing.bookingWindowDays ?? 60));
         setCancellationHours(nonNeg(pricing.cancellationHours ?? 24));

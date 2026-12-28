@@ -48,7 +48,7 @@ export const SSLCommerzModal = () => {
         const addOns = (activeBookingAddOns || []).filter(a => (pb.addOns || []).includes(a.id));
         const addOnsPrice = addOns.reduce((s, a) => s + (Number(a.price) || 0), 0);
         const totalPrice = courtPrice + addOnsPrice;
-        const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+        const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
         const amount = pb.paymentType === 'full_payment' ? totalPrice : Math.min(advanceSetting, totalPrice);
         return { displayTime: def.displayTime || `Slot #${pb.slotNumber}`, courtPrice, addOns, addOnsPrice, totalPrice, amount, dueAfterPayment: Math.max(0, totalPrice - amount) };
     }, [pb, pricing.slotPrices, pricing.weekendDays, pricing.advanceAmount, activeBookingAddOns]);

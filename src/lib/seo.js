@@ -509,7 +509,7 @@ export function imageGallerySchema(photos = [], path = '/gallery') {
 }
 
 /** Service entity for the online slot-booking product. */
-export function bookingServiceSchema(slotPrices = SCHEDULE_SLOTS_DEFINITION, advance = 500) {
+export function bookingServiceSchema(slotPrices = SCHEDULE_SLOTS_DEFINITION, advance = 1000) {
     const prices = Array.isArray(slotPrices) && slotPrices.length ? slotPrices : SCHEDULE_SLOTS_DEFINITION;
     return {
         '@context': 'https://schema.org',

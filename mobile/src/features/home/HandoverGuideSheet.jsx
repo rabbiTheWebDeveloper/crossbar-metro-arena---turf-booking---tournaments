@@ -16,7 +16,7 @@ const TOPICS = [
             { text: 'Go to Admin Portal → Schedule tab or click on any available slot in the schedule.' },
             { text: 'Pick the day and click "Walk-in Booking" on the free slot.' },
             { text: 'Enter the squad name, captain\'s name, and their mobile number.' },
-            { text: 'Enter the price and payment received (Cash, bKash counter QR, Nagad, or Card POS). You can record full clearance or ৳500 advance.' },
+            { text: 'Enter the price and payment received (Cash, bKash counter QR, Nagad, or Card POS). You can record full clearance or ৳1,000 advance.' },
             { text: 'Click "Confirm Walk-In Booking". The slot is locked instantly, guaranteed by database uniqueness rule.' },
             { text: 'If the team pays the rest when match finishes, click "Collect Balance" to record the final cash settlement.' }
         ]
@@ -82,7 +82,7 @@ const TOPICS = [
             { text: 'Go to Admin Portal → Slot Pricing & Rules.' },
             { text: 'Each of the 13 slots has its own Weekday Price (Sun–Thu) and Weekend Price (Fri–Sat).' },
             { text: 'Edit any slot\'s price directly. You can set prime evening floodlight slots higher and morning slots lower.' },
-            { text: 'You can also configure the Advance Amount (default ৳500), Hold Window (10 mins), and Cancellation Hours (24h).' },
+            { text: 'You can also configure the Advance Amount (default ৳1,000), Hold Window (10 mins), and Cancellation Hours (24h).' },
             { text: 'Click "Save Pricing & Rules". Existing bookings are preserved; new bookings immediately reflect the updated prices.' }
         ]
     },

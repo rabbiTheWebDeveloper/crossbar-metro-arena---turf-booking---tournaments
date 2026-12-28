@@ -38,7 +38,7 @@ export default async function TurfInUttaraPage() {
     const slots = Array.isArray(settings?.slotPrices) && settings.slotPrices.length ? settings.slotPrices : SCHEDULE_SLOTS_DEFINITION;
     const court = COURTS[0];
     const hours = String(venue.openingHours || VENUE_INFO.openingHours);
-    const advance = Number(settings?.advanceAmount) || 500;
+    const advance = Number(settings?.advanceAmount) || 1000;
 
     const reasons = [
         { icon: Train, title: 'Beside Uttara Center Metro', text: `Two minutes on foot from ${venue.metroStation || VENUE_INFO.metroStation}. Teams from Mirpur, Agargaon, Farmgate and Motijheel ride MRT Line-6 straight to the pitch and skip Dhaka traffic.` },

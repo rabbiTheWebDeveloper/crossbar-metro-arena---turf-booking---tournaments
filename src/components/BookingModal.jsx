@@ -56,7 +56,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
     const formatTimer = (secs) => `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
 
     // Price preview (same rules the server applies; the server recomputes before payment)
-    const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 500;
+    const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const courtPrice = Number(slot.price) || 0;
     const availableAddOns = Array.isArray(activeBookingAddOns) ? activeBookingAddOns : [];
     const selectedAddOns = availableAddOns.filter(a => selectedAddOnIds.includes(a.id));

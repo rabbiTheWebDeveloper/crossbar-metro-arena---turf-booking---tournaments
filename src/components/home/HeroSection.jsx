@@ -72,6 +72,8 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
     // after midnight the arena may still be finishing yesterday's last slot
     const isOpenNow = ready ? ((nowMins >= hours.open && nowMins < hours.close) || nowMins + 1440 < hours.close) : false;
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
+    // The admin's advance setting (what checkout charges). Shown only once loaded, so the built-in default never flashes.
+    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const hoursOpen = Math.round((hours.close - hours.open) / 30) / 2; // to the half hour
 
     const dateOptions = useMemo(() => {
@@ -95,7 +97,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
         { value: String(todaySlots.length), label: `Slots a day, ${slotMinutes} minutes each` },
         { value: `${hoursOpen} HRS`, label: `Open every day, ${hours.openLabel} to ${hours.closeLabel === '12 AM' ? 'midnight' : hours.closeLabel}` },
         { value: `${side}V${side}`, label: 'One floodlit pitch — the whole turf is yours' },
-        { value: 'BDT 0', label: 'Booking fee. Pay only for the slot.' }
+        { value: isInitialized ? bdt(advance) : 'BDT —', label: 'Advance payment to book. Pay the rest at the arena.' }
     ];
 
     return (
@@ -149,7 +151,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
                             </SelectField>
                         </div>
                         <Button type="submit" className="mt-5 sm:mt-6 w-full">Check availability</Button>
-                        <p className="mt-4 sm:mt-5 text-center font-code text-[12px] tracking-[0.04em] text-paper/70">No account needed · BDT 0 booking fee</p>
+                        <p className="mt-4 sm:mt-5 text-center font-code text-[12px] tracking-[0.04em] text-paper/70">{isInitialized ? `${bdt(advance)} advance payment needed` : 'Advance payment needed'}</p>
                     </form>
                 </div>
 

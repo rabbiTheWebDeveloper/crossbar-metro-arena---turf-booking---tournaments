@@ -10,7 +10,7 @@ import { AppText, Badge, Button, Heading, Loading, Notice, Row } from '@/compone
 import { DAY_NAMES } from '@/lib/dateUtils';
 
 const nonNeg = (v) => Math.max(0, Number(v) || 0);
-const DEFAULT_RULES = { advanceAmount: '500', holdMinutes: '10', bookingWindowDays: '60', cancellationHours: '24' };
+const DEFAULT_RULES = { advanceAmount: '1000', holdMinutes: '10', bookingWindowDays: '60', cancellationHours: '24' };
 
 /** 24-rate slot pricing matrix and the booking rules (advance, hold, window, cancellation, weekend days). */
 export default function AdminSlotPricingScreen() {
@@ -30,7 +30,7 @@ export default function AdminSlotPricingScreen() {
         if (!pricing) return;
         setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
         setRules({
-            advanceAmount: String(nonNeg(pricing.advanceAmount ?? 500)),
+            advanceAmount: String(nonNeg(pricing.advanceAmount ?? 1000)),
             holdMinutes: String(nonNeg(pricing.holdMinutes ?? 10)),
             bookingWindowDays: String(nonNeg(pricing.bookingWindowDays ?? 60)),
             cancellationHours: String(nonNeg(pricing.cancellationHours ?? 24))

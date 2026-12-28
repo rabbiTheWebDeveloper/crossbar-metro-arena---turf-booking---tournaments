@@ -210,7 +210,7 @@ export const BookingSection = ({ hideHeading = false }) => {
                 Book a Slot · <span className="text-emerald-400">Fixed 90 Mins</span>
               </h2>
               <p className="text-sm text-slate-300 mt-2 max-w-2xl">
-                {slots.length} fixed 90-minute slots daily, {slots[0].displayTime.split(' – ')[0]} to {slots[slots.length - 1].displayTime.split(' – ')[1]}. No double bookings. Secure online with a ৳{Number(pricing.advanceAmount || 500).toLocaleString()} advance or full payment via bKash / Nagad / Cards.
+                {slots.length} fixed 90-minute slots daily, {slots[0].displayTime.split(' – ')[0]} to {slots[slots.length - 1].displayTime.split(' – ')[1]}. No double bookings. Secure online with a ৳{Number(pricing.advanceAmount || 1000).toLocaleString()} advance or full payment via bKash / Nagad / Cards.
               </p>
             </div>
           </div>)}
