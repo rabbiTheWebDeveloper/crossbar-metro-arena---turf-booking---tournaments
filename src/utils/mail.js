@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { afterMidnightNote } from '@/lib/dateUtils';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PLACEHOLDER_EMAIL_RE = /^01[3-9]\d{8}@bookcrossbar\.com$/i;
@@ -451,7 +452,8 @@ export async function sendBookingConfirmationEmail({
     const code = booking?.bookingCode || '';
     const teamName = booking?.teamName || 'Squad';
     const captainName = booking?.captainName || 'Player';
-    const slotText = booking?.displayTime || (booking?.slotNumber ? `Slot #${booking.slotNumber}` : '');
+    const midnightNote = afterMidnightNote(booking?.date, booking?.startTime);
+    const slotText = `${booking?.displayTime || (booking?.slotNumber ? `Slot #${booking.slotNumber}` : '')}${midnightNote ? `. ${midnightNote}` : ''}`;
     const payLabel = gateway || booking?.paymentMethod || 'Online';
 
     const textLines = [

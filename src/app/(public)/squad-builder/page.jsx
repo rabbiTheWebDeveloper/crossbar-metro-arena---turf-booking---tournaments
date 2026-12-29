@@ -3,7 +3,7 @@ import { JsonLd } from '../../../components/JsonLd';
 import SquadBuilderClient from './SquadBuilderClient';
 
 const title = 'Squad Builder & Formation Planner';
-const description = 'Free 7v7 and 5v5 football squad builder: pick a formation, place your players on the tactical pitch, customise kits and share the lineup with your team before kickoff at Crossbar Metro Arena.';
+const description = 'Free 7v7 and 5v5 football squad builder: pick a formation, place your players on the pitch, choose kit colours and share the lineup with your team.';
 
 export const metadata = buildMetadata({
     title,

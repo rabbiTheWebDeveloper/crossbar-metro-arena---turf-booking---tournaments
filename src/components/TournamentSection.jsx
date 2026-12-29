@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Trophy, Calendar, Users, DollarSign, ChevronRight, CheckCircle2, Shield, Lock } from 'lucide-react';
 import { TournamentModal } from './TournamentModal';
 import { useArena, todayDhaka, cleanPhone } from '../context/ArenaContext';
+import { bdt } from '../lib/rateCard';
 
 const isRegistrationOpen = (t, today) => ['open', 'fast_filling'].includes(t.status) && (!t.registrationDeadline || t.registrationDeadline >= today);
 
@@ -108,7 +109,7 @@ export const TournamentSection = ({ tournaments, onRegistrationSuccess, hideHead
                     <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 mb-4">
                       <div className="flex items-center justify-between text-xs mb-1">
                         <span className="text-slate-300 uppercase tracking-wider text-[12px] font-medium">Total Prize Pool</span>
-                        <span className="text-lg font-black font-mono text-amber-400">৳{Number(t.prizePool || 0).toLocaleString()}</span>
+                        <span className="text-lg font-black font-mono text-amber-400">{bdt(t.prizePool)}</span>
                       </div>
                       {(t.firstPrize || t.runnerUpPrize) && (<div className="text-[12px] text-slate-300 pt-1 border-t border-amber-500/20 flex flex-col gap-0.5">
                           {t.firstPrize && <span><strong>1st Place:</strong> {t.firstPrize}</span>}
@@ -127,7 +128,7 @@ export const TournamentSection = ({ tournaments, onRegistrationSuccess, hideHead
                       </div>
                       <div className="flex items-center gap-2">
                         <DollarSign className="w-4 h-4 text-emerald-400 shrink-0"/>
-                        <span>Entry Fee: <strong className="text-white font-mono">৳{Number(t.entryFee || 0).toLocaleString()}</strong> per team</span>
+                        <span>Entry Fee: <strong className="text-white font-mono">{bdt(t.entryFee)}</strong> per team</span>
                       </div>
                       {t.registrationDeadline && (<div className="flex items-center gap-2">
                           <Lock className="w-4 h-4 text-emerald-400 shrink-0"/>

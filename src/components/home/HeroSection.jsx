@@ -4,9 +4,9 @@ import { ChevronDown } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { addDaysIso, nowDhakaMinutes } from '../../lib/dateUtils';
 import { Container, Button } from './ui';
-import { PERIODS, PRIMARY_COURT, bdt, dayParts, maxDiscount, openingWindow, periodSummary } from './slots';
+import { PERIODS, PRIMARY_COURT, advanceOf, bdt, dayParts, maxDiscount, openingWindow, periodSummary } from './slots';
 
-const HERO_IMAGE_SRC = '/hero/hero_crossbar_arena_1795877110635.jpg';
+const HERO_IMAGE_SRC = '/hero/hero-crossbar-arena.webp';
 
 /** Full-screen edge-to-edge arena photo behind header + hero, responsive across mobile, tablet, and desktop. */
 export function HeroBackdrop() {
@@ -60,8 +60,8 @@ const SelectField = ({ label, value, onChange, children, disabled }) => (
  *   onCheck(date, period): jump to the slot picker with that date / period applied
  */
 export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
-    const { pricing, isInitialized } = useArena();
-    const { today, todaySlots, lastDate } = availability;
+    const { pricing, settingsReady } = useArena();
+    const { today, todaySlots, lastDate, status } = availability;
     const [date, setDate] = useState(today);
     const [period, setPeriod] = useState('all');
 
@@ -72,8 +72,8 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
     // after midnight the arena may still be finishing yesterday's last slot
     const isOpenNow = ready ? ((nowMins >= hours.open && nowMins < hours.close) || nowMins + 1440 < hours.close) : false;
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
-    // The admin's advance setting (what checkout charges). Shown only once loaded, so the built-in default never flashes.
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
+    // The admin's advance setting (what checkout charges). Shown only once known, so the built-in default never flashes.
+    const advance = advanceOf(pricing);
     const hoursOpen = Math.round((hours.close - hours.open) / 30) / 2; // to the half hour
 
     const dateOptions = useMemo(() => {
@@ -87,9 +87,9 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
         return out;
     }, [today, lastDate]);
 
-    const pill = !ready || !isInitialized
+    const pill = !ready || status !== 'ready'
         ? 'Live availability'
-        : `${isOpenNow ? 'Open now' : `Opens ${hours.openLabel}`} · ${freeToday === 0 ? 'Fully booked today' : `${freeToday} ${freeToday === 1 ? 'slot' : 'slots'} left today`}`;
+        : `${isOpenNow ? 'Open now' : `Opens ${hours.openLabel}`} · ${freeToday === 0 ? 'No slots left today' : `${freeToday} ${freeToday === 1 ? 'slot' : 'slots'} left today`}`;
 
     const side = parseInt(PRIMARY_COURT.format, 10) || 7; // "7 vs 7" -> 7
     const slotMinutes = todaySlots[0]?.durationMinutes || 90;
@@ -97,7 +97,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
         { value: String(todaySlots.length), label: `Slots a day, ${slotMinutes} minutes each` },
         { value: `${hoursOpen} HRS`, label: `Open every day, ${hours.openLabel} to ${hours.closeLabel === '12 AM' ? 'midnight' : hours.closeLabel}` },
         { value: `${side}V${side}`, label: 'One floodlit pitch — the whole turf is yours' },
-        { value: isInitialized ? bdt(advance) : 'BDT —', label: 'Advance payment to book. Pay the rest at the arena.' }
+        { value: settingsReady ? bdt(advance) : 'BDT —', label: 'Advance payment to book. Pay the rest at the arena.' }
     ];
 
     return (
@@ -151,7 +151,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
                             </SelectField>
                         </div>
                         <Button type="submit" className="mt-5 sm:mt-6 w-full">Check availability</Button>
-                        <p className="mt-4 sm:mt-5 text-center font-code text-[12px] tracking-[0.04em] text-paper/70">{isInitialized ? `${bdt(advance)} advance payment needed` : 'Advance payment needed'}</p>
+                        <p className="mt-4 sm:mt-5 text-center font-code text-[12px] tracking-[0.04em] text-paper/70">{settingsReady ? `${bdt(advance)} advance payment needed` : 'Advance payment needed'}</p>
                     </form>
                 </div>
 

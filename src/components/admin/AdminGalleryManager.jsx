@@ -5,6 +5,7 @@ import { useArena } from '@/context/ArenaContext';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import AdminImageUpload from '@/components/admin/AdminImageUpload';
+import { parseVideo } from '@/lib/media';
 import { Camera, Plus, Search, Eye, Star, Trash2, Edit3, Copy, Check, ExternalLink, Layers, Image as ImageIcon, X, ChevronLeft, ChevronRight, LayoutGrid, List } from 'lucide-react';
 
 const ALBUMS = ['Matches', 'Arena', 'Tournaments', 'Facilities', 'Night Floodlights', 'Community'];
@@ -19,7 +20,7 @@ const parseLocalDate = (iso) => {
     return new Date(y || 1970, (m || 1) - 1, d || 1);
 };
 const fmtDate = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(iso || '') ? parseLocalDate(iso.slice(0, 10)).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
-const emptyForm = () => ({ title: '', album: 'Matches', caption: '', url: '', aspect: 'wide', featured: false, photographer: '', tags: '' });
+const emptyForm = () => ({ title: '', album: 'Matches', caption: '', url: '', videoUrl: '', aspect: 'wide', featured: false, photographer: '', tags: '' });
 
 export default function AdminGalleryManager() {
     const { galleryPhotos, handleSavePhoto, handleDeletePhoto, handleToggleFeaturedPhoto, showNotice, isLoadingData, isAdmin } = useArena();
@@ -65,6 +66,7 @@ export default function AdminGalleryManager() {
             album: photo.album || 'Arena',
             caption: photo.caption || '',
             url: photo.url || '',
+            videoUrl: photo.videoUrl || '',
             aspect: ASPECTS.some(a => a.value === photo.aspect) ? photo.aspect : 'wide',
             featured: !!photo.featured,
             photographer: photo.photographer || '',
@@ -79,8 +81,11 @@ export default function AdminGalleryManager() {
         if (isSubmitting) return;
         setFormError('');
         const title = form.title.trim();
-        const url = form.url.trim();
-        if (!title) { setFormError('Photo title is required.'); return; }
+        const videoUrl = form.videoUrl.trim();
+        const video = videoUrl ? parseVideo(videoUrl) : null;
+        if (videoUrl && !video) { setFormError('Use a YouTube link, or a direct https link to an .mp4 or .webm file.'); return; }
+        const url = form.url.trim() || video?.poster || ''; // YouTube provides a cover picture
+        if (!title) { setFormError('A title is required.'); return; }
         if (!HTTPS_RE.test(url)) { setFormError('Please upload an image or paste a valid public https:// image URL.'); return; }
         const tags = form.tags.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean);
         const payload = {
@@ -89,6 +94,7 @@ export default function AdminGalleryManager() {
             album: form.album.trim() || 'Arena',
             caption: form.caption.trim(),
             url,
+            videoUrl,
             aspect: form.aspect,
             featured: form.featured,
             photographer: form.photographer.trim() || undefined,
@@ -98,11 +104,11 @@ export default function AdminGalleryManager() {
         const res = await handleSavePhoto(payload);
         setIsSubmitting(false);
         if (res?.ok && res.photo) {
-            showNotice('success', editingPhoto ? 'Photo updated' : `"${res.photo.title}" added to the gallery`);
+            showNotice('success', editingPhoto ? 'Changes saved' : `"${res.photo.title}" added to the gallery`);
             setShowAddModal(false);
             setEditingPhoto(null);
         } else {
-            setFormError(res?.error || 'Could not save the photo.');
+            setFormError(res?.error || 'Could not save it. Please try again.');
         }
     };
 
@@ -144,10 +150,10 @@ export default function AdminGalleryManager() {
         <div>
           <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display flex items-center gap-2.5">
             <Camera className="w-7 h-7 text-emerald-400"/>
-            <span>Gallery &amp; Pitch Photos</span>
+            <span>Gallery Photos &amp; Videos</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-1">
-            Manage match, tournament and arena photos. Changes publish to the public gallery immediately.
+            Photos and videos of matches, tournaments and the arena. Changes show in the public gallery right away.
           </p>
         </div>
 
@@ -159,7 +165,7 @@ export default function AdminGalleryManager() {
 
           <button type="button" onClick={handleOpenAdd} className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-lime-400 hover:brightness-110 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer">
             <Plus className="w-4 h-4 stroke-[3]"/>
-            <span>Add Photo</span>
+            <span>Add Photo or Video</span>
           </button>
         </div>
       </div>
@@ -238,10 +244,10 @@ export default function AdminGalleryManager() {
           <Camera className="w-10 h-10 text-slate-500 mx-auto"/>
           <h3 className="text-base font-bold text-white">No photos found</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
-            {galleryPhotos.length === 0 ? 'The gallery is empty. Add a photo by pasting an image URL.' : 'Try adjusting your search or album filter.'}
+            {galleryPhotos.length === 0 ? 'The gallery is empty. Add real photos of the turf and at least one video: they are the first thing new teams look for.' : 'Try adjusting your search or album filter.'}
           </p>
           <button type="button" onClick={handleOpenAdd} className="px-4 py-2 bg-emerald-500 text-slate-950 font-bold text-xs rounded-xl hover:bg-emerald-400 transition-colors cursor-pointer">
-            Add Photo
+            Add Photo or Video
           </button>
         </div>) : viewMode === 'grid' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
@@ -254,7 +260,7 @@ export default function AdminGalleryManager() {
 
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1">
                   <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold tracking-wider uppercase backdrop-blur-md bg-black/60 text-emerald-400 border border-emerald-500/30">
-                    {photo.album}
+                    {photo.album}{photo.videoUrl ? ' · Video' : ''}
                   </span>
                   <button type="button" disabled={isBusy} onClick={() => toggleFeatured(photo)} className={`p-1.5 rounded-lg backdrop-blur-md transition-colors cursor-pointer border disabled:opacity-50 ${photo.featured
                     ? 'bg-amber-400/20 border-amber-400 text-amber-300 hover:bg-amber-400/30'
@@ -364,8 +370,8 @@ export default function AdminGalleryManager() {
                   <Camera className="w-5 h-5"/>
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white font-display">{editingPhoto ? 'Edit Photo' : 'Add Photo'}</h3>
-                  <p className="text-[12px] text-slate-400">Upload an image directly to Cloudinary or paste a public https:// URL.</p>
+                  <h3 className="text-lg font-black text-white font-display">{editingPhoto ? 'Edit' : 'Add'} Photo or Video</h3>
+                  <p className="text-[12px] text-slate-400">Upload a picture from your device, or add a video by its link.</p>
                 </div>
               </div>
               <button type="button" onClick={() => setShowAddModal(false)} className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer transition-colors" aria-label="Close">✕</button>
@@ -373,20 +379,26 @@ export default function AdminGalleryManager() {
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <AdminImageUpload
-                label="Gallery Photo"
+                label={form.videoUrl.trim() ? 'Cover Picture' : 'Photo'}
                 value={form.url}
                 onChange={(url) => set('url', url)}
                 folder="gallery"
-                required
+                required={!form.videoUrl.trim()}
                 placeholder="https://res.cloudinary.com/..."
-                helperText="Upload directly from your device or paste a public https:// image URL."
+                helperText={form.videoUrl.trim() ? 'Leave this empty for a YouTube video to use its own cover picture.' : 'Upload from your device, or paste a public https:// image link.'}
                 aspectClass="aspect-video"
                 accent="emerald"
               />
 
               <div className="space-y-1.5">
-                <label className="font-bold text-slate-300">Photo Title *</label>
-                <input type="text" required value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Friday night 7v7 final" className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 px-3 text-white text-xs outline-none"/>
+                <label htmlFor="gallery-video" className="font-bold text-slate-300">Video Link <span className="text-slate-500 font-normal">optional</span></label>
+                <input id="gallery-video" type="url" value={form.videoUrl} onChange={e => set('videoUrl', e.target.value)} placeholder="https://youtu.be/..." className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 px-3 text-white text-xs outline-none"/>
+                <p className="text-[11px] text-slate-400">Upload your video to YouTube first, then paste its link here. A direct https link to an .mp4 file also works.</p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="gallery-title" className="font-bold text-slate-300">Title *</label>
+                <input id="gallery-title" type="text" required value={form.title} onChange={e => set('title', e.target.value)} placeholder="Say what it shows, e.g. Friday night 7v7 final" className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 px-3 text-white text-xs outline-none"/>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -458,6 +470,7 @@ export default function AdminGalleryManager() {
                 {filteredPhotos[lightboxIndex].photographer && (<span className="text-[11px] font-mono text-slate-400">Credit: {filteredPhotos[lightboxIndex].photographer}</span>)}
               </div>
               <h3 className="text-lg font-black text-white font-display">{filteredPhotos[lightboxIndex].title}</h3>
+              {filteredPhotos[lightboxIndex].videoUrl ? <a href={filteredPhotos[lightboxIndex].videoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200">Open the video <ExternalLink className="w-3.5 h-3.5"/></a> : null}
               {filteredPhotos[lightboxIndex].caption ? <p className="text-xs text-slate-300">{filteredPhotos[lightboxIndex].caption}</p> : null}
             </div>
           </div>

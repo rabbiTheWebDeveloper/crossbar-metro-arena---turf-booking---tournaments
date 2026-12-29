@@ -156,7 +156,7 @@ export function ForgotPasswordFlow({
                                 value={identifier}
                                 onChange={e => setIdentifier(e.target.value)}
                                 placeholder="01XXXXXXXXX or name@email.com"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-base sm:text-sm text-white placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>
@@ -200,7 +200,7 @@ export function ForgotPasswordFlow({
                                 value={code}
                                 onChange={e => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
                                 placeholder="000000"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white font-mono tracking-[0.3em] placeholder:tracking-normal placeholder:text-slate-500 outline-none"
+                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-base sm:text-sm text-white font-mono tracking-[0.3em] placeholder:tracking-normal placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>
@@ -218,7 +218,7 @@ export function ForgotPasswordFlow({
                                 value={newPassword}
                                 onChange={e => setNewPassword(e.target.value)}
                                 placeholder="Min 6 characters"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-10 text-base sm:text-sm text-white placeholder:text-slate-500 outline-none"
                             />
                             <button
                                 type="button"
@@ -244,7 +244,7 @@ export function ForgotPasswordFlow({
                                 value={confirmPassword}
                                 onChange={e => setConfirmPassword(e.target.value)}
                                 placeholder="Re-enter new password"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-base sm:text-sm text-white placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>

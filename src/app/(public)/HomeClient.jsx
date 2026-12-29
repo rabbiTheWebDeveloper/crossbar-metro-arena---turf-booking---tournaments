@@ -19,10 +19,11 @@ import { LocationSection, FaqSection, CtaBand, HomeFooter } from '../../componen
  * facilities · how booking works · gallery and tournaments · match day · shop · location ·
  * FAQ · call to action · footer. The shared Navbar and Footer step aside on this route
  * (see their `pathname === '/'` checks); everything they offered is in HomeHeader / HomeFooter.
+ *   products / photos: read on the server, shown until the live lists have loaded (null = could not be read)
  */
-export default function ArenaHomePage() {
+export default function ArenaHomePage({ products = null, photos = null }) {
     const availability = useAvailability();
-    const { today, todaySlots } = availability;
+    const { today, todaySlots, status } = availability;
 
     // Dates and "time passed" depend on the visitor's clock, so they render after mount
     const [ready, setReady] = useState(false);
@@ -50,12 +51,12 @@ export default function ArenaHomePage() {
             <PricingSection onBook={(p) => goBook(undefined, p)} />
             <FacilitiesSection />
             <StepsSection />
-            <GallerySection />
+            <GallerySection serverPhotos={photos} />
             <MatchdaySection />
-            <ShopStrip />
+            <ShopStrip serverProducts={products} />
             <LocationSection />
             <FaqSection />
-            <CtaBand freeToday={freeToday} eveningFree={eveningFree} ready={ready} tomorrow={addDaysIso(today, 1)} onBook={(d) => goBook(d, 'all')} />
+            <CtaBand freeToday={freeToday} eveningFree={eveningFree} ready={ready && status === 'ready'} tomorrow={addDaysIso(today, 1)} onBook={(d) => goBook(d, 'all')} />
 
             <HomeFooter />
         </div>

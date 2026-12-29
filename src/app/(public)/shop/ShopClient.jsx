@@ -1,14 +1,15 @@
 'use client';
 import React, { useState } from 'react';
-import { useArena, cleanPhone } from '../../../context/ArenaContext';
+import { useArena, usePublicList, cleanPhone } from '../../../context/ArenaContext';
 import { BD_PHONE_REGEX } from '../../../lib/dateUtils';
+import { sizedImage } from '../../../lib/media';
 import { homeFontVariables } from '../../../components/home/fonts';
 import { Container, Eyebrow, Button } from '../../../components/home/ui';
 import { HomeHeader } from '../../../components/home/HomeHeader';
 import { HomeFooter } from '../../../components/home/InfoSections';
 import { ProductCard, canReserveProduct, productPricing } from '../../../components/home/ProductCard';
 import { bdt } from '../../../components/home/slots';
-import { ShoppingBag, CheckCircle, X, Search, Plus, Minus, AlertTriangle, Loader2, Check } from 'lucide-react';
+import { ShoppingBag, CheckCircle, X, Search, Plus, Minus, AlertTriangle, Loader2, Check, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const whatsappLink = (siteSettings, text) => {
@@ -38,9 +39,11 @@ const maxQty = (p) => Math.max(1, Math.min(10, Number(p?.stock ?? 0)));
 /**
  * Arena shop in the main site design: browse gear, reserve one item for counter pickup or add it
  * to the bag. Reservation rules are unchanged: stock-limited, name + Bangladeshi mobile required.
+ * `products` is the server's copy of the catalogue, so names and prices are in the first HTML.
  */
-export default function ShopPage() {
-    const { shopProducts, handleSaveShopReservation, addToCart, currentUser, isVisitor, siteSettings, showNotice, isLoadingData } = useArena();
+export default function ShopPage({ products }) {
+    const { handleSaveShopReservation, addToCart, currentUser, isVisitor, siteSettings, showNotice } = useArena();
+    const { list: shopProducts, status } = usePublicList('shopProducts', products);
     const [selectedCategory, setSelectedCategory] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedProduct, setSelectedProduct] = useState(null);
@@ -60,6 +63,9 @@ export default function ShopPage() {
         return matchCat && matchSearch;
     });
     const filtering = Boolean(searchQuery) || selectedCategory !== 'all';
+    const catalogueEmpty = visibleProducts.length === 0;
+    const deskPhone = String(siteSettings?.phone || '').replace(/[^0-9+]/g, '');
+    const stockQuestion = whatsappLink(siteSettings, `Hi ${siteSettings?.businessName || 'Crossbar'} Shop, what do you have in stock today?`);
 
     const handleOpenProduct = (product) => {
         setSelectedProduct(product);
@@ -107,7 +113,7 @@ export default function ShopPage() {
     };
 
     const unitPrice = selectedProduct ? productPricing(selectedProduct).price : 0;
-    const inputClass = 'h-12 w-full rounded-xl border border-hairline bg-ink px-4 text-[15px] text-paper placeholder:text-paper/35 outline-none transition-colors focus:border-neon';
+    const inputClass = 'h-12 w-full rounded-xl border border-hairline bg-ink px-4 text-[16px] text-paper placeholder:text-paper/45 outline-none transition-colors focus:border-neon';
 
     return (
         <div className={`home-v2 relative isolate ${homeFontVariables}`}>
@@ -137,6 +143,7 @@ export default function ShopPage() {
             {/* ---- catalogue ---- */}
             <section id="products" className="scroll-mt-24 bg-ink">
                 <Container className="pb-16 lg:pb-[120px]">
+                    {catalogueEmpty ? null : (<>
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                         <div className="no-scrollbar -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
                             <div className="inline-flex gap-1.5 rounded-2xl border border-hairline bg-panel p-1.5" role="tablist" aria-label="Product categories">
@@ -164,26 +171,36 @@ export default function ShopPage() {
                         </label>
                     </div>
 
-                    <div className="mt-6 font-code text-[12px] uppercase tracking-[0.14em] text-paper/50">
-                        {isLoadingData && visibleProducts.length === 0 ? 'Loading the catalogue…' : `${filteredProducts.length} ${filteredProducts.length === 1 ? 'item' : 'items'}${filtering ? ` of ${visibleProducts.length}` : ''}`}
+                    <div className="mt-6 font-code text-[12px] uppercase tracking-[0.14em] text-paper/60" role="status">
+                        {`${filteredProducts.length} ${filteredProducts.length === 1 ? 'item' : 'items'}${filtering ? ` of ${visibleProducts.length}` : ''}`}
                     </div>
+                    </>)}
 
-                    {isLoadingData && visibleProducts.length === 0 ? (
-                        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {status === 'loading' ? (
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading the catalogue">
                             {Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[520px] rounded-[22px] border border-hairline bg-panel animate-pulse" />)}
+                        </div>
+                    ) : catalogueEmpty ? (
+                        <div className="rounded-[22px] border border-hairline bg-panel px-6 py-16 text-center">
+                            <ShoppingBag className="mx-auto h-10 w-10 text-neon" strokeWidth={1.6} />
+                            <h2 className="mt-5 font-bigs text-[34px] font-bold uppercase leading-none text-paper">{status === 'failed' ? 'The catalogue did not load' : 'Nothing is listed online right now'}</h2>
+                            <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-[1.55] text-paper/70">
+                                {status === 'failed'
+                                    ? 'Check your connection and try again, or ask the arena desk what is in stock.'
+                                    : 'Ask the arena desk what is in stock today. You can buy at reception before your match.'}
+                            </p>
+                            <div className="mt-6 flex flex-wrap justify-center gap-3">
+                                {status === 'failed' ? <Button size="sm" onClick={() => window.location.reload()}>Try again</Button> : null}
+                                {stockQuestion ? <Button size="sm" variant={status === 'failed' ? 'outline' : 'neon'} href={stockQuestion} external>Ask on WhatsApp</Button> : null}
+                                {deskPhone ? <Button size="sm" variant="outline" href={`tel:${deskPhone}`}><Phone className="h-4 w-4" />{siteSettings.phone}</Button> : null}
+                            </div>
                         </div>
                     ) : filteredProducts.length === 0 ? (
                         <div className="mt-6 rounded-[22px] border border-hairline bg-panel px-6 py-16 text-center">
                             <ShoppingBag className="mx-auto h-10 w-10 text-neon" strokeWidth={1.6} />
                             <h2 className="mt-5 font-bigs text-[34px] font-bold uppercase leading-none text-paper">No products found</h2>
-                            <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-[1.5] text-paper/60">
-                                {filtering
-                                    ? 'No gear matches your current search or category filter. Try clearing filters.'
-                                    : 'No products currently listed in the shop catalog. Check back soon!'}
-                            </p>
-                            {filtering ? (
-                                <Button variant="outline" size="sm" onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }} className="mt-6">Reset filters</Button>
-                            ) : null}
+                            <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-[1.5] text-paper/60">No gear matches your search or category.</p>
+                            <Button variant="outline" size="sm" onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }} className="mt-6">Show all items</Button>
                         </div>
                     ) : (
                         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -204,8 +221,8 @@ export default function ShopPage() {
 
             {/* ---- product detail & reserve ---- */}
             {selectedProduct ? (
-                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-4" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
-                    <div className="relative w-full max-w-lg overflow-hidden rounded-[22px] border border-hairline bg-panel shadow-2xl">
+                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-4" role="dialog" aria-modal="true" aria-label={selectedProduct.name}>
+                    <div className="relative my-auto w-full max-w-lg overflow-hidden rounded-[22px] border border-hairline bg-panel shadow-2xl">
                         <button type="button" onClick={closeProduct} disabled={isSubmitting} aria-label="Close" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-paper/70 transition-colors hover:text-paper cursor-pointer disabled:opacity-50">
                             <X className="h-5 w-5" />
                         </button>
@@ -215,7 +232,7 @@ export default function ShopPage() {
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
                                     key={selectedProduct.id}
-                                    src={selectedProduct.image}
+                                    src={sizedImage(selectedProduct.image, 240)}
                                     alt=""
                                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                                     className="h-20 w-20 shrink-0 rounded-xl bg-moss object-cover"
@@ -291,11 +308,11 @@ export default function ShopPage() {
                                         <div className="font-code text-[12px] uppercase tracking-[0.16em] text-neon">Pickup reservation details</div>
                                         <label className="block">
                                             <span className="text-[14px] text-paper/70">Your name *</span>
-                                            <input type="text" required placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className={`${inputClass} mt-1.5`} />
+                                            <input type="text" required autoComplete="name" placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className={`${inputClass} mt-1.5`} />
                                         </label>
                                         <label className="block">
                                             <span className="text-[14px] text-paper/70">Mobile number *</span>
-                                            <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className={`${inputClass} mt-1.5 font-code`} />
+                                            <input type="tel" required autoComplete="tel" inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className={`${inputClass} mt-1.5 font-code`} />
                                         </label>
                                     </div>
 

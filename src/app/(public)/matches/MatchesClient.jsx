@@ -13,8 +13,9 @@ export default function MatchesPage() {
     const upcomingFixtures = bookings.filter(b => b.date >= todayIso && ['paid_advance', 'paid_full', 'confirmed_unpaid'].includes(b.paymentStatus)).length;
     return (<>
       <PageHero crumb="Live Fixtures" eyebrow="Matchday Hub" eyebrowIcon={Flame} title="Fixtures &" highlight="Squad Challenges" description="Track upcoming kickoffs on the arena turf, find opponents for a scrimmage, or recruit guest players to complete your squad." stats={[
-            { label: 'Confirmed Fixtures', value: `${upcomingFixtures}`, icon: Ticket },
-            { label: 'Open Challenges', value: `${challenges.length}`, icon: Swords },
+            // A count shows once there is something to count
+            ...(upcomingFixtures > 0 ? [{ label: 'Confirmed Fixtures', value: String(upcomingFixtures), icon: Ticket }] : []),
+            ...(challenges.length > 0 ? [{ label: 'Open Challenges', value: String(challenges.length), icon: Swords }] : []),
             { label: 'Turf', value: '1 Floodlit Pitch', icon: Users },
             { label: 'Kickoff Window', value: (siteSettings.openingHours || '6:00 AM – 1:30 AM').replace(/s*(Midnight)/i, '').replace(/ Every Day/i, ''), icon: Calendar }
         ]} actions={<>

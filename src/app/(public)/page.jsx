@@ -1,22 +1,33 @@
 import { buildMetadata, siteConfig, webPageSchema, bookingServiceSchema } from '../../lib/seo';
 import { JsonLd } from '../../components/JsonLd';
+import { bdt, clockShort } from '../../lib/rateCard';
+import { fetchGalleryPhotos, fetchPublicProducts, fetchPublicSettings, fetchRateFacts } from '../../lib/seoData';
 import HomeClient from './HomeClient';
 
-const description = 'Book floodlit 90-minute football turf slots online beside Uttara Center Metro Station, Dhaka. 13 slots a day from 6:00 AM to 1:30 AM, pay with bKash, Nagad or card, join 7v7 tournaments and track match results.';
+// Prices, products and photos follow the admin panel; refresh every 10 minutes.
+export const revalidate = 600;
 
-export const metadata = buildMetadata({
-    absoluteTitle: siteConfig.defaultTitle,
-    description,
-    path: '/',
-    keywords: ['book turf online dhaka', 'turf near uttara metro', 'football turf sector 17 uttara', 'night football turf dhaka']
-});
+async function describe() {
+    const f = await fetchRateFacts();
+    return `Book a floodlit 90-minute football turf slot beside Uttara Center Metro Station, Dhaka. ${f.slotCount} slots a day, ${clockShort(f.opens)} to ${clockShort(f.closes)}. Pay ${bdt(f.advance)} to lock yours.`;
+}
 
-export default function HomePage() {
+export async function generateMetadata() {
+    return buildMetadata({
+        absoluteTitle: siteConfig.defaultTitle,
+        description: await describe(),
+        path: '/',
+        keywords: ['book turf online dhaka', 'turf near uttara metro', 'football turf sector 17 uttara', 'night football turf dhaka']
+    });
+}
+
+export default async function HomePage() {
+    const [description, saved, products, photos] = await Promise.all([describe(), fetchPublicSettings(), fetchPublicProducts(), fetchGalleryPhotos()]);
     return (<>
       <JsonLd id="home" data={[
             webPageSchema({ path: '/', description, type: 'WebPage' }),
-            bookingServiceSchema()
+            bookingServiceSchema(saved?.pricing)
         ]}/>
-      <HomeClient />
+      <HomeClient products={products} photos={photos} />
     </>);
 }

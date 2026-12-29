@@ -61,7 +61,7 @@ const ProductSchema = new Schema({
     },
     image: {
         type: String,
-        required: true
+        default: ''
     },
     ...AUDIT_SCHEMA_FIELDS
 }, {

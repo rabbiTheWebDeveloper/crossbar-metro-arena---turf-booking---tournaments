@@ -102,8 +102,8 @@ export const SquadBuilderModal = ({ onClose }) => {
     };
     const currentKit = KIT_STYLES[kitColor];
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-start justify-center p-3 sm:p-4">
+      <div className="relative my-auto bg-[#0b1016] border border-emerald-500/40 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="bg-gradient-to-r from-emerald-950 via-[#0d151c] to-[#0b1016] p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
@@ -171,11 +171,11 @@ export const SquadBuilderModal = ({ onClose }) => {
           <div className="lg:col-span-5 space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Your Squad Name</label>
-              <input type="text" maxLength={60} value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white font-bold text-sm focus:border-emerald-500 focus:outline-none"/>
+              <input type="text" maxLength={60} value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white font-bold text-base sm:text-sm focus:border-emerald-500 focus:outline-none"/>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Match Tagline / Opponent</label>
-              <input type="text" maxLength={120} value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-emerald-500 focus:outline-none"/>
+              <input type="text" maxLength={120} value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-base sm:text-xs focus:border-emerald-500 focus:outline-none"/>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Kit Theme</label>
@@ -192,11 +192,11 @@ export const SquadBuilderModal = ({ onClose }) => {
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
                     <label className="text-[11px] text-slate-400 uppercase">Player Name</label>
-                    <input type="text" maxLength={40} value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-xs font-semibold"/>
+                    <input type="text" maxLength={40} value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-base sm:text-xs font-semibold"/>
                   </div>
                   <div>
                     <label className="text-[11px] text-slate-400 uppercase">Number</label>
-                    <input type="number" min={0} max={99} value={editNumber} onChange={(e) => setEditNumber(Number(e.target.value))} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-xs font-mono font-bold"/>
+                    <input type="number" min={0} max={99} value={editNumber} onChange={(e) => setEditNumber(Number(e.target.value))} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-base sm:text-xs font-mono font-bold"/>
                   </div>
                 </div>
                 <div className="flex justify-end gap-2 pt-1">

@@ -104,6 +104,15 @@ export function kickoffDate(dateIso, startTime = '00:00') {
     return new Date(new Date(`${dateIso}T00:00:00+06:00`).getTime() + timeToMinutes(startTime) * 60000);
 }
 
+/**
+ * The calendar day of a kick-off after midnight, or '' for every other slot. Such a slot is booked under the evening
+ * before, so "28 Dec, 12:00 AM" on its own would bring a team to the arena a day early.
+ */
+export function afterMidnightNote(dateIso, startTime) {
+    if (!isIsoDate(dateIso) || !isAfterMidnight(startTime)) return '';
+    return `After midnight, so kick-off is on ${formatIsoDate(addDaysIso(dateIso, 1))}`;
+}
+
 /** Human-friendly date, e.g. "Fri, 30 Oct 2026". */
 export function formatIsoDate(iso, opts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) {
     const d = parseLocalDate(iso);

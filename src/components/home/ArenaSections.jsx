@@ -3,7 +3,7 @@ import React from 'react';
 import { Sun, Layers, Shirt, SquareParking, TrainFront, CreditCard } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { Container, Eyebrow, SectionTitle } from './ui';
-import { bdt } from './slots';
+import { advanceOf, bdt } from './slots';
 
 /** "Everything sorted before kick-off": the arena's real amenities next to the match-ball photo. */
 export function FacilitiesSection() {
@@ -25,7 +25,7 @@ export function FacilitiesSection() {
                 <div className="mt-10 lg:mt-14 grid gap-8 lg:grid-cols-[440px_minmax(0,1fr)]">
                     <div className="overflow-hidden rounded-[22px] bg-panel h-[320px] sm:h-[420px] lg:h-full lg:min-h-[600px]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/home/match-ball.jpg" alt="Match ball on the floodlit turf beside the goal" width={1024} height={1280} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                        <img src="/home/match-ball.webp" alt="Match ball on the floodlit turf beside the goal" width={1024} height={1280} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </div>
                     <ul className="grid gap-x-8 sm:grid-cols-2">
                         {facilities.map(({ icon: Icon, title, text }) => (
@@ -45,10 +45,9 @@ export function FacilitiesSection() {
 /** "From sofa to kick-off in three steps". */
 export function StepsSection() {
     const { pricing } = useArena();
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const steps = [
         { title: 'Pick your slot', text: 'Choose a date. Free slots show their price up front.' },
-        { title: 'Pay to lock it', text: `Pay the ${bdt(advance)} advance or the full amount by bKash, Nagad or card. Your digital match pass is issued straight away.` },
+        { title: 'Pay to lock it', text: `Enter your name and mobile number, then pay the ${bdt(advanceOf(pricing))} advance or the full amount by bKash, Nagad or card. Your digital match pass is issued straight away.` },
         { title: 'Turn up and play', text: 'Show your pass at the arena desk, settle any balance, and walk on a few minutes early.' }
     ];
     return (

@@ -1,7 +1,7 @@
 'use client';
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { getActiveSlotHolds, placeSlotHold, releaseSlotHold, saveCurrentUser, getStoredSMSLogs, logSMSNotification } from '../utils/storage';
+import { saveCurrentUser, getStoredSMSLogs, logSMSNotification } from '../utils/storage';
 import { DEFAULT_PRICING, VENUE_INFO, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '../data/initialData';
 import { cleanPhone } from '../lib/phone';
 import { hasPermission } from '../lib/permissions';
@@ -61,11 +61,19 @@ export const collectedAmount = (b) => {
     return 0;
 };
 
+/** Reads give up after this long, so a stalled connection ends in a message instead of an endless "Loading…". */
+const READ_TIMEOUT_MS = 25000;
+
 /** JSON fetch helper: never throws, always returns { ok, status, data } */
 async function api(url, options = {}) {
+    // Writes are never cut short: a payment or booking may already have gone through on the server
+    const isRead = !options.method || options.method === 'GET';
+    const controller = isRead ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), READ_TIMEOUT_MS) : null;
     try {
         const res = await fetch(url, {
             ...options,
+            ...(controller ? { signal: controller.signal } : {}),
             headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
             body: options.body && typeof options.body !== 'string' ? JSON.stringify(options.body) : options.body
         });
@@ -73,6 +81,8 @@ async function api(url, options = {}) {
         return { ok: res.ok, status: res.status, data, error: res.ok ? null : (data.error || `Request failed (${res.status})`) };
     } catch (e) {
         return { ok: false, status: 0, data: {}, error: 'Network error. Please check your connection and try again.' };
+    } finally {
+        if (timer) clearTimeout(timer);
     }
 }
 
@@ -88,7 +98,24 @@ const upsert = (list, item, key = 'id') => {
     return exists ? list.map(x => (x[key] === item[key] ? item : x)) : [item, ...list];
 };
 
-export const ArenaProvider = ({ children }) => {
+/** Lay saved prices and rules over the current ones; an incomplete slot list or weekend never replaces a good one. */
+function mergePricing(prev, p) {
+    if (!p) return prev;
+    return {
+        ...prev,
+        ...p,
+        bookingEnabled: p.bookingEnabled !== false,
+        bookingClosedUntil: typeof p.bookingClosedUntil === 'string' ? p.bookingClosedUntil : (prev.bookingClosedUntil || ''),
+        slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === SLOT_COUNT ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
+        weekendDays: Array.isArray(p.weekendDays) && p.weekendDays.length ? p.weekendDays : (prev.weekendDays || ['Friday', 'Saturday'])
+    };
+}
+
+/**
+ * `initialSettings`: { settings, pricing } read on the server (lib/seoData.js), so the first HTML already carries
+ * the real prices and contact details. Null when the server could not read them; the browser then loads them.
+ */
+export const ArenaProvider = ({ children, initialSettings = null }) => {
     const pathname = usePathname() || '/';
     const isAuthOnlyPage = AUTH_ONLY_PATHS.has(pathname.replace(/\/+$/, '') || '/');
     const fullDataLoadedKeyRef = useRef('');
@@ -97,8 +124,11 @@ export const ArenaProvider = ({ children }) => {
     const loadSeqRef = useRef(0);
     // ---- Data (MongoDB is the single source of truth) ----
     const [bookings, setBookings] = useState([]);
-    const [slotHolds, setSlotHolds] = useState([]);
-    const [pricing, setPricing] = useState(DEFAULT_PRICING);
+    const [pricing, setPricing] = useState(() => mergePricing(DEFAULT_PRICING, initialSettings?.pricing));
+    // True once prices and rules are the saved ones, not the built-in defaults
+    const [settingsReady, setSettingsReady] = useState(Boolean(initialSettings));
+    // Which public lists have been loaded in this browser (see usePublicList)
+    const [loadedLists, setLoadedLists] = useState({});
     const [bookingAddOns, setBookingAddOns] = useState(BOOKING_ADDONS);
     const [expenses, setExpenses] = useState([]);
     const [investors, setInvestors] = useState([]);
@@ -124,7 +154,7 @@ export const ArenaProvider = ({ children }) => {
     const [currentUser, setCurrentUser] = useState(VISITOR);
     const [authChecked, setAuthChecked] = useState(false);
     const [smsLogs, setSmsLogs] = useState([]);
-    const [siteSettings, setSiteSettings] = useState(VENUE_INFO);
+    const [siteSettings, setSiteSettings] = useState(() => ({ ...VENUE_INFO, ...(initialSettings?.settings || {}) }));
     const [cartItems, setCartItems] = useState([]);
     const [showCartDrawer, setShowCartDrawer] = useState(false);
     const [isInitialized, setIsInitialized] = useState(false);
@@ -142,8 +172,6 @@ export const ArenaProvider = ({ children }) => {
     const [showInstallModal, setShowInstallModal] = useState(false);
     const [showAuthModal, setShowAuthModal] = useState(false);
     const [authModalInitialTab, setAuthModalInitialTab] = useState('login');
-    const [showSSLCommerzModal, setShowSSLCommerzModal] = useState(false);
-    const [pendingBookingData, setPendingBookingData] = useState(null);
     const [showHandoverGuide, setShowHandoverGuide] = useState(false);
 
     const role = currentUser?.role || 'visitor';
@@ -170,14 +198,8 @@ export const ArenaProvider = ({ children }) => {
         if (data.paymentGateways) setPaymentGateways(data.paymentGateways);
         const p = data.pricing || data.settings;
         if (p) {
-            setPricing(prev => ({
-                ...prev,
-                ...p,
-                bookingEnabled: p.bookingEnabled !== false,
-                bookingClosedUntil: typeof p.bookingClosedUntil === 'string' ? p.bookingClosedUntil : (prev.bookingClosedUntil || ''),
-                slotPrices: Array.isArray(p.slotPrices) && p.slotPrices.length === SLOT_COUNT ? p.slotPrices : (prev.slotPrices || SCHEDULE_SLOTS_DEFINITION),
-                weekendDays: Array.isArray(p.weekendDays) && p.weekendDays.length ? p.weekendDays : (prev.weekendDays || ['Friday', 'Saturday'])
-            }));
+            setPricing(prev => mergePricing(prev, p));
+            setSettingsReady(true);
         }
     }, []);
 
@@ -288,6 +310,7 @@ export const ArenaProvider = ({ children }) => {
             if (r.events.ok) setTournaments(unwrap(r.events.data, 'tournaments') || []);
             if (r.products.ok) setShopProducts(unwrap(r.products.data, 'products') || []);
             if (r.gallery.ok) setGalleryPhotos(unwrap(r.gallery.data, 'galleryPhotos') || []);
+            setLoadedLists(prev => ({ bookings: prev.bookings || r.bookings.ok, shopProducts: prev.shopProducts || r.products.ok, galleryPhotos: prev.galleryPhotos || r.gallery.ok }));
             if (r.allResults && r.allResults.ok) setMatchResults(unwrap(r.allResults.data, 'matchResults') || []);
             else if (r.results.ok) setMatchResults(unwrap(r.results.data, 'matchResults') || []);
             if (r.myResults && r.myResults.ok) setMyMatchResults(unwrap(r.myResults.data, 'matchResults') || []);
@@ -328,7 +351,6 @@ export const ArenaProvider = ({ children }) => {
     useEffect(() => {
         let cancelled = false;
         (async () => {
-            setSlotHolds(getActiveSlotHolds());
             setSmsLogs(getStoredSMSLogs());
             try { const c = JSON.parse(localStorage.getItem('cma_cart_v1') || '[]'); if (Array.isArray(c)) setCartItems(c); } catch { /* ignore */ }
 
@@ -424,16 +446,6 @@ export const ArenaProvider = ({ children }) => {
         try { localStorage.setItem('cma_cart_v1', JSON.stringify(cartItems)); } catch { /* ignore */ }
     }, [cartItems]);
 
-    // Local hold timer: only ticks while something is held, and only re-renders when the set changes
-    useEffect(() => {
-        if (slotHolds.length === 0) return undefined;
-        const timer = setInterval(() => {
-            const active = getActiveSlotHolds();
-            setSlotHolds(prev => (prev.length === active.length && prev.every((h, i) => h.id === active[i]?.id) ? prev : active));
-        }, 5000);
-        return () => clearInterval(timer);
-    }, [slotHolds.length]);
-
     // ---- Derived: my bookings (strict phone / userId match, never for visitors) ----
     const myBookings = useMemo(() => {
         if (isVisitor) return [];
@@ -471,7 +483,7 @@ export const ArenaProvider = ({ children }) => {
         // Slots: by play date
         const playedMonthBookings = bookings.filter(b => inMonth(b.date) && b.paymentStatus !== 'cancelled' && b.paymentStatus !== 'pending_payment');
         const slotsBooked = playedMonthBookings.length;
-        const occupancyRate = Math.min(100, (slotsBooked / (12 * daysInMonth)) * 100);
+        const occupancyRate = Math.min(100, (slotsBooked / (SLOT_COUNT * daysInMonth)) * 100);
         const cancelledBookings = bookings.filter(b => inMonth(b.date) && b.paymentStatus === 'cancelled' && !b.isPublicView);
         const cancellationsCount = cancelledBookings.length;
         const cancellationsAmount = cancelledBookings.reduce((s, b) => s + (Number(b.advanceAmount) || 0), 0);
@@ -713,6 +725,7 @@ export const ArenaProvider = ({ children }) => {
             const map = new Map((unwrap(pub.data, 'bookings') || []).map(b => [b.id, b]));
             if (mine.ok) (unwrap(mine.data, 'bookings') || []).forEach(b => map.set(b.id, b));
             setBookings([...map.values()]);
+            setLoadedLists(prev => (prev.bookings ? prev : { ...prev, bookings: true }));
         }
     }, [role, applySettings]);
 
@@ -746,16 +759,6 @@ export const ArenaProvider = ({ children }) => {
         const suffix = qs.toString() ? `?${qs.toString()}` : '';
         const r = await api(`/api/bookings/${encodeURIComponent(code)}${suffix}`);
         return r.ok ? { ok: true, booking: r.data.booking } : { ok: false, error: r.error };
-    }, []);
-
-    const handlePlaceSlotHold = useCallback((courtId, date, slotNumber, teamName) => {
-        const hold = placeSlotHold(courtId, date, slotNumber, teamName, pricing.holdMinutes || 10);
-        setSlotHolds(getActiveSlotHolds());
-        return hold;
-    }, [pricing.holdMinutes]);
-    const handleReleaseSlotHold = useCallback((courtId, date, slotNumber) => {
-        releaseSlotHold(courtId, date, slotNumber);
-        setSlotHolds(getActiveSlotHolds());
     }, []);
 
     const handleUpdateBookingStatus = useCallback(async (id, status, collectedCash) => {
@@ -1243,21 +1246,21 @@ export const ArenaProvider = ({ children }) => {
     }, [showNotice]);
 
     const value = useMemo(() => ({
-        bookings, myBookings, slotHolds, pricing, bookingAddOns, activeBookingAddOns, expenses, investors, myInvestorId, payouts, refunds, otherIncome, invoices, teams, myTeams, matchResults, myMatchResults,
+        bookings, myBookings, pricing, bookingAddOns, activeBookingAddOns, expenses, investors, myInvestorId, payouts, refunds, otherIncome, invoices, teams, myTeams, matchResults, myMatchResults,
         shopProducts, shopReservations, tournaments, registrations, challenges, myChallenges, galleryPhotos, users, roles, currentUser, authChecked,
-        isVisitor, isAdmin, isInvestor, isStaff, canAccessAdmin, can, smsLogs, siteSettings, paymentGateways, isInitialized, isLoadingData, loadError, notice, showNotice, setNotice,
+        isVisitor, isAdmin, isInvestor, isStaff, canAccessAdmin, can, smsLogs, siteSettings, settingsReady, paymentGateways, isInitialized, isLoadingData, loadedLists, loadError, notice, showNotice, setNotice,
         cartItems, addToCart, removeFromCart, clearCart, showCartDrawer, setShowCartDrawer,
         grossRevenue, totalExpenses, netProfit, isLossMonth, currentMonthFinance, calculateMonthlyFinance,
         activeTicketPass, setActiveTicketPass, activeInvoice, setActiveInvoice, openInvoice, downloadInvoice,
         showSquadModal, setShowSquadModal, showAdminModal, setShowAdminModal,
         showPassesDrawer, setShowPassesDrawer, showInstallModal, setShowInstallModal, showAuthModal, setShowAuthModal,
-        authModalInitialTab, setAuthModalInitialTab, showSSLCommerzModal, setShowSSLCommerzModal, pendingBookingData, setPendingBookingData,
+        authModalInitialTab, setAuthModalInitialTab,
         showHandoverGuide, setShowHandoverGuide,
         login, signup, logout, switchDemoUser, resetPasswordSMS, handleUpdateProfile, handleChangePassword, handleSendEmailVerification, handleConfirmEmailVerification, demoMode: DEMO_MODE,
         myCustomer, customerSettings, handleSaveCustomerSettings,
         handleUpdateUserRole, handleToggleUserDisabled, refreshUsers, handleAdminUpdateUser, handleCreateUser, handleDeleteUser,
         refreshRoles, handleSaveRole, handleDeleteRole,
-        handleBookingSuccess, startOnlinePayment, lookupBooking, handlePlaceSlotHold, handleReleaseSlotHold, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
+        handleBookingSuccess, startOnlinePayment, lookupBooking, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
         handleCreateRecurringBookings, handleUpdateSeriesSchedule, handleCancelSeries, refreshBookings,
         handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveBookingStatus, handleSaveSiteSettings,
         handleCreateBookingAddOn, handleUpdateBookingAddOn, handleDeleteBookingAddOn, handleRestoreDefaultBookingAddOns,
@@ -1272,18 +1275,18 @@ export const ArenaProvider = ({ children }) => {
         handleSavePhoto, handleDeletePhoto, handleToggleFeaturedPhoto,
         sendSMSNotification, exportDatabaseBackup, handleRestoreDatabase, refreshData: loadRealBackendData
     }), [
-        bookings, myBookings, slotHolds, pricing, bookingAddOns, activeBookingAddOns, expenses, investors, myInvestorId, payouts, refunds, otherIncome, invoices, teams, myTeams, matchResults, myMatchResults,
+        bookings, myBookings, pricing, bookingAddOns, activeBookingAddOns, expenses, investors, myInvestorId, payouts, refunds, otherIncome, invoices, teams, myTeams, matchResults, myMatchResults,
         shopProducts, shopReservations, tournaments, registrations, challenges, myChallenges, galleryPhotos, users, roles, currentUser, authChecked,
-        isVisitor, isAdmin, isInvestor, isStaff, canAccessAdmin, can, smsLogs, siteSettings, paymentGateways, isInitialized, isLoadingData, loadError, notice, showNotice,
+        isVisitor, isAdmin, isInvestor, isStaff, canAccessAdmin, can, smsLogs, siteSettings, settingsReady, paymentGateways, isInitialized, isLoadingData, loadedLists, loadError, notice, showNotice,
         cartItems, addToCart, removeFromCart, clearCart, showCartDrawer,
         grossRevenue, totalExpenses, netProfit, isLossMonth, currentMonthFinance, calculateMonthlyFinance,
         activeTicketPass, activeInvoice, openInvoice, downloadInvoice, showSquadModal, showAdminModal, showPassesDrawer, showInstallModal, showAuthModal, authModalInitialTab,
-        showSSLCommerzModal, pendingBookingData, showHandoverGuide,
+        showHandoverGuide,
         login, signup, logout, switchDemoUser, resetPasswordSMS, handleUpdateProfile, handleChangePassword, handleSendEmailVerification, handleConfirmEmailVerification,
         myCustomer, customerSettings, handleSaveCustomerSettings,
         handleUpdateUserRole, handleToggleUserDisabled, refreshUsers, handleAdminUpdateUser, handleCreateUser, handleDeleteUser,
         refreshRoles, handleSaveRole, handleDeleteRole,
-        handleBookingSuccess, startOnlinePayment, lookupBooking, handlePlaceSlotHold, handleReleaseSlotHold, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
+        handleBookingSuccess, startOnlinePayment, lookupBooking, handleUpdateBookingStatus, handleRescheduleBooking, handleMarkPlayed, handleCancelBooking,
         handleCreateRecurringBookings, handleUpdateSeriesSchedule, handleCancelSeries, refreshBookings,
         handleRecordRefund, handleRecordPayout, handleAddOtherIncome, handleSavePricing, handleSaveBookingStatus, handleSaveSiteSettings,
         handleCreateBookingAddOn, handleUpdateBookingAddOn, handleDeleteBookingAddOn, handleRestoreDefaultBookingAddOns,
@@ -1308,4 +1311,16 @@ export const useArena = () => {
         throw new Error('useArena must be used within an ArenaProvider');
     }
     return context;
+};
+
+/**
+ * A public list ('shopProducts', 'galleryPhotos' or 'bookings') and whether it can be trusted yet. A page can pass the
+ * server's copy, which is on screen from the first HTML and stays there if the live one fails.
+ *   status: 'ready' (possibly empty) | 'loading' | 'failed'
+ */
+export const usePublicList = (key, serverList = null) => {
+    const { [key]: liveList, loadedLists, isLoadingData } = useArena();
+    if (loadedLists[key]) return { list: liveList, status: 'ready' };
+    if (Array.isArray(serverList)) return { list: serverList, status: 'ready' };
+    return { list: liveList, status: isLoadingData ? 'loading' : 'failed' };
 };

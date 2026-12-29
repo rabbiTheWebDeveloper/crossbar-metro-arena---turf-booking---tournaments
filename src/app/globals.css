@@ -349,6 +349,13 @@ html:has(.home-v2) body {
 .home-v2 .no-scrollbar { scrollbar-width: none; }
 .home-v2 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Bangla text (lang="bn"). The site's display faces have no Bangla letters, the letters are taller than Latin ones
+   (matra on top, vowel signs below), and letter-spacing would cut the matra line apart. */
+:lang(bn) {
+  font-family: var(--font-bangla, 'Hind Siliguri'), 'Noto Sans Bengali', 'Nirmala UI', 'Bangla Sangam MN', var(--font-sans-next), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
 /* =====================================================================
    Admin App Shell ("Native App Style" responsive enhancements)
    Scoped to .admin-app so public pages remain untouched.
@@ -367,6 +374,13 @@ html:has(.home-v2) body {
 }
 .mb-safe-dock {
   margin-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* While the home slot picker shows its "Continue" bar (components/home/SlotPicker.jsx), the WhatsApp button sits above it */
+@media (max-width: 1023px) {
+  body:has([data-checkout-bar]) [data-floating-chat] {
+    bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Horizontal swipeable pill/tab strip for mobile filters */

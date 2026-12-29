@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useArena, cleanPhone } from '../context/ArenaContext';
 import { BD_PHONE_REGEX } from '../lib/dateUtils';
+import { bdt } from '../lib/rateCard';
 import { X, ShoppingBag, Trash2, CheckCircle2, Store, ArrowRight, AlertTriangle, Loader2 } from 'lucide-react';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import confetti from 'canvas-confetti';
@@ -97,7 +98,7 @@ export const ShopCartDrawer = () => {
               <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 text-center">
                 <div className="text-[11px] text-slate-400 uppercase font-mono tracking-wider">Pickup Pass Code</div>
                 <div className="text-2xl font-black font-mono text-emerald-400 mt-1">{reservationConfirmed.reservationCode}</div>
-                {confirmedTotal > 0 && <div className="text-xs text-white font-bold mt-1">Total payable: ৳{confirmedTotal.toLocaleString()}</div>}
+                {confirmedTotal > 0 && <div className="text-xs text-white font-bold mt-1">Total payable: {bdt(confirmedTotal)}</div>}
               </div>
               <button type="button" onClick={handleClose} className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer">
                 Done
@@ -123,7 +124,7 @@ export const ShopCartDrawer = () => {
                           <span>Qty: {item.quantity}</span>
                         </div>
                         <div className="text-xs font-mono font-bold text-emerald-400 mt-1">
-                          ৳{(price * item.quantity).toLocaleString()}
+                          {bdt(price * item.quantity)}
                         </div>
                         {problem && (<div className="text-[11px] text-rose-300 mt-1 flex items-center gap-1">
                             <AlertTriangle className="w-3 h-3"/> {problem}
@@ -150,17 +151,17 @@ export const ShopCartDrawer = () => {
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Your Name</label>
-                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-base sm:text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Mobile Number</label>
-                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-base sm:text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
 
                 <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between text-xs font-bold text-white">
                   <span>Total due at counter</span>
-                  <span className="text-base text-emerald-400 font-mono">৳{totalAmount.toLocaleString()}</span>
+                  <span className="text-base text-emerald-400 font-mono">{bdt(totalAmount)}</span>
                 </div>
 
                 <button type="submit" disabled={isSubmitting || hasProblems} className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-emerald-500/20 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">

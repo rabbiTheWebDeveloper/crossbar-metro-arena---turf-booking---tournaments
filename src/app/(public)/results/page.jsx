@@ -3,7 +3,7 @@ import { JsonLd } from '../../../components/JsonLd';
 import ResultsClient from './ResultsClient';
 
 const title = 'Match Results & Standings';
-const description = 'Official match results, the team leaderboard and top scorers from Crossbar Metro Arena, the floodlit football turf in Uttara, Dhaka. Updated after every published fixture.';
+const description = 'Match results, team standings and top scorers from Crossbar Metro Arena, the floodlit football turf in Uttara, Dhaka.';
 
 export const metadata = buildMetadata({
     title,

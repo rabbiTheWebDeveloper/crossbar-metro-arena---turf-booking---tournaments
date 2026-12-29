@@ -98,6 +98,11 @@ export const SCHEDULE_SLOTS_DEFINITION = [
     { slotNumber: 13, startTime: '24:00', endTime: '01:30', displayTime: '12:00 AM – 01:30 AM', period: 'night', weekdayActualPrice: 0, weekdayPrice: 4500, weekendActualPrice: 0, weekendPrice: 5000 }
 ];
 export const SLOT_COUNT = SCHEDULE_SLOTS_DEFINITION.length;
+/**
+ * Stands in for the team name when the customer gives none. Team names are public (booking calendar, fixtures),
+ * so this never contains the customer's own name.
+ */
+export const UNNAMED_TEAM = 'Private booking';
 export const BOOKING_ADDONS = [
     { id: 'referee', name: 'Certified Match Referee', price: 500, description: 'Official referee for 90 minutes match', enabled: true },
     { id: 'bibs', name: 'Numbered Team Bibs (Set of 14)', price: 200, description: 'Two colored sets of match bibs', enabled: true },
@@ -111,7 +116,7 @@ export const DEFAULT_PRICING = {
     eveningSlotPrice: 5500,
     weekendSurcharge: 1000,
     slotPrices: SCHEDULE_SLOTS_DEFINITION,
-    advanceAmount: 1000,
+    advanceAmount: 500,
     holdMinutes: 10,
     bookingWindowDays: 60,
     cancellationHours: 24,

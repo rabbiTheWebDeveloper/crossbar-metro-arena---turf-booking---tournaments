@@ -1,12 +1,14 @@
 'use client';
 import React, { useState } from 'react';
 import { useArena } from '../context/ArenaContext';
+import { advanceOf } from '../lib/rateCard';
 import { X, BookOpen, DollarSign, Calendar, Users, ShieldCheck, TrendingUp, Download } from 'lucide-react';
 export const HandoverGuideModal = () => {
-    const { showHandoverGuide, setShowHandoverGuide } = useArena();
+    const { showHandoverGuide, setShowHandoverGuide, pricing } = useArena();
     const [activeTopic, setActiveTopic] = useState('walkin');
     if (!showHandoverGuide)
         return null;
+    const advance = `৳${advanceOf(pricing).toLocaleString('en-US')}`;
     return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
       <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
         
@@ -63,7 +65,7 @@ export const HandoverGuideModal = () => {
                 <li>Go to <strong>Admin Portal → Schedule</strong> tab or click on any available slot in the schedule.</li>
                 <li>Pick the day and click <strong>&quot;Walk-in Booking&quot;</strong> on the free slot.</li>
                 <li>Enter the squad name, captain&apos;s name, and their mobile number.</li>
-                <li>Enter the price and payment received (Cash, bKash counter QR, Nagad, or Card POS). You can record full clearance or ৳1,000 advance.</li>
+                <li>Enter the price and payment received (Cash, bKash counter QR, Nagad, or Card POS). You can record full clearance or a {advance} advance.</li>
                 <li>Click <strong>&quot;Confirm Walk-In Booking&quot;</strong>. The slot is locked instantly, guaranteed by database uniqueness rule.</li>
                 <li>If the team pays the rest when match finishes, click <strong>&quot;Collect Balance&quot;</strong> to record the final cash settlement.</li>
               </ol>
@@ -136,7 +138,7 @@ export const HandoverGuideModal = () => {
                 <li>Go to <strong>Admin Portal → Slot Pricing &amp; Rules</strong>.</li>
                 <li>Each of the 13 slots has its own <strong>Weekday Price</strong> (Sun–Thu) and <strong>Weekend Price</strong> (Fri–Sat).</li>
                 <li>Edit any slot&apos;s price directly. You can set prime evening floodlight slots higher and morning slots lower.</li>
-                <li>You can also configure the <strong>Advance Amount</strong> (default ৳1,000), <strong>Hold Window</strong> (10 mins), and <strong>Cancellation Hours</strong> (24h).</li>
+                <li>You can also configure the <strong>Advance Amount</strong> (now {advance}), <strong>Hold Window</strong> (10 mins), and <strong>Cancellation Hours</strong> (24h).</li>
                 <li>Click <strong>&quot;Save Pricing &amp; Rules&quot;</strong>. Existing bookings are preserved; new bookings immediately reflect the updated prices.</li>
               </ol>
             </div>)}

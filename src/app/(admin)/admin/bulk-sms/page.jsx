@@ -11,6 +11,7 @@ import { useArena } from '@/context/ArenaContext';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { parsePhoneTokens, estimateSmsParts, normalizeScheduleInput } from '@/lib/smsUtils';
+import { advanceOf } from '@/lib/rateCard';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,7 +55,8 @@ const CONTACT_FILTERS = [
     { key: 'staff', label: 'Staff & Admins' }
 ];
 
-const SMS_TEMPLATES = [
+/** Ready-made messages. `advance` is the amount set on the Slot Pricing screen. */
+const smsTemplates = (advance) => [
     {
         id: 'tonight_slots',
         label: 'Prime Slots Open',
@@ -63,7 +65,7 @@ const SMS_TEMPLATES = [
     {
         id: 'weekend_promo',
         label: 'Weekend Booking',
-        text: 'Crossbar Metro Arena: Weekend turf slots are filling fast! Confirm your squad slot now with Tk 1,000 advance at bookcrossbar.com.'
+        text: 'Crossbar Metro Arena: Weekend turf slots are filling fast! Confirm your squad slot now with Tk ' + advance.toLocaleString('en-US') + ' advance at bookcrossbar.com.'
     },
     {
         id: 'tournament',
@@ -99,7 +101,7 @@ function csvCell(value) {
 }
 
 export default function AdminBulkSmsPage() {
-    const { isAdmin, showNotice } = useArena();
+    const { isAdmin, showNotice, pricing } = useArena();
     // Gateway status & KPI stats
     const [smsInfo, setSmsInfo] = useState({
         configured: false,
@@ -1106,7 +1108,7 @@ export default function AdminBulkSmsPage() {
                                     <span>Quick Templates</span>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
-                                    {SMS_TEMPLATES.map(tpl => (
+                                    {smsTemplates(advanceOf(pricing)).map(tpl => (
                                         <button
                                             key={tpl.id}
                                             type="button"

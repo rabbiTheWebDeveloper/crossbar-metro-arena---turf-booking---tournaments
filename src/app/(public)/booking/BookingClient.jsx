@@ -1,17 +1,21 @@
 'use client';
 import React, { Suspense, useEffect, useState, useRef } from 'react';
+import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useArena, cleanPhone } from '../../../context/ArenaContext';
 import { BookingSection } from '../../../components/BookingSection';
 import { TurfWeatherWidget } from '../../../components/TurfWeatherWidget';
 import { ArenaFaq } from '../../../components/ArenaFaq';
-import { BOOKING_FAQ } from '../../../data/faq';
+import { bookingFaq } from '../../../data/faq';
+import { bangla } from '../../../components/banglaFont';
 import { PageHero } from '../../../components/PageHero';
 import { weekendDaysLabel, BD_PHONE_REGEX } from '../../../lib/dateUtils';
+import { bdt, clock12, rateFacts } from '../../../lib/rateCard';
 import { Zap, Clock, Shield, Footprints, Calendar, CheckCircle2, AlertTriangle, X, Loader2, Search, Ticket, MessageCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const PAID_STATUSES = ['paid_advance', 'paid_full'];
+const HERO_LINK = 'inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200';
 
 const STATUS_COPY = {
     failed: { title: 'Payment declined or incomplete', text: 'The payment was not completed at the payment gateway. Your slot was released; pick it again to retry.' },
@@ -119,8 +123,8 @@ function PaymentNotificationBanner() {
                                     {verifiedBooking.date} · {verifiedBooking.displayTime} · {verifiedBooking.teamName}
                                 </p>
                                 <p className="text-xs text-slate-300 mt-1">
-                                    Paid: <span className="font-mono text-emerald-300 font-bold">৳{paid.toLocaleString()}</span>
-                                    {' · '}Due at the arena: <span className="font-mono text-white font-bold">৳{due.toLocaleString()}</span>
+                                    Paid: <span className="font-mono text-emerald-300 font-bold">{bdt(paid)}</span>
+                                    {' · '}Due at the arena: <span className="font-mono text-white font-bold">{bdt(due)}</span>
                                 </p>
                                 <p className="text-[11px] text-slate-400 mt-1">
                                     <TranIdText tranId={result.tranId} /> Confirmation recorded — save your booking code and show the ticket pass at the desk.
@@ -203,6 +207,16 @@ function FindMyBooking() {
     const [phone, setPhone] = useState('');
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const phoneRef = useRef(null);
+
+    // The confirmation SMS links here with ?code=CMA-XXXXXX, so only the mobile number is left to type
+    useEffect(() => {
+        const linked = new URLSearchParams(window.location.search).get('code');
+        if (!linked) return;
+        setCode(linked.slice(0, 20));
+        phoneRef.current?.scrollIntoView({ block: 'center' });
+        phoneRef.current?.focus({ preventScroll: true });
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -226,19 +240,19 @@ function FindMyBooking() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div id="find-booking" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
             <form onSubmit={handleSubmit} className="p-4 sm:p-5 rounded-3xl bg-slate-900/60 border border-white/10 flex flex-col md:flex-row md:items-end gap-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 md:pb-2.5 md:min-w-[150px]">
                     <Search className="w-4 h-4" />
                     <span>Find my booking</span>
                 </div>
                 <div className="flex-1">
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Booking code</label>
-                    <input type="text" value={code} onChange={e => setCode(e.target.value)} placeholder="CMA-XXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs font-mono uppercase placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                    <label htmlFor="find-code" className="block text-xs font-semibold text-slate-300 mb-1">Booking code</label>
+                    <input id="find-code" type="text" autoComplete="off" value={code} onChange={e => setCode(e.target.value)} placeholder="CMA-XXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-base md:text-sm font-mono uppercase placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
                 </div>
                 <div className="flex-1">
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">Mobile number used</label>
-                    <input type="tel" inputMode="numeric" value={phone} onChange={e => setPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                    <label htmlFor="find-phone" className="block text-xs font-semibold text-slate-300 mb-1">Mobile number used</label>
+                    <input ref={phoneRef} id="find-phone" type="tel" autoComplete="tel" inputMode="numeric" value={phone} onChange={e => setPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-base md:text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
                 </div>
                 <button type="submit" disabled={isSubmitting} className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5">
                     {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ticket className="w-4 h-4" />}
@@ -250,17 +264,18 @@ function FindMyBooking() {
     );
 }
 
-export default function BookingPage() {
+/** `today`: the date the server rendered with (YYYY-MM-DD, Dhaka). */
+export default function BookingPage({ today }) {
     const { pricing } = useArena();
-    const windowDays = Number(pricing.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60;
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
+    const f = rateFacts(pricing);
+    const hours = `${clock12(f.opens)} to ${clock12(f.closes)}`;
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);
     const gatewayLabel = 'EPS';
 
     const guidelines = [
-        { icon: Clock, title: '13 Slots Daily (90 Mins Each)', text: 'Fixed 90-minute matches from 06:00 AM to 01:30 AM. No overlapping games. One slot, one team.' },
-        { icon: Shield, title: `৳${advance.toLocaleString()} Advance or Full Payment`, text: `Secure your slot online with bKash, Nagad, or card via ${gatewayLabel}. Choose a ৳${advance.toLocaleString()} advance (pay the rest at the counter) or 100% online.` },
-        { icon: Calendar, title: `${windowDays}-Day Advance Booking Window`, text: `Pick any match date up to ${windowDays} days in advance. Weekend rates (${weekendLabel}) apply automatically.` },
+        { icon: Clock, title: `${f.slotCount} Slots Daily (90 Mins Each)`, text: `Fixed 90-minute slots from ${hours}, every day. One slot, one team.` },
+        { icon: Shield, title: `${bdt(f.advance)} Advance or Full Payment`, text: `Secure your slot online with bKash, Nagad, or card via ${gatewayLabel}. Pay a ${bdt(f.advance)} advance and the rest at the counter, or everything online.` },
+        { icon: Calendar, title: `Book Up to ${f.windowDays} Days Ahead`, text: `Pick any match date in the next ${f.windowDays} days. Weekend rates (${weekendLabel}) apply automatically.` },
         { icon: Footprints, title: 'Turf Footwear Guidelines', text: 'Turf shoes (TF) or rubber molded studs (AG) required. Metal studs strictly forbidden on 50mm shock-pad turf.' }
     ];
 
@@ -268,30 +283,28 @@ export default function BookingPage() {
         <>
             <PageHero
                 crumb="Book Slot"
-                eyebrow="Official Crossbar Booking Engine"
+                eyebrow="Online Booking"
                 eyebrowIcon={Zap}
-                title="Reserve Your"
-                highlight="90-Min Turf Slot"
-                description={`13 slots daily, 90 minutes each, from 6:00 AM to 1:30 AM. Pick any date up to ${windowDays} days ahead. Pay online with bKash, Nagad, or card via ${gatewayLabel} (৳${advance.toLocaleString()} advance or full).`}
-                stats={[
-                    { label: 'Schedule', value: '13 Slots / Day', icon: Clock },
-                    { label: 'Match Time', value: '90 Mins', icon: Zap },
-                    { label: 'Advance Window', value: `Up to ${windowDays} Days`, icon: Calendar },
-                    { label: 'Payment Gateway', value: gatewayLabel, icon: Shield }
-                ]}
+                title="Book a"
+                highlight="Turf Slot"
+                description={`Pick a date and a time, enter your name and mobile number, and pay a ${bdt(f.advance)} advance with bKash, Nagad or card. Your match pass is ready as soon as the payment goes through.`}
+                actions={(<div className="flex flex-wrap gap-x-7 gap-y-1">
+                    <a href="#find-booking" className={HERO_LINK}><Ticket className="w-4 h-4" />Already booked? Open your match pass</a>
+                    <Link href="/booking-guide" lang="bn" className={`${bangla.variable} ${HERO_LINK}`}>বাংলায় বুকিং গাইড</Link>
+                </div>)}
             />
 
             <Suspense fallback={null}>
                 <PaymentNotificationBanner />
             </Suspense>
 
+            <BookingSection serverToday={today} />
+
             <FindMyBooking />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <TurfWeatherWidget />
             </div>
-
-            <BookingSection hideHeading />
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
                 <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-white/10 backdrop-blur-md">
@@ -317,10 +330,15 @@ export default function BookingPage() {
                             );
                         })}
                     </div>
+
+                    <p className="mt-6 text-sm leading-relaxed text-slate-300">
+                        Read the full <Link href="/refund-policy" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Refund &amp; Cancellation Policy</Link> and <Link href="/terms" className="text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Terms &amp; Conditions</Link>, or the{' '}
+                        <Link href="/booking-guide" lang="bn" className={`${bangla.variable} text-emerald-300 underline underline-offset-4 hover:text-emerald-200`}>বাংলা বুকিং গাইড</Link>.
+                    </p>
                 </div>
             </section>
 
-            <ArenaFaq items={BOOKING_FAQ} eyebrow="Booking FAQ" title="Booking questions, answered" ctaHref="/about" ctaLabel="Full price table"/>
+            <ArenaFaq items={bookingFaq(f)} eyebrow="Booking FAQ" title="Booking questions, answered" ctaHref="/about" ctaLabel="Full price table"/>
         </>
     );
 }

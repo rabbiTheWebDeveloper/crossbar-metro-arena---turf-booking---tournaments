@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { useArena } from '../../../context/ArenaContext';
 import { PageHero } from '../../../components/PageHero';
+import { SLOT_COUNT } from '../../../data/initialData';
 import { Trophy, Award, Calendar, Clock, Users, PlusCircle, Target, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 export default function ResultsPage() {
@@ -77,11 +78,12 @@ export default function ResultsPage() {
             .sort((a, b) => (b.goals || 0) - (a.goals || 0));
     }, [teams, scorerPeriod, matchResults, currentMonthStr]);
     return (<>
-      <PageHero crumb="Match Day Center" eyebrow="Certified Dhaka Turf Scores & Standings" eyebrowIcon={Trophy} title="Official Scores &" highlight="Arena Standings" description="Results filtered by date, certified goal scorers, cards, match reports, the Golden Boot leaderboard, and live opponent matchmaking." stats={[
-            { label: 'Matches Recorded', value: `${matchResults.length} Games`, icon: Calendar },
-            { label: 'Registered Teams', value: `${teams.length} Squads`, icon: Users },
-            { label: 'Top Scorer', value: topScorers[0] ? `${topScorers[0].name}` : 'No stats yet', icon: Award },
-            { label: 'Schedule', value: '13 Slots Daily', icon: Clock }
+      <PageHero crumb="Match Day Center" eyebrow="Match Scores & Standings" eyebrowIcon={Trophy} title="Official Scores &" highlight="Arena Standings" description="Results by date with goal scorers, cards and match reports, plus the league table, the top scorers and teams looking for an opponent." stats={[
+            // A count shows once there is something to count
+            ...(matchResults.length > 0 ? [{ label: 'Matches Recorded', value: String(matchResults.length), icon: Calendar }] : []),
+            ...(teams.length > 0 ? [{ label: 'Registered Teams', value: String(teams.length), icon: Users }] : []),
+            ...(topScorers[0] ? [{ label: 'Top Scorer', value: topScorers[0].name, icon: Award }] : []),
+            { label: 'Schedule', value: `${SLOT_COUNT} Slots Daily`, icon: Clock }
         ]}/>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -131,15 +133,15 @@ export default function ResultsPage() {
                   </button>))}
               </div>
 
-              {dateFilter === 'custom' && (<input type="date" value={customDate} onChange={e => setCustomDate(e.target.value)} className="px-3 py-1.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs font-semibold"/>)}
+              {dateFilter === 'custom' && (<input type="date" value={customDate} onChange={e => setCustomDate(e.target.value)} className="px-3 py-1.5 rounded-xl bg-slate-950 border border-white/10 text-white text-base sm:text-xs font-semibold"/>)}
             </div>
 
             {/* Matches List */}
             {filteredMatches.length === 0 ? (<div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-white/5 space-y-3">
                 <Calendar className="w-10 h-10 text-slate-600 mx-auto"/>
-                <div className="text-base font-bold text-white">No matches found for this date</div>
+                <div className="text-base font-bold text-white">{matchResults.length === 0 ? 'No results yet' : 'No matches on this date'}</div>
                 <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                  Captains can post match scores directly from their Player Portal after full-time.
+                  Captains can post their score from the customer panel after the match.
                 </p>
                 <Link href="/customer" className="inline-block mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase">
                   Post a Score
@@ -209,7 +211,7 @@ export default function ResultsPage() {
 
                     {/* Team Photo if available */}
                     {match.teamPhoto && (<div className="pt-2">
-                        <img loading="lazy" decoding="async" src={match.teamPhoto} alt="Match Day Squad" className="w-full max-h-56 object-cover rounded-2xl border border-white/10"/>
+                        <img loading="lazy" decoding="async" src={match.teamPhoto} alt={`${match.homeTeam} and ${match.awayTeam} on match day, ${match.date}`} className="w-full max-h-56 object-cover rounded-2xl border border-white/10"/>
                       </div>)}
                   </div>))}
               </div>)}

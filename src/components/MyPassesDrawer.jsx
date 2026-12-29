@@ -1,6 +1,7 @@
 'use client';
 import React, { useMemo } from 'react';
 import { X, Ticket, Calendar, Clock, ChevronRight } from 'lucide-react';
+import { bdt as money } from '../lib/rateCard';
 
 const STATUS_BADGE = {
     paid_full: { label: 'Paid', cls: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' },
@@ -10,7 +11,6 @@ const STATUS_BADGE = {
     needs_refund: { label: 'Refund pending', cls: 'bg-violet-500/10 text-violet-300 border-violet-500/30' }
 };
 const badge = (s) => STATUS_BADGE[s] || { label: String(s || 'confirmed').replaceAll('_', ' '), cls: 'bg-white/5 text-slate-300 border-white/10' };
-const money = (n) => `৳${(Number(n) || 0).toLocaleString()}`;
 
 /** Drawer listing the signed-in user's own (non-cancelled) bookings. Receives `myBookings` from the context. */
 export const MyPassesDrawer = ({ bookings, onClose, onSelectBooking, onBookMore }) => {

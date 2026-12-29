@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useArena, cleanPhone } from '@/context/ArenaContext';
 import { resolvePostLoginPath } from '@/lib/permissions';
+import { advanceOf, bdt } from '@/lib/rateCard';
 import { User, Phone, Mail, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, AlertCircle, Trophy } from 'lucide-react';
 
 // Only same-origin relative paths are accepted as a post-signup destination.
@@ -89,9 +90,9 @@ function RegisterForm() {
             <Trophy className="w-3 h-3 text-emerald-400"/>
             <span>JOIN CROSSBAR METRO ARENA</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
             Create Customer Profile
-          </h2>
+          </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto">
             Book 90-minute floodlit turf slots, manage your bookings &amp; passes, and join tournaments in Dhaka.
           </p>
@@ -173,7 +174,7 @@ function RegisterForm() {
             <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
               <input type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)} className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#080d12] text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"/>
               <span>
-                I agree to the Crossbar Metro Arena turf rules, fair play pledge and the ৳{Number(pricing.advanceAmount || 0).toLocaleString()} advance booking policy.
+                I agree to the <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-emerald-300 underline underline-offset-2 hover:text-emerald-200">terms and conditions</a>, including the turf rules and the {bdt(advanceOf(pricing))} booking advance, and I have read the <a href="/privacy-policy" target="_blank" rel="noopener" className="font-semibold text-emerald-300 underline underline-offset-2 hover:text-emerald-200">privacy policy</a>.
               </span>
             </label>
           </div>

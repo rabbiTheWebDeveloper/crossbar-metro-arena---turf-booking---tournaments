@@ -149,9 +149,9 @@ function LoginForm() {
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                             Signed in · {myBadge}
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-black text-white font-display pt-1">
+                        <h1 className="text-xl sm:text-2xl font-black text-white font-display pt-1">
                             {currentUser.name}
-                        </h2>
+                        </h1>
                         <p className="text-xs font-mono text-slate-400">
                             {currentUser.phone}{currentUser.email && !currentUser.email.endsWith('@bookcrossbar.com') ? ` · ${currentUser.email}` : ''}
                         </p>
@@ -189,9 +189,9 @@ function LoginForm() {
             <Sparkles className="w-3 h-3 text-emerald-400"/>
             <span>ONE SIGN-IN FOR EVERY ACCOUNT</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
             Welcome to the Pitch
-          </h2>
+          </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto leading-relaxed">
             Sign in with your mobile number or email. We recognise your account and open your Customer, Investor or Admin dashboard automatically.
           </p>

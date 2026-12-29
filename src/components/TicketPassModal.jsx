@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { useArena } from '../context/ArenaContext';
 import { CrossbarLogo } from './CrossbarLogo';
 import { buildBookingInvoice, buildTokenInvoice } from '../lib/invoice';
+import { afterMidnightNote, formatIsoDate } from '../lib/dateUtils';
+import { bdt as money } from '../lib/rateCard';
 import { X, CheckCircle2, Share2, MapPin, Calendar, Clock, Users, Shield, Copy, Check, AlertCircle, Download, FileText, Receipt } from 'lucide-react';
 
 const HEADER = {
@@ -21,7 +23,6 @@ const PAY_LABEL = {
     needs_refund: { label: 'Refund Pending', cls: 'bg-violet-500/20 text-violet-300 border-violet-500/40' },
     cancelled: { label: 'Cancelled', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40' }
 };
-const money = (n) => `৳${(Number(n) || 0).toLocaleString()}`;
 
 export const TicketPassModal = ({ booking, onClose }) => {
     const { siteSettings, openInvoice, downloadInvoice } = useArena();
@@ -40,11 +41,14 @@ export const TicketPassModal = ({ booking, onClose }) => {
     const venueAddress = siteSettings?.address || 'Uttara, Dhaka';
     const hotline = siteSettings?.phoneFormatted || siteSettings?.phone || '';
 
+    const midnightNote = afterMidnightNote(b.date, b.startTime);
+
     const shareText = `⚽ MATCH DAY PASS - ${venueName.toUpperCase()} 🏟️\n\n` +
         `Squad: ${b.teamName || '-'}\n` +
         `Court: ${b.courtName || venueName}\n` +
         `Date: ${b.date || '-'}\n` +
         `Kickoff Time: ${b.displayTime || '-'}\n` +
+        (midnightNote ? `${midnightNote}\n` : '') +
         `Booking Ref: ${b.bookingCode || '-'}\n` +
         `Paid: ${money(paid)} · Due at arena: ${money(due)}\n` +
         `Venue: ${venueAddress}\n\n` +
@@ -65,8 +69,8 @@ export const TicketPassModal = ({ booking, onClose }) => {
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
     };
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-start justify-center p-3 sm:p-4">
+      <div className="relative my-auto bg-[#0b1016] border border-emerald-500/40 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-32 bg-emerald-500/20 blur-3xl pointer-events-none"></div>
 
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-slate-400 hover:text-white hover:bg-black/80 transition-colors cursor-pointer">
@@ -101,7 +105,8 @@ export const TicketPassModal = ({ booking, onClose }) => {
           <div className="grid grid-cols-2 gap-2 sm:gap-3 text-xs">
             <div className="p-2.5 sm:p-3 rounded-lg bg-white/[0.02] border border-white/5">
               <div className="text-slate-400 flex items-center gap-1 mb-1 text-[12px]"><Calendar className="w-3 h-3 text-emerald-400"/><span>Match Date</span></div>
-              <div className="text-white font-semibold text-xs sm:text-sm">{b.date || '—'}</div>
+              <div className="text-white font-semibold text-xs sm:text-sm">{b.date ? formatIsoDate(b.date) : '—'}</div>
+              {midnightNote ? <div className="mt-1 text-[12px] text-amber-300">{midnightNote}</div> : null}
             </div>
             <div className="p-2.5 sm:p-3 rounded-lg bg-white/[0.02] border border-white/5">
               <div className="text-slate-400 flex items-center gap-1 mb-1 text-[12px]"><Clock className="w-3 h-3 text-emerald-400"/><span>Kickoff Slot</span></div>

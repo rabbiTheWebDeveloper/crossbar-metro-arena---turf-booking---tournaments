@@ -1,21 +1,23 @@
 'use client';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { PageHero } from '../../../components/PageHero';
-import { VenueLocationSection } from '../../../components/VenueLocationSection';
 import { ArenaFaq } from '../../../components/ArenaFaq';
-import { ABOUT_FAQ } from '../../../data/faq';
+import { aboutFaq } from '../../../data/faq';
 import { useArena } from '../../../context/ArenaContext';
+import { bdt, rateFacts } from '../../../lib/rateCard';
 import { sectionLabel } from '../../../data/initialData';
 import { Info, MapPin, Train, ShieldCheck, Clock, CheckCircle2, Calendar } from 'lucide-react';
 import Link from 'next/link';
 export default function AboutPage() {
-    const { pricing, activeBookingAddOns } = useArena();
-    const hasOffer = pricing.slotPrices.some(s => Number(s.weekdayActualPrice) > Number(s.weekdayPrice) || Number(s.weekendActualPrice) > Number(s.weekendPrice));
+    const { pricing, activeBookingAddOns, siteSettings } = useArena();
+    const facts = useMemo(() => rateFacts(pricing), [pricing]);
+    const advance = bdt(facts.advance);
+    const hasOffer = facts.slots.some(s => Number(s.weekdayActualPrice) > Number(s.weekdayPrice) || Number(s.weekendActualPrice) > Number(s.weekendPrice));
     return (<>
-      <PageHero crumb="About Venue" eyebrow="Dhaka's Premier Sports Destination" eyebrowIcon={Info} title="Crossbar Metro" highlight="Arena & Pitches" description="Built for football lovers right next to Uttara Center Metro Station. 13 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking." stats={[
+      <PageHero crumb="About Venue" eyebrow="Dhaka's Premier Sports Destination" eyebrowIcon={Info} title="Crossbar Metro" highlight="Arena & Pitches" description="Built for football lovers right next to Uttara Center Metro Station. Professional 400-lux stadium floodlights, a cushioned 7v7 pitch and seamless online booking." stats={[
             { label: 'Location', value: 'Sector 17, Uttara', icon: MapPin },
             { label: 'Metro Station', value: 'Uttara Center MRT-6', icon: Train },
-            { label: 'Daily Slots', value: '13 Slots (90 Min)', icon: Clock },
+            { label: 'Daily Slots', value: `${facts.slotCount} Slots (90 Min)`, icon: Clock },
             { label: 'Turf Spec', value: '50mm Shock-Pad', icon: ShieldCheck }
         ]}/>
 
@@ -34,7 +36,7 @@ export default function AboutPage() {
               Crossbar Metro Arena was established with a clear mission: to provide Dhaka’s footballers with an uncompromising, professional pitch experience. Situated adjacent to the MRT Line-6 viaduct at Sector 17 Uttara, players can step off the rapid transit train and onto FIFA-grade 50mm shock-pad grass in under two minutes.
             </p>
             <p className="text-sm text-slate-300 leading-relaxed">
-              We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳1,000 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
+              We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, {advance} advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
@@ -73,7 +75,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* FULL 12-SLOT PRICE TABLE (Section 3 requirement) */}
+        {/* Every slot with its weekday and weekend rate, from the admin's price list */}
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -82,10 +84,10 @@ export default function AboutPage() {
                 <span>Official Rate Card</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-display">
-                Full 12-Slot Price Table · Weekday vs Weekend
+                Full {facts.slotCount}-Slot Price Table · Weekday vs Weekend
               </h2>
               <p className="text-xs text-slate-400">
-                Weekday (Sun – Thu) &amp; Weekend (Fri &amp; Sat), per 90 minutes.{hasOffer ? ' Struck-through figures are the regular price; you pay the offer price beside them.' : ''} Lock in your slot with just ৳{Number(pricing.advanceAmount || 1000).toLocaleString()} advance.
+                Weekdays are {facts.weekday.days}, weekends are {facts.weekend.days}. Rates are per 90 minutes for the whole pitch.{hasOffer ? ' Struck-through figures are the regular price; you pay the offer price beside them.' : ''} Lock in your slot with just {advance} advance.
               </p>
             </div>
 
@@ -101,28 +103,28 @@ export default function AboutPage() {
                   <th className="py-3 px-4">Slot #</th>
                   <th className="py-3 px-4">Match Kickoff Time</th>
                   <th className="py-3 px-4">Period</th>
-                  <th className="py-3 px-4 font-bold text-white">Weekday Rate (Sun–Thu)</th>
-                  <th className="py-3 px-4 font-bold text-emerald-400">Weekend Rate (Fri–Sat)</th>
+                  <th className="py-3 px-4 font-bold text-white">Weekday Rate</th>
+                  <th className="py-3 px-4 font-bold text-emerald-400">Weekend Rate</th>
                   <th className="py-3 px-4 text-right">Online Advance</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 font-mono">
-                {pricing.slotPrices.map(s => (<tr key={s.slotNumber} className="hover:bg-white/[0.02] transition-colors">
+                {facts.slots.map(s => (<tr key={s.slotNumber} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3 px-4 font-bold text-white">#{s.slotNumber}</td>
                     <td className="py-3 px-4 font-sans font-bold text-white">{s.displayTime}</td>
                     <td className="py-3 px-4 font-sans uppercase text-[11px] font-bold text-slate-400">
                       {sectionLabel(s.period)}
                     </td>
                     <td className="py-3 px-4 text-slate-200 font-bold whitespace-nowrap">
-                      {Number(s.weekdayActualPrice) > Number(s.weekdayPrice) && (<s className="mr-2 font-normal text-slate-500">৳{Number(s.weekdayActualPrice).toLocaleString()}</s>)}
-                      ৳{Number(s.weekdayPrice).toLocaleString()}
+                      {Number(s.weekdayActualPrice) > Number(s.weekdayPrice) && (<s className="mr-2 font-normal text-slate-500">{bdt(s.weekdayActualPrice)}</s>)}
+                      {bdt(s.weekdayPrice)}
                     </td>
                     <td className="py-3 px-4 text-emerald-400 font-bold whitespace-nowrap">
-                      {Number(s.weekendActualPrice) > Number(s.weekendPrice) && (<s className="mr-2 font-normal text-slate-500">৳{Number(s.weekendActualPrice).toLocaleString()}</s>)}
-                      ৳{Number(s.weekendPrice).toLocaleString()}
+                      {Number(s.weekendActualPrice) > Number(s.weekendPrice) && (<s className="mr-2 font-normal text-slate-500">{bdt(s.weekendActualPrice)}</s>)}
+                      {bdt(s.weekendPrice)}
                     </td>
                     <td className="py-3 px-4 text-right text-slate-400 font-sans">
-                      ৳{Number(pricing.advanceAmount || 1000).toLocaleString()}
+                      {advance}
                     </td>
                   </tr>))}
               </tbody>
@@ -141,7 +143,7 @@ export default function AboutPage() {
                       {addon.description ? <div className="text-xs text-slate-400 mt-0.5">{addon.description}</div> : null}
                     </div>
                     <span className="text-sm font-mono font-black text-emerald-400 shrink-0">
-                      +৳{Number(addon.price || 0).toLocaleString()}
+                      +{bdt(addon.price)}
                     </span>
                   </div>
                 ))}
@@ -150,10 +152,21 @@ export default function AboutPage() {
           )}
         </section>
 
-        {/* Venue Location Section */}
-        <VenueLocationSection />
+        {/* Map, directions, weather and contacts live on /venue; this page only points there */}
+        <section className="rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-xl sm:text-2xl font-black uppercase text-white font-display">Come and play</h2>
+            <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+              {siteSettings.address}. Get off the metro at {siteSettings.metroStation || 'Uttara Center Metro Station (MRT Line-6)'} and walk two minutes.
+            </p>
+          </div>
+          <Link href="/venue" className="shrink-0 self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-bold text-sm transition-colors">
+            <MapPin className="w-4 h-4"/>
+            <span>Map, directions &amp; contacts</span>
+          </Link>
+        </section>
       </div>
 
-      <ArenaFaq items={ABOUT_FAQ} eyebrow="Arena FAQ" title="Everything about the turf, in one place" intro="Location, hours, pitch size, prices and tournaments. Still have a question? Call or WhatsApp the arena desk."/>
+      <ArenaFaq items={aboutFaq(facts)} eyebrow="Arena FAQ" title="Everything about the turf, in one place" intro="Location, hours, pitch size, prices and tournaments. Still have a question? Call or WhatsApp the arena desk."/>
     </>);
 }

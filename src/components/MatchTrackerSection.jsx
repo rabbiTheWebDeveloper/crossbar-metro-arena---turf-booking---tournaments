@@ -211,8 +211,8 @@ export const MatchTrackerSection = ({ bookings, challenges, onBookSlotClick, hid
             </div>))}
       </div>
 
-      {showPostChallengeModal && (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="post-challenge-title">
-          <div className="bg-[#0c131a] border border-white/15 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl">
+      {showPostChallengeModal && (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="post-challenge-title">
+          <div className="my-auto bg-[#0c131a] border border-white/15 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
               <div>
                 <h3 id="post-challenge-title" className="text-lg font-bold text-white font-display uppercase">Post Squad Match Challenge</h3>
@@ -229,47 +229,47 @@ export const MatchTrackerSection = ({ bookings, challenges, onBookSlotClick, hid
 
               <div>
                 <label htmlFor="ch-team" className="block text-slate-300 font-semibold mb-1">Squad Name *</label>
-                <input id="ch-team" type="text" required maxLength={60} placeholder="e.g. Uttara Strikers" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs"/>
+                <input id="ch-team" type="text" required maxLength={60} placeholder="e.g. Uttara Strikers" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-base sm:text-xs"/>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="ch-date" className="block text-slate-300 font-semibold mb-1">Match Date *</label>
-                  <input id="ch-date" type="date" required min={today} value={matchDate} onChange={(e) => setMatchDate(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs"/>
+                  <input id="ch-date" type="date" required min={today} value={matchDate} onChange={(e) => setMatchDate(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-base sm:text-xs"/>
                 </div>
                 <div>
                   <label htmlFor="ch-slot" className="block text-slate-300 font-semibold mb-1">Time Slot *</label>
-                  <select id="ch-slot" value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-xs">
+                  <select id="ch-slot" value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-base sm:text-xs">
                     {slotOptions.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="ch-format" className="block text-slate-300 font-semibold mb-1">Format</label>
-                  <select id="ch-format" value={format} onChange={(e) => setFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-xs">
+                  <select id="ch-format" value={format} onChange={(e) => setFormat(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-base sm:text-xs">
                     {FORMATS.map(f => <option key={f} value={f}>{f}</option>)}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="ch-level" className="block text-slate-300 font-semibold mb-1">Level</label>
-                  <select id="ch-level" value={level} onChange={(e) => setLevel(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-xs">
+                  <select id="ch-level" value={level} onChange={(e) => setLevel(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-base sm:text-xs">
                     {LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
                   </select>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="ch-looking" className="block text-slate-300 font-semibold mb-1">Looking For</label>
-                  <select id="ch-looking" value={lookingFor} onChange={(e) => setLookingFor(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-xs">
+                  <select id="ch-looking" value={lookingFor} onChange={(e) => setLookingFor(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-base sm:text-xs">
                     {LOOKING_FOR.map(l => <option key={l} value={l}>{l}</option>)}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="ch-cost" className="block text-slate-300 font-semibold mb-1">Turf Fee</label>
-                  <select id="ch-cost" value={costShare} onChange={(e) => setCostShare(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-xs">
+                  <select id="ch-cost" value={costShare} onChange={(e) => setCostShare(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-[#111a24] border border-white/10 text-white text-base sm:text-xs">
                     {COST_SHARES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
@@ -277,7 +277,7 @@ export const MatchTrackerSection = ({ bookings, challenges, onBookSlotClick, hid
 
               <div>
                 <label htmlFor="ch-notes" className="block text-slate-300 font-semibold mb-1">Notes / Playing Style</label>
-                <input id="ch-notes" type="text" maxLength={300} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Friendly passing game, looking for a competitive 7s squad" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs"/>
+                <input id="ch-notes" type="text" maxLength={300} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Friendly passing game, looking for a competitive 7s squad" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-base sm:text-xs"/>
               </div>
 
               <div className="pt-3 flex gap-2">

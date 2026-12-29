@@ -6,6 +6,7 @@ import { Customer } from '@/models/customer-model';
 import { User } from '@/models/user-model';
 import { errorResponse } from '@/lib/validate';
 import { todayDhaka, isIsoDate } from '@/lib/booking';
+import { UNNAMED_TEAM } from '@/data/initialData';
 
 const PLACEHOLDER_EMAIL_RE = /^01[3-9]\d{8}@bookcrossbar\.com$/i;
 const cleanRealEmail = (raw) => {
@@ -189,7 +190,7 @@ export async function GET(request) {
                     if (!entry.email && u.email) entry.email = u.email;
                 }
             }
-            if (b.teamName) entry.teamsSet.add(String(b.teamName).trim());
+            if (b.teamName && b.teamName !== UNNAMED_TEAM) entry.teamsSet.add(String(b.teamName).trim());
 
             const cancelled = b.paymentStatus === 'cancelled';
             const collected = collectedForBooking(b);

@@ -5,8 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import confetti from 'canvas-confetti';
 import { useArena } from '@/context/ArenaContext';
 import { GOOGLE_MAPS_URL } from '@/data/initialData';
-import { formatIsoDate } from '@/lib/dateUtils';
-import { formatMoney, paymentMethodLabel } from '@/data/finance';
+import { afterMidnightNote, formatIsoDate } from '@/lib/dateUtils';
+import { bdt } from '@/lib/rateCard';
+import { paymentMethodLabel } from '@/data/finance';
 import { buildBookingInvoice, buildTokenInvoice } from '@/lib/invoice';
 import {
     CheckCircle2, XCircle, Ban, AlertTriangle, Loader2, Ticket, Copy, Check,
@@ -135,7 +136,8 @@ function PaymentResultContent({ variant }) {
             `Squad: ${booking.teamName || '-'}\n` +
             `Date: ${booking.date || '-'}\n` +
             `Kickoff: ${booking.displayTime || '-'}\n` +
-            `Paid: ${formatMoney(paid)} · Due at Arena: ${formatMoney(due)}\n` +
+            (afterMidnightNote(booking.date, booking.startTime) ? `${afterMidnightNote(booking.date, booking.startTime)}\n` : '') +
+            `Paid: ${bdt(paid)} · Due at Arena: ${bdt(due)}\n` +
             `Venue: ${venueAddress}\n` +
             `Map: ${mapsUrl}\n\n` +
             `See you on the pitch 15 minutes before kickoff!`;
@@ -226,6 +228,7 @@ function PaymentResultContent({ variant }) {
                                     <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-emerald-400"/> Match Date</div>
                                         <div className="text-sm font-bold text-white">{booking.date ? formatIsoDate(booking.date) : '—'}</div>
+                                        {afterMidnightNote(booking.date, booking.startTime) ? <div className="text-[13px] text-amber-300">{afterMidnightNote(booking.date, booking.startTime)}</div> : null}
                                     </div>
                                     <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-emerald-400"/> Kickoff Time</div>
@@ -252,26 +255,26 @@ function PaymentResultContent({ variant }) {
                                     </div>
                                     <div className="flex items-center justify-between text-slate-300">
                                         <span>Turf Slot Price</span>
-                                        <span className="font-mono text-white">{formatMoney(booking.courtPrice ?? total)}</span>
+                                        <span className="font-mono text-white">{bdt(booking.courtPrice ?? total)}</span>
                                     </div>
                                     {addOns.map(a => (
                                         <div key={a.id || a.name} className="flex items-center justify-between text-slate-400">
                                             <span>+ {a.name}</span>
-                                            <span className="font-mono">{formatMoney(a.price)}</span>
+                                            <span className="font-mono">{bdt(a.price)}</span>
                                         </div>
                                     ))}
                                     <div className="flex items-center justify-between text-white font-bold pt-2 border-t border-white/10">
                                         <span>Total Booking Value</span>
-                                        <span className="font-mono">{formatMoney(total)}</span>
+                                        <span className="font-mono">{bdt(total)}</span>
                                     </div>
                                     <div className="flex items-center justify-between text-emerald-400 font-bold text-sm">
                                         <span>Paid Online ({paymentMethodLabel(booking.paymentMethod) || gatewayLabel})</span>
-                                        <span className="font-mono">{formatMoney(paid)}</span>
+                                        <span className="font-mono">{bdt(paid)}</span>
                                     </div>
                                     <div className="flex items-center justify-between text-slate-300">
                                         <span>Due at Arena Desk</span>
                                         <span className={`font-mono font-bold ${due > 0 ? 'text-amber-300' : 'text-emerald-400'}`}>
-                                            {due > 0 ? formatMoney(due) : '৳0 (Settled)'}
+                                            {due > 0 ? bdt(due) : 'BDT 0 (settled)'}
                                         </span>
                                     </div>
                                     {(tranId || booking.epsTransactionId || booking.transactionId) && (

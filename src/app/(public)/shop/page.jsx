@@ -3,11 +3,11 @@ import { JsonLd } from '../../../components/JsonLd';
 import { fetchPublicProducts } from '../../../lib/seoData';
 import ShopClient from './ShopClient';
 
-// Product structured data follows the admin catalogue; refresh every 10 minutes.
+// The catalogue and its structured data follow the admin panel; refresh every 10 minutes.
 export const revalidate = 600;
 
 const title = 'Football Gear Shop in Uttara';
-const description = 'Reserve match balls, shin guards, grip socks, turf shoes and arena merchandise online and pick them up at Crossbar Metro Arena, Uttara, Dhaka. Prices in BDT, pay at the counter.';
+const description = 'Reserve match balls, shin guards, grip socks and turf shoes online, then pick up and pay at the counter at Crossbar Metro Arena, Uttara, Dhaka.';
 
 export const metadata = buildMetadata({
     title,
@@ -18,12 +18,12 @@ export const metadata = buildMetadata({
 
 export default async function ShopPage() {
     const products = await fetchPublicProducts();
-    const items = products.map(productSchema).filter(Boolean);
+    const items = (products || []).map(productSchema).filter(Boolean);
     return (<>
       <JsonLd id="shop" data={[
             webPageSchema({ path: '/shop', title, description, type: 'CollectionPage', breadcrumbs: [{ name: 'Arena Shop', path: '/shop' }] }),
             items.length ? itemListSchema('Crossbar Metro Arena shop', items, '/shop') : null
         ]}/>
-      <ShopClient />
+      <ShopClient products={products} />
     </>);
 }

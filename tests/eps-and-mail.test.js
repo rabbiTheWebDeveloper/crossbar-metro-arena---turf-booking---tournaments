@@ -6,8 +6,8 @@ describe('EPS configuration validation', () => {
     const validConfig = {
         username: 'merchant@example.com',
         password: 'StrongPassword123',
-        hashKey: 'FMUNISHOY2lWZEPSXTyFD1FBIMPORTBAY',
-        merchantId: 'c2e6a283-ab13-4a78-913a-609d65cf25ac',
+        hashKey: 'NotARealKeyOnlyForThisTest0123456',
+        merchantId: '00000000-0000-4000-8000-000000000001',
         storeId: '12345529-d680-418d-89bd-d47fff571189'
     };
 

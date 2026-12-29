@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { ShoppingBag, MessageSquare } from 'lucide-react';
+import { responsiveImage } from '../../lib/media';
 import { bdt } from './slots';
 
 /** A product can be reserved while it is visible and has stock. */
@@ -35,7 +36,8 @@ export function ProductCard({ product, onSelect, actionLabel = 'Select & reserve
                 {product.image && !imageFailed ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                        src={product.image}
+                        {...responsiveImage(product.image, [400, 800])}
+                        sizes={compact ? '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
                         alt={product.name}
                         loading="lazy"
                         decoding="async"

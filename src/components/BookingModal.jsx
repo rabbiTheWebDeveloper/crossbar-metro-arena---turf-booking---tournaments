@@ -1,326 +1,244 @@
 'use client';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, ArrowRight, Loader2, X } from 'lucide-react';
 import { useArena, cleanPhone } from '../context/ArenaContext';
-import { addDaysIso, formatIsoDate, formatTime12, isAfterMidnight, BD_PHONE_REGEX } from '../lib/dateUtils';
-import { sectionLabel } from '../data/initialData';
-import { X, Shield, Phone, User, Users, AlertCircle, Timer, Check, ArrowRight } from 'lucide-react';
+import { afterMidnightNote, formatIsoDate, BD_PHONE_REGEX } from '../lib/dateUtils';
+import { advanceOf, bdt, rateFacts } from '../lib/rateCard';
+
+const MATCH_TYPES = [
+    ['friendly', 'Friendly match'],
+    ['competitive', 'Competitive match'],
+    ['practice', 'Training session'],
+    ['corporate', 'Corporate or office game']
+];
+
+/** Why the payment could not start, and the way out to offer: 'desk' (call or WhatsApp), 'slots' (pick another) or none (just try again). */
+function explain(error) {
+    const message = String(error || 'The payment could not start. Please try again.');
+    if (/not configured|config is invalid|invalid (storeid|merchantid)/i.test(message)) return { offer: 'desk', message: 'Online payment is not working right now. Please book by phone or WhatsApp.' };
+    if (/currently paused/i.test(message)) return { offer: 'desk', message };
+    if (/another customer|already been reserved|taken a moment ago|could not reserve|already passed|days ahead|currently closed/i.test(message)) return { offer: 'slots', message };
+    return { offer: '', message };
+}
+
+const inputClass = 'mt-1.5 w-full rounded-xl border border-white/15 bg-slate-900 px-4 py-3 text-base text-white placeholder:text-slate-500 outline-none focus:border-emerald-400 aria-invalid:border-rose-400';
+const outlineButton = 'inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white hover:bg-white/10 cursor-pointer';
+const policyLink = 'underline underline-offset-2 hover:text-white';
+
+/** One choice in "Pay now": a radio drawn as a card. */
+function PayOption({ checked, onSelect, amount, note }) {
+    return (
+        <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-emerald-400 ${checked ? 'border-emerald-400 bg-emerald-500/10' : 'border-white/15 hover:border-white/30'}`}>
+            <input type="radio" name="pay-now" checked={checked} onChange={onSelect} className="mt-1 h-4 w-4 shrink-0 accent-emerald-500 outline-none"/>
+            <span>
+                <span className="block text-base font-bold text-white">{amount}</span>
+                <span className="block text-sm text-slate-300">{note}</span>
+            </span>
+        </label>
+    );
+}
 
 /**
- * Step 1 of the public online booking: collect squad details, add-ons and the payment option.
- * It hands a contract-shaped `pendingBooking` to the EPS confirm modal, which starts the
- * server-priced payment. No prices are ever sent to the server from here.
+ * Online checkout for one slot: name, mobile number, then straight to the hosted EPS payment page.
+ * Everything else is optional. The amounts here are a preview: the server prices the booking itself, and holds
+ * the slot from the moment the payment starts.
  */
-export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
-    const { handlePlaceSlotHold, handleReleaseSlotHold, currentUser, isVisitor, pricing, activeBookingAddOns, teams, setShowSSLCommerzModal, setPendingBookingData, customerSettings } = useArena();
-    const gatewayLabel = 'EPS';
+export const BookingModal = ({ slot, selectedDate, onClose }) => {
+    const { currentUser, isVisitor, pricing, activeBookingAddOns, myTeams, customerSettings, siteSettings, startOnlinePayment, refreshBookings } = useArena();
+    const dialogRef = useRef(null);
+    const titleRef = useRef(null);
+    const nameRef = useRef(null);
+    const phoneRef = useRef(null);
 
-    const captainTeams = useMemo(() => {
-        if (!currentUser || currentUser.role !== 'player') return [];
-        const myPhone = cleanPhone(currentUser.phone);
-        return teams.filter(t => (t.captainPhone && cleanPhone(t.captainPhone) === myPhone) || t.captainId === currentUser.id || t.captainName === currentUser.name);
-    }, [currentUser, teams]);
-
-    const [captainName, setCaptainName] = useState(!isVisitor ? (currentUser?.name || '') : '');
-    const [captainPhone, setCaptainPhone] = useState(!isVisitor ? (currentUser?.phone || '') : '');
-    // The player's saved booking defaults (customer panel > Settings) pre-fill the form; they can still change anything here
-    const saved = !isVisitor && currentUser?.role === 'player' ? customerSettings?.bookingDefaults : null;
-    const [teamName, setTeamName] = useState(saved?.teamName || captainTeams[0]?.name || '');
-    const [matchType, setMatchType] = useState(saved?.matchType || 'friendly');
-    const [selectedAddOnIds, setSelectedAddOnIds] = useState([]);
-    const [paymentChoice, setPaymentChoice] = useState(saved?.paymentChoice === 'full_payment' ? 'full_payment' : 'advance_500');
+    // A signed-in player's details and saved booking defaults fill the form; everything stays editable
+    const defaults = !isVisitor && currentUser?.role === 'player' ? customerSettings?.bookingDefaults : null;
+    const [name, setName] = useState(isVisitor ? '' : currentUser?.name || '');
+    const [phone, setPhone] = useState(isVisitor ? '' : currentUser?.phone || '');
+    const [payFull, setPayFull] = useState(defaults?.paymentChoice === 'full_payment');
+    const [addOnIds, setAddOnIds] = useState([]);
+    const [teamName, setTeamName] = useState(defaults?.teamName || myTeams[0]?.name || '');
+    const [matchType, setMatchType] = useState(defaults?.matchType || 'friendly');
     const [notes, setNotes] = useState('');
-    const [error, setError] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showMore] = useState(Boolean(teamName)); // a filled-in team name is public, so let the customer see it
+    const [fieldErrors, setFieldErrors] = useState({});
+    const [failure, setFailure] = useState(null); // { offer, message }
+    const [busy, setBusy] = useState(false);
 
-    // Local (cosmetic) hold countdown; the real hold is created server-side when payment starts
-    const holdMinutes = Number(pricing.holdMinutes) > 0 ? Number(pricing.holdMinutes) : 10;
-    const [secondsRemaining, setSecondsRemaining] = useState(holdMinutes * 60);
-
-    // Place the local hold once per slot/date (not on every team-name keystroke)
     useEffect(() => {
-        handlePlaceSlotHold(court.id, selectedDate, slot.slotNumber, 'Holding player');
-        const countdown = setInterval(() => {
-            setSecondsRemaining(prev => {
-                if (prev <= 1) {
-                    clearInterval(countdown);
-                    handleReleaseSlotHold(court.id, selectedDate, slot.slotNumber);
-                    return 0;
-                }
-                return prev - 1;
-            });
-        }, 1000);
-        return () => clearInterval(countdown);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [court.id, selectedDate, slot.slotNumber]);
+        const dialog = dialogRef.current;
+        if (dialog && !dialog.open) {
+            dialog.showModal();
+            // Ready to type on a computer. On a phone that would push the keyboard over the form straight away.
+            (window.matchMedia('(pointer: fine)').matches ? nameRef : titleRef).current?.focus();
+        }
+        const { overflow } = document.body.style;
+        document.body.style.overflow = 'hidden';
+        // Coming back from the payment page with the Back button restores this page as it was left: busy
+        const onPageShow = (e) => { if (e.persisted) { setBusy(false); refreshBookings().catch(() => { /* keep the last known grid */ }); } };
+        window.addEventListener('pageshow', onPageShow);
+        return () => {
+            document.body.style.overflow = overflow;
+            window.removeEventListener('pageshow', onPageShow);
+        };
+    }, [refreshBookings]);
 
-    const formatTimer = (secs) => `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    const { holdMinutes, cancellationHours } = rateFacts(pricing);
+    const slotPrice = Number(slot.price) || 0;
+    const extras = activeBookingAddOns || [];
+    const chosen = extras.filter(a => addOnIds.includes(a.id));
+    const extrasPrice = chosen.reduce((sum, a) => sum + (Number(a.price) || 0), 0);
+    const total = slotPrice + extrasPrice;
+    const advance = Math.min(advanceOf(pricing), total);
+    const payNow = payFull ? total : advance;
+    const midnightNote = afterMidnightNote(selectedDate, slot.startTime);
 
-    // Price preview (same rules the server applies; the server recomputes before payment)
-    const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
-    const courtPrice = Number(slot.price) || 0;
-    const availableAddOns = Array.isArray(activeBookingAddOns) ? activeBookingAddOns : [];
-    const selectedAddOns = availableAddOns.filter(a => selectedAddOnIds.includes(a.id));
-    const addOnsTotal = selectedAddOns.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
-    const totalPrice = courtPrice + addOnsTotal;
-    const advanceAmount = paymentChoice === 'advance_500' ? Math.min(advanceSetting, totalPrice) : totalPrice;
-    const dueAmount = Math.max(0, totalPrice - advanceAmount);
+    const close = () => { if (!busy) dialogRef.current?.close(); };
+    const toggleExtra = (id) => setAddOnIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
 
-    const toggleAddOn = (addon) => {
-        setSelectedAddOnIds(prev => (prev.includes(addon.id) ? prev.filter(id => id !== addon.id) : [...prev, addon.id]));
-    };
-
-    const handleClose = () => {
-        handleReleaseSlotHold(court.id, selectedDate, slot.slotNumber);
-        onClose();
-    };
-
-    const handleSubmitToSSL = (e) => {
+    const pay = async (e) => {
         e.preventDefault();
-        if (isSubmitting) return;
-        if (secondsRemaining <= 0) {
-            setError(`Your ${holdMinutes}-minute hold has expired. Please close this window and select the slot again.`);
+        if (busy) return;
+        const mobile = cleanPhone(phone);
+        const errors = {
+            name: name.trim() ? '' : 'Enter your name.',
+            phone: BD_PHONE_REGEX.test(mobile) ? '' : 'Enter an 11-digit mobile number that starts with 01.'
+        };
+        setFieldErrors(errors);
+        if (errors.name || errors.phone) {
+            (errors.name ? nameRef : phoneRef).current?.focus();
             return;
         }
-        if (!captainName.trim()) { setError('Please provide the captain or squad representative name.'); return; }
-        const phone = cleanPhone(captainPhone);
-        if (!BD_PHONE_REGEX.test(phone)) { setError('Enter a valid 11-digit Bangladeshi mobile number (e.g. 01711223344).'); return; }
-        if (!teamName.trim()) { setError('Please specify your squad or team name.'); return; }
-        setError('');
-        setIsSubmitting(true);
-
-        const pendingBooking = {
+        setFailure(null);
+        setBusy(true);
+        const r = await startOnlinePayment({
             date: selectedDate,
             slotNumber: slot.slotNumber,
-            captainName: captainName.trim(),
-            captainPhone: phone,
+            captainName: name.trim(),
+            captainPhone: mobile,
             teamName: teamName.trim(),
-            playerCount: 14,
             matchType,
-            addOns: selectedAddOns.map(a => a.id),
-            paymentType: paymentChoice,
+            addOns: addOnIds,
+            paymentType: payFull ? 'full_payment' : 'advance_500',
             notes: notes.trim()
-        };
-        setPendingBookingData(pendingBooking);
-        setShowSSLCommerzModal(true);
-        // Keep the local hold: the payment modal releases it if the customer backs out.
-        onClose();
+        });
+        if (r.ok) {
+            window.location.assign(r.gatewayUrl); // stay busy while the browser leaves for the payment page
+            return;
+        }
+        setBusy(false);
+        const reason = explain(r.error);
+        setFailure(reason);
+        if (reason.offer === 'slots') refreshBookings().catch(() => { /* keep the last known grid */ });
     };
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    const deskPhone = String(siteSettings?.phone || '').replace(/[^0-9+]/g, '');
 
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-32 bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+    return (
+        <dialog
+            ref={dialogRef}
+            aria-labelledby="checkout-title"
+            onClose={onClose}
+            onCancel={(e) => { if (busy) e.preventDefault(); }}
+            className="m-0 mt-auto w-full max-w-none overflow-hidden rounded-t-3xl border border-white/15 bg-[#0b1016] p-0 text-slate-100 backdrop:bg-black/80 sm:m-auto sm:max-w-lg sm:rounded-3xl"
+        >
+            <form onSubmit={pay} noValidate className="flex max-h-[94dvh] flex-col">
+                <header className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+                    <div>
+                        <h2 ref={titleRef} tabIndex={-1} id="checkout-title" className="text-xl font-bold text-white outline-none">{slot.displayTime}</h2>
+                        <p className="mt-0.5 text-[15px] text-slate-300">{formatIsoDate(selectedDate)}, 90 minutes</p>
+                        {midnightNote ? <p className="mt-1 text-sm text-amber-300">{midnightNote}</p> : null}
+                    </div>
+                    <button type="button" onClick={close} disabled={busy} aria-label="Close" className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer disabled:opacity-40">
+                        <X className="h-5 w-5"/>
+                    </button>
+                </header>
 
-        {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-emerald-950/40 via-slate-900 to-[#0b1016] flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold text-emerald-400 font-mono uppercase tracking-wider">
-                Slot #{slot.slotNumber} · {sectionLabel(slot.period).toUpperCase()}
-              </span>
-              <span className="text-white/20">·</span>
-              <span className="text-xs text-slate-300 font-semibold">{court.name}</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white font-display uppercase tracking-wide">
-              {slot.displayTime}
-            </h3>
-            <div className="text-xs text-slate-300 mt-0.5">
-              Match date: <strong className="text-white">{formatIsoDate(selectedDate)}</strong>
-            </div>
-            {isAfterMidnight(slot.startTime) && (<div className="text-xs text-amber-300 mt-0.5">
-              After midnight: kick-off is {formatIsoDate(addDaysIso(selectedDate, 1))}, {formatTime12(slot.startTime)}
-            </div>)}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className={`p-2 sm:px-3 sm:py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-mono font-bold ${secondsRemaining < 120
-                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse'
-                : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`} title="Time left to complete your details">
-              <Timer className="w-3.5 h-3.5"/>
-              <span>{formatTimer(secondsRemaining)}</span>
-            </div>
-
-            <button type="button" onClick={handleClose} className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close">
-              <X className="w-5 h-5"/>
-            </button>
-          </div>
-        </div>
-
-        {error && (<div className="mx-6 mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400"/>
-            <span>{error}</span>
-          </div>)}
-
-        <form onSubmit={handleSubmitToSSL} className="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-
-          {/* 1. Captain & team */}
-          <div className="space-y-3.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-              1. Squad &amp; Captain Information
-            </h4>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Captain / Booker Name *</label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={captainName} onChange={e => setCaptainName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Bangladeshi Mobile *</label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={captainPhone} onChange={e => setCaptainPhone(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
-                </div>
-                <p className="text-[11px] text-slate-500 mt-1">Used to look up your booking and ticket pass.</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Squad / Team Name *</label>
-                <div className="relative">
-                  <Users className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="text" required placeholder="e.g. Uttara Metro FC" value={teamName} onChange={e => setTeamName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
-                </div>
-                {captainTeams.length > 0 && (<div className="flex items-center gap-1.5 mt-1.5 text-[12px] text-slate-400 flex-wrap">
-                    <span>Quick select:</span>
-                    {captainTeams.map(t => (<button key={t.id} type="button" onClick={() => setTeamName(t.name)} className="text-emerald-400 hover:underline font-bold cursor-pointer">
-                        {t.name}
-                      </button>))}
-                  </div>)}
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">Match Category</label>
-                <select value={matchType} onChange={e => setMatchType(e.target.value)} className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500">
-                  <option value="friendly">Friendly Scrimmage</option>
-                  <option value="competitive">Competitive Tournament Match</option>
-                  <option value="practice">Squad Tactical Training</option>
-                  <option value="corporate">Corporate / Office Game</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* 2. Add-ons (dynamically driven by Admin > Pricing & Add-Ons) */}
-          {availableAddOns.length > 0 && (
-            <div className="space-y-3 pt-2 border-t border-white/10">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                2. Optional Turf Equipment Add-Ons
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {availableAddOns.map(addon => {
-                    const isSelected = selectedAddOnIds.includes(addon.id);
-                    return (<button type="button" key={addon.id} onClick={() => toggleAddOn(addon)} className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between text-left ${isSelected
-                        ? 'bg-emerald-500/15 border-emerald-500 text-white'
-                        : 'bg-white/[0.02] border-white/10 text-slate-300 hover:bg-white/5'}`}>
-                      <div className="min-w-0 pr-2">
-                        <div className="text-xs font-bold">{addon.name}</div>
-                        {addon.description ? <div className="text-[11px] text-slate-400 mt-0.5">{addon.description}</div> : null}
-                      </div>
-                      <div className="text-right shrink-0 ml-2">
-                        <div className="text-xs font-mono font-bold text-emerald-400">+৳{Number(addon.price || 0).toLocaleString()}</div>
-                        <div className={`w-4 h-4 rounded-md border mt-1 ml-auto flex items-center justify-center ${isSelected ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-white/20'}`}>
-                          {isSelected && <Check className="w-3 h-3 stroke-[3]"/>}
+                <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+                    <div className="space-y-4">
+                        <div>
+                            <label htmlFor="checkout-name" className="text-sm font-semibold text-slate-200">Your name</label>
+                            <input ref={nameRef} id="checkout-name" type="text" autoComplete="name" value={name} onChange={e => setName(e.target.value)} aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'checkout-name-error' : undefined} className={inputClass}/>
+                            {fieldErrors.name ? <p id="checkout-name-error" className="mt-1.5 text-sm text-rose-300">{fieldErrors.name}</p> : null}
                         </div>
-                      </div>
-                    </button>);
-                })}
-              </div>
-            </div>
-          )}
+                        <div>
+                            <label htmlFor="checkout-phone" className="text-sm font-semibold text-slate-200">Mobile number</label>
+                            <input ref={phoneRef} id="checkout-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" value={phone} onChange={e => setPhone(e.target.value)} aria-invalid={Boolean(fieldErrors.phone)} aria-describedby="checkout-phone-hint" className={inputClass}/>
+                            <p id="checkout-phone-hint" className={`mt-1.5 text-sm ${fieldErrors.phone ? 'text-rose-300' : 'text-slate-400'}`}>{fieldErrors.phone || 'We text your booking code to this number.'}</p>
+                        </div>
+                    </div>
 
-          {/* 3. Payment option */}
-          <div className="space-y-3 pt-2 border-t border-white/10">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-              {availableAddOns.length > 0 ? '3.' : '2.'} Payment Option (bKash / Nagad / Cards via {gatewayLabel})
-            </h4>
+                    <fieldset>
+                        <legend className="text-sm font-semibold text-slate-200">Pay now</legend>
+                        <div className="mt-2 grid gap-2.5 min-[360px]:grid-cols-2">
+                            <PayOption checked={!payFull} onSelect={() => setPayFull(false)} amount={bdt(advance)} note={`Advance. ${bdt(total - advance)} at the arena`}/>
+                            <PayOption checked={payFull} onSelect={() => setPayFull(true)} amount={bdt(total)} note="In full. Nothing due at the arena"/>
+                        </div>
+                        <p className="mt-2.5 text-sm leading-relaxed text-slate-400">With bKash, Nagad, Visa or Mastercard. Cancel at least {cancellationHours} hours before kick-off and you get it all back.</p>
+                    </fieldset>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" onClick={() => setPaymentChoice('advance_500')} className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${paymentChoice === 'advance_500'
-                  ? 'bg-emerald-500/15 border-emerald-500 shadow-md shadow-emerald-500/10'
-                  : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100'}`}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-white uppercase">Pay ৳{advanceSetting.toLocaleString()} advance</span>
-                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'advance_500' ? 'border-emerald-400 bg-emerald-400' : 'border-white/30'}`}>
-                    {paymentChoice === 'advance_500' && <div className="w-2 h-2 rounded-full bg-slate-950"></div>}
-                  </div>
+                    {extras.length > 0 ? (
+                        <fieldset>
+                            <legend className="text-sm font-semibold text-slate-200">Extras <span className="font-normal text-slate-400">(optional)</span></legend>
+                            <div className="mt-1 divide-y divide-white/10">
+                                {extras.map(a => (
+                                    <label key={a.id} className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-[15px] text-slate-200">
+                                        <input type="checkbox" checked={addOnIds.includes(a.id)} onChange={() => toggleExtra(a.id)} className="h-5 w-5 shrink-0 accent-emerald-500"/>
+                                        <span className="flex-1">{a.name}</span>
+                                        <span className="shrink-0 text-slate-300">{bdt(a.price)}</span>
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    ) : null}
+
+                    <details open={showMore} className="group">
+                        <summary className="flex min-h-11 cursor-pointer items-center text-[15px] font-semibold text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Team name, match type or a note (optional)</summary>
+                        <div className="space-y-4 pt-3">
+                            <div>
+                                <label htmlFor="checkout-team" className="text-sm font-semibold text-slate-200">Team name</label>
+                                <input id="checkout-team" type="text" list="checkout-my-teams" autoComplete="off" maxLength={60} value={teamName} onChange={e => setTeamName(e.target.value)} aria-describedby="checkout-team-hint" className={inputClass}/>
+                                <datalist id="checkout-my-teams">{myTeams.map(t => <option key={t.id} value={t.name}/>)}</datalist>
+                                <p id="checkout-team-hint" className="mt-1.5 text-sm text-slate-400">Everyone can see it on the booking calendar. Leave it empty to show “Private booking”.</p>
+                            </div>
+                            <div>
+                                <label htmlFor="checkout-type" className="text-sm font-semibold text-slate-200">Match type</label>
+                                <select id="checkout-type" value={matchType} onChange={e => setMatchType(e.target.value)} className={inputClass}>
+                                    {MATCH_TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label htmlFor="checkout-notes" className="text-sm font-semibold text-slate-200">Note for the arena desk</label>
+                                <textarea id="checkout-notes" rows={2} maxLength={300} value={notes} onChange={e => setNotes(e.target.value)} className={`${inputClass} resize-none`}/>
+                            </div>
+                        </div>
+                    </details>
                 </div>
-                <div className="text-xl font-black font-mono text-emerald-400">৳{Math.min(advanceSetting, totalPrice).toLocaleString()}</div>
-                <div className="text-[12px] text-slate-300 mt-1">
-                  Pay the remaining <strong className="text-white font-mono">৳{Math.max(0, totalPrice - Math.min(advanceSetting, totalPrice)).toLocaleString()}</strong> in cash / bKash at the arena desk on arrival.
-                </div>
-              </button>
 
-              <button type="button" onClick={() => setPaymentChoice('full_payment')} className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${paymentChoice === 'full_payment'
-                  ? 'bg-emerald-500/15 border-emerald-500 shadow-md shadow-emerald-500/10'
-                  : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100'}`}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-white uppercase">100% full payment</span>
-                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'full_payment' ? 'border-emerald-400 bg-emerald-400' : 'border-white/30'}`}>
-                    {paymentChoice === 'full_payment' && <div className="w-2 h-2 rounded-full bg-slate-950"></div>}
-                  </div>
-                </div>
-                <div className="text-xl font-black font-mono text-emerald-400">৳{totalPrice.toLocaleString()}</div>
-                <div className="text-[12px] text-slate-300 mt-1">
-                  Clear everything online. Nothing due on match day.
-                </div>
-              </button>
-            </div>
-
-            {/* Price breakdown */}
-            <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs space-y-1.5">
-              <div className="flex items-center justify-between text-slate-300">
-                <span>Slot price ({slot.displayTime})</span>
-                <span className="font-mono text-white">৳{courtPrice.toLocaleString()}</span>
-              </div>
-              {selectedAddOns.map(a => (<div key={a.id} className="flex items-center justify-between text-slate-400">
-                  <span>+ {a.name}</span>
-                  <span className="font-mono">৳{a.price.toLocaleString()}</span>
-                </div>))}
-              <div className="flex items-center justify-between text-white font-bold border-t border-white/10 pt-1.5">
-                <span>Total</span>
-                <span className="font-mono">৳{totalPrice.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between text-emerald-300 font-bold">
-                <span>Pay online now</span>
-                <span className="font-mono">৳{advanceAmount.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between text-slate-400">
-                <span>Due at the arena</span>
-                <span className="font-mono">৳{dueAmount.toLocaleString()}</span>
-              </div>
-              <p className="text-[11px] text-slate-500 pt-1">The final amount is confirmed by the arena server on the next step before you are sent to {gatewayLabel}.</p>
-            </div>
-          </div>
-
-          {/* Notes */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Notes for the arena desk (optional)</label>
-            <textarea value={notes} onChange={e => setNotes(e.target.value.slice(0, 300))} rows={2} placeholder="e.g. We need 2 extra bibs sets, arriving 10 min early" className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500 resize-none"/>
-          </div>
-
-          {/* Cancellation policy */}
-          <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs text-slate-300 space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-emerald-400"/>
-              <span>Arena Cancellation Policy</span>
-            </div>
-            <p className="text-[12px] text-slate-400 leading-relaxed">
-              Cancellations are allowed up to <strong>{Number(pricing.cancellationHours) || 24} hours</strong> before kickoff from your Player Portal; the advance goes to the refund queue. Later than that, call the arena hotline.
-            </p>
-          </div>
-
-          <button type="submit" disabled={isSubmitting || secondsRemaining <= 0} className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-            <span>{secondsRemaining <= 0 ? 'Hold expired' : `Continue to payment (৳${advanceAmount.toLocaleString()})`}</span>
-            <ArrowRight className="w-4 h-4 stroke-[2.5]"/>
-          </button>
-        </form>
-
-      </div>
-    </div>);
+                <footer className="border-t border-white/10 px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 sm:pb-5">
+                    {failure ? (
+                        <div role="alert" className="mb-4 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3.5 text-[15px] leading-relaxed text-rose-100">
+                            <p className="flex items-start gap-2.5"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-300"/><span>{failure.message}</span></p>
+                            {failure.offer === 'desk' ? (
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    {siteSettings?.whatsappUrl ? <a href={siteSettings.whatsappUrl} target="_blank" rel="noopener noreferrer" className={outlineButton}>Book on WhatsApp</a> : null}
+                                    {deskPhone ? <a href={`tel:${deskPhone}`} className={outlineButton}>Call {siteSettings.phone}</a> : null}
+                                </div>
+                            ) : null}
+                            {failure.offer === 'slots' ? <button type="button" onClick={close} className={`${outlineButton} mt-3`}>Pick another slot</button> : null}
+                        </div>
+                    ) : null}
+                    <div className="mb-3 flex items-baseline justify-between gap-4 text-[15px]">
+                        <span className="text-slate-300">Total{extrasPrice > 0 ? ` (slot ${bdt(slotPrice)} + extras ${bdt(extrasPrice)})` : ''}</span>
+                        <span className="shrink-0 font-bold text-white">{bdt(total)}</span>
+                    </div>
+                    <button type="submit" disabled={busy} className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-bold text-slate-950 transition-colors hover:bg-emerald-400 cursor-pointer disabled:cursor-wait disabled:opacity-80">
+                        {busy ? (<><Loader2 className="h-5 w-5 animate-spin"/><span>Opening the payment page…</span></>) : (<><span>Pay {bdt(payNow)} now</span><ArrowRight className="h-5 w-5"/></>)}
+                    </button>
+                    <p className="mt-3 text-[13px] leading-relaxed text-slate-400">
+                        We hold the slot for {holdMinutes} minutes while you pay. By paying you accept the <a href="/terms" target="_blank" rel="noopener" className={policyLink}>terms</a> and the <a href="/refund-policy" target="_blank" rel="noopener" className={policyLink}>refund policy</a>.
+                    </p>
+                </footer>
+            </form>
+        </dialog>
+    );
 };

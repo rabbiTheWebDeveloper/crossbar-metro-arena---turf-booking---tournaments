@@ -115,8 +115,8 @@ export const AuthModal = () => {
         ...(demoMode ? [{ id: 'demo', label: 'Demo Roles' }] : [])
     ];
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}>
-      <div className="relative bg-[#0b1016] border-t sm:border border-emerald-500/40 rounded-t-3xl sm:rounded-3xl pb-safe w-full max-w-md overflow-hidden shadow-2xl animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-start justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}>
+      <div className="relative mt-auto sm:mb-auto bg-[#0b1016] border-t sm:border border-emerald-500/40 rounded-t-3xl sm:rounded-3xl pb-safe w-full max-w-md overflow-hidden shadow-2xl animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-32 bg-emerald-500/20 blur-3xl pointer-events-none"></div>
 
         <button type="button" onClick={handleClose} className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close">
@@ -178,7 +178,7 @@ export const AuthModal = () => {
         {activeTab === 'login' && !showForgotHelp && (<form onSubmit={handleLoginSubmit} className="p-6 space-y-4">
             <div>
               <label htmlFor="auth-login-identifier" className="block text-xs font-semibold text-slate-300 mb-1.5">Mobile Number or Email</label>
-              <input id="auth-login-identifier" type="text" autoComplete="username" required placeholder="01XXXXXXXXX or name@email.com" value={identifier} onChange={e => setIdentifier(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+              <input id="auth-login-identifier" type="text" autoComplete="username" required placeholder="01XXXXXXXXX or name@email.com" value={identifier} onChange={e => setIdentifier(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
             </div>
 
             <div>
@@ -188,7 +188,7 @@ export const AuthModal = () => {
                   Forgot password?
                 </button>
               </div>
-              <input id="auth-login-password" type="password" autoComplete="current-password" required placeholder="Your password" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+              <input id="auth-login-password" type="password" autoComplete="current-password" required placeholder="Your password" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
             </div>
 
             <button type="submit" disabled={isSubmitting} className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-emerald-500/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
@@ -206,25 +206,25 @@ export const AuthModal = () => {
         {activeTab === 'signup' && (<form onSubmit={handleSignupSubmit} className="p-6 space-y-4">
             <div>
               <label htmlFor="auth-signup-name" className="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
-              <input id="auth-signup-name" type="text" autoComplete="name" required placeholder="Your full name" value={name} onChange={e => setName(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+              <input id="auth-signup-name" type="text" autoComplete="name" required placeholder="Your full name" value={name} onChange={e => setName(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
             </div>
 
             <div>
               <label htmlFor="auth-signup-phone" className="block text-xs font-semibold text-slate-300 mb-1.5">Mobile Number (01XXXXXXXXX)</label>
               <div className="relative">
                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">+880</span>
-                <input id="auth-signup-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required placeholder="01XXXXXXXXX" value={phone} onChange={e => setPhone(e.target.value)} className="w-full pl-16 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+                <input id="auth-signup-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required placeholder="01XXXXXXXXX" value={phone} onChange={e => setPhone(e.target.value)} className="w-full pl-16 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
               </div>
             </div>
 
             <div>
               <label htmlFor="auth-signup-email" className="block text-xs font-semibold text-slate-300 mb-1.5">Email Address <span className="text-slate-500 font-normal">(optional — for welcome mail &amp; password reset)</span></label>
-              <input id="auth-signup-email" type="email" autoComplete="email" placeholder="name@email.com" value={email} onChange={e => setEmail(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+              <input id="auth-signup-email" type="email" autoComplete="email" placeholder="name@email.com" value={email} onChange={e => setEmail(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
             </div>
 
             <div>
               <label htmlFor="auth-signup-password" className="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
-              <input id="auth-signup-password" type="password" autoComplete="new-password" required minLength={6} placeholder="Min 6 characters" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500"/>
+              <input id="auth-signup-password" type="password" autoComplete="new-password" required minLength={6} placeholder="Min 6 characters" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-emerald-500"/>
             </div>
 
             <button type="submit" disabled={isSubmitting} className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-emerald-500/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">

@@ -1,11 +1,13 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MapPin, Plus, Minus, ExternalLink } from 'lucide-react';
 import { useArena, cleanPhone } from '../../context/ArenaContext';
-import { BOOKING_FAQ } from '../../data/faq';
+import { bookingFaq } from '../../data/faq';
 import { GOOGLE_MAPS_URL, getGoogleMapsEmbedUrl } from '../../data/initialData';
+import { POLICY_LINKS } from '../../data/policyLinks';
+import { rateFacts } from '../../lib/rateCard';
 import { CrossbarLogo } from '../CrossbarLogo';
 import { Container, Eyebrow, SectionTitle, Button, scrollToId } from './ui';
 
@@ -53,7 +55,8 @@ export function LocationSection() {
         { label: 'Address', value: siteSettings.address, href: mapsUrl, external: true },
         { label: 'Hours', value: siteSettings.openingHours },
         { label: 'Phone & WhatsApp', value: phoneLabel, href: telHref },
-        { label: 'Getting here', value: siteSettings.metroDetails || siteSettings.metroStation }
+        { label: 'Getting here', value: siteSettings.metroDetails || siteSettings.metroStation },
+        { label: 'Reviews', value: 'Read or write a review on Google Maps', href: mapsUrl, external: true }
     ].filter(r => r.value);
     return (
         <section id="location" className="scroll-mt-24 bg-paper text-ink">
@@ -87,10 +90,14 @@ export function LocationSection() {
     );
 }
 
-/** "Before you book": the booking FAQ as an accordion (first answer open, as in the design). */
+/**
+ * "Before you book": the booking FAQ as an accordion (first answer open, as in the design).
+ * Native <details>, so the answers can be opened and read before (or without) the page's JavaScript.
+ */
 export function FaqSection() {
     const { telHref, phoneLabel, whatsappUrl } = useContacts();
-    const [openIndex, setOpenIndex] = useState(0);
+    const { pricing } = useArena();
+    const faq = useMemo(() => bookingFaq(rateFacts(pricing)), [pricing]);
     return (
         <section id="faq" className="scroll-mt-24 bg-ink">
             <Container className="py-16 lg:py-[120px]">
@@ -106,23 +113,18 @@ export function FaqSection() {
                             {whatsappUrl ? <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-neon hover:underline underline-offset-4">WhatsApp the desk</a> : null}
                         </div>
                     </div>
-                    <ul className="border-b border-hairline">
-                        {BOOKING_FAQ.map((item, i) => {
-                            const open = openIndex === i;
-                            return (
-                                <li key={item.q} className="border-t border-hairline">
-                                    <h3 className="m-0">
-                                        <button type="button" onClick={() => setOpenIndex(open ? -1 : i)} aria-expanded={open} className="flex w-full items-center justify-between gap-6 py-7 text-left cursor-pointer">
-                                            <span className="font-bigs text-[26px] sm:text-[34px] font-bold uppercase leading-[1.05] text-paper">{item.q}</span>
-                                            {open ? <Minus className="h-5 w-5 shrink-0 text-neon" /> : <Plus className="h-5 w-5 shrink-0 text-paper/60" />}
-                                        </button>
-                                    </h3>
-                                    {/* kept in the page (not unmounted) so the answers stay readable by search engines */}
-                                    <p className={`max-w-[640px] pb-8 text-[16px] leading-[1.5] text-paper/60 ${open ? '' : 'hidden'}`}>{item.a}</p>
-                                </li>
-                            );
-                        })}
-                    </ul>
+                    <div className="border-b border-hairline">
+                        {faq.map((item, i) => (
+                            <details key={item.q} name="home-faq" open={i === 0} className="group border-t border-hairline">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 [&::-webkit-details-marker]:hidden">
+                                    <h3 className="m-0 font-bigs text-[26px] sm:text-[34px] font-bold uppercase leading-[1.05] text-paper">{item.q}</h3>
+                                    <Plus className="h-5 w-5 shrink-0 text-paper/60 group-open:hidden" aria-hidden="true" />
+                                    <Minus className="hidden h-5 w-5 shrink-0 text-neon group-open:block" aria-hidden="true" />
+                                </summary>
+                                <p className="max-w-[640px] pb-8 text-[16px] leading-[1.6] text-paper/70">{item.a}</p>
+                            </details>
+                        ))}
+                    </div>
                 </div>
             </Container>
         </section>
@@ -131,12 +133,12 @@ export function FaqSection() {
 
 /**
  * Closing call-to-action on a pitch-green band.
- *   freeToday: open slots left today      ready: client has mounted
+ *   freeToday: open slots left today      ready: client has mounted and the live bookings are in
  *   onBook(date?): jump to the slot picker (optionally on another date)
  */
 export function CtaBand({ freeToday, eveningFree, ready, tomorrow, onBook }) {
     const full = ready && freeToday === 0;
-    const title = !ready ? 'The pitch is waiting' : full ? 'Today is fully booked' : eveningFree > 0 ? 'Tonight’s pitch is still open' : 'Today’s pitch is still open';
+    const title = !ready ? 'The pitch is waiting' : full ? 'No slots left today' : eveningFree > 0 ? 'Tonight’s pitch is still open' : 'Today’s pitch is still open';
     const line = !ready ? 'Pick a date and lock your slot in under a minute.' : full ? 'Tomorrow still has room. Evening slots go first.' : `${freeToday} ${freeToday === 1 ? 'slot' : 'slots'} left today. Evening slots go first.`;
     return (
         <section className="bg-ink">
@@ -171,7 +173,7 @@ export function HomeFooter() {
     // home sections: scroll in place on the home page, link back to it from any other page
     const hash = (id, label) => (onHome ? { label, onClick: (e) => { e.preventDefault(); scrollToId(id); }, href: `#${id}` } : { label, href: `/#${id}` });
     const columns = [
-        { title: 'Play', links: [hash('book', 'Book a slot'), hash('pricing', 'Pricing'), { label: 'Tournaments', href: '/events' }, { label: 'Match results', href: '/results' }, { label: 'Find an opponent', href: '/matches' }] },
+        { title: 'Play', links: [hash('book', 'Book a slot'), hash('pricing', 'Pricing'), { label: 'Tournaments', href: '/events' }, { label: 'Match results', href: '/results' }, { label: 'Find an opponent', href: '/matches' }, { label: 'বাংলা বুকিং গাইড', href: '/booking-guide', lang: 'bn' }] },
         { title: 'Arena', links: [hash('facilities', 'Facilities'), { label: 'Gallery', href: '/gallery' }, { label: 'Venue & metro guide', href: '/venue' }, { label: 'Shop', href: '/shop' }, { label: 'About & price table', href: '/about' }] },
         {
             title: 'Account',
@@ -212,7 +214,7 @@ export function HomeFooter() {
                                     {col.links.map(link => (
                                         <li key={link.label}>
                                             {link.href.startsWith('/')
-                                                ? <Link href={link.href} className="inline-block py-1.5 lg:py-0 text-[16px] text-paper hover:text-neon transition-colors">{link.label}</Link>
+                                                ? <Link href={link.href} lang={link.lang} className="inline-block py-1.5 lg:py-0 text-[16px] text-paper hover:text-neon transition-colors">{link.label}</Link>
                                                 : <a href={link.href} onClick={link.onClick} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-block py-1.5 lg:py-0 text-[16px] text-paper hover:text-neon transition-colors break-all lg:break-normal">{link.label}</a>}
                                         </li>
                                     ))}
@@ -221,9 +223,13 @@ export function HomeFooter() {
                         ))}
                     </div>
                 </div>
-                <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-8 font-code text-[12px] tracking-[0.06em] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-                    <span>© {new Date().getFullYear()} Crossbar Metro Arena</span>
-                    <span>{siteSettings.website || 'bookcrossbar.com'}</span>
+                <div className="mt-12 flex flex-col gap-4 border-t border-hairline pt-8 font-code text-[12px] tracking-[0.06em] text-paper/60 lg:flex-row lg:items-center lg:justify-between">
+                    <span>© {new Date().getFullYear()} Crossbar Metro Arena · {siteSettings.website || 'bookcrossbar.com'}</span>
+                    <nav aria-label="Policies" className="flex flex-wrap gap-x-6 gap-y-1">
+                        {POLICY_LINKS.map(link => (
+                            <Link key={link.href} href={link.href} className="py-1.5 text-paper/75 hover:text-neon transition-colors">{link.label}</Link>
+                        ))}
+                    </nav>
                 </div>
             </Container>
         </footer>

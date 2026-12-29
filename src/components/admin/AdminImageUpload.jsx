@@ -3,7 +3,32 @@
 import React, { useRef, useState } from 'react';
 import { Upload, Loader2, X, Image as ImageIcon, Link2, CheckCircle2 } from 'lucide-react';
 
-const MAX_CLIENT_BYTES = 10 * 1024 * 1024; // 10 MB
+/** Vercel rejects request bodies over 4.5 MB, and many phone photos are bigger, so large ones are shrunk in the browser first. */
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+const SHRINK_ABOVE_BYTES = 1.5 * 1024 * 1024;
+const MAX_SIDE = 2400;
+
+const encode = (canvas, type) => new Promise(resolve => canvas.toBlob(resolve, type, 0.86));
+
+/** A copy of the photo at most 2400px on its longest side, or the file itself when it is small, animated or cannot be read. */
+async function shrinkPhoto(file) {
+    if (file.size <= SHRINK_ABOVE_BYTES || file.type === 'image/gif') return file;
+    try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        let blob = await encode(canvas, 'image/webp');
+        // Safari cannot write WebP and returns a PNG; use JPEG there, which has no transparency to lose for a JPEG photo
+        if (blob?.type !== 'image/webp' && file.type === 'image/jpeg') blob = await encode(canvas, 'image/jpeg');
+        return blob && blob.size < file.size ? new File([blob], file.name, { type: blob.type }) : file;
+    } catch {
+        return file;
+    }
+}
 
 export function AdminImageUpload({
     label = 'Image',
@@ -38,15 +63,12 @@ export function AdminImageUpload({
             setError('Please select a valid image file (JPG, PNG, WebP, GIF, or AVIF).');
             return;
         }
-        if (file.size > MAX_CLIENT_BYTES) {
-            setError('Image is larger than 10 MB. Please choose a smaller file.');
-            return;
-        }
-
         setUploading(true);
         try {
+            const photo = await shrinkPhoto(file);
+            if (photo.size > MAX_UPLOAD_BYTES) throw new Error('This picture is still over 4 MB. Please save a smaller copy and try again.');
             const body = new FormData();
-            body.append('file', file);
+            body.append('file', photo);
             body.append('folder', folder);
 
             const res = await fetch('/api/upload', {
@@ -141,7 +163,7 @@ export function AdminImageUpload({
                             {uploading ? 'Uploading image to Cloudinary…' : trimmedUrl ? 'Click or drop a new image to replace' : 'Click to upload or drag & drop'}
                         </div>
                         <div className="text-[11px] text-slate-400">
-                            JPG, PNG, WebP, GIF, AVIF · Max 10 MB
+                            JPG, PNG, WebP, GIF or AVIF. Large photos are made smaller for you.
                         </div>
                     </div>
                 </div>

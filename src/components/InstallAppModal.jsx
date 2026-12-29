@@ -49,8 +49,8 @@ export const InstallAppModal = () => {
         }
     };
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="install-title">
-      <div className="relative bg-[#0c131a] border border-white/15 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-start justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div className="relative my-auto bg-[#0c131a] border border-white/15 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-[#0c131a] p-6 border-b border-white/10 flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">

@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { Setting } from '@/models/setting-model';
 import { Booking } from '@/models/booking-model';
 import { BookingAddOn } from '@/models/booking-addon-model';
-import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
+import { DEFAULT_PRICING, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
 import { isDateClosedForBooking, kickoffDate } from './dateUtils';
 
 export { isDateClosedForBooking, kickoffDate };
@@ -46,7 +46,7 @@ export async function loadPricing() {
         slotPrices,
         bookingAddOns,
         weekendDays: settings.weekendDays && settings.weekendDays.length ? settings.weekendDays : ['Friday', 'Saturday'],
-        advanceAmount: settings.advanceAmount ?? 1000,
+        advanceAmount: settings.advanceAmount ?? DEFAULT_PRICING.advanceAmount,
         holdMinutes: settings.holdMinutes ?? 10,
         bookingWindowDays: settings.bookingWindowDays ?? 60,
         cancellationHours: settings.cancellationHours ?? 24,

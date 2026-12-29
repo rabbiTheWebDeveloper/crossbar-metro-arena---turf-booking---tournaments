@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useArena } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, sectionLabel } from '@/data/initialData';
 import { SLOT_START_REGEX, formatTime12, toSlotStart } from '@/lib/dateUtils';
+import { advanceOf } from '@/lib/rateCard';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
@@ -32,7 +33,7 @@ export default function AdminSlotPricingPage() {
         isAdmin
     } = useArena();
     const [slotPrices, setSlotPrices] = useState(SCHEDULE_SLOTS_DEFINITION);
-    const [advanceAmount, setAdvanceAmount] = useState(1000);
+    const [advanceAmount, setAdvanceAmount] = useState(() => advanceOf(null));
     const [holdMinutes, setHoldMinutes] = useState(10);
     const [bookingWindowDays, setBookingWindowDays] = useState(60);
     const [cancellationHours, setCancellationHours] = useState(24);
@@ -54,7 +55,7 @@ export default function AdminSlotPricingPage() {
     useEffect(() => {
         if (!pricing) return;
         setSlotPrices(Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices.map(s => ({ ...s })) : SCHEDULE_SLOTS_DEFINITION);
-        setAdvanceAmount(nonNeg(pricing.advanceAmount ?? 1000));
+        setAdvanceAmount(advanceOf(pricing));
         setHoldMinutes(nonNeg(pricing.holdMinutes ?? 10));
         setBookingWindowDays(nonNeg(pricing.bookingWindowDays ?? 60));
         setCancellationHours(nonNeg(pricing.cancellationHours ?? 24));

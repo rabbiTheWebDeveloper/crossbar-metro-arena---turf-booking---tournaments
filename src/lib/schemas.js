@@ -84,6 +84,7 @@ export const PRODUCT_SCHEMA = {
 export const GALLERY_SCHEMA = {
     title: { type: 'string', required: true, min: 2, max: 120, label: 'Title' },
     url: { type: 'url', required: true, label: 'Image URL' },
+    videoUrl: { type: 'url', label: 'Video link' },
     album: { type: 'string', max: 60, default: 'Arena' },
     caption: { type: 'text', max: 300, default: '' },
     photographer: { type: 'string', max: 80, default: 'Media Desk' },

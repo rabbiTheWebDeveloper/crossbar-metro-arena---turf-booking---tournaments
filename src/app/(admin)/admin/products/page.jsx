@@ -15,7 +15,6 @@ const CATEGORIES = [
     { value: 'drinks', label: 'Hydration & Drinks' },
     { value: 'equipment', label: 'Equipment' }
 ];
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=600&q=80';
 const parseSizes = (s) => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -178,7 +177,9 @@ export default function AdminProductsPage() {
             return (<div key={prod.id} className={`p-4 rounded-3xl bg-[#0c131a] border space-y-3 transition-all flex flex-col justify-between ${hidden ? 'border-white/5 opacity-60' : 'border-white/5 hover:border-lime-400/30'}`}>
             <div>
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#080d12] border border-white/5 mb-3">
-                <img loading="lazy" decoding="async" src={prod.image || FALLBACK_IMAGE} alt={prod.name} className="w-full h-full object-cover" onError={(e) => { e.target.src = FALLBACK_IMAGE; }}/>
+                {prod.image
+                  ? <img loading="lazy" decoding="async" src={prod.image} alt={prod.name} className="w-full h-full object-cover"/>
+                  : <div className="flex h-full w-full items-center justify-center text-sm text-slate-400">No photo yet</div>}
                 <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-bold uppercase font-mono bg-black/70 text-lime-400 border border-lime-400/30">
                   {prod.category}
                 </span>
@@ -284,7 +285,7 @@ export default function AdminProductsPage() {
                 onChange={(url) => set('image', url)}
                 folder="products"
                 placeholder="https://res.cloudinary.com/..."
-                helperText={!editingProduct && !form.image.trim() ? 'Upload an image or leave blank to use the default placeholder.' : 'Upload directly to Cloudinary or paste a public image URL.'}
+                helperText={!editingProduct && !form.image.trim() ? 'Add a photo of the real product. Without one, the shop shows a plain tile.' : 'Upload directly to Cloudinary or paste a public image URL.'}
                 aspectClass="aspect-[4/3]"
                 accent="lime"
               />

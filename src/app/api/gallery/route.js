@@ -5,6 +5,7 @@ import { connectToDatabase } from '@/lib/mongodb';
 import { GalleryPhoto } from '@/models/gallery-photo-model';
 import { readJson, validate, badRequest, errorResponse } from '@/lib/validate';
 import { GALLERY_SCHEMA } from '@/lib/schemas';
+import { parseVideo } from '@/lib/media';
 
 export async function GET(request) {
     try {
@@ -15,7 +16,7 @@ export async function GET(request) {
         const query = {};
         if (album && album !== 'All') query.album = String(album);
 
-        const photos = await GalleryPhoto.find(query).sort({ createdAt: -1 });
+        const photos = await GalleryPhoto.find(query).sort({ featured: -1, createdAt: -1 }); // same order as fetchGalleryPhotos in lib/seoData.js
         return NextResponse.json({
             success: true,
             count: photos.length,
@@ -43,6 +44,7 @@ export async function POST(request) {
 
         const { data, error } = validate(body, GALLERY_SCHEMA, { partial: Boolean(existing) });
         if (error) return badRequest(error);
+        if (data.videoUrl && !parseVideo(data.videoUrl)) return badRequest('Use a YouTube link, or a direct https link to an .mp4 or .webm file.');
 
         if (existing) {
             existing.set(data);

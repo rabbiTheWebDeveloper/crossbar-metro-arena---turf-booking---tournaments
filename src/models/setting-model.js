@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import { SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
+import { DEFAULT_PRICING, SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
 import { AUDIT_SCHEMA_FIELDS } from '../lib/audit.js';
 const SlotPriceSchema = new Schema({
     slotNumber: { type: Number, required: true },
@@ -43,7 +43,7 @@ const SettingSchema = new Schema({
     afternoonSlotPrice: { type: Number, default: 2600 },
     eveningSlotPrice: { type: Number, default: 3500 },
     weekendSurcharge: { type: Number, default: 500 },
-    advanceAmount: { type: Number, default: 1000 },
+    advanceAmount: { type: Number, default: DEFAULT_PRICING.advanceAmount },
     holdMinutes: { type: Number, default: 10 },
     bookingWindowDays: { type: Number, default: 60 },
     cancellationHours: { type: Number, default: 24 },

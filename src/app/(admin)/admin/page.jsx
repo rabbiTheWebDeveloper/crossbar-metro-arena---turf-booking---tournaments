@@ -335,7 +335,7 @@ export default function AdminTodayPage() {
     );
 
     const fmtK = (n) => `${n < 0 ? '-' : ''}৳${(Math.abs(n) / 1000).toFixed(1)}k`;
-    const todayFillPct = Math.min(100, Math.round((todayBookings.length / 12) * 100));
+    const todayFillPct = Math.min(100, Math.round((todayBookings.length / SLOT_COUNT) * 100));
     const canBookings = can('bookings');
     const canFinance = can('finance');
     const activeInvestorsCount = useMemo(
@@ -409,7 +409,7 @@ export default function AdminTodayPage() {
                         <span className="text-2xl sm:text-[26px] font-black font-mono text-white leading-none">
                             {todayBookings.length}
                         </span>
-                        <span className="text-sm font-mono text-slate-500 font-bold">/12</span>
+                        <span className="text-sm font-mono text-slate-500 font-bold">/{SLOT_COUNT}</span>
                     </div>
                     <div className="mt-2.5 space-y-1.5">
                         <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
@@ -419,7 +419,7 @@ export default function AdminTodayPage() {
                             />
                         </div>
                         <div className="text-[11px] text-slate-500 flex items-center justify-between">
-                            <span>{Math.max(0, 12 - todayBookings.length)} open</span>
+                            <span>{Math.max(0, SLOT_COUNT - todayBookings.length)} open</span>
                             <span className="font-mono text-slate-400">{todayFillPct}%</span>
                         </div>
                     </div>
@@ -598,7 +598,7 @@ export default function AdminTodayPage() {
                                 Today&apos;s Schedule
                             </h3>
                             <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-[11px] font-mono text-slate-400">
-                                {todayBookings.length}/12
+                                {todayBookings.length}/{SLOT_COUNT}
                             </span>
                         </div>
                         <Link

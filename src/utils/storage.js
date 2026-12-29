@@ -11,7 +11,6 @@ const STORAGE_KEYS = {
     MATCH_RESULTS: 'cma_match_results_v3',
     SHOP_PRODUCTS: 'cma_shop_products_v3',
     SHOP_RESERVATIONS: 'cma_shop_reservations_v3',
-    SLOT_HOLDS: 'cma_slot_holds_v3',
     USERS: 'cma_users_v3',
     CURRENT_USER: 'cma_current_user_v3',
     PAYOUTS: 'cma_payouts_v3',
@@ -26,6 +25,7 @@ const STORAGE_KEYS = {
 export const purgeLegacyDemoData = () => {
     if (typeof window === 'undefined') return;
     try {
+        localStorage.removeItem('cma_slot_holds_v3'); // browser-side slot holds; the server keeps the only real one
         const demoCodes = ['CMA-7KQ2PX', 'CMA-4NW89M', 'CMA-9PZ31A', 'b-001', 'b-002', 'b-003'];
         const bRaw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
         if (bRaw) {
@@ -71,64 +71,6 @@ if (typeof window !== 'undefined') {
     purgeLegacyDemoData();
 }
 
-// Slot Hold Manager (Hold while paying)
-export const getActiveSlotHolds = () => {
-    if (typeof window === 'undefined')
-        return [];
-    try {
-        const raw = localStorage.getItem(STORAGE_KEYS.SLOT_HOLDS);
-        if (!raw)
-            return [];
-        const holds = JSON.parse(raw);
-        const now = Date.now();
-        const active = holds.filter(h => h.expiresAt > now);
-        if (active.length !== holds.length) {
-            localStorage.setItem(STORAGE_KEYS.SLOT_HOLDS, JSON.stringify(active));
-        }
-        return active;
-    }
-    catch {
-        return [];
-    }
-};
-export const placeSlotHold = (courtId, date, slotNumber, teamName, holdMinutes = 10) => {
-    const current = getActiveSlotHolds();
-    const slotKey = `${date}_${slotNumber}`;
-    const now = Date.now();
-    const expiresAt = now + holdMinutes * 60 * 1000;
-    const newHold = {
-        slotKey,
-        courtId,
-        date,
-        slotNumber,
-        teamName,
-        heldAt: now,
-        expiresAt
-    };
-    const updated = [newHold, ...current.filter(h => h.slotKey !== slotKey)];
-    if (typeof window !== 'undefined') {
-        try {
-            localStorage.setItem(STORAGE_KEYS.SLOT_HOLDS, JSON.stringify(updated));
-        }
-        catch (e) {
-            console.error('Failed to save slot hold', e);
-        }
-    }
-    return newHold;
-};
-export const releaseSlotHold = (courtId, date, slotNumber) => {
-    if (typeof window === 'undefined')
-        return;
-    const current = getActiveSlotHolds();
-    const slotKey = `${date}_${slotNumber}`;
-    const updated = current.filter(h => h.slotKey !== slotKey);
-    try {
-        localStorage.setItem(STORAGE_KEYS.SLOT_HOLDS, JSON.stringify(updated));
-    }
-    catch (e) {
-        console.error('Failed to release hold', e);
-    }
-};
 // Strict DB Double Booking Check
 export const isSlotDoubleBooked = (date, slotNumber, excludeBookingId) => {
     const bookings = getStoredBookings();
@@ -163,7 +105,6 @@ export const saveBooking = (newBooking) => {
     if (typeof window !== 'undefined') {
         try {
             localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(updated));
-            releaseSlotHold(newBooking.courtId, newBooking.date, newBooking.slotNumber);
         }
         catch (e) {
             console.error('Failed to save booking', e);

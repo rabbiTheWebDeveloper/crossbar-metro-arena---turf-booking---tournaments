@@ -9,6 +9,9 @@ import { applyUpdateAudit } from '@/lib/audit';
 import { cleanPhone, isValidBdPhone } from '@/lib/phone';
 import { parsePhoneTokens, estimateSmsParts, normalizeScheduleInput } from '@/lib/smsUtils';
 import { kickoffDate, todayDhaka } from '@/lib/booking';
+import { UNNAMED_TEAM } from '@/data/initialData';
+import { afterMidnightNote } from '@/lib/dateUtils';
+import { siteConfig } from '@/lib/seo';
 import { isDeliverableEmail, safeSendBookingConfirmationEmail } from '@/utils/mail';
 
 const SMS_API_BASE = 'https://api.sms.net.bd';
@@ -441,30 +444,39 @@ export async function resolveSmsAudiencePhones(audienceKeys = []) {
 
 const fmtTk = (n) => `Tk ${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
 
+/** The slot time with a plain hyphen: one en dash turns the whole SMS into Unicode, which is billed as 3 parts instead of 2. */
+const smsTime = (booking) => String(booking?.displayTime || `Slot #${booking?.slotNumber || ''}`).replace(/[–—]/g, '-');
+/** The slot time for a message sent days ahead: a 12:00 AM kick-off also says which calendar day that is. */
+const smsSlot = (booking) => [smsTime(booking), afterMidnightNote(booking?.date, booking?.startTime)].filter(Boolean).join('. ');
+/** Who the booking is for. Without a team name the customer reads their own name. */
+const smsName = (booking) => (booking?.teamName && booking.teamName !== UNNAMED_TEAM ? booking.teamName : booking?.captainName) || 'Squad';
+/** Opens the digital match pass on /booking once the mobile number is typed in. */
+const smsPassLink = (code) => (code ? ` Match pass: ${siteConfig.domain}/booking?code=${code}` : '');
+
 export function buildBookingConfirmedSms(booking) {
     const code = booking?.bookingCode || '';
-    const slot = booking?.displayTime || `Slot #${booking?.slotNumber || ''}`;
+    const slot = smsSlot(booking);
     const total = Number(booking?.totalPrice || 0);
     const paid = Number(booking?.advanceAmount || 0);
     const due = Number(booking?.dueAmount ?? Math.max(0, total - paid));
-    return `Crossbar Metro Arena: Booking CONFIRMED (${code}) for ${booking?.teamName || 'Squad'}. Date: ${booking?.date}, Time: ${slot}. Paid: ${fmtTk(paid)}, Due: ${fmtTk(due)}. Arrive 15 mins early.`;
+    return `Crossbar Metro Arena: Booking CONFIRMED (${code}) for ${smsName(booking)}. Date: ${booking?.date}, Time: ${slot}. Paid: ${fmtTk(paid)}, Due: ${fmtTk(due)}. Arrive 15 mins early.${smsPassLink(code)}`;
 }
 
 export function buildPaymentSuccessSms(booking, paidAmount) {
     const code = booking?.bookingCode || '';
-    const slot = booking?.displayTime || `Slot #${booking?.slotNumber || ''}`;
+    const slot = smsSlot(booking);
     const paid = Number(paidAmount ?? booking?.advanceAmount ?? 0);
     const total = Number(booking?.totalPrice || 0);
     const due = Number(booking?.dueAmount ?? Math.max(0, total - Number(booking?.advanceAmount || 0)));
-    return `Crossbar Metro Arena: Payment of ${fmtTk(paid)} RECEIVED! Booking ${code} confirmed for ${booking?.date} (${slot}). Due at arena: ${fmtTk(due)}. See you on the pitch!`;
+    return `Crossbar Metro Arena: Payment of ${fmtTk(paid)} RECEIVED! Booking ${code} confirmed for ${booking?.date} (${slot}). Due at arena: ${fmtTk(due)}.${smsPassLink(code)}`;
 }
 
 export function buildPreMatchReminderSms(booking) {
     const code = booking?.bookingCode || '';
-    const slot = booking?.displayTime || `Slot #${booking?.slotNumber || ''}`;
+    const slot = smsTime(booking);
     const due = Number(booking?.dueAmount || 0);
     const dueText = due > 0 ? ` Due at desk: ${fmtTk(due)}.` : '';
-    return `Crossbar Metro Arena Reminder: Your match (${code} - ${booking?.teamName || 'Squad'}) kicks off in 15 mins (${slot}).${dueText} Turf/AG shoes only. Uttara Sector 17.`;
+    return `Crossbar Metro Arena Reminder: Your match (${code} - ${smsName(booking)}) kicks off in 15 mins (${slot}).${dueText} Turf/AG shoes only. Uttara Sector 17.`;
 }
 
 /* ------------------------------------------------------------------ High-level hooks */

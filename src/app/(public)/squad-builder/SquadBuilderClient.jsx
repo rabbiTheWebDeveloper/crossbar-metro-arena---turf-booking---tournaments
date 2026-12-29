@@ -181,11 +181,11 @@ export default function SquadBuilderPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs text-slate-400 block mb-1">Team Name</label>
-                  <input type="text" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-sm focus:border-emerald-500 outline-none"/>
+                  <input type="text" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-base sm:text-sm focus:border-emerald-500 outline-none"/>
                 </div>
                 <div>
                   <label className="text-xs text-slate-400 block mb-1">Match Tag / Description</label>
-                  <input type="text" value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-sm focus:border-emerald-500 outline-none"/>
+                  <input type="text" value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-base sm:text-sm focus:border-emerald-500 outline-none"/>
                 </div>
               </div>
 
@@ -228,10 +228,10 @@ export default function SquadBuilderPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <input type="text" placeholder="Player Name" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-xs"/>
+                    <input type="text" placeholder="Player Name" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-base sm:text-xs"/>
                   </div>
                   <div>
-                    <input type="number" placeholder="No." value={editNumber} onChange={(e) => setEditNumber(parseInt(e.target.value, 10) || 1)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-xs"/>
+                    <input type="number" placeholder="No." value={editNumber} onChange={(e) => setEditNumber(parseInt(e.target.value, 10) || 1)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-base sm:text-xs"/>
                   </div>
                 </div>
                 <button type="button" onClick={handleSavePlayer} className="w-full py-1.5 rounded-lg bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition-colors">

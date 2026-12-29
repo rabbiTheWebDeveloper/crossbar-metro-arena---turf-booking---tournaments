@@ -5,9 +5,9 @@ import Link from 'next/link';
  * Accessible, crawlable FAQ block built on native <details>. No client JS, so the answers are in the
  * server HTML that Googlebot reads, which is required for the matching FAQPage JSON-LD.
  */
-export function ArenaFaq({ items = [], eyebrow = 'Good to know', title = 'Frequently asked questions', intro, ctaHref = '/booking', ctaLabel = 'Book a slot' }) {
+export function ArenaFaq({ items = [], eyebrow = 'Good to know', title = 'Frequently asked questions', intro, ctaHref = '/booking', ctaLabel = 'Book a slot', lang }) {
     if (!items.length) return null;
-    return (<section aria-labelledby="arena-faq-title" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    return (<section lang={lang} aria-labelledby="arena-faq-title" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div className="rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur-md p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
@@ -20,12 +20,12 @@ export function ArenaFaq({ items = [], eyebrow = 'Good to know', title = 'Freque
             </Link>)}
         </div>
         <div className="divide-y divide-white/10">
-          {items.map((item, i) => (<details key={i} className="group py-3" open={i === 0}>
+          {items.map((item, i) => (<details key={i} lang={item.lang} className="group py-3" open={i === 0}>
               <summary className="flex items-start justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-bold text-white hover:text-emerald-300 transition-colors">
                 <span>{item.q}</span>
                 <span aria-hidden="true" className="shrink-0 mt-0.5 w-6 h-6 rounded-full border border-white/15 flex items-center justify-center text-emerald-400 text-base leading-none group-open:rotate-45 transition-transform">+</span>
               </summary>
-              <p className="mt-2 pr-10 text-xs sm:text-sm text-slate-300 leading-relaxed">{item.a}</p>
+              <p className={`mt-2 pr-10 text-slate-300 ${item.lang === 'bn' ? 'text-base leading-[1.8]' : 'text-xs sm:text-sm leading-relaxed'}`}>{item.a}</p>
             </details>))}
         </div>
       </div>

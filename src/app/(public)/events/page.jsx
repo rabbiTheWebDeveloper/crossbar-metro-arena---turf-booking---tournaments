@@ -7,7 +7,7 @@ import EventsClient from './EventsClient';
 export const revalidate = 600;
 
 const title = 'Football Tournaments in Dhaka';
-const description = 'Register your squad for 7v7 and 5v5 football tournaments with cash prize pools at Crossbar Metro Arena, Uttara. Entry fees, dates, formats and registration deadlines for every open cup in Dhaka.';
+const description = 'Register your squad for 7v7 and 5v5 football tournaments at Crossbar Metro Arena, Uttara, Dhaka. See entry fees, dates, formats and deadlines.';
 
 export const metadata = buildMetadata({
     title,
@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
 
 export default async function EventsPage() {
     const tournaments = await fetchPublicTournaments();
-    const events = tournaments.map(eventSchema).filter(Boolean);
+    const events = (tournaments || []).map(eventSchema).filter(Boolean);
     return (<>
       <JsonLd id="events" data={[
             webPageSchema({ path: '/events', title, description, type: 'CollectionPage', breadcrumbs: [{ name: 'Tournaments & Events', path: '/events' }] }),

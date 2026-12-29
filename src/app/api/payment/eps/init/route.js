@@ -10,6 +10,7 @@ import {
     loadPricing, slotDefinition, slotPrice, resolveAddOns, validateBookingDate,
     generateBookingCode, expireStaleHolds, findActiveBooking, isDateClosedForBooking, isIsoDate
 } from '@/lib/booking';
+import { UNNAMED_TEAM } from '@/data/initialData';
 
 /**
  * POST /api/payment/eps/init
@@ -26,12 +27,12 @@ export async function POST(request) {
         const pb = body.pendingBooking || body;
         const slotNumber = Number(pb.slotNumber);
         const captainName = String(pb.captainName || '').trim();
-        const teamName = String(pb.teamName || '').trim();
+        const teamName = String(pb.teamName || '').trim() || UNNAMED_TEAM;
         const phone = cleanPhone(pb.captainPhone);
 
-        if (!pb.date || !slotNumber || !captainName || !teamName) {
+        if (!pb.date || !slotNumber || !captainName) {
             return NextResponse.json(
-                { error: 'Match date, slot, captain name and team name are required.' },
+                { error: 'Match date, slot and your name are required.' },
                 { status: 400 }
             );
         }
@@ -77,12 +78,15 @@ export async function POST(request) {
 
         const existing = await findActiveBooking(pb.date, slotNumber);
         if (existing) {
-            const held = existing.paymentStatus === 'pending_payment';
-            return NextResponse.json({
-                error: held
-                    ? 'Another customer is paying for this slot right now. Please try again in a few minutes or pick another slot.'
-                    : 'This slot has already been reserved by another squad. Please select an alternate slot.'
-            }, { status: 409 });
+            let error = 'This slot has already been reserved by another squad. Please select an alternate slot.';
+            if (existing.paymentStatus === 'pending_payment') {
+                const minutesLeft = Math.max(1, Math.ceil((Number(existing.holdExpiresAt) - Date.now()) / 60000) || 1);
+                // Their own payment page may still be open, so the first hold has to end before a second one can start
+                error = cleanPhone(existing.captainPhone) === phone
+                    ? `You already started a payment for this slot. Finish it on the payment page, or try again in ${minutesLeft} minute${minutesLeft === 1 ? '' : 's'}.`
+                    : 'Another customer is paying for this slot right now. Please try again in a few minutes or pick another slot.';
+            }
+            return NextResponse.json({ error }, { status: 409 });
         }
 
         // Server-computed pricing (client prices are never trusted)

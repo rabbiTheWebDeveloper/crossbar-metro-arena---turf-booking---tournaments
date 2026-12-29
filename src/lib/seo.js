@@ -8,9 +8,23 @@
  * breadcrumb + WebPage schema so Google gets a clean entity graph:
  *   Organization -> WebSite -> WebPage -> (Event | Product | ImageGallery | FAQPage)
  */
-import { VENUE_INFO, VENUE_COORDINATES, COURTS, SCHEDULE_SLOTS_DEFINITION, sectionLabel } from '../data/initialData';
+import { VENUE_INFO, VENUE_COORDINATES, COURTS, SLOT_COUNT, sectionLabel } from '../data/initialData';
+import { rateFacts } from './rateCard';
+import { parseVideo } from './media';
 
-const BASE_URL = (process.env.NEXT_PUBLIC_BASE_URL || 'https://bookcrossbar.com').replace(/\/+$/, '');
+/**
+ * The address Google should index: the one the site is really served from. Hosting redirects http to https and the
+ * bare domain to www, so a canonical or sitemap URL without them would point at a redirect.
+ * A public address saved with http:// is corrected here; which host to use comes from NEXT_PUBLIC_BASE_URL.
+ */
+export function resolveSiteUrl(raw) {
+    const value = String(raw || '').trim().replace(/\/+$/, '') || 'https://www.bookcrossbar.com';
+    const url = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    const isLocal = /^https?:\/\/(localhost|127\.|10\.|192\.168\.|\[::1\])/i.test(url);
+    return isLocal ? url : url.replace(/^http:/i, 'https:');
+}
+
+const BASE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_BASE_URL);
 
 /** Default map pin (Crossbar Metro Arena, Uttara Sector 17). Overridden by coordinates in googleMapsUrl when present. */
 const DEFAULT_GEO = { latitude: VENUE_COORDINATES.latitude, longitude: VENUE_COORDINATES.longitude };
@@ -20,12 +34,12 @@ export const siteConfig = {
     shortName: 'Crossbar Metro',
     legalName: 'Crossbar Metro Arena',
     url: BASE_URL,
-    domain: BASE_URL.replace(/^https?:\/\//, ''),
+    domain: BASE_URL.replace(/^https?:\/\/(www\.)?/, ''),
     tagline: 'Floodlit Outdoor Football Turf beside Uttara Metro Center, Dhaka',
     /** Keep under ~60 characters: it is the home page <title> and the social-card fallback. */
     defaultTitle: 'Football Turf Booking in Uttara, Dhaka | Crossbar Metro Arena',
     description:
-        'Book 90-minute floodlit football turf slots online at Crossbar Metro Arena, Sector 17 Uttara, Dhaka. 13 slots a day, pay the advance with bKash, Nagad or card, register for tournaments and post match results.',
+        `Book 90-minute floodlit football turf slots online at Crossbar Metro Arena, Sector 17 Uttara, Dhaka. ${SLOT_COUNT} slots a day, pay the advance with bKash, Nagad or card, register for tournaments and post match results.`,
     keywords: [
         'crossbar metro arena', 'bookcrossbar.com', 'turf booking dhaka', 'football turf dhaka', 'football turf uttara',
         'turf uttara', 'uttara metro center turf', 'futsal dhaka', 'football ground rent dhaka', 'turf tournament bangladesh',
@@ -82,7 +96,8 @@ export function buildMetadata({
     noIndex = false,
     keywords = [],
     images = defaultOgImages,
-    type = 'website'
+    type = 'website',
+    locale = siteConfig.locale
 } = {}) {
     const canonical = getCanonicalUrl(path);
     const socialTitle = absoluteTitle || (title ? `${title} | ${siteConfig.name}` : siteConfig.defaultTitle);
@@ -96,7 +111,7 @@ export function buildMetadata({
             description,
             url: canonical,
             siteName: siteConfig.name,
-            locale: siteConfig.locale,
+            locale,
             type,
             images
         },
@@ -251,19 +266,15 @@ export function websiteSchema() {
     };
 }
 
-/** JSON-LD for the venue (SportsActivityLocation + LocalBusiness). Accepts the DB site settings, falls back to VENUE_INFO. */
-export function venueSchema(settings = VENUE_INFO, slotPrices = SCHEDULE_SLOTS_DEFINITION) {
+/** JSON-LD for the venue (SportsActivityLocation + LocalBusiness). Accepts the DB site settings and prices, falls back to the built-in ones. */
+export function venueSchema(settings = VENUE_INFO, pricing) {
     const s = { ...VENUE_INFO, ...(settings || {}) };
     const tel = toE164(s.phoneFormatted || s.phone);
     const geo = geoFromMapsUrl(s.googleMapsUrl);
     const hours = parseOpeningHours(s.openingHours);
-    const prices = (Array.isArray(slotPrices) && slotPrices.length ? slotPrices : SCHEDULE_SLOTS_DEFINITION);
-    const weekday = prices.map(p => Number(p.weekdayPrice)).filter(Number.isFinite);
-    const weekend = prices.map(p => Number(p.weekendPrice)).filter(Number.isFinite);
-    const minPrice = Math.min(...weekday, ...weekend);
-    const maxPrice = Math.max(...weekday, ...weekend);
+    const { weekday, weekend } = rateFacts(pricing);
     const court = COURTS[0] || {};
-    const offer = (name, list) => ({
+    const offer = (name, range) => ({
         '@type': 'Offer',
         name,
         url: `${siteConfig.url}/booking`,
@@ -272,8 +283,8 @@ export function venueSchema(settings = VENUE_INFO, slotPrices = SCHEDULE_SLOTS_D
         priceSpecification: {
             '@type': 'PriceSpecification',
             priceCurrency: siteConfig.priceCurrency,
-            minPrice: list.length ? Math.min(...list) : undefined,
-            maxPrice: list.length ? Math.max(...list) : undefined
+            minPrice: range.min,
+            maxPrice: range.max
         }
     });
 
@@ -289,7 +300,7 @@ export function venueSchema(settings = VENUE_INFO, slotPrices = SCHEDULE_SLOTS_D
         description: s.aboutText || siteConfig.description,
         telephone: tel || undefined,
         email: s.email || undefined,
-        priceRange: Number.isFinite(minPrice) && Number.isFinite(maxPrice) ? `BDT ${minPrice} - ${maxPrice} per 90 minutes` : undefined,
+        priceRange: `BDT ${Math.min(weekday.min, weekend.min)} - ${Math.max(weekday.max, weekend.max)} per 90 minutes`,
         currenciesAccepted: siteConfig.priceCurrency,
         paymentAccepted: siteConfig.paymentAccepted,
         address: postalAddress(),
@@ -318,8 +329,8 @@ export function venueSchema(settings = VENUE_INFO, slotPrices = SCHEDULE_SLOTS_D
         sameAs: [s.facebookUrl || s.facebook, s.instagramUrl].filter(Boolean),
         parentOrganization: { '@id': ids.organization },
         makesOffer: [
-            offer('Weekday 90-minute football turf slot (Sun - Thu)', weekday),
-            offer('Weekend 90-minute football turf slot (Fri - Sat)', weekend)
+            offer(`Weekday 90-minute football turf slot (${weekday.days})`, weekday),
+            offer(`Weekend 90-minute football turf slot (${weekend.days})`, weekend)
         ],
         potentialAction: {
             '@type': 'ReserveAction',
@@ -340,10 +351,10 @@ export function venueSchema(settings = VENUE_INFO, slotPrices = SCHEDULE_SLOTS_D
 }
 
 /** Site-wide graph rendered once in the root layout. */
-export function siteGraphSchema(settings = VENUE_INFO, slotPrices) {
+export function siteGraphSchema(settings = VENUE_INFO, pricing) {
     return {
         '@context': 'https://schema.org',
-        '@graph': [organizationSchema(settings), websiteSchema(), venueSchema(settings, slotPrices)]
+        '@graph': [organizationSchema(settings), websiteSchema(), venueSchema(settings, pricing)]
     };
 }
 
@@ -363,7 +374,7 @@ export function breadcrumbSchema(items = []) {
 }
 
 /** WebPage entity linked to the site graph. */
-export function webPageSchema({ path = '/', title, description = siteConfig.description, type = 'WebPage', breadcrumbs = [] } = {}) {
+export function webPageSchema({ path = '/', title, description = siteConfig.description, type = 'WebPage', breadcrumbs = [], language = siteConfig.language } = {}) {
     const url = getCanonicalUrl(path);
     return {
         '@context': 'https://schema.org',
@@ -372,7 +383,7 @@ export function webPageSchema({ path = '/', title, description = siteConfig.desc
         url,
         name: title ? `${title} | ${siteConfig.name}` : siteConfig.defaultTitle,
         description,
-        inLanguage: siteConfig.language,
+        inLanguage: language,
         isPartOf: { '@id': ids.website },
         about: { '@id': ids.venue },
         primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(siteConfig.ogImage), width: 1200, height: 630 },
@@ -480,9 +491,11 @@ export function itemListSchema(name, items = [], path = '/') {
     };
 }
 
-/** ImageGallery for the photo gallery page. */
-export function imageGallerySchema(photos = [], path = '/gallery') {
-    const list = photos.filter(p => p && p.url);
+/** ImageGallery for the gallery page: ImageObject for photos, VideoObject for items with a playable video link. */
+export function imageGallerySchema(items = [], path = '/gallery') {
+    const list = items.filter(p => p && p.url);
+    const photos = list.filter(p => !parseVideo(p.videoUrl));
+    const videos = list.filter(p => parseVideo(p.videoUrl));
     return {
         '@context': 'https://schema.org',
         '@type': 'ImageGallery',
@@ -493,7 +506,19 @@ export function imageGallerySchema(photos = [], path = '/gallery') {
         isPartOf: { '@id': ids.website },
         about: { '@id': ids.venue },
         numberOfItems: list.length,
-        image: list.map(p => ({
+        video: videos.length ? videos.map(p => {
+            const video = parseVideo(p.videoUrl);
+            return {
+                '@type': 'VideoObject',
+                name: p.title || siteConfig.name,
+                description: p.caption || p.title || siteConfig.name,
+                thumbnailUrl: absoluteUrl(p.url),
+                uploadDate: p.uploadedAt || undefined,
+                embedUrl: video.embedUrl,
+                contentUrl: video.src
+            };
+        }) : undefined,
+        image: photos.map(p => ({
             '@type': 'ImageObject',
             contentUrl: absoluteUrl(p.url),
             url: absoluteUrl(p.url),
@@ -508,30 +533,30 @@ export function imageGallerySchema(photos = [], path = '/gallery') {
     };
 }
 
-/** Service entity for the online slot-booking product. */
-export function bookingServiceSchema(slotPrices = SCHEDULE_SLOTS_DEFINITION, advance = 1000) {
-    const prices = Array.isArray(slotPrices) && slotPrices.length ? slotPrices : SCHEDULE_SLOTS_DEFINITION;
+/** Service entity for the online slot-booking product, priced from the saved rate card. */
+export function bookingServiceSchema(pricing) {
+    const { slots, slotCount, advance, weekday, weekend } = rateFacts(pricing);
     return {
         '@context': 'https://schema.org',
         '@type': 'Service',
         '@id': `${siteConfig.url}/booking#service`,
         name: '90-minute football turf slot booking',
         serviceType: 'Sports facility rental',
-        description: `Online booking for ${prices.length} fixed 90-minute floodlit football turf slots per day at Crossbar Metro Arena, Uttara, Dhaka. Pay a BDT ${advance} advance or the full amount with bKash, Nagad or card.`,
+        description: `Online booking for ${slotCount} fixed 90-minute floodlit football turf slots per day at Crossbar Metro Arena, Uttara, Dhaka. Pay a BDT ${advance} advance or the full amount with bKash, Nagad or card.`,
         provider: { '@id': ids.venue },
         areaServed: { '@type': 'City', name: 'Dhaka' },
         url: `${siteConfig.url}/booking`,
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Daily slot rate card',
-            itemListElement: prices.map(s => ({
+            itemListElement: slots.map(s => ({
                 '@type': 'Offer',
                 name: `Slot ${s.slotNumber}: ${s.displayTime}`,
                 category: sectionLabel(s.period),
                 priceCurrency: siteConfig.priceCurrency,
                 priceSpecification: [
-                    { '@type': 'UnitPriceSpecification', name: 'Weekday (Sun - Thu)', price: s.weekdayPrice, priceCurrency: siteConfig.priceCurrency, unitText: '90 minutes' },
-                    { '@type': 'UnitPriceSpecification', name: 'Weekend (Fri - Sat)', price: s.weekendPrice, priceCurrency: siteConfig.priceCurrency, unitText: '90 minutes' }
+                    { '@type': 'UnitPriceSpecification', name: `Weekday (${weekday.days})`, price: s.weekdayPrice, priceCurrency: siteConfig.priceCurrency, unitText: '90 minutes' },
+                    { '@type': 'UnitPriceSpecification', name: `Weekend (${weekend.days})`, price: s.weekendPrice, priceCurrency: siteConfig.priceCurrency, unitText: '90 minutes' }
                 ],
                 availability: 'https://schema.org/InStock',
                 url: `${siteConfig.url}/booking`

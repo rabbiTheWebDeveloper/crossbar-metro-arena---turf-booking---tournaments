@@ -3,7 +3,7 @@ import { JsonLd } from '../../../components/JsonLd';
 import MatchesClient from './MatchesClient';
 
 const title = 'Fixtures & Squad Challenges';
-const description = 'Upcoming kickoffs and open squad challenges at Crossbar Metro Arena, Uttara. Find an opponent team in Dhaka, post a challenge and lock in a floodlit 90-minute match.';
+const description = 'Upcoming fixtures and open squad challenges at Crossbar Metro Arena, Uttara. Find an opponent in Dhaka, or post a challenge and lock in a match.';
 
 export const metadata = buildMetadata({
     title,

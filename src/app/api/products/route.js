@@ -6,8 +6,6 @@ import { Product } from '@/models/product-model';
 import { readJson, validate, badRequest, errorResponse } from '@/lib/validate';
 import { PRODUCT_SCHEMA, PRODUCT_CATEGORIES } from '@/lib/schemas';
 
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=600&q=80';
-
 export async function GET(request) {
     try {
         await connectToDatabase();
@@ -68,7 +66,7 @@ export async function POST(request) {
             inStock: data.stock > 0,
             featured: data.featured ?? false,
             visible: data.visible ?? true,
-            image: data.image || DEFAULT_IMAGE,
+            image: data.image || '', // the shop shows a plain tile until there is a real photo
             ...stampCreate(user, { fallback: 'Admin Desk' })
         });
         await product.save();

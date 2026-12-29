@@ -5,7 +5,9 @@ import { usePathname } from 'next/navigation';
 import { CrossbarLogo } from './CrossbarLogo';
 import { Phone, Mail, Train, ArrowUp, Smartphone, MessageSquare, Facebook, Instagram, Clock, MapPin } from 'lucide-react';
 import { useArena, cleanPhone } from '../context/ArenaContext';
-import { GOOGLE_MAPS_URL } from '../data/initialData';
+import { GOOGLE_MAPS_URL, SLOT_COUNT } from '../data/initialData';
+import { POLICY_LINKS } from '../data/policyLinks';
+import { advanceOf, bdt } from '../lib/rateCard';
 import { usesMainDesign } from './home/routes';
 
 export const Footer = () => {
@@ -33,7 +35,7 @@ export const Footer = () => {
               <CrossbarLogo variant="stacked" size="md"/>
             </Link>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed mt-2">
-              {siteSettings.businessName || 'Crossbar Metro Arena'} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. 13 daily 90-minute slots, bookable up to {pricing.bookingWindowDays || 60} days ahead with a ৳{Number(pricing.advanceAmount || 0).toLocaleString()} online advance.
+              {siteSettings.businessName || 'Crossbar Metro Arena'} is a floodlit outdoor football turf beside Uttara Metro Center, Dhaka. {SLOT_COUNT} daily 90-minute slots, bookable up to {pricing.bookingWindowDays || 60} days ahead with a {bdt(advanceOf(pricing))} online advance.
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 pt-1">
               <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
@@ -61,7 +63,8 @@ export const Footer = () => {
             <div className="text-white font-bold uppercase tracking-wider font-mono text-xs">Arena Pages</div>
             <ul className="space-y-0.5 md:space-y-2">
               <li><Link href="/" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Home</Link></li>
-              <li><Link href="/booking" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-emerald-400 font-medium">Book a Slot (13 slots · 90 min)</Link></li>
+              <li><Link href="/booking" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-emerald-400 font-medium">Book a Slot ({SLOT_COUNT} slots · 90 min)</Link></li>
+              <li><Link href="/booking-guide" lang="bn" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">বাংলা বুকিং গাইড</Link></li>
               <li><Link href="/results" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Match Results &amp; Standings</Link></li>
               <li><Link href="/matches" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Fixtures &amp; Squad Challenges</Link></li>
               <li><Link href="/events" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Events &amp; Tournaments</Link></li>
@@ -123,7 +126,10 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-400">
+        <nav aria-label="Policies" className="pt-6 flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-1 text-[13px]">
+          {POLICY_LINKS.map(link => (<Link key={link.href} href={link.href} className="py-1.5 text-slate-300 hover:text-emerald-400 transition-colors">{link.label}</Link>))}
+        </nav>
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-400">
           <span>© {year} {siteSettings.businessName || 'Crossbar Metro Arena'} ({siteSettings.website || 'bookcrossbar.com'}). All rights reserved.</span>
           <div className="flex items-center gap-4">
             <span className="text-emerald-400/80">Payments via bKash, Nagad &amp; card (EPS)</span>

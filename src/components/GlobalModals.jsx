@@ -11,7 +11,6 @@ const SquadBuilderModal = dynamic(() => import('./SquadBuilderModal').then(m => 
 const MyPassesDrawer = dynamic(() => import('./MyPassesDrawer').then(m => m.MyPassesDrawer), { ssr: false });
 const InstallAppModal = dynamic(() => import('./InstallAppModal').then(m => m.InstallAppModal), { ssr: false });
 const AuthModal = dynamic(() => import('./AuthModal').then(m => m.AuthModal), { ssr: false });
-const SSLCommerzModal = dynamic(() => import('./SSLCommerzModal').then(m => m.SSLCommerzModal), { ssr: false });
 const ShopCartDrawer = dynamic(() => import('./ShopCartDrawer').then(m => m.ShopCartDrawer), { ssr: false });
 const HandoverGuideModal = dynamic(() => import('./HandoverGuideModal').then(m => m.HandoverGuideModal), { ssr: false });
 const InvoiceModal = dynamic(() => import('./InvoiceModal').then(m => m.InvoiceModal), { ssr: false });
@@ -27,7 +26,7 @@ export const GlobalModals = () => {
     const {
         myBookings, activeTicketPass, setActiveTicketPass, activeInvoice, setActiveInvoice,
         showSquadModal, setShowSquadModal,
-        showPassesDrawer, setShowPassesDrawer, showInstallModal, showAuthModal, showSSLCommerzModal,
+        showPassesDrawer, setShowPassesDrawer, showInstallModal, showAuthModal,
         showCartDrawer, showHandoverGuide, notice, setNotice
     } = useArena();
 
@@ -38,7 +37,6 @@ export const GlobalModals = () => {
       {showPassesDrawer && (<MyPassesDrawer bookings={myBookings} onClose={() => setShowPassesDrawer(false)} onSelectBooking={(b) => { setShowPassesDrawer(false); setActiveTicketPass(b); }} onBookMore={() => setShowPassesDrawer(false)}/>)}
       {showInstallModal && <InstallAppModal />}
       {showAuthModal && <AuthModal />}
-      {showSSLCommerzModal && <SSLCommerzModal />}
       {showCartDrawer && <ShopCartDrawer />}
       {showHandoverGuide && <HandoverGuideModal />}
 

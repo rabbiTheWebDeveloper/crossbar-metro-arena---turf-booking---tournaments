@@ -193,15 +193,15 @@ export const VenueLocationSection = ({ onBookSlotClick, hideHeading = false }) =
               <form onSubmit={handleSendInquiry} className="space-y-4 text-xs">
                 <div>
                   <label htmlFor="inq-name" className="block text-slate-300 font-semibold mb-1">Your Name *</label>
-                  <input id="inq-name" type="text" required maxLength={60} placeholder="Your name" value={inquiryName} onChange={(e) => setInquiryName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-emerald-500 focus:outline-none"/>
+                  <input id="inq-name" type="text" required maxLength={60} placeholder="Your name" value={inquiryName} onChange={(e) => setInquiryName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:border-emerald-500 focus:outline-none"/>
                 </div>
                 <div>
                   <label htmlFor="inq-phone" className="block text-slate-300 font-semibold mb-1">Your Phone / WhatsApp *</label>
-                  <input id="inq-phone" type="tel" inputMode="numeric" required placeholder="01XXXXXXXXX" value={inquiryPhone} onChange={(e) => setInquiryPhone(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-emerald-500 focus:outline-none"/>
+                  <input id="inq-phone" type="tel" inputMode="numeric" required placeholder="01XXXXXXXXX" value={inquiryPhone} onChange={(e) => setInquiryPhone(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:border-emerald-500 focus:outline-none"/>
                 </div>
                 <div>
                   <label htmlFor="inq-msg" className="block text-slate-300 font-semibold mb-1">Inquiry / Booking Requirements</label>
-                  <textarea id="inq-msg" rows={3} maxLength={500} placeholder="e.g. Want to book two consecutive slots on Friday night for a corporate match with a referee" value={inquiryMsg} onChange={(e) => setInquiryMsg(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:border-emerald-500 focus:outline-none"></textarea>
+                  <textarea id="inq-msg" rows={3} maxLength={500} placeholder="e.g. Want to book two consecutive slots on Friday night for a corporate match with a referee" value={inquiryMsg} onChange={(e) => setInquiryMsg(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:border-emerald-500 focus:outline-none"></textarea>
                 </div>
                 <button type="submit" className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-bold text-sm shadow-lg shadow-green-500/20 transition-all cursor-pointer flex items-center justify-center gap-2">
                   <MessageSquare className="w-4 h-4"/>

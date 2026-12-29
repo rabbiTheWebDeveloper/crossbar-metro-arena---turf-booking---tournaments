@@ -5,6 +5,7 @@ import { useArena, todayDhaka } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_SECTIONS, sectionLabel } from '@/data/initialData';
 import { cleanPhone, isValidBdPhone } from '@/lib/phone';
 import { formatMoney } from '@/data/finance';
+import { advanceOf } from '@/lib/rateCard';
 import { buildBulkSeriesInvoice, buildBookingInvoice } from '@/lib/invoice';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import {
@@ -212,7 +213,7 @@ export default function AdminRecurringBookingsPage() {
 
     const paidPerSlot = useMemo(() => {
         if (paidMode === 'none') return 0;
-        if (paidMode === 'advance') return Number(pricing?.advanceAmount) || 1000;
+        if (paidMode === 'advance') return advanceOf(pricing);
         if (paidMode === 'full') return 9999999; // server clamps to each slot's price
         return Math.max(0, Number(customPaid) || 0);
     }, [paidMode, customPaid, pricing]);
@@ -862,7 +863,7 @@ export default function AdminRecurringBookingsPage() {
                 <label htmlFor="bulk-paid-mode" className="block text-slate-300 text-xs mb-1">Already collected per slot</label>
                 <select id="bulk-paid-mode" value={paidMode} onChange={e => handlePaidModeChange(e.target.value)} className={inputCls}>
                   <option value="none">Nothing yet (pay at turf)</option>
-                  <option value="advance">Advance ৳{pricing?.advanceAmount || 1000} each</option>
+                  <option value="advance">Advance ৳{advanceOf(pricing).toLocaleString()} each</option>
                   <option value="full">Full price each</option>
                   <option value="custom">Custom amount each</option>
                 </select>

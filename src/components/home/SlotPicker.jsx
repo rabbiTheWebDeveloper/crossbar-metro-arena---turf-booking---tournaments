@@ -1,22 +1,32 @@
 'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { addDaysIso, isAfterMidnight, isWeekendDate, weekendDaysLabel } from '../../lib/dateUtils';
 import { SLOT_COUNT } from '../../data/initialData';
 import { TurfWeatherWidget } from '../TurfWeatherWidget';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
-import { PERIODS, PRIMARY_COURT, bdt, clock12, dayParts, longDate, periodSummary, periodTiers } from './slots';
+import { PERIODS, PRIMARY_COURT, advanceOf, bdt, clock12, dayParts, longDate, periodSummary, periodTiers } from './slots';
 
 // The checkout form is only needed once a slot is chosen
 const BookingModal = dynamic(() => import('../BookingModal').then(m => m.BookingModal), { ssr: false });
 
+/** What a tile says when its slot cannot be chosen: [corner tag, line below]. */
+const CLOSED_TILE = {
+    booked: ['Booked', 'Taken'],
+    on_hold: ['On hold', 'Being paid for'],
+    time_passed: ['Passed', 'Kick-off passed'],
+    checking: ['', 'Checking…']
+};
+
 /** One kick-off tile. */
 function SlotTile({ slot, selected, onSelect }) {
     const open = slot.status === 'available';
-    const tag = selected ? 'Yours' : open ? (slot.isPeak ? 'Peak' : 'Open') : slot.status === 'on_hold' ? 'On hold' : slot.status === 'time_passed' ? 'Passed' : 'Booked';
-    const sub = open ? bdt(slot.price) : slot.status === 'on_hold' ? 'Being paid for' : slot.status === 'time_passed' ? 'Kick-off passed' : 'Taken';
+    const [closedTag, closedText] = CLOSED_TILE[slot.status] || CLOSED_TILE.booked;
+    const tag = selected ? 'Yours' : open ? (slot.isPeak ? 'Peak' : 'Open') : closedTag;
+    const sub = open ? bdt(slot.price) : closedText;
     const base = 'flex w-full flex-col justify-between rounded-xl border px-4 py-3.5 text-left min-h-[80px] transition-colors duration-150';
     const look = selected
         ? 'bg-neon border-neon text-ink'
@@ -33,7 +43,7 @@ function SlotTile({ slot, selected, onSelect }) {
             className={`${base} ${look}`}
         >
             <span className="flex items-baseline justify-between gap-2">
-                <span className={`font-code text-[16px] tracking-[0.02em] ${open || selected ? '' : 'line-through'}`}>{clock12(slot.startTime)}</span>
+                <span className={`font-code text-[16px] tracking-[0.02em] ${open || selected || slot.status === 'checking' ? '' : 'line-through'}`}>{clock12(slot.startTime)}</span>
                 <span className={`font-code text-[11px] uppercase tracking-[0.08em] ${selected ? 'text-ink' : open ? (slot.isPeak ? 'text-ember' : 'text-neon') : 'text-paper/35'}`}>{tag}</span>
             </span>
             <span className={`mt-2 flex flex-wrap items-baseline gap-x-2 text-[14px] ${selected ? 'text-ink font-semibold' : open ? 'text-paper/65' : 'text-paper/35'}`}>
@@ -53,12 +63,12 @@ const SummaryRow = ({ label, value, mono }) => (
 
 /**
  * "Pick your slot": date strip, the day's kick-offs grouped by period, and the booking summary
- * that opens the checkout (squad details, add-ons, EPS payment).
+ * that opens the checkout (name, mobile number, payment).
  *   date / onDateChange: selected day (YYYY-MM-DD)      period / onPeriodChange: 'all' | period key
  */
 export function SlotPicker({ availability, ready, date, onDateChange, period, onPeriodChange }) {
-    const { pricing, activeBookingAddOns, currentUser, showNotice, isInitialized } = useArena();
-    const { today, lastDate, slotsFor, secondsToRefresh, refreshing, refreshNow } = availability;
+    const { pricing, activeBookingAddOns, currentUser, showNotice, settingsReady, siteSettings } = useArena();
+    const { today, lastDate, slotsFor, status, secondsToRefresh, refreshing, refreshNow } = availability;
     const [selectedNumber, setSelectedNumber] = useState(null);
     const [checkoutSlot, setCheckoutSlot] = useState(null);
     const stripRef = useRef(null);
@@ -98,7 +108,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
     };
 
     const holdMinutes = Number(pricing.holdMinutes) > 0 ? Number(pricing.holdMinutes) : 10;
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
+    const advance = advanceOf(pricing);
     const cancelHours = Number(pricing.cancellationHours) > 0 ? Number(pricing.cancellationHours) : 24;
     const side = parseInt(PRIMARY_COURT.format, 10) || 7;
     const pitchLabel = `Main Turf · ${side}-a-side`;
@@ -159,6 +169,13 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                             </div>
                         ) : null}
 
+                        {ready && status === 'failed' ? (
+                            <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ember/60 bg-panel p-4 text-[15px] text-paper">
+                                <p>We could not load the free slots. Try again, or call {siteSettings.phone}.</p>
+                                <Button size="sm" onClick={refreshNow} disabled={refreshing}>{refreshing ? 'Trying…' : 'Try again'}</Button>
+                            </div>
+                        ) : null}
+
                         {!ready ? (
                             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
                                 {Array.from({ length: SLOT_COUNT }, (_, i) => <span key={i} className="h-[80px] rounded-xl border border-hairline bg-panel animate-pulse" />)}
@@ -181,8 +198,20 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                             <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-neon" />Open</span>
                             <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-ember" />Peak rate</span>
                             <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-paper/35" />Booked</span>
-                            {ready && isInitialized ? <span className="font-code text-[12px] tracking-[0.08em] text-paper/45">{freeCount} of {slots.length} open · {weekend ? `${weekendDaysLabel(pricing.weekendDays)} rate` : 'weekday rate'}</span> : null}
+                            {ready && status === 'ready' ? <span className="font-code text-[12px] tracking-[0.08em] text-paper/60">{freeCount} of {slots.length} open · {weekend ? `${weekendDaysLabel(pricing.weekendDays)} rate` : 'weekday rate'}</span> : null}
                         </div>
+
+                        {/* On phones and tablets the summary card is far below the grid, so the next step stays within reach.
+                            globals.css lifts the WhatsApp button above this bar while it is there. */}
+                        {selected ? (
+                            <div data-checkout-bar className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 mt-6 flex items-center justify-between gap-3 rounded-2xl border border-neon/60 bg-panel p-3 pl-4 shadow-2xl shadow-black md:bottom-4 lg:hidden">
+                                <div className="min-w-0">
+                                    <div className="truncate text-[15px] font-semibold text-paper">{selected.displayTime}</div>
+                                    <div className="truncate text-[14px] text-paper/75">{longDate(date)} · {bdt(selected.price)}</div>
+                                </div>
+                                <Button size="sm" onClick={continueToPayment} className="shrink-0">Continue</Button>
+                            </div>
+                        ) : null}
                     </div>
 
                     {/* ---- booking summary ---- */}
@@ -211,7 +240,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                 <span className="font-bigs text-[48px] sm:text-[56px] font-bold leading-none text-neon">{selected ? bdt(selected.price) : 'BDT —'}</span>
                             </div>
                             <dl className="mt-4">
-                                <SummaryRow label="Advance payment needed" value={isInitialized ? bdt(selected ? Math.min(advance, selected.price) : advance) : 'BDT —'} mono />
+                                <SummaryRow label="Advance payment needed" value={settingsReady ? bdt(selected ? Math.min(advance, selected.price) : advance) : 'BDT —'} mono />
                             </dl>
                             <Button onClick={continueToPayment} disabled={!selected} className="mt-6 w-full">
                                 {selected ? 'Continue to payment' : 'Pick a slot to continue'}
@@ -225,14 +254,14 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                         {activeBookingAddOns.map(addon => (
                                             <li key={addon.id} className="flex items-baseline justify-between gap-2">
                                                 <span className="truncate">{addon.name}</span>
-                                                <span className="font-code text-[12px] text-neon shrink-0">+৳{Number(addon.price || 0).toLocaleString()}</span>
+                                                <span className="font-code text-[12px] text-neon shrink-0">+{bdt(addon.price)}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             ) : null}
                             <p className="mt-5 text-[14px] leading-[1.5] text-paper/60">
-                                We hold your slot for {holdMinutes} minutes while you pay. Lock it with a {bdt(advance)} advance or pay in full. Changes up to {cancelHours} hours before kick-off go through the arena desk.
+                                We hold your slot for {holdMinutes} minutes while you pay. Lock it with a {bdt(advance)} advance or pay in full. You can cancel until {cancelHours} hours before kick-off: see the <Link href="/refund-policy" className="text-neon underline underline-offset-4">refund policy</Link>.
                             </p>
                             <ul className="mt-5 flex flex-wrap gap-2">
                                 {['bKash', 'Nagad', 'Visa / Mastercard'].map(m => (
@@ -248,7 +277,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                 </div>
             </Container>
 
-            {checkoutSlot ? <BookingModal court={PRIMARY_COURT} slot={checkoutSlot} selectedDate={date} onClose={() => setCheckoutSlot(null)} /> : null}
+            {checkoutSlot ? <BookingModal slot={checkoutSlot} selectedDate={date} onClose={() => setCheckoutSlot(null)} /> : null}
         </section>
     );
 }

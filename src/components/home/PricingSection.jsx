@@ -4,11 +4,24 @@ import { Check } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { weekendDaysLabel } from '../../lib/dateUtils';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
-import { PERIODS, bdt, maxDiscount, periodSummary, periodTiers } from './slots';
+import { PERIODS, actualPriceOf, advanceOf, bdt, maxDiscount, periodSummary, periodTiers, rangeShort } from './slots';
+
+const amount = (n) => bdt(n).replace('BDT ', '');
+
+/** One rate on the board: the price, with the regular price struck through above it while an offer is running. */
+function Rate({ def, weekend, dark }) {
+    const regular = actualPriceOf(def, weekend);
+    return (
+        <td className="py-2.5 pl-3 text-right align-middle">
+            {regular > 0 ? <s className={`block font-code text-[12px] leading-tight ${dark ? 'text-paper/55' : 'text-ink/55'}`}>{amount(regular)}</s> : null}
+            <span className={`font-bigs text-[28px] sm:text-[32px] font-bold leading-none ${dark && !weekend ? 'text-neon' : ''}`}>{amount(weekend ? def.weekendPrice : def.weekdayPrice)}</span>
+        </td>
+    );
+}
 
 /**
- * "Pay for the slot. Nothing else." — one card per section of the day, in playing order, priced from the admin's
- * slot matrix (weekday rate, with the weekend rate underneath).
+ * "Pay for the slot. Nothing else." — a rate board: one card per section of the day, in playing order, listing every
+ * slot with its weekday and weekend rate. These are the prices the booking grid charges (admin's slot matrix).
  *   onBook(period): jump to the slot picker filtered to that period
  */
 export function PricingSection({ onBook }) {
@@ -17,7 +30,6 @@ export function PricingSection({ onBook }) {
     const tiers = useMemo(() => periodTiers(pricing), [pricing]);
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);
-    const advance = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const windowDays = Number(pricing.bookingWindowDays) > 0 ? Number(pricing.bookingWindowDays) : 60;
 
     const points = {
@@ -45,46 +57,55 @@ export function PricingSection({ onBook }) {
                         ) : null}
                     </div>
                     <p className="max-w-[380px] text-[16px] leading-[1.55] text-ink/70 lg:pb-3">
-                        Rates are for the whole pitch, per 90-minute slot — split it between the squad. {bdt(advance)} advance locks any slot; weekend rates apply on {weekendLabel}.
+                        Rates are in BDT for the whole pitch, per 90-minute slot — split it between the squad. {bdt(advanceOf(pricing))} advance locks any slot; weekend rates apply on {weekendLabel}.
                     </p>
                 </div>
 
                 <div className="mt-10 lg:mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
                     {cards.map((card, i) => {
                         const dark = card.featured;
-                        const from = card.weekdayMin !== card.weekdayMax;
+                        const muted = dark ? 'text-paper/60' : 'text-ink/60';
                         return (
-                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-7 sm:p-8 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${dark ? 'border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
+                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-5 sm:p-8 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${dark ? 'border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
                                 <div className="flex items-center justify-between gap-3">
                                     <h3 className="font-bigs text-[34px] font-bold uppercase leading-none">{card.label}</h3>
-                                    {dark ? <span className="rounded-md bg-neon-dim px-2.5 py-1 font-code text-[12px] tracking-[0.04em] text-ink">Prime time</span> : null}
+                                    {dark ? <span className="shrink-0 rounded-md bg-neon-dim px-2.5 py-1 font-code text-[12px] tracking-[0.04em] text-ink">Prime time</span> : null}
                                 </div>
-                                <div className={`mt-9 font-code text-[12px] uppercase tracking-[0.16em] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>{card.tier} · {card.range}</div>
-                                {card.weekdayMinActual > 0 ? (
-                                    <div className={`mt-3 font-code text-[15px] ${dark ? 'text-paper/55' : 'text-ink/50'}`}>
-                                        <s>{bdt(card.weekdayMinActual)}</s>
-                                        <span className={`ml-2 rounded px-1.5 py-0.5 text-[12px] ${dark ? 'bg-neon/15 text-neon' : 'bg-pitch/10 text-pitch'}`}>Save {bdt(card.weekdayMinActual - card.weekdayMin)}</span>
-                                    </div>
-                                ) : null}
-                                <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
-                                    {from ? <span className={`text-[16px] ${dark ? 'text-paper/60' : 'text-ink/55'}`}>from</span> : null}
-                                    <span className={`font-bigs text-[60px] sm:text-[72px] font-bold leading-none ${dark ? 'text-neon' : 'text-ink'}`}>{bdt(card.weekdayMin)}</span>
-                                    <span className={`text-[16px] ${dark ? 'text-paper/60' : 'text-ink/55'}`}>/ slot</span>
-                                </div>
-                                <div className={`mt-2 text-[14px] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>
-                                    {from ? `Up to ${bdt(card.weekdayMax)} on weekdays · ` : ''}{card.weekendMin === card.weekendMax ? bdt(card.weekendMin) : `${bdt(card.weekendMin)} – ${bdt(card.weekendMax).replace('BDT ', '')}`} on {weekendLabel}
-                                </div>
-                                <ul className="mt-8 space-y-3.5 text-[16px]">
-                                    {[`${card.count} slots of 90 minutes`, ...points[card.key]].map(point => (
+                                <div className={`mt-3 font-code text-[12px] uppercase tracking-[0.12em] ${muted}`}>{card.tier} · {card.range}</div>
+
+                                <table className="mt-7 w-full border-collapse">
+                                    <caption className="sr-only">{card.label} slot rates in BDT</caption>
+                                    <thead>
+                                        <tr className={`font-code text-[12px] ${muted}`}>
+                                            <th scope="col" className="pb-2 text-left font-normal">Kick-off</th>
+                                            <th scope="col" className="pb-2 pl-3 text-right font-normal">Weekday</th>
+                                            <th scope="col" className="pb-2 pl-3 text-right font-normal">{weekendLabel}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {card.slots.map(def => (
+                                            <tr key={def.slotNumber} className={`border-t ${dark ? 'border-hairline' : 'border-sage'}`}>
+                                                <th scope="row" className="whitespace-nowrap py-2.5 text-left font-code text-[13px] sm:text-[14px] font-normal">{rangeShort(def.startTime, def.endTime)}</th>
+                                                <Rate def={def} dark={dark} />
+                                                <Rate def={def} weekend dark={dark} />
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+
+                                <ul className={`mt-6 space-y-2.5 text-[15px] ${dark ? 'text-paper/80' : 'text-ink/75'}`}>
+                                    {points[card.key].map(point => (
                                         <li key={point} className="flex items-start gap-3">
                                             <Check className={`mt-1 h-4 w-4 shrink-0 ${dark ? 'text-neon' : 'text-pitch'}`} strokeWidth={2.4} />
                                             <span>{point}</span>
                                         </li>
                                     ))}
                                 </ul>
-                                <Button variant={dark ? 'neon' : 'ink'} onClick={() => onBook(card.key)} className="mt-9 w-full">
-                                    Book {card.label.toLowerCase()} slot
-                                </Button>
+                                <div className="mt-auto pt-8">
+                                    <Button variant={dark ? 'neon' : 'ink'} onClick={() => onBook(card.key)} className="w-full">
+                                        Book {/^[aeiou]/i.test(card.label) ? 'an' : 'a'} {card.label.toLowerCase()} slot
+                                    </Button>
+                                </div>
                             </article>
                         );
                     })}

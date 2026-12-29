@@ -2,8 +2,9 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { ArrowRight, Award } from 'lucide-react';
-import { useArena, todayDhaka } from '../../context/ArenaContext';
+import { ArrowRight, Award, Play } from 'lucide-react';
+import { useArena, usePublicList, todayDhaka } from '../../context/ArenaContext';
+import { photoAlt, responsiveImage } from '../../lib/media';
 import { tournamentAvailability } from '../TournamentSection';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
 import { bdt } from './slots';
@@ -15,8 +16,9 @@ const TournamentModal = dynamic(() => import('../TournamentModal').then(m => m.T
  * "See it under the lights": the newest gallery photos (featured first) beside the tournaments
  * card, followed by the tournaments that are open for registration.
  */
-export function GallerySection() {
-    const { galleryPhotos, tournaments, handleRegistrationSuccess, showNotice } = useArena();
+export function GallerySection({ serverPhotos }) {
+    const { tournaments, handleRegistrationSuccess, showNotice } = useArena();
+    const { list: galleryPhotos } = usePublicList('galleryPhotos', serverPhotos);
     const [registering, setRegistering] = useState(null);
     const today = todayDhaka();
 
@@ -48,14 +50,19 @@ export function GallerySection() {
                         <Eyebrow>Gallery</Eyebrow>
                         <SectionTitle className="mt-3 text-paper">See it under the lights</SectionTitle>
                     </div>
-                    <Button variant="outline" href="/gallery" className="self-start sm:self-auto">View all photos</Button>
+                    <Button variant="outline" href="/gallery" className="self-start sm:self-auto">Open the gallery</Button>
                 </div>
 
                 <div className="mt-10 lg:mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.53fr)_minmax(0,1fr)_320px]">
                     {photos.length > 0 ? photos.map((photo, i) => (
                         <Link key={photo.id || photo.url} href="/gallery" className={`group relative block overflow-hidden rounded-[22px] bg-panel h-[280px] sm:h-[380px] lg:h-[457px] ${i === 1 ? 'hidden sm:block' : ''}`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={photo.url} alt={photo.title || photo.caption || 'Crossbar Metro Arena'} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            <img {...responsiveImage(photo.url)} sizes={i === 0 ? '(min-width: 1024px) 46vw, 100vw' : '(min-width: 1024px) 30vw, 100vw'} alt={photoAlt(photo)} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            {photo.videoUrl ? (
+                                <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-neon text-ink" aria-hidden="true">
+                                    <Play className="ml-1 h-7 w-7 fill-current" />
+                                </span>
+                            ) : null}
                             {photo.title ? (
                                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-5 pt-12">
                                     <span className="block font-code text-[11px] uppercase tracking-[0.14em] text-neon">{photo.album || 'Arena'}</span>
@@ -184,21 +191,23 @@ export function MatchdaySection() {
 
                     <article className={card}>
                         <div className={label}>Find an opponent</div>
-                        <div className="mt-6 flex items-end gap-3">
-                            <span className="font-bigs text-[64px] font-bold leading-none text-neon">{String(open.length).padStart(2, '0')}</span>
-                            <span className="pb-2 text-[16px] text-paper/70">{open.length === 1 ? 'squad is' : 'squads are'} looking for a match</span>
-                        </div>
                         {open.length > 0 ? (
-                            <ul className="mt-5">
-                                {open.slice(0, 2).map(c => (
-                                    <li key={c.id} className="border-t border-hairline py-3">
-                                        <span className="block text-[16px] font-medium text-paper">{c.teamName}</span>
-                                        <span className="block text-[13px] text-paper/50">{c.date} · {c.timeSlot}{c.level ? ` · ${c.level}` : ''}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            <>
+                                <div className="mt-6 flex items-end gap-3">
+                                    <span className="font-bigs text-[64px] font-bold leading-none text-neon">{String(open.length).padStart(2, '0')}</span>
+                                    <span className="pb-2 text-[16px] text-paper/70">{open.length === 1 ? 'squad is' : 'squads are'} looking for a match</span>
+                                </div>
+                                <ul className="mt-5">
+                                    {open.slice(0, 2).map(c => (
+                                        <li key={c.id} className="border-t border-hairline py-3">
+                                            <span className="block text-[16px] font-medium text-paper">{c.teamName}</span>
+                                            <span className="block text-[13px] text-paper/50">{c.date} · {c.timeSlot}{c.level ? ` · ${c.level}` : ''}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
                         ) : (
-                            <p className="mt-5 text-[16px] leading-[1.5] text-paper/60">Post a challenge and let other squads pick it up.</p>
+                            <p className="mt-6 text-[16px] leading-[1.5] text-paper/60">Need another team to play? Post a challenge and let other squads pick it up.</p>
                         )}
                         <div className="mt-auto flex flex-wrap gap-3 pt-8">
                             <Button size="sm" href="/matches">Challenge board</Button>
@@ -212,8 +221,9 @@ export function MatchdaySection() {
 }
 
 /** A short row of featured shop gear that can be reserved for pickup straight from the home page. */
-export function ShopStrip() {
-    const { shopProducts, addToCart } = useArena();
+export function ShopStrip({ serverProducts }) {
+    const { addToCart } = useArena();
+    const { list: shopProducts } = usePublicList('shopProducts', serverProducts);
     const items = useMemo(() => (shopProducts || []).filter(p => p.visible !== false && (p.stock ?? 0) > 0 && (p.featured || p.inStock)).slice(0, 4), [shopProducts]);
     if (items.length === 0) return null;
     return (

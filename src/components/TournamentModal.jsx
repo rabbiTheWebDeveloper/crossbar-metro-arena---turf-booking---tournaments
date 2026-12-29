@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useArena, cleanPhone } from '../context/ArenaContext';
+import { bdt } from '../lib/rateCard';
 import { X, Trophy, Shield, Users, CheckCircle, AlertCircle, DollarSign } from 'lucide-react';
 
 const PAYMENT_OPTIONS = [
@@ -85,8 +86,8 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
         }
     };
 
-    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tournament-modal-title">
-      <div className="relative bg-[#0c131a] border border-amber-500/30 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-start justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tournament-modal-title">
+      <div className="relative my-auto bg-[#0c131a] border border-amber-500/30 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
         <div className="bg-gradient-to-r from-amber-950/80 via-slate-900 to-[#0c131a] p-5 sm:p-6 border-b border-white/10 flex items-start justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
@@ -99,7 +100,7 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
               <span>·</span>
               <span>{tournament.dates}</span>
               <span>·</span>
-              <span className="text-emerald-400 font-mono font-bold">Prize: ৳{Number(tournament.prizePool || 0).toLocaleString()}</span>
+              <span className="text-emerald-400 font-mono font-bold">Prize: {bdt(tournament.prizePool)}</span>
             </div>
           </div>
           <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close">
@@ -120,7 +121,7 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
             </div>
             <div>
               <span className="text-slate-400 block text-[11px] uppercase">Entry Fee</span>
-              <span className="text-amber-400 font-bold font-mono">৳{Number(tournament.entryFee || 0).toLocaleString()}</span>
+              <span className="text-amber-400 font-bold font-mono">{bdt(tournament.entryFee)}</span>
             </div>
             <div>
               <span className="text-slate-400 block text-[11px] uppercase">Spots Left</span>
@@ -140,23 +141,23 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <div>
                 <label htmlFor="treg-team" className="block text-xs font-medium text-slate-300 mb-1">Team Name *</label>
-                <input id="treg-team" type="text" required maxLength={60} placeholder="e.g. Uttara Thunderbolts FC" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"/>
+                <input id="treg-team" type="text" required maxLength={60} placeholder="e.g. Uttara Thunderbolts FC" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-amber-500"/>
               </div>
               <div>
                 <label htmlFor="treg-captain" className="block text-xs font-medium text-slate-300 mb-1">Captain / Manager Name *</label>
-                <input id="treg-captain" type="text" required maxLength={60} placeholder="Full name" value={captainName} onChange={(e) => setCaptainName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"/>
+                <input id="treg-captain" type="text" required maxLength={60} placeholder="Full name" value={captainName} onChange={(e) => setCaptainName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-amber-500"/>
               </div>
               <div>
                 <label htmlFor="treg-phone" className="block text-xs font-medium text-slate-300 mb-1">Captain WhatsApp / Mobile *</label>
-                <input id="treg-phone" type="tel" inputMode="numeric" required placeholder="01XXXXXXXXX" value={captainPhone} onChange={(e) => setCaptainPhone(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"/>
+                <input id="treg-phone" type="tel" inputMode="numeric" required placeholder="01XXXXXXXXX" value={captainPhone} onChange={(e) => setCaptainPhone(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-amber-500"/>
               </div>
               <div>
                 <label htmlFor="treg-email" className="block text-xs font-medium text-slate-300 mb-1">Captain Email <span className="text-slate-500">(optional)</span></label>
-                <input id="treg-email" type="email" placeholder="name@example.com" value={captainEmail} onChange={(e) => setCaptainEmail(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"/>
+                <input id="treg-email" type="email" placeholder="name@example.com" value={captainEmail} onChange={(e) => setCaptainEmail(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-amber-500"/>
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="treg-kit" className="block text-xs font-medium text-slate-300 mb-1">Team Kit / Jersey Colour</label>
-                <input id="treg-kit" type="text" maxLength={40} placeholder="e.g. Green & Black" value={jerseyColor} onChange={(e) => setJerseyColor(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-500"/>
+                <input id="treg-kit" type="text" maxLength={40} placeholder="e.g. Green & Black" value={jerseyColor} onChange={(e) => setJerseyColor(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-amber-500"/>
               </div>
             </div>
           </div>
@@ -169,14 +170,14 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
               </label>
               <span className={`text-[12px] font-mono ${playerList.length >= MIN_PLAYERS && playerList.length <= MAX_PLAYERS ? 'text-emerald-400' : 'text-slate-400'}`}>{playerList.length} / {MAX_PLAYERS} · min {MIN_PLAYERS}</span>
             </div>
-            <textarea id="treg-players" rows={5} required placeholder={'Player name (GK)\nPlayer name (CB - Captain)\nPlayer name (CM)\nPlayer name (LW)\nPlayer name (ST)'} value={playersText} onChange={(e) => setPlayersText(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono text-xs leading-relaxed"></textarea>
+            <textarea id="treg-players" rows={5} required placeholder={'Player name (GK)\nPlayer name (CB - Captain)\nPlayer name (CM)\nPlayer name (LW)\nPlayer name (ST)'} value={playersText} onChange={(e) => setPlayersText(e.target.value)} className="w-full px-3.5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono text-base sm:text-xs leading-relaxed"></textarea>
           </div>
 
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-amber-400"/>
-                <span>Entry Fee (৳{Number(tournament.entryFee || 0).toLocaleString()})</span>
+                <span>Entry Fee ({bdt(tournament.entryFee)})</span>
               </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3" role="radiogroup" aria-label="Payment method">
@@ -194,7 +195,7 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
                   <span className="text-emerald-400 font-semibold">Pay at the turf: </span>
                   bring the entry fee to the arena desk before the deadline. Your spot stays pending until it is paid.
                 </>)}
-              <input type="text" maxLength={60} placeholder={needsTrx ? 'Transaction ID / TrxID' : 'Transaction ID (optional)'} value={transactionId} onChange={(e) => setTransactionId(e.target.value)} className="mt-2 w-full px-3 py-1.5 rounded bg-black/40 border border-white/10 text-white text-xs font-mono"/>
+              <input type="text" maxLength={60} placeholder={needsTrx ? 'Transaction ID / TrxID' : 'Transaction ID (optional)'} value={transactionId} onChange={(e) => setTransactionId(e.target.value)} className="mt-2 w-full px-3 py-1.5 rounded bg-black/40 border border-white/10 text-white text-base sm:text-xs font-mono"/>
             </div>
           </div>
 
@@ -208,7 +209,7 @@ export const TournamentModal = ({ tournament, onClose, onRegisterSuccess }) => {
                   <span>Submitting...</span>
                 </>) : (<>
                   <CheckCircle className="w-4 h-4 text-slate-950"/>
-                  <span>Register Squad (৳{Number(tournament.entryFee || 0).toLocaleString()})</span>
+                  <span>Register Squad ({bdt(tournament.entryFee)})</span>
                 </>)}
             </button>
           </div>

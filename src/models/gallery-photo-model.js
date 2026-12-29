@@ -23,6 +23,12 @@ const GalleryPhotoSchema = new Schema({
         required: [true, 'Photo URL is required'],
         trim: true
     },
+    // Set when the item is a video; `url` is then its cover picture
+    videoUrl: {
+        type: String,
+        trim: true,
+        default: ''
+    },
     aspect: {
         type: String,
         enum: ['wide', 'square', 'portrait', 'tall'],
