@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import { SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
+import { DEFAULT_ADVANCE_AMOUNT, SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
 import { AUDIT_SCHEMA_FIELDS } from '../lib/audit.js';
 import { DISCOUNT_MODES, DISCOUNT_TYPES } from '../lib/pricing.js';
 const SlotPriceSchema = new Schema({
@@ -65,7 +65,9 @@ const SettingSchema = new Schema({
     afternoonSlotPrice: { type: Number, default: 2600 },
     eveningSlotPrice: { type: Number, default: 3500 },
     weekendSurcharge: { type: Number, default: 500 },
-    advanceAmount: { type: Number, default: 1000 },
+    advanceAmount: { type: Number, default: DEFAULT_ADVANCE_AMOUNT },
+    // True once a stored advance from the old BDT 500 default has been raised (see getOrCreateSettings)
+    advanceDefaultApplied: { type: Boolean, default: false },
     holdMinutes: { type: Number, default: 10 },
     bookingWindowDays: { type: Number, default: 60 },
     cancellationHours: { type: Number, default: 24 },
@@ -111,6 +113,7 @@ SettingSchema.statics.getOrCreateSettings = async function () {
         doc = await this.create({
             slotPrices: SCHEDULE_SLOTS_DEFINITION,
             slotScheduleVersion: SLOT_SCHEDULE_VERSION,
+            advanceDefaultApplied: true,
             createdBy: 'System',
             updatedBy: 'System'
         });
@@ -127,6 +130,13 @@ SettingSchema.statics.getOrCreateSettings = async function () {
         doc.slotScheduleVersion = SLOT_SCHEDULE_VERSION;
         await doc.save();
         console.log(`✅ Slot schedule upgraded from v${previousVersion} to v${SLOT_SCHEDULE_VERSION} (new kick-off times, sections and prices)`);
+    }
+    // One-time upgrade: the default advance went from BDT 500 to 1,000, but documents created before that kept
+    // 500. An amount the admin chose, before or after this runs, is left alone.
+    if (!doc.advanceDefaultApplied) {
+        if (!(doc.advanceAmount > 0) || doc.advanceAmount === 500) doc.advanceAmount = DEFAULT_ADVANCE_AMOUNT;
+        doc.advanceDefaultApplied = true;
+        await doc.save();
     }
     if (!doc.googleMapsUrl || doc.googleMapsUrl === 'https://maps.google.com/?q=23.8762,90.3792') {
         doc.googleMapsUrl = VENUE_INFO.googleMapsUrl;

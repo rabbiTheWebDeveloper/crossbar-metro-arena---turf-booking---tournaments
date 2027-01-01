@@ -160,7 +160,7 @@ export const SETTINGS_SCHEMA = {
     afternoonSlotPrice: { type: 'money', label: 'Afternoon price' },
     eveningSlotPrice: { type: 'money', label: 'Evening price' },
     weekendSurcharge: { type: 'money', label: 'Weekend surcharge' },
-    advanceAmount: { type: 'money', label: 'Advance amount' },
+    advanceAmount: { type: 'money', min: 1, label: 'Advance amount' },
     holdMinutes: { type: 'int', min: 5, max: 120, label: 'Hold minutes' },
     bookingWindowDays: { type: 'int', min: 1, max: 365, label: 'Booking window (days)' },
     cancellationHours: { type: 'int', min: 0, max: 168, label: 'Cancellation window (hours)' },

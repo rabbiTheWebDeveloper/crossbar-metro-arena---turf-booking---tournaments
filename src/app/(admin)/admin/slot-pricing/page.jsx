@@ -245,7 +245,7 @@ export default function AdminSlotPricingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Advance Booking Deposit (৳)</label>
-              <input type="number" min={0} value={advanceAmount} onChange={e => { touch(); setAdvanceAmount(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+              <input type="number" min={1} value={advanceAmount} onChange={e => { touch(); setAdvanceAmount(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
               <span className="text-[11px] text-slate-500">Online advance payment</span>
             </div>
 

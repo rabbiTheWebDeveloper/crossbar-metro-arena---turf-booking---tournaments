@@ -104,6 +104,8 @@ export const BOOKING_ADDONS = [
     { id: 'ball', name: 'Extra FIFA Match Ball', price: 150, description: 'Official tournament spec match ball', enabled: true },
     { id: 'water', name: 'Chilled Water & Electrolyte Pack', price: 400, description: 'Cold mineral water bottles for both squads', enabled: true }
 ];
+/** Online advance a customer pays to lock a slot, until the admin sets another amount. */
+export const DEFAULT_ADVANCE_AMOUNT = 1000;
 // All 13-slot pricing matrix + configurable rules
 export const DEFAULT_PRICING = {
     morningSlotPrice: 4000,
@@ -111,7 +113,7 @@ export const DEFAULT_PRICING = {
     eveningSlotPrice: 5500,
     weekendSurcharge: 1000,
     slotPrices: SCHEDULE_SLOTS_DEFINITION,
-    advanceAmount: 1000,
+    advanceAmount: DEFAULT_ADVANCE_AMOUNT,
     holdMinutes: 10,
     bookingWindowDays: 60,
     cancellationHours: 24,
