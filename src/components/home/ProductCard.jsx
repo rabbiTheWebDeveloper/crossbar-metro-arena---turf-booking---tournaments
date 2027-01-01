@@ -52,7 +52,7 @@ export function ProductCard({ product, onSelect, actionLabel = 'Select & reserve
                     {product.badge
                         ? <span className="rounded-md bg-neon px-2 py-1 font-code text-[11px] uppercase tracking-[0.08em] text-ink">{product.badge}</span>
                         : <span />}
-                    <span className={`rounded-md px-2 py-1 font-code text-[11px] uppercase tracking-[0.08em] backdrop-blur-sm ${inStock ? (lowStock ? 'bg-ink/80 text-ember' : 'bg-ink/80 text-paper/85') : 'bg-ink/85 text-paper/55'}`}>
+                    <span className={`rounded-md px-2 py-1 font-code text-[11px] uppercase tracking-[0.08em] backdrop-blur-sm ${inStock ? (lowStock ? 'bg-ink/80 text-ember' : 'bg-ink/80 text-paper/85') : 'bg-ink/85 text-paper/65'}`}>
                         {inStock ? (lowStock ? `Only ${stock} left` : `${stock} in stock`) : 'Out of stock'}
                     </span>
                 </div>
@@ -61,20 +61,20 @@ export function ProductCard({ product, onSelect, actionLabel = 'Select & reserve
             <div className={`flex flex-1 flex-col ${compact ? 'p-5' : 'p-6'}`}>
                 <div className="font-code text-[11px] uppercase tracking-[0.16em] text-neon">{product.category || 'Gear'}</div>
                 <h3 className={`mt-2 font-bigs font-bold uppercase leading-[1.05] text-paper line-clamp-2 ${compact ? 'text-[24px]' : 'text-[28px]'}`}>{product.name}</h3>
-                {product.description ? <p className="mt-2.5 text-[15px] leading-[1.5] text-paper/60 line-clamp-2">{product.description}</p> : null}
+                {product.description ? <p className="mt-2.5 text-[15px] leading-[1.5] text-paper/65 line-clamp-2">{product.description}</p> : null}
 
                 {sizes.length > 0 && !compact ? (
                     <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Available sizes">
                         {sizes.slice(0, 5).map(size => (
                             <li key={size} className="rounded-md border border-hairline px-2 py-1 font-code text-[11px] tracking-[0.04em] text-paper/75">{size}</li>
                         ))}
-                        {sizes.length > 5 ? <li className="px-1 py-1 font-code text-[11px] text-paper/50">+{sizes.length - 5}</li> : null}
+                        {sizes.length > 5 ? <li className="px-1 py-1 font-code text-[11px] text-paper/65">+{sizes.length - 5}</li> : null}
                     </ul>
                 ) : null}
 
                 <div className="mt-auto pt-6">
                     {regular > 0 ? (
-                        <div className="mb-1 flex flex-wrap items-center gap-2 font-code text-[13px] text-paper/50">
+                        <div className="mb-1 flex flex-wrap items-center gap-2 font-code text-[13px] text-paper/65">
                             <s>{bdt(regular)}</s>
                             <span className="rounded bg-neon/15 px-1.5 py-0.5 text-[11px] text-neon">Save {bdt(saving)}</span>
                         </div>
@@ -86,7 +86,7 @@ export function ProductCard({ product, onSelect, actionLabel = 'Select & reserve
                             type="button"
                             disabled={!inStock}
                             onClick={() => onSelect(product)}
-                            className="flex h-[48px] flex-1 items-center justify-center rounded-xl bg-neon px-4 text-[15px] font-semibold text-ink transition-colors hover:bg-neon-dim active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:bg-moss disabled:text-paper/45"
+                            className="flex h-[48px] flex-1 items-center justify-center rounded-xl bg-neon px-4 text-[15px] font-semibold text-ink transition-colors hover:bg-neon-dim active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:bg-moss disabled:text-paper/65"
                         >
                             {inStock ? actionLabel : 'Out of stock'}
                         </button>

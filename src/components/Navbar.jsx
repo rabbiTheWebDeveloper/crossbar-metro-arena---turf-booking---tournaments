@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CrossbarLogo } from './CrossbarLogo';
+import { ThemeToggle } from './ThemeToggle';
 import { Calendar, Trophy, ShieldCheck, Menu, X, ShoppingBag, Camera, Info, Smartphone, TrendingUp, User, Shield, BookOpen, LogOut, MapPin } from 'lucide-react';
 import { useArena } from '../context/ArenaContext';
 import { usesMainDesign } from './home/routes';
@@ -79,8 +80,8 @@ export const Navbar = () => {
     if (usesMainDesign(pathname)) return null;
 
     return (<header className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
-            ? 'bg-[#070b0f]/95 backdrop-blur-md shadow-xl shadow-black/50 border-b border-emerald-500/20'
-            : 'bg-[#080d12]/95 backdrop-blur-sm border-b border-white/10'}`}>
+            ? 'bg-canvas/95 backdrop-blur-md shadow-xl shadow-black/50 border-b border-emerald-500/20'
+            : 'bg-sunken/95 backdrop-blur-sm border-b border-veil/10'}`}>
       {/* 1. TOP MICRO-BAR */}
       <div className="bg-gradient-to-r from-emerald-950/90 via-slate-950 to-emerald-950/80 border-b border-emerald-500/20 px-3 sm:px-6 h-9 flex items-center text-xs text-slate-300">
         <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2 sm:gap-3">
@@ -100,7 +101,7 @@ export const Navbar = () => {
                   <Smartphone className="w-3 h-3 text-emerald-400 shrink-0"/>
                   <span className="hidden sm:inline">Install App</span>
                 </button>
-                {(isAdmin || dashboardLinks.length > 0) && <span className="text-white/20 leading-none">|</span>}
+                {(isAdmin || dashboardLinks.length > 0) && <span className="text-fg/20 leading-none">|</span>}
               </>)}
 
             {isAdmin && (<>
@@ -108,15 +109,15 @@ export const Navbar = () => {
                   <BookOpen className="w-3 h-3 text-amber-400 shrink-0"/>
                   <span className="hidden sm:inline">Handover Guide</span>
                 </button>
-                <span className="text-white/20 leading-none">|</span>
+                <span className="text-fg/20 leading-none">|</span>
               </>)}
 
             {dashboardLinks.map((d, i) => {
                 const Icon = d.icon;
                 const active = pathname.startsWith(d.href);
                 return (<React.Fragment key={d.href}>
-                  {i > 0 && <span className="text-white/20 leading-none">·</span>}
-                  <Link href={d.href} aria-label={d.label} className={`inline-flex items-center justify-center gap-1 min-w-8 min-h-8 transition-colors ${active ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-white'}`}>
+                  {i > 0 && <span className="text-fg/20 leading-none">·</span>}
+                  <Link href={d.href} aria-label={d.label} className={`inline-flex items-center justify-center gap-1 min-w-8 min-h-8 transition-colors ${active ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-fg'}`}>
                     <Icon className="w-3 h-3 shrink-0"/>
                     <span className="hidden sm:inline">{d.label}</span>
                   </Link>
@@ -140,7 +141,7 @@ export const Navbar = () => {
                 const isActive = pathname === item.href;
                 return (<Link key={item.id} href={item.href} aria-current={isActive ? 'page' : undefined} className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${isActive
                         ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'}`}>
+                        : 'text-slate-300 hover:text-fg hover:bg-veil/5'}`}>
                     <span>{item.label}</span>
                   </Link>);
               })}
@@ -148,16 +149,18 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button type="button" onClick={() => setShowCartDrawer(true)} className="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer" title="Shop reservation bag" aria-label={`Shop bag, ${totalCartCount} items`}>
+            <ThemeToggle className="h-[38px] w-[38px] rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg border border-veil/10"/>
+
+            <button type="button" onClick={() => setShowCartDrawer(true)} className="relative p-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg border border-veil/10 transition-colors cursor-pointer" title="Shop reservation bag" aria-label={`Shop bag, ${totalCartCount} items`}>
               <ShoppingBag className="w-4 h-4"/>
               {totalCartCount > 0 && (<span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-slate-950 font-black text-[11px] flex items-center justify-center">
                   {totalCartCount}
                 </span>)}
             </button>
 
-            {!isVisitor ? (<div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2.5 py-1 text-xs">
+            {!isVisitor ? (<div className="flex items-center gap-1.5 bg-veil/5 border border-veil/10 rounded-xl px-2.5 py-1 text-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <Link href={canAccessAdmin ? '/admin' : isInvestor ? '/investor' : '/customer'} className="font-bold text-white max-w-[90px] sm:max-w-[130px] truncate hover:text-emerald-300">
+                <Link href={canAccessAdmin ? '/admin' : isInvestor ? '/investor' : '/customer'} className="font-bold text-fg max-w-[90px] sm:max-w-[130px] truncate hover:text-emerald-300">
                   {currentUser.name}
                 </Link>
                 <span className="hidden sm:inline text-[10px] uppercase font-mono font-bold text-emerald-300 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/25 max-w-[90px] truncate">
@@ -166,9 +169,9 @@ export const Navbar = () => {
                 <button type="button" onClick={() => logout()} className="p-2 -m-1 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer" title="Log out" aria-label="Log out">
                   <LogOut className="w-3.5 h-3.5"/>
                 </button>
-              </div>) : (<Link href="/login" className="px-3 py-2.5 sm:py-2 rounded-xl bg-white/5 hover:bg-emerald-500/10 hover:border-emerald-500/30 text-slate-200 hover:text-white border border-white/10 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap" aria-label="Log in">
+              </div>) : (<Link href="/login" className="max-[399px]:hidden px-3 py-2.5 sm:py-2 rounded-xl bg-veil/5 hover:bg-emerald-500/10 hover:border-emerald-500/30 text-slate-200 hover:text-fg border border-veil/10 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap" aria-label="Log in">
                 <User className="w-3.5 h-3.5 text-emerald-400"/>
-                <span className="max-[399px]:hidden">Log In</span>
+                <span>Log In</span>
               </Link>)}
 
             <Link href="/booking" className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-emerald-500/20">
@@ -176,7 +179,7 @@ export const Navbar = () => {
               <span>Book Slot</span>
             </Link>
 
-            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden p-2.5 rounded-xl bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}>
+            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden p-2.5 rounded-xl bg-veil/5 text-slate-300 hover:text-fg border border-veil/10 transition-colors cursor-pointer" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}>
               {mobileMenuOpen ? <X className="w-5 h-5"/> : <Menu className="w-5 h-5"/>}
             </button>
           </div>
@@ -184,32 +187,32 @@ export const Navbar = () => {
       </div>
 
       {/* 3. MOBILE DRAWER */}
-      {mobileMenuOpen && (<div className="lg:hidden bg-[#0a0f15] border-b border-white/10 px-4 pt-3 pb-6 space-y-4">
+      {mobileMenuOpen && (<div className="lg:hidden bg-sunken border-b border-veil/10 px-4 pt-3 pb-6 space-y-4">
           <div className="grid grid-cols-2 gap-2">
             {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
                 return (<Link key={item.id} href={item.href} onClick={() => setMobileMenuOpen(false)} className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 border transition-colors ${isActive
                         ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                        : 'bg-white/[0.02] border-white/5 text-slate-300 hover:bg-white/5'}`}>
+                        : 'bg-veil/[0.02] border-veil/5 text-slate-300 hover:bg-veil/5'}`}>
                   <Icon className="w-4 h-4 text-emerald-400"/>
                   <span>{item.label}</span>
                 </Link>);
             })}
-            <Link href="/venue" onClick={() => setMobileMenuOpen(false)} className="p-3 rounded-xl text-xs font-bold flex items-center gap-2 border bg-white/[0.02] border-white/5 text-slate-300 hover:bg-white/5">
+            <Link href="/venue" onClick={() => setMobileMenuOpen(false)} className="p-3 rounded-xl text-xs font-bold flex items-center gap-2 border bg-veil/[0.02] border-veil/5 text-slate-300 hover:bg-veil/5">
               <MapPin className="w-4 h-4 text-emerald-400"/>
               <span>Venue &amp; Metro</span>
             </Link>
-            <Link href="/matches" onClick={() => setMobileMenuOpen(false)} className="p-3 rounded-xl text-xs font-bold flex items-center gap-2 border bg-white/[0.02] border-white/5 text-slate-300 hover:bg-white/5">
+            <Link href="/matches" onClick={() => setMobileMenuOpen(false)} className="p-3 rounded-xl text-xs font-bold flex items-center gap-2 border bg-veil/[0.02] border-veil/5 text-slate-300 hover:bg-veil/5">
               <Trophy className="w-4 h-4 text-emerald-400"/>
               <span>Fixtures &amp; Challenges</span>
             </Link>
           </div>
 
-          {dashboardLinks.length > 0 && (<div className="pt-3 border-t border-white/10 space-y-2">
+          {dashboardLinks.length > 0 && (<div className="pt-3 border-t border-veil/10 space-y-2">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dashboards</div>
               <div className={`grid gap-2 text-xs text-center font-bold ${dashboardLinks.length === 3 ? 'grid-cols-3' : dashboardLinks.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {dashboardLinks.map(d => (<Link key={d.href} href={d.href} onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-white hover:border-emerald-500/40">
+                {dashboardLinks.map(d => (<Link key={d.href} href={d.href} onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl bg-veil/5 border border-veil/10 text-fg hover:border-emerald-500/40">
                     {d.emoji} {d.label}
                   </Link>))}
               </div>
@@ -218,13 +221,13 @@ export const Navbar = () => {
           <div className="pt-2 flex gap-2">
             {isVisitor ? (<button type="button" onClick={() => { setMobileMenuOpen(false); openLogin(); }} className="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Log in / Sign up
-              </button>) : (<button type="button" onClick={() => { setMobileMenuOpen(false); logout(); }} className="flex-1 py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs uppercase tracking-wider cursor-pointer">
+              </button>) : (<button type="button" onClick={() => { setMobileMenuOpen(false); logout(); }} className="flex-1 py-2.5 rounded-xl bg-veil/10 text-fg font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Log out
               </button>)}
             {isAdmin && (<button type="button" onClick={() => { setMobileMenuOpen(false); setShowHandoverGuide(true); }} className="flex-1 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Handover Guide
               </button>)}
-            {showInstall && (<button type="button" onClick={() => { setMobileMenuOpen(false); setShowInstallModal(true); }} className="flex-1 py-2.5 rounded-xl bg-white/5 border border-white/10 text-emerald-300 font-bold text-xs uppercase tracking-wider cursor-pointer">
+            {showInstall && (<button type="button" onClick={() => { setMobileMenuOpen(false); setShowInstallModal(true); }} className="flex-1 py-2.5 rounded-xl bg-veil/5 border border-veil/10 text-emerald-300 font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Install App
               </button>)}
           </div>

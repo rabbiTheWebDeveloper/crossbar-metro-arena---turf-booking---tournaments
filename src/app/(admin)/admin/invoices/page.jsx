@@ -60,7 +60,7 @@ const TONE_PILL = {
     rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
     sky: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
     violet: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-    slate: 'bg-white/10 text-slate-300 border-white/15'
+    slate: 'bg-veil/10 text-slate-300 border-veil/15'
 };
 
 const makeEmptyForm = () => ({
@@ -431,14 +431,14 @@ export default function AdminInvoicesPage() {
         setDeleteTarget(null);
     };
 
-    const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white outline-none';
+    const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-fg outline-none';
 
     return (
         <div className="space-y-5 animate-fade-in font-sans">
             {/* Header */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-white/10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-veil/10">
                 <div>
-                    <h2 className="text-xl font-black text-white font-display flex items-center gap-2">
+                    <h2 className="text-xl font-black text-fg font-display flex items-center gap-2">
                         <FileText className="w-5 h-5 text-lime-400"/>
                         <span>Invoices, Receipts &amp; Payout Vouchers</span>
                     </h2>
@@ -452,7 +452,7 @@ export default function AdminInvoicesPage() {
                         <button
                             type="button"
                             onClick={() => openCreateModal('investor_payout')}
-                            className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-emerald-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                            className="px-3.5 py-2.5 rounded-xl bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-emerald-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                         >
                             <Users className="w-4 h-4"/>
                             <span>+ Payout Voucher</span>
@@ -471,24 +471,24 @@ export default function AdminInvoicesPage() {
 
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c131a] border border-white/10">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-veil/10">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">All Documents</div>
-                    <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{counts.all}</div>
+                    <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{counts.all}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">Ready for instant PDF download</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c131a] border border-emerald-500/20">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-emerald-500/20">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Booking Invoices</div>
                     <div className="text-xl sm:text-2xl font-black font-mono text-emerald-400 mt-1">{counts.booking}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">Customer turf &amp; add-on bills</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c131a] border border-lime-400/20">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-lime-400/20">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Investor Payouts</div>
                     <div className="text-xl sm:text-2xl font-black font-mono text-lime-400 mt-1">{counts.investor_payout}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">Dividend disbursement vouchers</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-[#0c131a] border border-white/10">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-veil/10">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Custom Invoices</div>
-                    <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{counts.custom}</div>
+                    <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{counts.custom}</div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{counts.shop_order + counts.tournament} shop &amp; cup invoices</div>
                 </div>
             </div>
@@ -504,12 +504,12 @@ export default function AdminInvoicesPage() {
                             className={`px-3.5 py-2 rounded-xl whitespace-nowrap font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                                 activeTab === tab.key
                                     ? 'bg-lime-400 text-slate-950 font-black'
-                                    : 'bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white'
+                                    : 'bg-surface border border-veil/10 text-slate-400 hover:text-fg'
                             }`}
                         >
                             <span>{tab.label}</span>
                             <span className={`px-1.5 py-0.2 rounded-full font-mono text-[10px] ${
-                                activeTab === tab.key ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'
+                                activeTab === tab.key ? 'bg-slate-950/20 text-slate-950' : 'bg-veil/10 text-slate-400'
                             }`}>
                                 {counts[tab.key] || 0}
                             </span>
@@ -525,14 +525,14 @@ export default function AdminInvoicesPage() {
                             value={search}
                             onChange={e => { setSearch(e.target.value); setVisibleCount(PAGE_SIZE); }}
                             placeholder="Search invoice #, booking code, customer, investor, phone, team, TrxID..."
-                            className="w-full bg-[#0c131a] border border-white/10 focus:border-lime-400 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white placeholder:text-slate-500 outline-none"
+                            className="w-full bg-surface border border-veil/10 focus:border-lime-400 rounded-xl py-2.5 pl-10 pr-4 text-xs text-fg placeholder:text-slate-500 outline-none"
                         />
                     </div>
                     <select
                         value={settlementFilter}
                         onChange={e => { setSettlementFilter(e.target.value); setVisibleCount(PAGE_SIZE); }}
                         aria-label="Filter by payment status"
-                        className="bg-[#0c131a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none sm:w-44"
+                        className="bg-surface border border-veil/10 rounded-xl px-3.5 py-2.5 text-xs text-fg outline-none sm:w-44"
                     >
                         <option value="all">All Statuses</option>
                         <option value="paid">Settled / Paid / Disbursed</option>
@@ -544,12 +544,12 @@ export default function AdminInvoicesPage() {
             {/* Invoices List */}
             {isLoadingData && allInvoiceRows.length === 0 ? (
                 <div className="space-y-2.5">
-                    {[1, 2, 3, 4].map(n => <div key={n} className="h-20 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>)}
+                    {[1, 2, 3, 4].map(n => <div key={n} className="h-20 rounded-2xl bg-surface border border-veil/5 animate-pulse"/>)}
                 </div>
             ) : filteredRows.length === 0 ? (
-                <div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs space-y-2">
+                <div className="p-12 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs space-y-2">
                     <FileText className="w-8 h-8 text-slate-600 mx-auto"/>
-                    <div className="text-sm font-bold text-white">No matching invoices found</div>
+                    <div className="text-sm font-bold text-fg">No matching invoices found</div>
                     <p>Try clearing the search filter or click &ldquo;Create Invoice&rdquo; to issue a new custom invoice.</p>
                 </div>
             ) : (
@@ -561,7 +561,7 @@ export default function AdminInvoicesPage() {
                             const raw = row.rawCustom;
                             const pillCls = TONE_PILL[inv.statusTone] || TONE_PILL.emerald;
                             return (
-                                <div key={row.key} className="p-4 rounded-2xl bg-[#0c131a] border border-white/10 space-y-3 text-xs">
+                                <div key={row.key} className="p-4 rounded-2xl bg-surface border border-veil/10 space-y-3 text-xs">
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="min-w-0">
                                             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">{inv.docTypeLabel}</div>
@@ -574,20 +574,20 @@ export default function AdminInvoicesPage() {
 
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="min-w-0">
-                                            <div className="font-bold text-white truncate">{inv.recipient?.name}</div>
+                                            <div className="font-bold text-fg truncate">{inv.recipient?.name}</div>
                                             <div className="text-[11px] text-slate-400 truncate">
                                                 {inv.recipient?.subtitle || inv.recipient?.phone || inv.issueDate}
                                             </div>
                                         </div>
                                         <div className="text-right font-mono shrink-0">
-                                            <div className="text-sm font-black text-white">{money(inv.totalAmount)}</div>
+                                            <div className="text-sm font-black text-fg">{money(inv.totalAmount)}</div>
                                             {Number(inv.dueAmount) > 0 && (
                                                 <div className="text-[10.5px] text-amber-300 font-bold">Due {money(inv.dueAmount)}</div>
                                             )}
                                         </div>
                                     </div>
 
-                                    <div className="pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-1.5">
+                                    <div className="pt-2.5 border-t border-veil/[0.06] flex flex-wrap items-center justify-between gap-1.5">
                                         <span className="text-[11px] font-mono text-slate-500">{inv.issueDate}</span>
                                         <div className="flex items-center gap-1.5 flex-wrap">
                                             {raw && Number(raw.dueAmount) > 0 && raw.status !== 'cancelled' && (
@@ -603,7 +603,7 @@ export default function AdminInvoicesPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => openInvoice(inv, 'a4')}
-                                                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1.5 rounded-xl bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-fg font-bold inline-flex items-center gap-1 cursor-pointer"
                                             >
                                                 <Eye className="w-3.5 h-3.5 text-emerald-400"/>
                                                 <span>A4</span>
@@ -611,7 +611,7 @@ export default function AdminInvoicesPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => openInvoice(row.tokenInvoice || inv, 'token')}
-                                                className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1.5 rounded-xl bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-fg font-bold inline-flex items-center gap-1 cursor-pointer"
                                             >
                                                 <Receipt className="w-3.5 h-3.5 text-amber-400"/>
                                                 <span>Token</span>
@@ -628,7 +628,7 @@ export default function AdminInvoicesPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => openEditModal(raw)}
-                                                    className="p-1.5 rounded-xl bg-white/5 text-slate-300 hover:text-white border border-white/10 cursor-pointer"
+                                                    className="p-1.5 rounded-xl bg-veil/5 text-slate-300 hover:text-fg border border-veil/10 cursor-pointer"
                                                     aria-label="Edit custom invoice"
                                                 >
                                                     <Pencil className="w-3.5 h-3.5"/>
@@ -652,11 +652,11 @@ export default function AdminInvoicesPage() {
                     </div>
 
                     {/* DESKTOP TABLE */}
-                    <div className="hidden md:block rounded-2xl bg-[#0c131a] border border-white/10 overflow-hidden">
+                    <div className="hidden md:block rounded-2xl bg-surface border border-veil/10 overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-xs">
                                 <thead>
-                                    <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-slate-500 border-b border-white/10">
+                                    <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-slate-500 border-b border-veil/10">
                                         <th className="px-4 py-3">Invoice &amp; Type</th>
                                         <th className="px-4 py-3">Date</th>
                                         <th className="px-4 py-3">Recipient / Party</th>
@@ -666,13 +666,13 @@ export default function AdminInvoicesPage() {
                                         <th className="px-4 py-3 text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/[0.05]">
+                                <tbody className="divide-y divide-veil/[0.05]">
                                     {visibleRows.map(row => {
                                         const inv = row.invoice;
                                         const raw = row.rawCustom;
                                         const pillCls = TONE_PILL[inv.statusTone] || TONE_PILL.emerald;
                                         return (
-                                            <tr key={row.key} className="hover:bg-white/[0.025] transition-colors">
+                                            <tr key={row.key} className="hover:bg-veil/[0.025] transition-colors">
                                                 <td className="px-4 py-3 whitespace-nowrap">
                                                     <div className="font-mono font-bold text-lime-400">{inv.invoiceNumber}</div>
                                                     <div className="text-[10.5px] uppercase tracking-wider text-slate-400 mt-0.5">{inv.docTypeLabel}</div>
@@ -681,13 +681,13 @@ export default function AdminInvoicesPage() {
                                                     {inv.issueDate}
                                                 </td>
                                                 <td className="px-4 py-3 max-w-[260px]">
-                                                    <div className="font-bold text-white truncate">{inv.recipient?.name}</div>
+                                                    <div className="font-bold text-fg truncate">{inv.recipient?.name}</div>
                                                     <div className="text-[11px] text-slate-400 truncate">
                                                         {[inv.recipient?.phone, inv.recipient?.subtitle].filter(Boolean).join(' · ') || '—'}
                                                     </div>
                                                     {raw && <RecordAuditMeta record={raw} compact className="mt-1" fallbackCreatedBy="Admin Desk" />}
                                                 </td>
-                                                <td className="px-4 py-3 font-mono font-black text-white text-right whitespace-nowrap">
+                                                <td className="px-4 py-3 font-mono font-black text-fg text-right whitespace-nowrap">
                                                     {money(inv.totalAmount)}
                                                 </td>
                                                 <td className="px-4 py-3 font-mono text-right whitespace-nowrap">
@@ -718,7 +718,7 @@ export default function AdminInvoicesPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => openInvoice(inv, 'a4')}
-                                                            className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 hover:text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                                            className="px-2.5 py-1.5 rounded-lg bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-slate-200 hover:text-fg font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                                                             title="Preview 1st A4 invoice"
                                                         >
                                                             <Eye className="w-3.5 h-3.5 text-emerald-400"/>
@@ -727,7 +727,7 @@ export default function AdminInvoicesPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => openInvoice(row.tokenInvoice || inv, 'token')}
-                                                            className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 hover:text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                                            className="px-2.5 py-1.5 rounded-lg bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-slate-200 hover:text-fg font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                                                             title="Preview 2nd Token / Payment Invoice"
                                                         >
                                                             <Receipt className="w-3.5 h-3.5 text-amber-400"/>
@@ -736,7 +736,7 @@ export default function AdminInvoicesPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => printInvoiceDocument(inv, { format: 'a4' })}
-                                                            className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+                                                            className="p-1.5 rounded-lg bg-veil/[0.05] hover:bg-veil/[0.12] border border-veil/10 text-slate-300 hover:text-fg cursor-pointer"
                                                             title="Print A4 invoice"
                                                             aria-label="Print invoice"
                                                         >
@@ -755,7 +755,7 @@ export default function AdminInvoicesPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openEditModal(raw)}
-                                                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+                                                                className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 hover:text-fg cursor-pointer"
                                                                 title="Edit custom invoice"
                                                                 aria-label="Edit custom invoice"
                                                             >
@@ -788,7 +788,7 @@ export default function AdminInvoicesPage() {
                             <button
                                 type="button"
                                 onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
-                                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold cursor-pointer"
+                                className="px-4 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 text-xs font-bold cursor-pointer"
                             >
                                 Show more ({filteredRows.length - visibleCount} remaining)
                             </button>
@@ -806,11 +806,11 @@ export default function AdminInvoicesPage() {
                     aria-labelledby="custom-invoice-modal-title"
                     onClick={(e) => { if (e.target === e.currentTarget && !saving) setModalOpen(false); }}
                 >
-                    <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full max-h-[93dvh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl text-xs">
-                        <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-                        <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full max-h-[93dvh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl text-xs">
+                        <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+                        <div className="flex items-center justify-between pb-3 border-b border-veil/10">
                             <div>
-                                <h3 id="custom-invoice-modal-title" className="text-base font-bold text-white font-display">
+                                <h3 id="custom-invoice-modal-title" className="text-base font-bold text-fg font-display">
                                     {form.id ? 'Edit Official Invoice' : 'Create Official Invoice / Voucher'}
                                 </h3>
                                 <p className="text-[11px] text-slate-400">
@@ -821,7 +821,7 @@ export default function AdminInvoicesPage() {
                                 type="button"
                                 disabled={saving}
                                 onClick={() => setModalOpen(false)}
-                                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                                className="p-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer"
                                 aria-label="Close"
                             >
                                 <X className="w-4 h-4"/>
@@ -881,7 +881,7 @@ export default function AdminInvoicesPage() {
                             )}
 
                             {form.recipientRole === 'customer' && users.length > 0 && (
-                                <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <div className="p-3 rounded-2xl bg-veil/[0.03] border border-veil/10">
                                     <label className="block text-slate-300 font-semibold mb-1">Quick-fill Registered Customer (optional)</label>
                                     <select
                                         value={form.userId}
@@ -946,7 +946,7 @@ export default function AdminInvoicesPage() {
                             </div>
 
                             {/* Line Items */}
-                            <div className="space-y-2.5 p-3.5 rounded-2xl bg-[#080d12] border border-white/10">
+                            <div className="space-y-2.5 p-3.5 rounded-2xl bg-sunken border border-veil/10">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-mono uppercase tracking-wider text-lime-400 font-bold">
                                         Invoice Line Items ({form.items.length})
@@ -962,7 +962,7 @@ export default function AdminInvoicesPage() {
 
                                 <div className="space-y-2.5">
                                     {form.items.map((it, idx) => (
-                                        <div key={idx} className="p-2.5 rounded-xl bg-[#0c131a] border border-white/10 space-y-2">
+                                        <div key={idx} className="p-2.5 rounded-xl bg-surface border border-veil/10 space-y-2">
                                             <div className="flex items-center gap-2">
                                                 <input
                                                     type="text"
@@ -1129,8 +1129,8 @@ export default function AdminInvoicesPage() {
                             </div>
 
                             {/* Live Summary Strip */}
-                            <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                                <span>Subtotal: <strong className="text-white">{money(formSubtotal)}</strong></span>
+                            <div className="p-3 rounded-2xl bg-veil/[0.04] border border-veil/10 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                                <span>Subtotal: <strong className="text-fg">{money(formSubtotal)}</strong></span>
                                 <span>Total: <strong className="text-lime-400 text-sm">{money(formTotal)}</strong></span>
                                 <span>Balance Due: <strong className={formDue > 0 ? 'text-amber-300' : 'text-emerald-400'}>{money(formDue)}</strong></span>
                             </div>
@@ -1142,7 +1142,7 @@ export default function AdminInvoicesPage() {
                                     type="button"
                                     disabled={saving}
                                     onClick={() => setModalOpen(false)}
-                                    className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer disabled:opacity-50"
+                                    className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold cursor-pointer disabled:opacity-50"
                                 >
                                     Cancel
                                 </button>

@@ -98,46 +98,46 @@ export default function AdminFinancialReportPage() {
     }, [dayCount]);
 
     const retainedPct = Math.max(0, 100 - (financeReport.investorShares || []).reduce((sum, i) => sum + i.percentage, 0));
-    const inputCls = 'w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white';
+    const inputCls = 'w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg';
 
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* MONTH SELECTOR */}
       <div className="flex items-center justify-center gap-4 py-1">
-        <button type="button" onClick={() => setSelectedMonth(m => shiftMonth(m, -1))} className="p-1.5 rounded-lg bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white cursor-pointer" aria-label="Previous month">
+        <button type="button" onClick={() => setSelectedMonth(m => shiftMonth(m, -1))} className="p-1.5 rounded-lg bg-surface border border-veil/10 text-slate-400 hover:text-fg cursor-pointer" aria-label="Previous month">
           <ChevronLeft className="w-4 h-4"/>
         </button>
-        <span className="font-mono font-bold text-sm text-white tracking-widest uppercase">{formatMonth(selectedMonth)}</span>
-        <button type="button" onClick={() => setSelectedMonth(m => shiftMonth(m, 1))} className="p-1.5 rounded-lg bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white cursor-pointer" aria-label="Next month">
+        <span className="font-mono font-bold text-sm text-fg tracking-widest uppercase">{formatMonth(selectedMonth)}</span>
+        <button type="button" onClick={() => setSelectedMonth(m => shiftMonth(m, 1))} className="p-1.5 rounded-lg bg-surface border border-veil/10 text-slate-400 hover:text-fg cursor-pointer" aria-label="Next month">
           <ChevronRight className="w-4 h-4"/>
         </button>
       </div>
 
       {isLoadingData && expenses.length === 0 && financeReport.totalRevenue === 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4" aria-busy="true">
-          {[1, 2, 3, 4].map(n => <div key={n} className="h-24 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>)}
+          {[1, 2, 3, 4].map(n => <div key={n} className="h-24 rounded-2xl bg-surface border border-veil/5 animate-pulse"/>)}
         </div>
       )}
 
       {/* KPI CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 shadow-lg">
+        <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-veil/5 shadow-lg">
           <div className="text-[12px] text-slate-400">Total revenue</div>
-          <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{formatMoney(financeReport.totalRevenue)}</div>
+          <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{formatMoney(financeReport.totalRevenue)}</div>
           <div className="text-[11px] text-slate-500 mt-0.5 truncate">
             Bookings {formatMoney(financeReport.bookingMoneyCollected)} + other {formatMoney(financeReport.otherIncomeTotal)}
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 shadow-lg">
+        <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-veil/5 shadow-lg">
           <div className="text-[12px] text-slate-400">Total expenses</div>
-          <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{formatMoney(financeReport.totalExpenses)}</div>
+          <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{formatMoney(financeReport.totalExpenses)}</div>
           <div className="text-[11px] text-slate-500 mt-0.5 truncate">
             {financeReport.expensesByCategory.length} categor{financeReport.expensesByCategory.length === 1 ? 'y' : 'ies'} · refunds paid {formatMoney(financeReport.refundsAmount)}
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 shadow-lg">
+        <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-veil/5 shadow-lg">
           <div className="text-[12px] text-slate-400">Net profit</div>
           <div className={`text-xl sm:text-2xl font-black font-mono mt-1 ${financeReport.isLossMonth ? 'text-rose-400' : 'text-emerald-400'}`}>
             {financeReport.netProfit < 0 ? '-' : ''}{formatMoney(Math.abs(financeReport.netProfit))}
@@ -145,9 +145,9 @@ export default function AdminFinancialReportPage() {
           <div className="text-[11px] text-slate-500 mt-0.5">{financeReport.profitMargin.toFixed(1)}% margin</div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 shadow-lg">
+        <div className="p-4 sm:p-5 rounded-2xl bg-surface border border-veil/5 shadow-lg">
           <div className="text-[12px] text-slate-400">Slots booked</div>
-          <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{financeReport.slotsBooked}</div>
+          <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{financeReport.slotsBooked}</div>
           <div className="text-[11px] text-slate-500 mt-0.5 truncate">
             {financeReport.occupancyRate.toFixed(1)}% occupancy · {financeReport.cancellationsCount} cancelled (advance {formatMoney(financeReport.cancellationsAmount)})
           </div>
@@ -157,9 +157,9 @@ export default function AdminFinancialReportPage() {
       {/* CHARTS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-3">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-3">
           <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">Money collected per day</h3>
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">Money collected per day</h3>
             <p className="text-[11px] text-slate-500">Hover a bar to see the value · peak {formatMoney(maxDailyMoney)}</p>
           </div>
 
@@ -168,21 +168,21 @@ export default function AdminFinancialReportPage() {
               const heightPct = d.moneyCollected > 0 ? Math.min(100, Math.max(6, (d.moneyCollected / maxDailyMoney) * 100)) : 2;
               return (<div key={d.date} className="flex-1 flex flex-col items-center group relative h-full justify-end">
                   <div style={{ height: `${heightPct}%` }} className={`w-full rounded-t-sm transition-all cursor-pointer ${d.moneyCollected > 0 ? 'bg-lime-400 hover:brightness-125' : 'bg-slate-800/70'}`}/>
-                  <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-slate-900 border border-white/10 text-white text-[10px] font-mono py-1 px-1.5 rounded pointer-events-none z-10 whitespace-nowrap shadow-lg">
+                  <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-slate-900 border border-veil/10 text-fg text-[10px] font-mono py-1 px-1.5 rounded pointer-events-none z-10 whitespace-nowrap shadow-lg">
                     {formatDate(d.date)}: {formatMoney(d.moneyCollected)}
                   </div>
                 </div>);
             })}
           </div>
 
-          <div className="relative h-4 text-[10px] font-mono text-slate-500 pt-1 border-t border-white/5">
+          <div className="relative h-4 text-[10px] font-mono text-slate-500 pt-1 border-t border-veil/5">
             {axisDays.map(a => <span key={a.day} style={{ left: `${a.left}%` }} className="absolute -translate-x-1/2">{a.day}</span>)}
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-3">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-3">
           <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">Most popular slots</h3>
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">Most popular slots</h3>
             <p className="text-[11px] text-slate-500">Bookings per slot · peak {maxSlotCount}</p>
           </div>
 
@@ -191,14 +191,14 @@ export default function AdminFinancialReportPage() {
               const heightPct = s.count > 0 ? Math.min(100, Math.max(8, (s.count / maxSlotCount) * 100)) : 2;
               return (<div key={s.slotNumber} className="flex-1 flex flex-col items-center group relative h-full justify-end">
                   <div style={{ height: `${heightPct}%` }} className={`w-full rounded-t-sm transition-all cursor-pointer ${s.count > 0 ? 'bg-lime-400 hover:brightness-125' : 'bg-slate-800/70'}`}/>
-                  <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-slate-900 border border-white/10 text-white text-[10px] font-mono py-1 px-1.5 rounded pointer-events-none z-10 whitespace-nowrap shadow-lg">
+                  <div className="opacity-0 group-hover:opacity-100 absolute -top-8 bg-slate-900 border border-veil/10 text-fg text-[10px] font-mono py-1 px-1.5 rounded pointer-events-none z-10 whitespace-nowrap shadow-lg">
                     {s.full}: {s.count} booking{s.count === 1 ? '' : 's'}
                   </div>
                 </div>);
             })}
           </div>
 
-          <div className="flex justify-between gap-1 text-[8px] font-mono text-slate-500 pt-1 border-t border-white/5 overflow-x-auto">
+          <div className="flex justify-between gap-1 text-[8px] font-mono text-slate-500 pt-1 border-t border-veil/5 overflow-x-auto">
             {popularSlots.map(s => (<span key={s.slotNumber} className="flex-1 text-center whitespace-nowrap">{s.time}</span>))}
           </div>
         </div>
@@ -208,9 +208,9 @@ export default function AdminFinancialReportPage() {
       {/* EXPENSES BY CATEGORY & INCOME SOURCES */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">EXPENSES BY CATEGORY</h3>
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">EXPENSES BY CATEGORY</h3>
             <button type="button" onClick={openExpenseModal} className="px-3 py-1 rounded-xl bg-lime-400 text-slate-950 font-bold text-xs flex items-center gap-1 cursor-pointer hover:bg-lime-300 transition-colors">
               <Plus className="w-3 h-3 stroke-[3]"/>
               <span>Add expense</span>
@@ -223,9 +223,9 @@ export default function AdminFinancialReportPage() {
                 <div key={cat.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-300 font-medium">{expenseCategoryLabel(cat.category)}</span>
-                    <span className="font-mono text-white font-bold">{formatMoney(cat.amount)}</span>
+                    <span className="font-mono text-fg font-bold">{formatMoney(cat.amount)}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/5 overflow-hidden">
+                  <div className="h-2 rounded-full bg-veil/5 overflow-hidden">
                     <div style={{ width: `${Math.min(100, Math.max(4, cat.percentage))}%` }} className="h-full bg-lime-400 rounded-full"/>
                   </div>
                 </div>
@@ -236,10 +236,10 @@ export default function AdminFinancialReportPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">INCOME SOURCES</h3>
-            <button type="button" onClick={openIncomeModal} className="px-3 py-1 rounded-xl bg-white/10 text-white font-bold text-xs flex items-center gap-1 cursor-pointer hover:bg-white/20 transition-colors">
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">INCOME SOURCES</h3>
+            <button type="button" onClick={openIncomeModal} className="px-3 py-1 rounded-xl bg-veil/10 text-fg font-bold text-xs flex items-center gap-1 cursor-pointer hover:bg-veil/20 transition-colors">
               <Plus className="w-3 h-3 stroke-[3]"/>
               <span>Add income</span>
             </button>
@@ -251,9 +251,9 @@ export default function AdminFinancialReportPage() {
                 <div key={source.key} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-300 font-medium">{source.source}</span>
-                    <span className="font-mono text-white font-bold">{formatMoney(source.amount)} <span className="text-slate-500 font-normal">({source.percentage.toFixed(0)}%)</span></span>
+                    <span className="font-mono text-fg font-bold">{formatMoney(source.amount)} <span className="text-slate-500 font-normal">({source.percentage.toFixed(0)}%)</span></span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/5 overflow-hidden">
+                  <div className="h-2 rounded-full bg-veil/5 overflow-hidden">
                     <div style={{ width: `${Math.min(100, Math.max(source.amount > 0 ? 4 : 0, source.percentage))}%` }} className="h-full bg-lime-400 rounded-full"/>
                   </div>
                 </div>
@@ -269,9 +269,9 @@ export default function AdminFinancialReportPage() {
       {/* PROFIT DISTRIBUTION & EXPENSE ENTRIES */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">PROFIT DISTRIBUTION</h3>
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">PROFIT DISTRIBUTION</h3>
             <Link href="/admin/investors" className="text-xs text-lime-400 hover:underline">Manage investors</Link>
           </div>
 
@@ -281,18 +281,18 @@ export default function AdminFinancialReportPage() {
               <div className="py-2 text-xs text-slate-500">No active partners.</div>
             ) : (
               (financeReport.investorShares || []).map(item => (
-                <div key={item.investor.id} className="p-3 rounded-2xl bg-[#080d12] border border-white/5 space-y-1.5 text-xs">
+                <div key={item.investor.id} className="p-3 rounded-2xl bg-sunken border border-veil/5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="font-bold text-white truncate">
+                    <div className="font-bold text-fg truncate">
                       {item.investor.name} <span className="font-mono text-[11px] text-lime-300">({item.percentage}%)</span>
                     </div>
                     {item.shareAmount === 0
-                      ? <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/5 text-slate-400">no share</span>
+                      ? <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-veil/5 text-slate-400">no share</span>
                       : item.isPaid
                         ? <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-300">paid</span>
                         : <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-400/20 text-amber-300">owed</span>}
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-white/[0.05] font-mono text-[11px]">
+                  <div className="grid grid-cols-3 gap-2 pt-1 border-t border-veil/[0.05] font-mono text-[11px]">
                     <div><span className="block text-[9.5px] text-slate-500 uppercase">Share</span><strong className="text-slate-200">{formatMoney(item.shareAmount)}</strong></div>
                     <div><span className="block text-[9.5px] text-slate-500 uppercase">Paid</span><strong className="text-emerald-400">{formatMoney(item.paidAmount)}</strong></div>
                     <div className="text-right"><span className="block text-[9.5px] text-slate-500 uppercase">Balance</span><strong className={item.balance > 0 ? 'text-amber-300' : 'text-slate-400'}>{formatMoney(item.balance)}</strong></div>
@@ -300,7 +300,7 @@ export default function AdminFinancialReportPage() {
                 </div>
               ))
             )}
-            <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between text-xs font-bold text-white">
+            <div className="p-3 rounded-2xl bg-veil/[0.03] border border-veil/10 flex items-center justify-between text-xs font-bold text-fg">
               <span>Owners / retained ({retainedPct}%)</span>
               <span className={`font-mono ${financeReport.ownersShare < 0 ? 'text-rose-400' : 'text-lime-400'}`}>
                 {financeReport.ownersShare < 0 ? '-' : ''}{formatMoney(Math.abs(financeReport.ownersShare))}
@@ -310,7 +310,7 @@ export default function AdminFinancialReportPage() {
 
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="text-[11px] text-slate-500 uppercase border-b border-white/5">
+              <thead className="text-[11px] text-slate-500 uppercase border-b border-veil/5">
                 <tr>
                   <th className="pb-2">Investor</th>
                   <th className="pb-2">Share</th>
@@ -320,7 +320,7 @@ export default function AdminFinancialReportPage() {
                   <th className="pb-2">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-mono text-[12px]">
+              <tbody className="divide-y divide-veil/5 font-mono text-[12px]">
                 {(financeReport.investorShares || []).length === 0 && (
                   <tr><td colSpan={6} className="py-3 font-sans text-slate-500">No active partners.</td></tr>
                 )}
@@ -333,14 +333,14 @@ export default function AdminFinancialReportPage() {
                     <td className={`py-2.5 ${item.balance > 0 ? 'text-amber-300' : 'text-slate-400'}`}>{formatMoney(item.balance)}</td>
                     <td className="py-2.5">
                       {item.shareAmount === 0
-                        ? <span className="px-1.5 py-0.5 rounded text-[10px] bg-white/5 text-slate-400">no share</span>
+                        ? <span className="px-1.5 py-0.5 rounded text-[10px] bg-veil/5 text-slate-400">no share</span>
                         : item.isPaid
                           ? <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300">paid</span>
                           : <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-400/20 text-amber-300">owed</span>}
                     </td>
                   </tr>
                 ))}
-                <tr className="font-bold text-white">
+                <tr className="font-bold text-fg">
                   <td className="py-2.5 font-sans">Owners / retained</td>
                   <td className="py-2.5">{retainedPct}%</td>
                   <td className={`py-2.5 ${financeReport.ownersShare < 0 ? 'text-rose-400' : 'text-lime-400'}`}>{financeReport.ownersShare < 0 ? '-' : ''}{formatMoney(Math.abs(financeReport.ownersShare))}</td>
@@ -357,9 +357,9 @@ export default function AdminFinancialReportPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider">Expense entries</h3>
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider">Expense entries</h3>
             <button type="button" onClick={() => setShowAllExpenses(v => !v)} className="text-[11px] text-lime-400 hover:underline cursor-pointer">
               {showAllExpenses ? `Only ${formatMonth(selectedMonth, { month: 'short', year: 'numeric' })}` : 'Show all'}
             </button>
@@ -368,9 +368,9 @@ export default function AdminFinancialReportPage() {
           <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
             {monthExpenses.length === 0 ? (
               <div className="text-slate-500 text-xs py-2">{showAllExpenses ? 'No expenses recorded yet.' : `No expenses recorded for ${formatMonth(selectedMonth)}.`}</div>
-            ) : monthExpenses.map(e => (<div key={e.id} className="p-3 rounded-2xl bg-[#080d12] border border-white/5 flex items-center justify-between text-xs gap-3">
+            ) : monthExpenses.map(e => (<div key={e.id} className="p-3 rounded-2xl bg-sunken border border-veil/5 flex items-center justify-between text-xs gap-3">
                 <div className="min-w-0">
-                  <div className="font-bold text-white truncate">{e.title}</div>
+                  <div className="font-bold text-fg truncate">{e.title}</div>
                   <div className="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
                     {formatDate(e.date, { day: 'numeric', month: 'short', year: 'numeric' })} · {expenseCategoryLabel(e.category)}{e.receiptNote ? ` · ${e.receiptNote}` : ''}
                   </div>
@@ -378,9 +378,9 @@ export default function AdminFinancialReportPage() {
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-mono font-bold text-white">{formatMoney(e.amount)}</span>
+                  <span className="font-mono font-bold text-fg">{formatMoney(e.amount)}</span>
                   {isAdmin && (
-                    <button type="button" disabled={deletingId === e.id} onClick={() => handleDelete(e)} className="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 cursor-pointer disabled:opacity-40" title="Delete expense (Super Admin only)" aria-label={`Delete ${e.title}`}>
+                    <button type="button" disabled={deletingId === e.id} onClick={() => handleDelete(e)} className="p-1.5 rounded-lg bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 cursor-pointer disabled:opacity-40" title="Delete expense (Super Admin only)" aria-label={`Delete ${e.title}`}>
                       <Trash2 className="w-3.5 h-3.5"/>
                     </button>
                   )}
@@ -392,12 +392,12 @@ export default function AdminFinancialReportPage() {
       </div>
 
       {/* DAILY BREAKDOWN TABLE */}
-      <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-3">
-        <h3 className="text-xs font-bold text-white uppercase tracking-wider">Daily breakdown · {formatMonth(selectedMonth)}</h3>
+      <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-3">
+        <h3 className="text-xs font-bold text-fg uppercase tracking-wider">Daily breakdown · {formatMonth(selectedMonth)}</h3>
 
         <div className="overflow-x-auto max-h-[28rem] overflow-y-auto">
           <table className="w-full text-left text-xs">
-            <thead className="text-[11px] text-slate-500 uppercase border-b border-white/5 sticky top-0 bg-[#0c131a]">
+            <thead className="text-[11px] text-slate-500 uppercase border-b border-veil/5 sticky top-0 bg-surface">
               <tr>
                 <th className="py-2">DATE</th>
                 <th className="py-2 text-center">BOOKINGS</th>
@@ -406,8 +406,8 @@ export default function AdminFinancialReportPage() {
                 <th className="py-2 text-right">NET</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 font-mono text-[12px]">
-              {financeReport.dailyBreakdown.map(day => (<tr key={day.date} className={`hover:bg-white/[0.02] ${day.slotsBooked === 0 && day.moneyCollected === 0 && day.expenses === 0 ? 'text-slate-600' : ''}`}>
+            <tbody className="divide-y divide-veil/5 font-mono text-[12px]">
+              {financeReport.dailyBreakdown.map(day => (<tr key={day.date} className={`hover:bg-veil/[0.02] ${day.slotsBooked === 0 && day.moneyCollected === 0 && day.expenses === 0 ? 'text-slate-600' : ''}`}>
                   <td className="py-2 font-sans text-slate-300">{formatDate(day.date, { weekday: 'short', day: 'numeric', month: 'short' })}</td>
                   <td className="py-2 text-center text-slate-400">{day.slotsBooked}</td>
                   <td className="py-2 text-right text-emerald-400">{formatMoney(day.moneyCollected)}</td>
@@ -417,7 +417,7 @@ export default function AdminFinancialReportPage() {
                   </td>
                 </tr>))}
             </tbody>
-            <tfoot className="font-mono text-[12px] font-bold text-white border-t border-white/10">
+            <tfoot className="font-mono text-[12px] font-bold text-fg border-t border-veil/10">
               <tr>
                 <td className="py-2 font-sans">Month total</td>
                 <td className="py-2 text-center">{financeReport.slotsBooked}</td>
@@ -433,8 +433,8 @@ export default function AdminFinancialReportPage() {
 
       {/* ADD EXPENSE MODAL */}
       {showExpenseModal && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
-            <h3 className="text-base font-bold text-white">Add Expense Record</h3>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
+            <h3 className="text-base font-bold text-fg">Add Expense Record</h3>
             <form onSubmit={handleExpenseSubmit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-slate-300 mb-1">Expense title *</label>
@@ -466,7 +466,7 @@ export default function AdminFinancialReportPage() {
               {expError && <p className="text-rose-400 text-[12px]">{expError}</p>}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isSavingExpense} onClick={() => setShowExpenseModal(false)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                <button type="button" disabled={isSavingExpense} onClick={() => setShowExpenseModal(false)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                 <button type="submit" disabled={isSavingExpense} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isSavingExpense ? 'Saving…' : 'Save expense'}</button>
               </div>
             </form>
@@ -475,8 +475,8 @@ export default function AdminFinancialReportPage() {
 
       {/* ADD INCOME MODAL */}
       {showIncomeModal && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
-            <h3 className="text-base font-bold text-white">Record Income</h3>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
+            <h3 className="text-base font-bold text-fg">Record Income</h3>
             <form onSubmit={handleIncomeSubmit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-slate-300 mb-1">Income description *</label>
@@ -508,7 +508,7 @@ export default function AdminFinancialReportPage() {
               {incError && <p className="text-rose-400 text-[12px]">{incError}</p>}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isSavingIncome} onClick={() => setShowIncomeModal(false)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                <button type="button" disabled={isSavingIncome} onClick={() => setShowIncomeModal(false)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                 <button type="submit" disabled={isSavingIncome} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isSavingIncome ? 'Saving…' : 'Save income'}</button>
               </div>
             </form>

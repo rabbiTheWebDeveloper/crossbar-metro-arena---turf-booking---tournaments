@@ -9,13 +9,13 @@ import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { cleanPhone, isValidBdPhone } from '@/lib/phone';
 import { Building2, Phone, MapPin, Share2, Save, RotateCcw, Download, Lock, User, ExternalLink, Tag, CheckCircle2, AlertCircle, Database } from 'lucide-react';
 
-const CARD = 'p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4';
-const INPUT = 'w-full bg-[#080d12] border rounded-xl px-3 py-2 text-white text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
-const INPUT_DISABLED = 'w-full bg-[#080d12]/50 border border-white/5 rounded-xl px-3 py-2 text-slate-500 text-xs';
+const CARD = 'p-5 rounded-3xl bg-surface border border-veil/5 space-y-4';
+const INPUT = 'w-full bg-sunken border rounded-xl px-3 py-2 text-fg text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
+const INPUT_DISABLED = 'w-full bg-sunken/50 border border-veil/5 rounded-xl px-3 py-2 text-slate-500 text-xs';
 const LABEL = 'block text-slate-300 font-semibold mb-1';
 const HINT = 'text-[11px] text-slate-500 mt-1';
 const BTN_PRIMARY = 'px-5 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors';
-const BTN_SECONDARY = 'px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors';
+const BTN_SECONDARY = 'px-4 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const URL_RE = /^https?:\/\/\S+$/i;
@@ -96,7 +96,7 @@ function Message({ msg }) {
 function CardTitle({ icon: Icon, children, hint }) {
     return (
         <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
                 <Icon className="w-4 h-4 text-lime-400"/>
                 <span>{children}</span>
             </h3>
@@ -230,7 +230,7 @@ export default function AdminSettingsPage() {
             maxLength: field.max,
             'aria-invalid': error ? true : undefined,
             'aria-describedby': error ? `${id}-error` : (field.help ? `${id}-help` : undefined),
-            className: `${INPUT} ${field.mono ? 'font-mono' : ''} ${error ? 'border-rose-500/60' : 'border-white/10'}`
+            className: `${INPUT} ${field.mono ? 'font-mono' : ''} ${error ? 'border-rose-500/60' : 'border-veil/10'}`
         };
         const isLink = field.kind === 'url' && URL_RE.test(value.trim());
         return (
@@ -242,7 +242,7 @@ export default function AdminSettingsPage() {
                             <button type="button" onClick={buildWhatsapp} className="text-lime-400 hover:text-lime-300 font-semibold cursor-pointer">Build from desk phone</button>
                         )}
                         {isLink && (
-                            <a href={value.trim()} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white flex items-center gap-1">
+                            <a href={value.trim()} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-fg flex items-center gap-1">
                                 <span>Open</span><ExternalLink className="w-3 h-3"/>
                             </a>
                         )}
@@ -262,9 +262,9 @@ export default function AdminSettingsPage() {
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">Arena Settings</h2>
+          <h2 className="text-xl font-black text-fg font-display">Arena Settings</h2>
           <p className="text-xs text-slate-400">{canEditVenue ? 'Venue details shown on the website, your login, and data backup.' : 'Your login details and password.'}</p>
         </div>
         {canEditVenue && (
@@ -279,9 +279,9 @@ export default function AdminSettingsPage() {
 
         {/* VENUE SETTINGS */}
         {!canEditVenue ? null : isLoadingData ? (<div className="xl:col-span-2 space-y-4 animate-pulse" aria-busy="true">
-            <div className="h-64 rounded-3xl bg-[#0c131a] border border-white/5"/>
-            <div className="h-56 rounded-3xl bg-[#0c131a] border border-white/5"/>
-            <div className="h-48 rounded-3xl bg-[#0c131a] border border-white/5"/>
+            <div className="h-64 rounded-3xl bg-surface border border-veil/5"/>
+            <div className="h-56 rounded-3xl bg-surface border border-veil/5"/>
+            <div className="h-48 rounded-3xl bg-surface border border-veil/5"/>
           </div>) : (
         <div className="xl:col-span-2 space-y-6">
         <EpsSettingsCard />
@@ -297,7 +297,7 @@ export default function AdminSettingsPage() {
           ))}
 
           {/* Save bar: stays in view above mobile bottom dock while there are unsaved changes */}
-          <div className={`sticky bottom-[4.75rem] md:bottom-3 z-20 p-3 rounded-2xl border backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${dirty ? 'bg-[#0c131a]/95 border-amber-400/30 shadow-2xl' : 'bg-[#0c131a]/80 border-white/5'}`}>
+          <div className={`sticky bottom-[4.75rem] md:bottom-3 z-20 p-3 rounded-2xl border backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${dirty ? 'bg-surface/95 border-amber-400/30 shadow-2xl' : 'bg-surface/80 border-veil/5'}`}>
             <div className="text-xs min-w-0">
               {saveMsg
                   ? <Message msg={saveMsg}/>
@@ -326,11 +326,11 @@ export default function AdminSettingsPage() {
             <form onSubmit={saveAccount} noValidate className="space-y-3.5 text-xs">
               <div>
                 <label htmlFor="admin-name" className={LABEL}>Full name</label>
-                <input id="admin-name" type="text" maxLength={60} autoComplete="name" value={name} onChange={e => setName(e.target.value)} className={`${INPUT} border-white/10`}/>
+                <input id="admin-name" type="text" maxLength={60} autoComplete="name" value={name} onChange={e => setName(e.target.value)} className={`${INPUT} border-veil/10`}/>
               </div>
               <div>
                 <label htmlFor="admin-email" className={LABEL}>Email address</label>
-                <input id="admin-email" type="email" maxLength={120} autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className={`${INPUT} border-white/10`}/>
+                <input id="admin-email" type="email" maxLength={120} autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className={`${INPUT} border-veil/10`}/>
                 <EmailVerificationBox email={email} accent="lime"/>
               </div>
               <div>
@@ -350,16 +350,16 @@ export default function AdminSettingsPage() {
             <form onSubmit={savePassword} noValidate className="space-y-3.5 text-xs">
               <div>
                 <label htmlFor="admin-pw-current" className={LABEL}>Current password</label>
-                <input id="admin-pw-current" type="password" autoComplete="current-password" value={pwCurrent} onChange={e => setPwCurrent(e.target.value)} className={`${INPUT} border-white/10`}/>
+                <input id="admin-pw-current" type="password" autoComplete="current-password" value={pwCurrent} onChange={e => setPwCurrent(e.target.value)} className={`${INPUT} border-veil/10`}/>
               </div>
               <div>
                 <label htmlFor="admin-pw-new" className={LABEL}>New password</label>
-                <input id="admin-pw-new" type="password" autoComplete="new-password" value={pwNew} onChange={e => setPwNew(e.target.value)} className={`${INPUT} border-white/10`}/>
+                <input id="admin-pw-new" type="password" autoComplete="new-password" value={pwNew} onChange={e => setPwNew(e.target.value)} className={`${INPUT} border-veil/10`}/>
                 <p className={HINT}>At least 6 characters.</p>
               </div>
               <div>
                 <label htmlFor="admin-pw-confirm" className={LABEL}>Confirm new password</label>
-                <input id="admin-pw-confirm" type="password" autoComplete="new-password" value={pwConfirm} onChange={e => setPwConfirm(e.target.value)} className={`${INPUT} border-white/10`}/>
+                <input id="admin-pw-confirm" type="password" autoComplete="new-password" value={pwConfirm} onChange={e => setPwConfirm(e.target.value)} className={`${INPUT} border-veil/10`}/>
               </div>
               <button type="submit" disabled={pwSaving} className={`${BTN_SECONDARY} w-full`}>
                 {pwSaving ? 'Updating…' : 'Update password'}

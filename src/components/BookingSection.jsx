@@ -209,7 +209,7 @@ export const BookingSection = ({ hideHeading = false }) => {
                 <Sparkles className="w-3.5 h-3.5"/>
                 <span>Live Turf Slot Availability</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white font-display">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-fg font-display">
                 Book a Slot · <span className="text-emerald-400">Fixed 90 Mins</span>
               </h2>
               <p className="text-sm text-slate-300 mt-2 max-w-2xl">
@@ -222,13 +222,13 @@ export const BookingSection = ({ hideHeading = false }) => {
 
         {/* Refresh indicator (always visible so the grid can be refreshed on every page) */}
         <div className="flex items-center justify-end">
-          <div className="flex items-center gap-3 bg-slate-900/80 border border-white/10 px-4 py-2 rounded-2xl text-xs">
+          <div className="flex items-center gap-3 bg-slate-900/80 border border-veil/10 px-4 py-2 rounded-2xl text-xs">
             <div className="flex items-center gap-2 text-slate-300">
               <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${isRefreshing ? 'animate-spin' : ''}`}/>
               <span>Refreshes in:</span>
               <span className="font-mono font-bold text-emerald-400">{refreshCountdown}s</span>
             </div>
-            <button type="button" onClick={doRefresh} disabled={isRefreshing} className="py-2 -my-2 text-[12px] font-bold text-slate-400 hover:text-white underline cursor-pointer disabled:opacity-50">
+            <button type="button" onClick={doRefresh} disabled={isRefreshing} className="py-2 -my-2 text-[12px] font-bold text-slate-400 hover:text-fg underline cursor-pointer disabled:opacity-50">
               Refresh Now
             </button>
           </div>
@@ -253,7 +253,7 @@ export const BookingSection = ({ hideHeading = false }) => {
                     const isSelected = selectedDate === d.iso;
                     return (<button key={d.iso} type="button" disabled={d.disabled} onClick={() => selectDate(d.iso)} title={i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : undefined} className={`p-2.5 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed ${isSelected
                         ? 'bg-emerald-500 text-slate-950 font-black border-emerald-400 shadow-lg shadow-emerald-500/25 scale-[1.02]'
-                        : 'bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/10 hover:border-white/20'}`}>
+                        : 'bg-veil/[0.03] border-veil/10 text-slate-300 hover:bg-veil/10 hover:border-veil/20'}`}>
                       <span className="text-[12px] font-bold uppercase">{d.dayName}</span>
                       <span className="text-lg font-black font-display leading-tight">{d.dayNum}</span>
                       <span className="text-[11px] opacity-80">{d.monthName}</span>
@@ -267,9 +267,9 @@ export const BookingSection = ({ hideHeading = false }) => {
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Calendar className="w-4 h-4 text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"/>
-                <input type="date" value={selectedDate} min={todayStr} max={maxDateStr} onChange={e => selectDate(e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs font-semibold focus:outline-none focus:border-emerald-500"/>
+                <input type="date" value={selectedDate} min={todayStr} max={maxDateStr} onChange={e => selectDate(e.target.value)} className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg text-xs font-semibold focus:outline-none focus:border-emerald-500"/>
               </div>
-              <button type="button" onClick={() => selectDate(todayStr)} className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold border border-white/10 transition-colors cursor-pointer">
+              <button type="button" onClick={() => selectDate(todayStr)} className="px-4 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 text-xs font-bold border border-veil/10 transition-colors cursor-pointer">
                 Jump to Today
               </button>
             </div>
@@ -279,16 +279,16 @@ export const BookingSection = ({ hideHeading = false }) => {
           </div>
 
           {/* Month Calendar */}
-          <div className="p-4 rounded-2xl bg-slate-900/80 border border-white/10">
+          <div className="p-4 rounded-2xl bg-slate-900/80 border border-veil/10">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
               <div className="flex items-center gap-1">
-                <button type="button" onClick={() => shiftMonth(-1)} disabled={!canGoPrev} aria-label="Previous month" className="p-2 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
+                <button type="button" onClick={() => shiftMonth(-1)} disabled={!canGoPrev} aria-label="Previous month" className="p-2 rounded-lg text-slate-300 hover:bg-veil/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
                   <ChevronLeft className="w-4 h-4"/>
                 </button>
-                <span className="text-xs font-bold uppercase tracking-wider text-white min-w-[110px] text-center">
+                <span className="text-xs font-bold uppercase tracking-wider text-fg min-w-[110px] text-center">
                   {new Date(calendarMonth.year, calendarMonth.month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </span>
-                <button type="button" onClick={() => shiftMonth(1)} disabled={!canGoNext} aria-label="Next month" className="p-2 rounded-lg text-slate-300 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
+                <button type="button" onClick={() => shiftMonth(1)} disabled={!canGoNext} aria-label="Next month" className="p-2 rounded-lg text-slate-300 hover:bg-veil/10 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
                   <ChevronRight className="w-4 h-4"/>
                 </button>
               </div>
@@ -316,7 +316,7 @@ export const BookingSection = ({ hideHeading = false }) => {
                   const dotColor = d.statusColor === 'many' ? 'bg-emerald-400' : d.statusColor === 'few' ? 'bg-amber-400' : 'bg-rose-500';
                   return (<button key={d.iso} type="button" disabled={d.disabled} onClick={() => selectDate(d.iso)} className={`h-10 sm:h-8 rounded-lg flex flex-col items-center justify-center transition-all cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed ${isSelected
                       ? 'bg-emerald-500 text-slate-950 font-black'
-                      : 'text-slate-300 hover:bg-white/10'}`}>
+                      : 'text-slate-300 hover:bg-veil/10'}`}>
                     <span className="text-[12px] leading-none">{d.dayNum}</span>
                     {!d.disabled && <span className={`w-1 h-1 rounded-full ${dotColor} mt-0.5`}></span>}
                   </button>);
@@ -327,19 +327,19 @@ export const BookingSection = ({ hideHeading = false }) => {
 
         {/* 2. PERIOD TABS */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-          <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-2xl border border-white/10 text-xs font-bold overflow-x-auto">
+          <div className="flex items-center gap-1.5 bg-veil/5 p-1 rounded-2xl border border-veil/10 text-xs font-bold overflow-x-auto">
             {[
                 { id: 'all', label: `All ${slots.length} Slots` },
                 ...SLOT_SECTIONS.map(s => ({ id: s.key, label: s.label }))
             ].map(tab => (<button key={tab.id} type="button" onClick={() => setSelectedPeriod(tab.id)} className={`px-3 py-1.5 rounded-xl transition-colors whitespace-nowrap cursor-pointer ${selectedPeriod === tab.id
                 ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                : 'text-slate-400 hover:text-white'}`}>
+                : 'text-slate-400 hover:text-fg'}`}>
                 {tab.label}
               </button>))}
           </div>
 
           <div className="text-xs text-slate-300">
-            Selected: <strong className="text-white">{selectedDate}</strong> · <span className="text-emerald-400 font-bold">{availableCount} Free Slots</span>
+            Selected: <strong className="text-fg">{selectedDate}</strong> · <span className="text-emerald-400 font-bold">{availableCount} Free Slots</span>
           </div>
         </div>
 
@@ -355,8 +355,8 @@ export const BookingSection = ({ hideHeading = false }) => {
                   : isHold
                       ? 'bg-amber-950/20 border-amber-500/40'
                       : isBooked
-                          ? 'bg-slate-950/70 border-white/10 opacity-85'
-                          : 'bg-black/40 border-white/5 opacity-60'}`}>
+                          ? 'bg-slate-950/70 border-veil/10'
+                          : 'bg-sunken border-veil/5 opacity-75'}`}>
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-mono font-bold text-slate-400">
@@ -368,12 +368,12 @@ export const BookingSection = ({ hideHeading = false }) => {
                             ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse'
                             : isBooked
                                 ? 'bg-slate-800 text-slate-300'
-                                : 'bg-white/5 text-slate-500'}`}>
+                                : 'bg-veil/5 text-slate-500'}`}>
                       {isAvail ? 'Available' : isHold ? 'On hold' : isBooked ? 'Booked' : 'Time passed'}
                     </span>
                   </div>
 
-                  <div className="text-base font-black text-white font-display tracking-wide">
+                  <div className="text-base font-black text-fg font-display tracking-wide">
                     {slot.displayTime}
                   </div>
                   <div className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
@@ -381,11 +381,11 @@ export const BookingSection = ({ hideHeading = false }) => {
                     <span>90-Minute Match</span>
                   </div>
 
-                  {isBooked && (<div className="mt-3 p-2.5 rounded-xl bg-white/5 border border-white/5 text-xs">
+                  {isBooked && (<div className="mt-3 p-2.5 rounded-xl bg-veil/5 border border-veil/5 text-xs">
                       <div className="text-[11px] uppercase text-slate-400 font-semibold">
                         {slot.closedByAdmin ? 'Slot Status:' : 'Booked by Squad:'}
                       </div>
-                      <div className="text-white font-bold truncate mt-0.5">
+                      <div className="text-fg font-bold truncate mt-0.5">
                         {slot.closedByAdmin ? 'Booked' : (slot.bookedTeam || 'Confirmed Squad')}
                       </div>
                     </div>)}
@@ -398,12 +398,12 @@ export const BookingSection = ({ hideHeading = false }) => {
                       <div className="text-[12px] mt-0.5 font-medium">The slot frees up automatically if the payment is not completed.</div>
                     </div>)}
 
-                  {isPassed && (<div className="mt-3 p-2 rounded-xl bg-white/5 text-slate-500 text-xs">
+                  {isPassed && (<div className="mt-3 p-2 rounded-xl bg-veil/5 text-slate-500 text-xs">
                       Kickoff time passed.
                     </div>)}
                 </div>
 
-                <div className="pt-5 mt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="pt-5 mt-4 border-t border-veil/10 flex items-center justify-between">
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
                       {isWeekendSelected ? `Weekend rate (${weekendLabel})` : 'Weekday rate'}

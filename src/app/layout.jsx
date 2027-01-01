@@ -6,6 +6,7 @@ import { GlobalModals } from '../components/GlobalModals';
 import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
 import { JsonLd } from '../components/JsonLd';
 import { siteConfig, defaultOgImages, siteGraphSchema, geoFromMapsUrl } from '../lib/seo';
+import { THEME_INIT_SCRIPT } from '../lib/theme';
 import { VENUE_INFO } from '../data/initialData';
 
 // Self-hosted Google fonts (no render-blocking <link> to fonts.googleapis.com).
@@ -89,14 +90,18 @@ export const viewport = {
     themeColor: siteConfig.themeColor,
     width: 'device-width',
     initialScale: 1,
-    colorScheme: 'dark'
+    colorScheme: 'dark light'
 };
 
 const GA_ID = siteConfig.gaMeasurementId;
 
 export default function RootLayout({ children }) {
-    return (<html lang="en" data-scroll-behavior="smooth" className={`dark scroll-smooth ${fontSans.variable} ${fontDisplay.variable} ${fontSport.variable}`}>
-      <body className="bg-[#070b0e] text-slate-100 antialiased selection:bg-emerald-500 selection:text-black min-h-screen flex flex-col font-sans">
+    return (<html lang="en" data-theme="dark" suppressHydrationWarning data-scroll-behavior="smooth" className={`scroll-smooth ${fontSans.variable} ${fontDisplay.variable} ${fontSport.variable}`}>
+      <head>
+        {/* Runs before first paint, so a saved light theme never flashes dark */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}/>
+      </head>
+      <body className="bg-canvas text-slate-100 antialiased selection:bg-emerald-500 selection:text-black min-h-screen flex flex-col font-sans">
         {/* Organization + WebSite + Venue (LocalBusiness) graph shared by every page */}
         <JsonLd id="site-graph" data={siteGraphSchema()}/>
         <ArenaProvider>

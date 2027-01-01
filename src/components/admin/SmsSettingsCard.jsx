@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { MessageSquare, Save, Eye, EyeOff, CheckCircle2, AlertCircle, Loader2, RefreshCw, Send } from 'lucide-react';
 
-const INPUT = 'w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
+const INPUT = 'w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
 const LABEL = 'block text-slate-300 font-semibold mb-1';
 
 export function SmsSettingsCard() {
@@ -104,10 +104,10 @@ export function SmsSettingsCard() {
     };
 
     return (
-        <section className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <section className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
                         <MessageSquare className="w-4 h-4 text-lime-400"/>
                         <span>SMS Gateway (sms.net.bd)</span>
                     </h3>
@@ -125,7 +125,7 @@ export function SmsSettingsCard() {
                         type="button"
                         onClick={loadStatus}
                         disabled={loading}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer disabled:opacity-50"
+                        className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer disabled:opacity-50"
                         title="Refresh SMS balance"
                         aria-label="Refresh SMS balance"
                     >
@@ -160,7 +160,7 @@ export function SmsSettingsCard() {
                             <button
                                 type="button"
                                 onClick={() => setShowKey(v => !v)}
-                                className="text-[11px] text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                                className="text-[11px] text-slate-400 hover:text-fg inline-flex items-center gap-1 cursor-pointer"
                             >
                                 {showKey ? <EyeOff className="w-3 h-3"/> : <Eye className="w-3 h-3"/>}
                                 <span>{showKey ? 'Hide' : 'Show'}</span>
@@ -202,7 +202,7 @@ export function SmsSettingsCard() {
             </form>
 
             {/* Quick Test SMS */}
-            <form onSubmit={handleSendTest} className="pt-3 border-t border-white/10 space-y-2.5 text-xs">
+            <form onSubmit={handleSendTest} className="pt-3 border-t border-veil/10 space-y-2.5 text-xs">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">Send Test SMS</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input
@@ -224,7 +224,7 @@ export function SmsSettingsCard() {
                     <button
                         type="submit"
                         disabled={sendingTest || !configured}
-                        className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                         {sendingTest ? <Loader2 className="w-3.5 h-3.5 animate-spin"/> : <Send className="w-3.5 h-3.5 text-lime-400"/>}
                         <span>{sendingTest ? 'Sending…' : 'Send Test SMS'}</span>

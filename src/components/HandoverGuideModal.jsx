@@ -8,16 +8,16 @@ export const HandoverGuideModal = () => {
     if (!showHandoverGuide)
         return null;
     return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+      <div className="relative bg-sunken border border-emerald-500/40 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
         
         {/* Header */}
-        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-slate-900 to-[#0b1016]">
+        <div className="p-6 border-b border-veil/10 flex items-center justify-between bg-gradient-to-r from-slate-900 to-sunken">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
               <BookOpen className="w-5 h-5"/>
             </div>
             <div>
-              <h3 className="text-lg font-black text-white font-display uppercase tracking-wide">
+              <h3 className="text-lg font-black text-fg font-display uppercase tracking-wide">
                 Arena Admin Handover Guide
               </h3>
               <p className="text-xs text-slate-400">
@@ -25,13 +25,13 @@ export const HandoverGuideModal = () => {
               </p>
             </div>
           </div>
-          <button onClick={() => setShowHandoverGuide(false)} className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white transition-colors cursor-pointer">
+          <button onClick={() => setShowHandoverGuide(false)} className="p-1.5 rounded-full bg-veil/5 text-slate-400 hover:text-fg transition-colors cursor-pointer">
             <X className="w-5 h-5"/>
           </button>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1.5 px-6 pt-4 border-b border-white/10 overflow-x-auto pb-3 bg-white/[0.01]">
+        <div className="flex items-center gap-1.5 px-6 pt-4 border-b border-veil/10 overflow-x-auto pb-3 bg-veil/[0.01]">
           {[
             { id: 'walkin', label: '1. Walk-In Bookings', icon: Calendar },
             { id: 'expenses', label: '2. Enter Expenses', icon: DollarSign },
@@ -43,7 +43,7 @@ export const HandoverGuideModal = () => {
             const Icon = t.icon;
             return (<button key={t.id} type="button" onClick={() => setActiveTopic(t.id)} className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer ${activeTopic === t.id
                     ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
-                    : 'bg-white/5 text-slate-400 hover:text-white'}`}>
+                    : 'bg-veil/5 text-slate-400 hover:text-fg'}`}>
                 <Icon className="w-3.5 h-3.5"/>
                 <span>{t.label}</span>
               </button>);
@@ -53,7 +53,7 @@ export const HandoverGuideModal = () => {
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed flex-1">
           {activeTopic === 'walkin' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 How to Add a Walk-In Booking
               </h4>
               <p>
@@ -70,7 +70,7 @@ export const HandoverGuideModal = () => {
             </div>)}
 
           {activeTopic === 'expenses' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 How to Enter Operational Expenses
               </h4>
               <p>
@@ -87,7 +87,7 @@ export const HandoverGuideModal = () => {
             </div>)}
 
           {activeTopic === 'report' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 How to Run the 1-Click Monthly Financial Report
               </h4>
               <p>
@@ -110,7 +110,7 @@ export const HandoverGuideModal = () => {
             </div>)}
 
           {activeTopic === 'payouts' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 How to Record Monthly Investor Payouts
               </h4>
               <p>
@@ -126,7 +126,7 @@ export const HandoverGuideModal = () => {
             </div>)}
 
           {activeTopic === 'pricing' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 How to Edit the Slot Pricing Matrix
               </h4>
               <p>
@@ -142,7 +142,7 @@ export const HandoverGuideModal = () => {
             </div>)}
 
           {activeTopic === 'backup' && (<div className="space-y-3">
-              <h4 className="text-sm font-bold text-white uppercase font-display text-emerald-400">
+              <h4 className="text-sm font-bold text-fg uppercase font-display text-emerald-400">
                 Database Backup &amp; Disaster Recovery
               </h4>
               <p>
@@ -158,7 +158,7 @@ export const HandoverGuideModal = () => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/10 bg-slate-950 flex items-center justify-between text-xs text-slate-400">
+        <div className="p-4 border-t border-veil/10 bg-slate-950 flex items-center justify-between text-xs text-slate-400">
           <div>Technical Support: <strong>bookcrossbar@gmail.com</strong></div>
           <button type="button" onClick={() => setShowHandoverGuide(false)} className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition-colors cursor-pointer">
             Close Guide

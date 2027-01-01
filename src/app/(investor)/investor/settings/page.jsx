@@ -7,13 +7,13 @@ import { formatMoney, formatDate, PAYOUT_METHODS, MOBILE_WALLET_METHODS, payment
 import { isValidBdPhone } from '@/lib/phone';
 import { Wallet, User, Lock, PieChart, CheckCircle2, AlertCircle } from 'lucide-react';
 
-const CARD = 'bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl space-y-4';
-const INPUT = 'w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 text-white text-xs placeholder:text-slate-600 focus:outline-none focus:border-emerald-400/60';
-const INPUT_DISABLED = 'w-full px-3 py-2 rounded-xl bg-[#080d12]/50 border border-white/5 text-slate-500 text-xs';
+const CARD = 'bg-surface/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl space-y-4';
+const INPUT = 'w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 text-fg text-xs placeholder:text-slate-600 focus:outline-none focus:border-emerald-400/60';
+const INPUT_DISABLED = 'w-full px-3 py-2 rounded-xl bg-sunken/50 border border-veil/5 text-slate-500 text-xs';
 const LABEL = 'block text-slate-300 font-semibold mb-1';
 const HINT = 'text-[11px] text-slate-500 mt-1';
 const BTN_PRIMARY = 'px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black uppercase tracking-wider text-xs disabled:opacity-60 cursor-pointer transition-colors';
-const BTN_SECONDARY = 'px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold uppercase tracking-wider text-xs disabled:opacity-60 cursor-pointer transition-colors';
+const BTN_SECONDARY = 'px-4 py-2.5 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold uppercase tracking-wider text-xs disabled:opacity-60 cursor-pointer transition-colors';
 
 const EMPTY_PAYOUT = { method: '', accountName: '', accountNumber: '', bankName: '', branch: '', note: '' };
 const toForm = (details) => ({
@@ -49,7 +49,7 @@ function Fact({ label, value, mono = false }) {
     return (
         <div className="min-w-0">
             <dt className="text-[11px] text-slate-500 uppercase font-mono tracking-wide">{label}</dt>
-            <dd className={`text-xs font-bold text-white mt-0.5 truncate ${mono ? 'font-mono' : ''}`}>{value || '—'}</dd>
+            <dd className={`text-xs font-bold text-fg mt-0.5 truncate ${mono ? 'font-mono' : ''}`}>{value || '—'}</dd>
         </div>
     );
 }
@@ -187,12 +187,12 @@ export default function InvestorSettingsPage() {
                     <div id="payout-pref-title"><CardTitle icon={Wallet}>Payout preference</CardTitle></div>
                     <p className="text-xs text-slate-400">
                         {isAdmin
-                            ? <>You are editing where <strong className="text-white">{activeInvestor.name}</strong> receives dividends.</>
+                            ? <>You are editing where <strong className="text-fg">{activeInvestor.name}</strong> receives dividends.</>
                             : 'Tell the arena desk where to send your dividends. They will use this for your next payout.'}
                     </p>
-                    <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+                    <div className="px-3 py-2 rounded-xl bg-veil/[0.03] border border-veil/10 text-xs">
                         <span className="text-slate-500">On file: </span>
-                        <span className="text-white font-semibold break-words">{savedSummary || 'No preference set'}</span>
+                        <span className="text-fg font-semibold break-words">{savedSummary || 'No preference set'}</span>
                         {savedSummary && savedOn && <span className="text-slate-500"> · updated {savedOn}</span>}
                     </div>
 

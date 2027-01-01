@@ -4,7 +4,7 @@ import { Percent } from 'lucide-react';
 import { discountAmount, discountRule, discountSummary } from '@/lib/pricing';
 import { todayDhaka } from '@/context/ArenaContext';
 
-const INPUT = 'w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-xs [color-scheme:dark]';
+const INPUT = 'w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono text-xs [color-scheme:dark]';
 const LABEL = 'block text-slate-300 font-semibold mb-1';
 const taka = (n) => `৳${Number(n || 0).toLocaleString()}`;
 
@@ -37,10 +37,10 @@ export function DiscountCard({ discount, onChange, slotPrices }) {
     const summary = discountSummary({ discount, slotPrices }, today);
 
     return (
-        <div id="discount" className="scroll-mt-24 p-5 rounded-3xl bg-[#0c131a] border border-lime-400/20 space-y-4 text-xs">
+        <div id="discount" className="scroll-mt-24 p-5 rounded-3xl bg-surface border border-lime-400/20 space-y-4 text-xs">
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <h3 className="font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="font-bold text-fg uppercase tracking-wider flex items-center gap-2">
                         <Percent className="w-4 h-4 text-lime-400" />
                         <span>Discount</span>
                     </h3>
@@ -54,7 +54,7 @@ export function DiscountCard({ discount, onChange, slotPrices }) {
 
             <div className="grid grid-cols-2 gap-2 sm:max-w-md" role="group" aria-label="Discount applies to">
                 {[['common', 'Common discount', 'One discount for every slot'], ['slot', 'Slot-wise discount', 'A different discount per slot']].map(([mode, title, hint]) => (
-                    <button key={mode} type="button" aria-pressed={discount.mode === mode} onClick={() => set({ mode })} className={`p-3 rounded-2xl border text-left cursor-pointer transition-colors ${discount.mode === mode ? 'bg-lime-400/15 border-lime-400/40 text-lime-300' : 'bg-white/5 border-white/10 text-slate-300 hover:text-white'}`}>
+                    <button key={mode} type="button" aria-pressed={discount.mode === mode} onClick={() => set({ mode })} className={`p-3 rounded-2xl border text-left cursor-pointer transition-colors ${discount.mode === mode ? 'bg-lime-400/15 border-lime-400/40 text-lime-300' : 'bg-veil/5 border-veil/10 text-slate-300 hover:text-fg'}`}>
                         <span className="block font-bold">{title}</span>
                         <span className="block text-[11px] text-slate-400 mt-0.5">{hint}</span>
                     </button>
@@ -98,9 +98,9 @@ export function DiscountCard({ discount, onChange, slotPrices }) {
                 Dates are the day of the match, not the day of booking. Leave a date{bySlot ? '' : ' or time'} empty for no limit.
             </p>
 
-            <div className="overflow-x-auto rounded-2xl border border-white/5">
+            <div className="overflow-x-auto rounded-2xl border border-veil/5">
                 <table className="w-full text-left">
-                    <thead className="text-[11px] text-slate-400 uppercase bg-[#080d12]">
+                    <thead className="text-[11px] text-slate-400 uppercase bg-sunken">
                         <tr>
                             <th className="py-2.5 px-3">Slot</th>
                             {bySlot && <th className="py-2.5 px-3">Discount</th>}
@@ -108,14 +108,14 @@ export function DiscountCard({ discount, onChange, slotPrices }) {
                             <th className="py-2.5 px-3">Weekend price</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5 font-mono">
+                    <tbody className="divide-y divide-veil/5 font-mono">
                         {slotPrices.map(def => {
                             // previewed even while switched off, so it can be checked before going live
                             const rule = discountRule({ ...discount, enabled: true }, def);
                             const own = slotRule(def.slotNumber);
                             return (
                                 <tr key={def.slotNumber}>
-                                    <td className="py-2 px-3 whitespace-nowrap text-white">{def.displayTime}</td>
+                                    <td className="py-2 px-3 whitespace-nowrap text-fg">{def.displayTime}</td>
                                     {bySlot && (
                                         <td className="py-2 px-3">
                                             <div className="flex gap-2 w-44">

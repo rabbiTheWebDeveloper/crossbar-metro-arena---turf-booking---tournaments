@@ -40,7 +40,7 @@ export function HeroBackdrop() {
 
 const SelectField = ({ label, value, onChange, children, disabled }) => (
     <label className="block">
-        <span className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/60">{label}</span>
+        <span className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/65">{label}</span>
         <span className="relative mt-2 block">
             <select
                 value={value}
@@ -102,7 +102,7 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
     ];
 
     return (
-        <section className="relative flex min-h-[calc(100svh-76px)] lg:min-h-[calc(100svh-108px)] flex-col justify-between">
+        <section className="theme-dark relative flex min-h-[calc(100svh-76px)] lg:min-h-[calc(100svh-108px)] flex-col justify-between">
             <HeroBackdrop />
             <Container className="relative z-10 flex flex-1 flex-col justify-between pt-6 sm:pt-10 lg:pt-12 pb-10 sm:pb-12 lg:pb-14">
                 <div className="my-auto grid items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:gap-16">

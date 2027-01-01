@@ -32,7 +32,7 @@ export function FacilitiesSection() {
                             <li key={title} className="border-t border-hairline py-7 lg:py-8">
                                 <Icon className="h-7 w-7 text-neon" strokeWidth={1.8} />
                                 <h3 className="mt-4 font-bigs text-[30px] sm:text-[34px] font-bold uppercase leading-none text-paper">{title}</h3>
-                                <p className="mt-3 text-[16px] leading-[1.5] text-paper/60">{text}</p>
+                                <p className="mt-3 text-[16px] leading-[1.5] text-paper/65">{text}</p>
                             </li>
                         ))}
                     </ul>
@@ -61,7 +61,7 @@ export function StepsSection() {
                         <li key={step.title} className="rounded-[22px] border border-hairline bg-ink p-7">
                             <div className="font-bigs text-[64px] sm:text-[72px] font-bold leading-none text-neon">{String(i + 1).padStart(2, '0')}</div>
                             <h3 className="mt-5 font-bigs text-[32px] font-bold uppercase leading-none text-paper">{step.title}</h3>
-                            <p className="mt-4 text-[16px] leading-[1.5] text-paper/60">{step.text}</p>
+                            <p className="mt-4 text-[16px] leading-[1.5] text-paper/65">{step.text}</p>
                         </li>
                     ))}
                 </ol>

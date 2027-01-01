@@ -63,11 +63,254 @@
   --breakpoint-xs: 30rem;
 }
 
+/* ---------- Light / dark theme ----------
+   Every colour that differs between the themes is a token here; components use it through a utility
+   (bg-surface, text-fg, border-veil/10, text-slate-400 …) and need no "dark:" classes.
+     1. @theme                    the dark values (default)
+     2. html[data-theme='light']  the light values
+     3. .theme-dark               the dark values again, for areas that stay dark in the light theme:
+                                  photos, the pitch, lightboxes. Keep 1 and 3 identical.
+   --text-color-* / --background-color-* apply to that utility only, so text-emerald-400 can deepen on
+   light while bg-emerald-400 buttons keep the brand green. src/lib/theme.js switches the attribute. */
+@theme static {
+  /* Surfaces, from the page up: canvas < sunken (bars, inputs, insets) < surface (cards) < raised */
+  --color-canvas: #070b0e;
+  --color-sunken: #080d12;
+  --color-surface: #0c131a;
+  --color-raised: #111a24;
+  /* veil: borders and translucent fills (veil/10 …); fg: strongest text */
+  --color-veil: #ffffff;
+  --color-fg: #ffffff;
+  --color-chip: #f2f5ec;
+  --color-on-chip: #0a120e;
+  /* Status-tinted cards */
+  --color-tint-emerald: #0b1512;
+  --color-tint-cyan: #0a121a;
+  --color-tint-amber: #151109;
+  --color-tint-rose: #130a0a;
+  /* Slate: text ramp, and slate used as a fill */
+  --text-color-slate-100: #f1f5f9;
+  --text-color-slate-200: #e2e8f0;
+  --text-color-slate-300: #cad5e2;
+  --text-color-slate-400: #90a1b9;
+  --text-color-slate-500: #73849b;
+  --text-color-slate-600: #566479;
+  --background-color-slate-950: #080d12;
+  --background-color-slate-900: #0e161e;
+  --background-color-slate-800: #1c2731;
+  --background-color-slate-700: #2f3d4a;
+  --border-color-slate-900: #0e161e;
+  /* Accents as text: bright on dark, deepened to stay readable on light */
+  --text-color-emerald-100: #e0f7c8;
+  --text-color-emerald-200: #c2ee96;
+  --text-color-emerald-300: #95e05a;
+  --text-color-emerald-400: #4cbf02;
+  --text-color-emerald-500: #44ab02;
+  --text-color-lime-200: #caf0a0;
+  --text-color-lime-300: #9fe55e;
+  --text-color-lime-400: #5ad60a;
+  --text-color-amber-100: #fef3c6;
+  --text-color-amber-200: #fee685;
+  --text-color-amber-300: #ffd230;
+  --text-color-amber-400: #ffb900;
+  --text-color-rose-100: #ffe4e6;
+  --text-color-rose-200: #ffccd3;
+  --text-color-rose-300: #ffa1ad;
+  --text-color-rose-400: #ff637e;
+  --text-color-sky-100: #dff2fe;
+  --text-color-sky-300: #74d4ff;
+  --text-color-sky-400: #00bcff;
+  --text-color-violet-300: #c4b4ff;
+  --text-color-cyan-300: #53eafd;
+  --text-color-teal-300: #46ecd5;
+  --text-color-orange-300: #ffb86a;
+  --text-color-pink-400: #fb64b6;
+  --text-color-whatsapp: #25d366;
+  --text-color-bkash: #f0488d;
+  --text-color-nagad: #f7941d;
+  /* Deep accent fills become pastels */
+  --background-color-emerald-950: #0c2301;
+  --background-color-amber-950: #461901;
+  --background-color-rose-950: #4d0218;
+  --background-color-sky-950: #052f4a;
+  --background-color-cyan-950: #053345;
+  --box-shadow-color-black: #000000;
+  --bar-shadow: 0 -10px 30px rgb(0 0 0 / 0.6);
+  /* Home design (home-v2) */
+  --background-color-ink: #0a120e;
+  --background-color-panel: #111c16;
+  --background-color-moss: #18271f;
+  --border-color-hairline: #25382e;
+  --border-color-paper: #f2f5ec;
+  --text-color-paper: #f2f5ec;
+  --text-color-neon: #4cbf02;
+  --text-color-ember: #f6a93b;
+  /* Glass panels and the page glow */
+  --glass-from: rgb(255 255 255 / 0.06);
+  --glass-to: rgb(255 255 255 / 0.02);
+  --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6);
+  --gradient-brand: linear-gradient(100deg, #95e05a 0%, #4cbf02 45%, #9fe55e 100%);
+  --gradient-gold: linear-gradient(100deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-canvas: #f3f6f0;
+  --color-sunken: #f8faf6;
+  --color-surface: #ffffff;
+  --color-raised: #e9eee5;
+  --color-veil: #10240f;
+  --color-fg: #0f1a12;
+  --color-chip: #0a120e;
+  --color-on-chip: #f2f5ec;
+  --color-tint-emerald: #f0f9e8;
+  --color-tint-cyan: #edf8fb;
+  --color-tint-amber: #fdf6e6;
+  --color-tint-rose: #fdf1f2;
+  --text-color-slate-100: #16231a;
+  --text-color-slate-200: #233128;
+  --text-color-slate-300: #36443b;
+  --text-color-slate-400: #4e5d53;
+  --text-color-slate-500: #5f6e64;
+  --text-color-slate-600: #7b897f;
+  --background-color-slate-950: #f3f6f0;
+  --background-color-slate-900: #ffffff;
+  --background-color-slate-800: #dfe6da;
+  --background-color-slate-700: #d0d9ca;
+  --border-color-slate-900: #dfe6da;
+  --text-color-emerald-100: #193f02;
+  --text-color-emerald-200: #235701;
+  --text-color-emerald-300: #2a6802;
+  --text-color-emerald-400: #2d7102;
+  --text-color-emerald-500: #327e02;
+  --text-color-lime-200: #235701;
+  --text-color-lime-300: #2a6802;
+  --text-color-lime-400: #2d7102;
+  --text-color-amber-100: #713f12;
+  --text-color-amber-200: #7c3d0a;
+  --text-color-amber-300: #8a4306;
+  --text-color-amber-400: #984a05;
+  --text-color-rose-100: #881337;
+  --text-color-rose-200: #9f1239;
+  --text-color-rose-300: #a8123c;
+  --text-color-rose-400: #c01541;
+  --text-color-sky-100: #0c4a6e;
+  --text-color-sky-300: #075985;
+  --text-color-sky-400: #0369a1;
+  --text-color-violet-300: #5b21b6;
+  --text-color-cyan-300: #155e75;
+  --text-color-teal-300: #115e59;
+  --text-color-orange-300: #9a3412;
+  --text-color-pink-400: #be185d;
+  --text-color-whatsapp: #0b7a3b;
+  --text-color-bkash: #ad0d50;
+  --text-color-nagad: #a34a00;
+  --background-color-emerald-950: #dff2cd;
+  --background-color-amber-950: #fdebc4;
+  --background-color-rose-950: #fde0e4;
+  --background-color-sky-950: #dbeffb;
+  --background-color-cyan-950: #d8f3f9;
+  --box-shadow-color-black: rgb(22 45 25 / 0.28);
+  --bar-shadow: 0 -6px 24px rgb(22 45 25 / 0.1);
+  --background-color-ink: #ffffff;
+  --background-color-panel: #f4f8ef;
+  --background-color-moss: #e7f0df;
+  --border-color-hairline: #d8e1d1;
+  --border-color-paper: #0f1a12;
+  --text-color-paper: #0f1a12;
+  --text-color-neon: #2d7102;
+  --text-color-ember: #984a05;
+  --glass-from: rgb(255 255 255 / 0.95);
+  --glass-to: rgb(255 255 255 / 0.8);
+  --glass-shadow: 0 10px 30px -14px rgb(22 45 25 / 0.22);
+  --gradient-brand: linear-gradient(100deg, #2d7102 0%, #398f02 45%, #2d7102 100%);
+  --gradient-gold: linear-gradient(100deg, #8a4306 0%, #b45309 50%, #984a05 100%);
+}
+
+html { color-scheme: dark; }
+.theme-dark {
+  color-scheme: dark;
+  --color-canvas: #070b0e;
+  --color-sunken: #080d12;
+  --color-surface: #0c131a;
+  --color-raised: #111a24;
+  --color-veil: #ffffff;
+  --color-fg: #ffffff;
+  --color-chip: #f2f5ec;
+  --color-on-chip: #0a120e;
+  --color-tint-emerald: #0b1512;
+  --color-tint-cyan: #0a121a;
+  --color-tint-amber: #151109;
+  --color-tint-rose: #130a0a;
+  --text-color-slate-100: #f1f5f9;
+  --text-color-slate-200: #e2e8f0;
+  --text-color-slate-300: #cad5e2;
+  --text-color-slate-400: #90a1b9;
+  --text-color-slate-500: #73849b;
+  --text-color-slate-600: #566479;
+  --background-color-slate-950: #080d12;
+  --background-color-slate-900: #0e161e;
+  --background-color-slate-800: #1c2731;
+  --background-color-slate-700: #2f3d4a;
+  --border-color-slate-900: #0e161e;
+  --text-color-emerald-100: #e0f7c8;
+  --text-color-emerald-200: #c2ee96;
+  --text-color-emerald-300: #95e05a;
+  --text-color-emerald-400: #4cbf02;
+  --text-color-emerald-500: #44ab02;
+  --text-color-lime-200: #caf0a0;
+  --text-color-lime-300: #9fe55e;
+  --text-color-lime-400: #5ad60a;
+  --text-color-amber-100: #fef3c6;
+  --text-color-amber-200: #fee685;
+  --text-color-amber-300: #ffd230;
+  --text-color-amber-400: #ffb900;
+  --text-color-rose-100: #ffe4e6;
+  --text-color-rose-200: #ffccd3;
+  --text-color-rose-300: #ffa1ad;
+  --text-color-rose-400: #ff637e;
+  --text-color-sky-100: #dff2fe;
+  --text-color-sky-300: #74d4ff;
+  --text-color-sky-400: #00bcff;
+  --text-color-violet-300: #c4b4ff;
+  --text-color-cyan-300: #53eafd;
+  --text-color-teal-300: #46ecd5;
+  --text-color-orange-300: #ffb86a;
+  --text-color-pink-400: #fb64b6;
+  --text-color-whatsapp: #25d366;
+  --text-color-bkash: #f0488d;
+  --text-color-nagad: #f7941d;
+  --background-color-emerald-950: #0c2301;
+  --background-color-amber-950: #461901;
+  --background-color-rose-950: #4d0218;
+  --background-color-sky-950: #052f4a;
+  --background-color-cyan-950: #053345;
+  --box-shadow-color-black: #000000;
+  --bar-shadow: 0 -10px 30px rgb(0 0 0 / 0.6);
+  --background-color-ink: #0a120e;
+  --background-color-panel: #111c16;
+  --background-color-moss: #18271f;
+  --border-color-hairline: #25382e;
+  --border-color-paper: #f2f5ec;
+  --text-color-paper: #f2f5ec;
+  --text-color-neon: #4cbf02;
+  --text-color-ember: #f6a93b;
+  --glass-from: rgb(255 255 255 / 0.06);
+  --glass-to: rgb(255 255 255 / 0.02);
+  --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6);
+  --gradient-brand: linear-gradient(100deg, #95e05a 0%, #4cbf02 45%, #9fe55e 100%);
+  --gradient-gold: linear-gradient(100deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+}
+
+/* Only ever hides, so responsive classes on the logo (max-sm:hidden …) keep working */
+html:not([data-theme='light']) .logo-on-light,
+.theme-dark .logo-on-light,
+html[data-theme='light'] .logo-on-dark:not(.theme-dark *) { display: none; }
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-    color-scheme: dark;
   }
   body {
     font-family: var(--font-sans);
@@ -75,11 +318,11 @@
     line-height: 1.55;
     overflow-x: hidden;
     width: 100%;
-    background-color: #070b0e;
+    background-color: var(--color-canvas);
     background-image:
       radial-gradient(900px 500px at 12% -5%, rgba(76, 191, 2, 0.12), transparent 60%),
       radial-gradient(800px 500px at 100% 0%, rgba(76, 191, 2, 0.07), transparent 60%);
-    color: #f1f5f9;
+    color: var(--text-color-slate-100);
   }
   h1, h2, h3 {
     font-family: var(--font-display);
@@ -107,11 +350,11 @@
 
 /* ---------- Reusable premium utilities ---------- */
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, var(--glass-from), var(--glass-to));
+  border: 1px solid color-mix(in srgb, var(--color-veil) 9%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-hover {
@@ -124,13 +367,13 @@
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #95e05a 0%, #4cbf02 45%, #9fe55e 100%);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .text-gradient-gold {
-  background: linear-gradient(100deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+  background: var(--gradient-gold);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -138,8 +381,8 @@
 
 .pitch-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-veil) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-veil) 3.5%, transparent) 1px, transparent 1px);
   background-size: 3rem 3rem;
   mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 55%, transparent 100%);
@@ -160,13 +403,13 @@
 .btn-volt:active { transform: scale(0.97); }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: color-mix(in srgb, var(--color-veil) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-veil) 12%, transparent);
+  color: var(--text-color-slate-200);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--color-veil) 10%, transparent);
   border-color: rgba(76, 191, 2, 0.4);
 }
 
@@ -283,13 +526,13 @@
 
 .custom-scrollbar { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: color-mix(in srgb, var(--color-veil) 5%, transparent); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-veil) 20%, transparent); border-radius: 9999px; }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(76, 191, 2, 0.5); }
 
 html::-webkit-scrollbar { width: 10px; }
-html::-webkit-scrollbar-track { background: #070b0e; }
-html::-webkit-scrollbar-thumb { background: #1b2a33; border-radius: 9999px; border: 2px solid #070b0e; }
+html::-webkit-scrollbar-track { background: var(--color-canvas); }
+html::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-veil) 18%, transparent); border-radius: 9999px; border: 2px solid var(--color-canvas); background-clip: padding-box; }
 html::-webkit-scrollbar-thumb:hover { background: #4cbf02; }
 
 /* =====================================================================
@@ -322,14 +565,14 @@ html::-webkit-scrollbar-thumb:hover { background: #4cbf02; }
 }
 
 html:has(.home-v2) body {
-  background-color: #0a120e;
+  background-color: var(--background-color-ink);
   background-image: none;
 }
 
 .home-v2 {
   font-family: var(--font-body2);
-  color: #f2f5ec;
-  background-color: #0a120e;
+  color: var(--text-color-paper);
+  background-color: var(--background-color-ink);
 }
 .home-v2 h1,
 .home-v2 h2,

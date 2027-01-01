@@ -36,7 +36,7 @@ function MapTile({ href, embedUrl }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Crossbar Metro Arena in Google Maps"
-                className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-medium text-paper shadow-lg transition-transform hover:-translate-y-0.5 hover:text-neon"
+                className="absolute bottom-4 right-4 inline-flex items-center gap-2 theme-dark rounded-full bg-ink px-4 py-2.5 text-[14px] font-medium text-paper shadow-lg transition-transform hover:-translate-y-0.5 hover:text-neon"
             >
                 <MapPin className="h-4 w-4 text-neon" />
                 <span>Open in Google Maps</span>
@@ -65,7 +65,7 @@ export function LocationSection() {
                         <dl className="mt-8">
                             {rows.map(row => (
                                 <div key={row.label} className="grid gap-1 border-t border-sage py-5 sm:grid-cols-[184px_minmax(0,1fr)] sm:gap-0">
-                                    <dt className="font-code text-[12px] uppercase tracking-[0.16em] text-ink/60 sm:pt-1">{row.label}</dt>
+                                    <dt className="font-code text-[12px] uppercase tracking-[0.16em] text-ink/65 sm:pt-1">{row.label}</dt>
                                     <dd className="text-[17px] font-medium text-ink">
                                         {row.href
                                             ? <a href={row.href} {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="hover:text-pitch">{row.value}</a>
@@ -98,7 +98,7 @@ export function FaqSection() {
                     <div>
                         <Eyebrow>Questions</Eyebrow>
                         <SectionTitle className="mt-3 text-paper">Before you book</SectionTitle>
-                        <p className="mt-5 max-w-[440px] text-[16px] leading-[1.5] text-paper/60">
+                        <p className="mt-5 max-w-[440px] text-[16px] leading-[1.5] text-paper/65">
                             Can&apos;t find your answer? Call or WhatsApp the front desk any time we&apos;re open.
                         </p>
                         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
@@ -114,11 +114,11 @@ export function FaqSection() {
                                     <h3 className="m-0">
                                         <button type="button" onClick={() => setOpenIndex(open ? -1 : i)} aria-expanded={open} className="flex w-full items-center justify-between gap-6 py-7 text-left cursor-pointer">
                                             <span className="font-bigs text-[26px] sm:text-[34px] font-bold uppercase leading-[1.05] text-paper">{item.q}</span>
-                                            {open ? <Minus className="h-5 w-5 shrink-0 text-neon" /> : <Plus className="h-5 w-5 shrink-0 text-paper/60" />}
+                                            {open ? <Minus className="h-5 w-5 shrink-0 text-neon" /> : <Plus className="h-5 w-5 shrink-0 text-paper/65" />}
                                         </button>
                                     </h3>
                                     {/* kept in the page (not unmounted) so the answers stay readable by search engines */}
-                                    <p className={`max-w-[640px] pb-8 text-[16px] leading-[1.5] text-paper/60 ${open ? '' : 'hidden'}`}>{item.a}</p>
+                                    <p className={`max-w-[640px] pb-8 text-[16px] leading-[1.5] text-paper/65 ${open ? '' : 'hidden'}`}>{item.a}</p>
                                 </li>
                             );
                         })}
@@ -141,7 +141,7 @@ export function CtaBand({ freeToday, eveningFree, ready, tomorrow, onBook }) {
     return (
         <section className="bg-ink">
             <Container className="pb-16 lg:pb-[100px]">
-                <div className="relative overflow-hidden rounded-[28px] bg-pitch-deep px-7 py-12 sm:px-12 lg:px-[72px] lg:py-[72px]">
+                <div className="relative overflow-hidden theme-dark rounded-[28px] bg-pitch-deep px-7 py-12 sm:px-12 lg:px-[72px] lg:py-[72px]">
                     <svg viewBox="0 0 1280 253" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
                         <g stroke="#2a5f41" strokeWidth="1.5" fill="none">
                             <path d="M640 0V253" />
@@ -200,14 +200,14 @@ export function HomeFooter() {
                 <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20">
                     <div className="max-w-[340px]">
                         <Link href="/" className="inline-block" aria-label="Crossbar Metro Arena home"><CrossbarLogo variant="stacked" size="md" /></Link>
-                        <p className="mt-5 text-[16px] leading-[1.5] text-paper/60">
+                        <p className="mt-5 text-[16px] leading-[1.5] text-paper/65">
                             Floodlit football turf beside Uttara Center metro station, Dhaka. {siteSettings.openingHours ? `Open ${siteSettings.openingHours.replace(/\s*Every Day$/i, ', every day')}.` : ''}
                         </p>
                     </div>
                     <div className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4 lg:gap-x-20">
                         {columns.filter(c => c.links.length > 0).map(col => (
                             <div key={col.title}>
-                                <div className="font-code text-[12px] uppercase tracking-[0.18em] text-paper/50">{col.title}</div>
+                                <div className="font-code text-[12px] uppercase tracking-[0.18em] text-paper/65">{col.title}</div>
                                 <ul className="mt-5 space-y-2 lg:space-y-4">
                                     {col.links.map(link => (
                                         <li key={link.label}>
@@ -221,7 +221,7 @@ export function HomeFooter() {
                         ))}
                     </div>
                 </div>
-                <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-8 font-code text-[12px] tracking-[0.06em] text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-8 font-code text-[12px] tracking-[0.06em] text-paper/65 sm:flex-row sm:items-center sm:justify-between">
                     <span>© {new Date().getFullYear()} Crossbar Metro Arena</span>
                     <span>{siteSettings.website || 'bookcrossbar.com'}</span>
                 </div>

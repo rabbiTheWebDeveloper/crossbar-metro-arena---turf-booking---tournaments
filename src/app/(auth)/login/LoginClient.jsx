@@ -141,7 +141,7 @@ function LoginForm() {
 
         return (
             <div className="w-full">
-                <div className="bg-[#0c131a]/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-5 text-center">
+                <div className="bg-surface/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md space-y-5 text-center">
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-black text-xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/25">
                         {(currentUser.name || 'M').charAt(0).toUpperCase()}
                     </div>
@@ -149,7 +149,7 @@ function LoginForm() {
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                             Signed in · {myBadge}
                         </span>
-                        <h2 className="text-xl sm:text-2xl font-black text-white font-display pt-1">
+                        <h2 className="text-xl sm:text-2xl font-black text-fg font-display pt-1">
                             {currentUser.name}
                         </h2>
                         <p className="text-xs font-mono text-slate-400">
@@ -169,7 +169,7 @@ function LoginForm() {
                             type="button"
                             disabled={switchingOut}
                             onClick={handleSwitchAccount}
-                            className="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/30 text-xs font-bold text-slate-300 hover:text-rose-300 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                            className="w-full py-3 px-4 rounded-xl bg-veil/5 hover:bg-rose-500/15 border border-veil/10 hover:border-rose-500/30 text-xs font-bold text-slate-300 hover:text-rose-300 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                             <LogOut className="w-3.5 h-3.5" />
                             <span>{switchingOut ? 'Signing out…' : 'Sign out & use another account'}</span>
@@ -181,7 +181,7 @@ function LoginForm() {
     }
 
     return (<div className="w-full space-y-6">
-      <div className="bg-[#0c131a]/95 border border-emerald-500/25 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
+      <div className="bg-surface/95 border border-emerald-500/25 rounded-3xl p-5 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
         <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
 
         <div className="relative text-center space-y-2 mb-6">
@@ -189,7 +189,7 @@ function LoginForm() {
             <Sparkles className="w-3 h-3 text-emerald-400"/>
             <span>ONE SIGN-IN FOR EVERY ACCOUNT</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
+          <h2 className="text-2xl sm:text-3xl font-black text-fg tracking-tight font-display">
             Welcome to the Pitch
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto leading-relaxed">
@@ -222,7 +222,7 @@ function LoginForm() {
               <div className="absolute left-3.5 pointer-events-none text-slate-400">
                 {isEmailInput ? <Mail className="w-4 h-4 text-emerald-400"/> : <Phone className="w-4 h-4 text-emerald-400"/>}
               </div>
-              <input id="login-identifier" type="text" autoComplete="username" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="01XXXXXXXXX or name@email.com" className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-11 pr-4 text-base sm:text-sm text-white placeholder:text-slate-500 transition-colors outline-none"/>
+              <input id="login-identifier" type="text" autoComplete="username" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="01XXXXXXXXX or name@email.com" className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-11 pr-4 text-base sm:text-sm text-fg placeholder:text-slate-500 transition-colors outline-none"/>
             </div>
           </div>
 
@@ -237,8 +237,8 @@ function LoginForm() {
               <div className="absolute left-3.5 pointer-events-none text-slate-400">
                 <Lock className="w-4 h-4 text-emerald-400"/>
               </div>
-              <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-11 pr-11 text-base sm:text-sm text-white placeholder:text-slate-500 transition-colors outline-none"/>
-              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 text-slate-400 hover:text-white cursor-pointer transition-colors" title={showPassword ? 'Hide password' : 'Show password'} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+              <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Your password" className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl py-3 pl-11 pr-11 text-base sm:text-sm text-fg placeholder:text-slate-500 transition-colors outline-none"/>
+              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 text-slate-400 hover:text-fg cursor-pointer transition-colors" title={showPassword ? 'Hide password' : 'Show password'} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                 {showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
               </button>
             </div>
@@ -264,20 +264,20 @@ function LoginForm() {
               <span className="text-[11px] text-slate-400">Click to autofill</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
-              <button type="button" onClick={() => fillDemoCredentials('01844332211', 'password123')} className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
-                <div className="flex items-center gap-1 text-[12px] font-bold text-white group-hover:text-emerald-400 truncate">
+              <button type="button" onClick={() => fillDemoCredentials('01844332211', 'password123')} className="px-2.5 py-2 rounded-xl bg-veil/5 hover:bg-emerald-500/10 border border-veil/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
+                <div className="flex items-center gap-1 text-[12px] font-bold text-fg group-hover:text-emerald-400 truncate">
                   <UserCheck className="w-3 h-3 text-emerald-400 shrink-0"/>
                   <span>Customer</span>
                 </div>
               </button>
-              <button type="button" onClick={() => fillDemoCredentials('01711223344', 'password123')} className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
-                <div className="flex items-center gap-1 text-[12px] font-bold text-white group-hover:text-emerald-400 truncate">
+              <button type="button" onClick={() => fillDemoCredentials('01711223344', 'password123')} className="px-2.5 py-2 rounded-xl bg-veil/5 hover:bg-emerald-500/10 border border-veil/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
+                <div className="flex items-center gap-1 text-[12px] font-bold text-fg group-hover:text-emerald-400 truncate">
                   <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0"/>
                   <span>Admin</span>
                 </div>
               </button>
-              <button type="button" onClick={() => fillDemoCredentials('01819556677', 'password123')} className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
-                <div className="flex items-center gap-1 text-[12px] font-bold text-white group-hover:text-emerald-400 truncate">
+              <button type="button" onClick={() => fillDemoCredentials('01819556677', 'password123')} className="px-2.5 py-2 rounded-xl bg-veil/5 hover:bg-emerald-500/10 border border-veil/10 hover:border-emerald-500/30 text-left transition-all cursor-pointer group">
+                <div className="flex items-center gap-1 text-[12px] font-bold text-fg group-hover:text-emerald-400 truncate">
                   <TrendingUp className="w-3 h-3 text-emerald-400 shrink-0"/>
                   <span>Investor</span>
                 </div>
@@ -305,11 +305,11 @@ function LoginForm() {
       </div>
 
       {showForgotHelp && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <h3 id="forgot-title" className="text-sm font-bold text-white font-display">Reset your password</h3>
-              <button type="button" onClick={() => setShowForgotHelp(false)} className="text-slate-400 hover:text-white p-1 cursor-pointer" aria-label="Close">
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <div className="flex items-center justify-between pb-2 border-b border-veil/10">
+              <h3 id="forgot-title" className="text-sm font-bold text-fg font-display">Reset your password</h3>
+              <button type="button" onClick={() => setShowForgotHelp(false)} className="text-slate-400 hover:text-fg p-1 cursor-pointer" aria-label="Close">
                 <X className="w-4 h-4"/>
               </button>
             </div>
@@ -328,11 +328,11 @@ function LoginForm() {
         </div>)}
 
       {showSetup && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="setup-title">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <h3 id="setup-title" className="text-sm font-bold text-white font-display">Set your password</h3>
-              <button type="button" onClick={() => setShowSetup(false)} className="text-slate-400 hover:text-white p-1 cursor-pointer" aria-label="Close">
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <div className="flex items-center justify-between pb-2 border-b border-veil/10">
+              <h3 id="setup-title" className="text-sm font-bold text-fg font-display">Set your password</h3>
+              <button type="button" onClick={() => setShowSetup(false)} className="text-slate-400 hover:text-fg p-1 cursor-pointer" aria-label="Close">
                 <X className="w-4 h-4"/>
               </button>
             </div>
@@ -349,7 +349,7 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
-    return (<Suspense fallback={<div className="w-full min-h-[380px] rounded-3xl bg-[#0c131a]/80 border border-white/10 animate-pulse flex items-center justify-center text-slate-400 font-mono text-xs">
+    return (<Suspense fallback={<div className="w-full min-h-[380px] rounded-3xl bg-surface/80 border border-veil/10 animate-pulse flex items-center justify-center text-slate-400 font-mono text-xs">
         Loading secure sign-in…
       </div>}>
       <LoginForm />

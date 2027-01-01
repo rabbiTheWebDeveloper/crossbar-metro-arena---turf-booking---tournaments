@@ -37,7 +37,7 @@ function SlotTile({ slot, selected, onSelect }) {
                 <span className={`font-code text-[11px] uppercase tracking-[0.08em] ${selected ? 'text-ink' : open ? (slot.isPeak ? 'text-ember' : 'text-neon') : 'text-paper/35'}`}>{tag}</span>
             </span>
             <span className={`mt-2 flex flex-wrap items-baseline gap-x-2 text-[14px] ${selected ? 'text-ink font-semibold' : open ? 'text-paper/65' : 'text-paper/35'}`}>
-                {open && slot.actualPrice > 0 ? <s className={`text-[12px] font-normal ${selected ? 'text-ink/60' : 'text-paper/40'}`}>{bdt(slot.actualPrice)}</s> : null}
+                {open && slot.actualPrice > 0 ? <s className={`text-[12px] font-normal ${selected ? 'text-ink/65' : 'text-paper/65'}`}>{bdt(slot.actualPrice)}</s> : null}
                 <span className={open && slot.actualPrice > 0 && !selected ? 'text-paper font-semibold' : ''}>{sub}</span>
             </span>
         </button>
@@ -46,7 +46,7 @@ function SlotTile({ slot, selected, onSelect }) {
 
 const SummaryRow = ({ label, value, mono }) => (
     <div className="flex items-baseline justify-between gap-4">
-        <dt className="text-[16px] text-paper/60">{label}</dt>
+        <dt className="text-[16px] text-paper/65">{label}</dt>
         <dd className={`text-right text-[16px] text-paper ${mono ? 'font-code tracking-[0.04em]' : 'font-medium'}`}>{value}</dd>
     </div>
 );
@@ -114,7 +114,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
                         <div className="inline-flex rounded-2xl border border-hairline bg-panel p-1.5">
-                            <span className="rounded-xl bg-paper px-5 py-2.5 text-[15px] font-semibold text-ink">{pitchLabel}</span>
+                            <span className="rounded-xl bg-chip px-5 py-2.5 text-[15px] font-semibold text-on-chip">{pitchLabel}</span>
                         </div>
                         <button type="button" onClick={refreshNow} disabled={refreshing} className="inline-flex h-[54px] items-center gap-2 rounded-2xl border border-hairline bg-panel px-4 font-code text-[12px] uppercase tracking-[0.1em] text-paper/65 hover:text-neon transition-colors cursor-pointer" title="Refresh availability now">
                             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
@@ -139,9 +139,9 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                             aria-pressed={active}
                                             className={`flex h-[104px] w-[104px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl border transition-colors cursor-pointer ${active ? 'border-neon bg-neon text-ink' : 'border-hairline bg-panel text-paper hover:border-neon/60'}`}
                                         >
-                                            <span className={`font-code text-[11px] uppercase tracking-[0.14em] ${active ? 'text-ink' : 'text-paper/60'}`}>{d.weekday}</span>
+                                            <span className={`font-code text-[11px] uppercase tracking-[0.14em] ${active ? 'text-ink' : 'text-paper/65'}`}>{d.weekday}</span>
                                             <span className="font-bigs text-[36px] font-bold leading-[1.1]">{d.day}</span>
-                                            <span className={`font-code text-[11px] tracking-[0.08em] ${active ? 'text-ink' : 'text-paper/60'}`}>{d.isToday ? 'Today' : d.month}</span>
+                                            <span className={`font-code text-[11px] tracking-[0.08em] ${active ? 'text-ink' : 'text-paper/65'}`}>{d.isToday ? 'Today' : d.month}</span>
                                         </button>
                                     );
                                 }) : Array.from({ length: 7 }, (_, i) => <span key={i} className="h-[104px] w-[104px] shrink-0 rounded-2xl border border-hairline bg-panel animate-pulse" />)}
@@ -167,7 +167,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                             <div key={group.key} className="mt-10">
                                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                     <h3 className="font-bigs text-[30px] sm:text-[34px] font-bold uppercase leading-none text-paper">{group.label}</h3>
-                                    <span className="font-code text-[12px] tracking-[0.1em] text-paper/55">{ranges[group.key]?.range} · {tiers[group.key]}</span>
+                                    <span className="font-code text-[12px] tracking-[0.1em] text-paper/65">{ranges[group.key]?.range} · {tiers[group.key]}</span>
                                 </div>
                                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                                     {slots.filter(s => s.period === group.key).map(slot => (
@@ -180,8 +180,8 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px] text-paper/65">
                             <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-neon" />Open</span>
                             <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-ember" />Peak rate</span>
-                            <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-paper/35" />Booked</span>
-                            {ready && isInitialized ? <span className="font-code text-[12px] tracking-[0.08em] text-paper/45">{freeCount} of {slots.length} open · {weekend ? `${weekendDaysLabel(pricing.weekendDays)} rate` : 'weekday rate'}</span> : null}
+                            <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-veil/35" />Booked</span>
+                            {ready && isInitialized ? <span className="font-code text-[12px] tracking-[0.08em] text-paper/65">{freeCount} of {slots.length} open · {weekend ? `${weekendDaysLabel(pricing.weekendDays)} rate` : 'weekday rate'}</span> : null}
                         </div>
                     </div>
 
@@ -199,7 +199,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                             <dl className="mt-6 space-y-4 border-t border-hairline pt-6">
                                 {selected && selected.actualPrice > 0 ? (
                                     <>
-                                        <SummaryRow label={ready && weekend ? 'Actual price (weekend)' : 'Actual price'} value={<s className="text-paper/50">{bdt(selected.actualPrice)}</s>} mono />
+                                        <SummaryRow label={ready && weekend ? 'Actual price (weekend)' : 'Actual price'} value={<s className="text-paper/65">{bdt(selected.actualPrice)}</s>} mono />
                                         {selected.actualPrice > selected.listPrice ? <SummaryRow label="Launch offer" value={<span className="text-neon">− {bdt(selected.actualPrice - selected.listPrice)}</span>} mono /> : null}
                                         {selected.discount > 0 ? <SummaryRow label={pricing.discount?.label || 'Discount'} value={<span className="text-neon">− {bdt(selected.discount)}</span>} mono /> : null}
                                     </>
@@ -232,7 +232,7 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                     </ul>
                                 </div>
                             ) : null}
-                            <p className="mt-5 text-[14px] leading-[1.5] text-paper/60">
+                            <p className="mt-5 text-[14px] leading-[1.5] text-paper/65">
                                 We hold your slot for {holdMinutes} minutes while you pay. Lock it with a {bdt(advance)} advance or pay in full. Changes up to {cancelHours} hours before kick-off go through the arena desk.
                             </p>
                             <ul className="mt-5 flex flex-wrap gap-2">

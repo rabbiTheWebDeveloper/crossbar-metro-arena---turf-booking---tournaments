@@ -13,7 +13,7 @@ import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 export const dynamic = 'force-dynamic';
 
 const PAGE_SIZE = 25;
-const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-sm text-white placeholder:text-slate-500 outline-none transition-colors';
+const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-sm text-fg placeholder:text-slate-500 outline-none transition-colors';
 const emptyForm = { name: '', phone: '', email: '', password: '', area: '', tags: '', notes: '' };
 
 const money = (n) => `৳${(Number(n) || 0).toLocaleString()}`;
@@ -38,7 +38,7 @@ const BOOKING_STATUS = {
 };
 
 const SourceChip = ({ source }) => (
-    <span className={`px-1.5 py-0.5 rounded-md border text-[10px] font-mono font-bold uppercase whitespace-nowrap ${SOURCE_STYLE[source] || 'bg-white/5 text-slate-300 border-white/10'}`}>{sourceLabel(source)}</span>
+    <span className={`px-1.5 py-0.5 rounded-md border text-[10px] font-mono font-bold uppercase whitespace-nowrap ${SOURCE_STYLE[source] || 'bg-veil/5 text-slate-300 border-veil/10'}`}>{sourceLabel(source)}</span>
 );
 
 export default function AdminCustomersPage() {
@@ -185,14 +185,14 @@ export default function AdminCustomersPage() {
     return (<div className="space-y-5 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4 border-b border-white/10">
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">Customers</h2>
+          <h2 className="text-xl font-black text-fg font-display">Customers</h2>
           <p className="text-xs text-slate-400 max-w-2xl">
             Everyone the arena has dealt with, with or without a login. People are added automatically when they sign up, pay for a slot online, book at the counter, take a fixed slot, enter a tournament or order from the shop. You can also add someone yourself.
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] font-mono text-slate-400">
-            <span><strong className="text-white">{overview.total}</strong> customers</span>
+            <span><strong className="text-fg">{overview.total}</strong> customers</span>
             <span><strong className="text-emerald-400">{overview.withAccount}</strong> with a login</span>
             <span><strong className="text-lime-300">{overview.thisMonth}</strong> added this month</span>
           </div>
@@ -201,10 +201,10 @@ export default function AdminCustomersPage() {
           <button type="button" onClick={openAdd} className="px-4 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer">
             <UserPlus className="w-4 h-4"/> Add customer
           </button>
-          <button type="button" onClick={runSync} disabled={syncing} title="Add everyone found in accounts, bookings, tournament entries, shop orders and teams" className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50">
+          <button type="button" onClick={runSync} disabled={syncing} title="Add everyone found in accounts, bookings, tournament entries, shop orders and teams" className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50">
             {syncing ? <Loader2 className="w-4 h-4 animate-spin"/> : <DatabaseZap className="w-4 h-4"/>} Sync from all records
           </button>
-          <button type="button" onClick={load} className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white text-xs font-bold cursor-pointer" title="Reload from database" aria-label="Reload">
+          <button type="button" onClick={load} className="px-3 py-2 rounded-xl bg-veil/5 border border-veil/10 text-slate-300 hover:text-fg text-xs font-bold cursor-pointer" title="Reload from database" aria-label="Reload">
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`}/>
           </button>
         </div>
@@ -218,10 +218,10 @@ export default function AdminCustomersPage() {
 
       {/* How people were added: swipeable on mobile, wrapped on desktop */}
       <div className="app-tab-strip sm:flex-wrap">
-        <button type="button" onClick={() => setSource('')} className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${source === '' ? 'bg-white/10 border-white/30 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-white'}`}>
+        <button type="button" onClick={() => setSource('')} className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${source === '' ? 'bg-veil/10 border-veil/30 text-fg' : 'bg-veil/[0.02] border-veil/10 text-slate-400 hover:text-fg'}`}>
           All <span className="font-mono ml-1">{overview.total}</span>
         </button>
-        {CUSTOMER_SOURCES.map(s => (<button key={s} type="button" onClick={() => setSource(source === s ? '' : s)} className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${source === s ? (SOURCE_STYLE[s] || '') : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-white'}`}>
+        {CUSTOMER_SOURCES.map(s => (<button key={s} type="button" onClick={() => setSource(source === s ? '' : s)} className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${source === s ? (SOURCE_STYLE[s] || '') : 'bg-veil/[0.02] border-veil/10 text-slate-400 hover:text-fg'}`}>
           {sourceLabel(s)} <span className="font-mono ml-1">{overview.bySource?.[s] || 0}</span>
         </button>))}
       </div>
@@ -237,15 +237,15 @@ export default function AdminCustomersPage() {
           <option value="with">Has a login</option>
           <option value="without">No login</option>
         </select>
-        {filtersActive && (<button type="button" onClick={() => { setSearch(''); setSource(''); setAccount(''); }} className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white text-xs font-bold cursor-pointer">Clear filters</button>)}
+        {filtersActive && (<button type="button" onClick={() => { setSearch(''); setSource(''); setAccount(''); }} className="px-3 py-2 rounded-xl bg-veil/5 border border-veil/10 text-slate-300 hover:text-fg text-xs font-bold cursor-pointer">Clear filters</button>)}
       </div>
 
       {loadError && (<div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2"><AlertTriangle className="w-4 h-4 shrink-0"/> {loadError}</div>)}
 
       {/* Table */}
-      {loading && rows.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin"/> Loading customers…</div>)
-        : rows.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs space-y-2">
-          <div className="text-sm font-bold text-white">{filtersActive ? 'No customers match.' : 'No customers yet.'}</div>
+      {loading && rows.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin"/> Loading customers…</div>)
+        : rows.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs space-y-2">
+          <div className="text-sm font-bold text-fg">{filtersActive ? 'No customers match.' : 'No customers yet.'}</div>
           {!filtersActive && (<p>Click “Sync from all records” to pull in everyone who has already booked, registered or ordered, or add someone yourself.</p>)}
         </div>) : (<div className={`space-y-3 transition-opacity ${loading ? 'opacity-60' : ''}`}>
         {/* MOBILE APP CARDS */}
@@ -254,14 +254,14 @@ export default function AdminCustomersPage() {
             const st = c.stats || {};
             const shown = (c.sources && c.sources.length ? c.sources : [c.source]).slice(0, 2);
             return (
-              <div key={c.id} className="p-4 rounded-2xl bg-[#0c131a] border border-white/10 space-y-3 text-xs">
+              <div key={c.id} className="p-4 rounded-2xl bg-surface border border-veil/10 space-y-3 text-xs">
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-full bg-lime-400/10 border border-lime-400/30 text-lime-300 font-black flex items-center justify-center shrink-0">
                       {(c.name || '?').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="font-bold text-white truncate flex items-center gap-1.5">
+                      <div className="font-bold text-fg truncate flex items-center gap-1.5">
                         <span className="truncate">{c.name}</span>
                         {c.userId && <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0"/>}
                       </div>
@@ -271,7 +271,7 @@ export default function AdminCustomersPage() {
                     </div>
                   </div>
                   <div className="text-right font-mono shrink-0">
-                    <div className="text-sm font-black text-white">{money((st.paid || 0) + (st.orderTotal || 0))}</div>
+                    <div className="text-sm font-black text-fg">{money((st.paid || 0) + (st.orderTotal || 0))}</div>
                     <div className="text-[10px] text-slate-500">{fmtDate(c.lastActivityAt)}</div>
                   </div>
                 </div>
@@ -283,12 +283,12 @@ export default function AdminCustomersPage() {
 
                 <RecordAuditMeta record={c} compact fallbackCreatedBy={`Auto (${c.source || 'sync'})`} />
 
-                <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-end gap-2">
+                <div className="pt-2.5 border-t border-veil/[0.06] flex items-center justify-end gap-2">
                   <button type="button" onClick={() => openEdit(c)} className="flex-1 py-2 rounded-xl bg-lime-400/10 hover:bg-lime-400 text-lime-400 hover:text-slate-950 font-bold border border-lime-400/20 transition-colors cursor-pointer flex items-center justify-center gap-1.5">
                     <Pencil className="w-3.5 h-3.5"/> View / Edit
                   </button>
                   {isAdmin && (
-                    <button type="button" onClick={() => remove(c)} disabled={deletingId === c.id} className="p-2 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/10 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-40" aria-label={`Delete ${c.name}`}>
+                    <button type="button" onClick={() => remove(c)} disabled={deletingId === c.id} className="p-2 rounded-xl bg-veil/5 hover:bg-rose-500/15 border border-veil/10 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-40" aria-label={`Delete ${c.name}`}>
                       {deletingId === c.id ? <Loader2 className="w-4 h-4 animate-spin"/> : <Trash2 className="w-4 h-4"/>}
                     </button>
                   )}
@@ -299,11 +299,11 @@ export default function AdminCustomersPage() {
         </div>
 
         {/* DESKTOP TABLE */}
-        <div className="hidden md:block rounded-2xl bg-[#0c131a] border border-white/10 overflow-hidden">
+        <div className="hidden md:block rounded-2xl bg-surface border border-veil/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-slate-500 border-b border-white/10">
+              <tr className="text-left text-[11px] font-mono uppercase tracking-wider text-slate-500 border-b border-veil/10">
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Contact</th>
                 <th className="px-4 py-3">Added via</th>
@@ -318,19 +318,19 @@ export default function AdminCustomersPage() {
                 const st = c.stats || {};
                 const shown = (c.sources && c.sources.length ? c.sources : [c.source]).slice(0, 3);
                 const more = (c.sources || []).length - shown.length;
-                return (<tr key={c.id} className="border-b border-white/5 hover:bg-white/[0.03] transition-colors">
+                return (<tr key={c.id} className="border-b border-veil/5 hover:bg-veil/[0.03] transition-colors">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-lime-400/10 border border-lime-400/30 text-lime-300 font-black flex items-center justify-center shrink-0">
                         {(c.name || '?').charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-bold text-white truncate flex items-center gap-1.5">
+                        <div className="font-bold text-fg truncate flex items-center gap-1.5">
                           {c.name}
                           {c.userId && <span title="Has a login account"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400"/></span>}
                         </div>
                         <div className="flex flex-wrap gap-1 mt-0.5">
-                          {(c.tags || []).slice(0, 3).map(t => <span key={t} className="px-1.5 py-0.5 rounded bg-white/5 text-slate-400 text-[10px]">#{t}</span>)}
+                          {(c.tags || []).slice(0, 3).map(t => <span key={t} className="px-1.5 py-0.5 rounded bg-veil/5 text-slate-400 text-[10px]">#{t}</span>)}
                         </div>
                         <RecordAuditMeta record={c} compact className="mt-1" fallbackCreatedBy={`Auto (${c.source || 'sync'})`} />
                       </div>
@@ -344,7 +344,7 @@ export default function AdminCustomersPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1 max-w-[210px]">
                       {shown.map(s => <SourceChip key={s} source={s}/>)}
-                      {more > 0 && <span className="px-1.5 py-0.5 rounded-md bg-white/5 text-slate-400 text-[10px] font-mono">+{more}</span>}
+                      {more > 0 && <span className="px-1.5 py-0.5 rounded-md bg-veil/5 text-slate-400 text-[10px] font-mono">+{more}</span>}
                     </div>
                   </td>
                   <td className="px-4 py-3 text-slate-400 font-mono text-[11px] whitespace-nowrap">
@@ -370,21 +370,21 @@ export default function AdminCustomersPage() {
           </table>
         </div>
         </div>
-        <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0c131a] border border-white/10 text-[11px] text-slate-400 font-mono">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-surface border border-veil/10 text-[11px] text-slate-400 font-mono">
           <span>{total} {total === 1 ? 'customer' : 'customers'}{filtersActive ? ' match' : ''} · page {page} of {pages}</span>
           <div className="flex items-center gap-1.5">
-            <button type="button" disabled={page <= 1 || loading} onClick={() => setPage(p => Math.max(1, p - 1))} className="p-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-white disabled:opacity-30 cursor-pointer" aria-label="Previous page"><ChevronLeft className="w-4 h-4"/></button>
-            <button type="button" disabled={page >= pages || loading} onClick={() => setPage(p => Math.min(pages, p + 1))} className="p-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-white disabled:opacity-30 cursor-pointer" aria-label="Next page"><ChevronRight className="w-4 h-4"/></button>
+            <button type="button" disabled={page <= 1 || loading} onClick={() => setPage(p => Math.max(1, p - 1))} className="p-1.5 rounded-lg bg-veil/5 border border-veil/10 hover:text-fg disabled:opacity-30 cursor-pointer" aria-label="Previous page"><ChevronLeft className="w-4 h-4"/></button>
+            <button type="button" disabled={page >= pages || loading} onClick={() => setPage(p => Math.min(pages, p + 1))} className="p-1.5 rounded-lg bg-veil/5 border border-veil/10 hover:text-fg disabled:opacity-30 cursor-pointer" aria-label="Next page"><ChevronRight className="w-4 h-4"/></button>
           </div>
         </div>
       </div>)}
 
       {/* ADD / EDIT MODAL */}
       {editor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm animate-fade-in" onMouseDown={(e) => { if (e.target === e.currentTarget) closeEditor(); }}>
-        <div role="dialog" aria-modal="true" aria-label={editor.mode === 'add' ? 'Add customer' : 'Customer details'} className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
-          <div className="flex items-start justify-between pb-3 border-b border-white/10">
+        <div role="dialog" aria-modal="true" aria-label={editor.mode === 'add' ? 'Add customer' : 'Customer details'} className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="flex items-start justify-between pb-3 border-b border-veil/10">
             <div>
-              <h3 className="text-base font-bold text-white font-display">{editor.mode === 'add' ? 'Add a customer' : editor.customer.name}</h3>
+              <h3 className="text-base font-bold text-fg font-display">{editor.mode === 'add' ? 'Add a customer' : editor.customer.name}</h3>
               <p className="text-[11px] text-slate-400 font-mono">
                 {editor.mode === 'add' ? 'Added individually by you. Their bookings and orders link up through the mobile number.' : `Added ${fmtDate(editor.customer.createdAt)} · first via ${sourceLabel(editor.customer.source)}`}
               </p>
@@ -392,7 +392,7 @@ export default function AdminCustomersPage() {
                 <RecordAuditMeta record={detail?.customer || editor.customer} className="mt-1.5" fallbackCreatedBy={`Auto (${editor.customer.source || 'sync'})`} />
               )}
             </div>
-            <button type="button" onClick={closeEditor} className="text-slate-400 hover:text-white cursor-pointer" aria-label="Close"><X className="w-5 h-5"/></button>
+            <button type="button" onClick={closeEditor} className="text-slate-400 hover:text-fg cursor-pointer" aria-label="Close"><X className="w-5 h-5"/></button>
           </div>
 
           <form onSubmit={submit} className="space-y-3 text-xs">
@@ -435,14 +435,14 @@ export default function AdminCustomersPage() {
               {isAdmin && editor.mode === 'edit' && (<button type="button" onClick={() => remove(editor.customer)} className="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30 cursor-pointer flex items-center gap-1.5">
                 <Trash2 className="w-3.5 h-3.5"/> Delete
               </button>)}
-              <button type="button" onClick={closeEditor} className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer">Cancel</button>
+              <button type="button" onClick={closeEditor} className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold cursor-pointer">Cancel</button>
               <button type="submit" disabled={saving} className="flex-1 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2">
                 {saving && <Loader2 className="w-4 h-4 animate-spin"/>} {editor.mode === 'add' ? 'Add customer' : 'Save changes'}
               </button>
             </div>
           </form>
 
-          {editor.mode === 'edit' && (<div className="pt-4 border-t border-white/10 space-y-4 text-xs">
+          {editor.mode === 'edit' && (<div className="pt-4 border-t border-veil/10 space-y-4 text-xs">
             {detailLoading && (<div className="flex items-center gap-2 text-slate-400"><Loader2 className="w-4 h-4 animate-spin"/> Loading activity…</div>)}
             {detail && (<>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -451,13 +451,13 @@ export default function AdminCustomersPage() {
                   ['Paid for slots', money(detail.customer.stats?.paid)],
                   ['Tournaments', detail.customer.stats?.tournaments || 0],
                   ['Shop orders', detail.customer.stats?.orders || 0]
-                ].map(([label, value]) => (<div key={label} className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                ].map(([label, value]) => (<div key={label} className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10">
                   <div className="text-[10px] uppercase tracking-wider text-slate-500">{label}</div>
-                  <div className="text-base font-black text-white font-mono mt-0.5">{value}</div>
+                  <div className="text-base font-black text-fg font-mono mt-0.5">{value}</div>
                 </div>))}
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/10 space-y-1.5">
+              <div className="p-3 rounded-xl bg-veil/[0.02] border border-veil/10 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span className="text-slate-400">Login:{' '}
                     {detail.account
@@ -479,8 +479,8 @@ export default function AdminCustomersPage() {
                 {detail.history.bookings.length === 0 ? <div className="text-slate-500">No bookings under this number.</div> : (
                   <div className="space-y-1">
                     {detail.history.bookings.slice(0, 8).map(b => {
-                      const [label, cls] = BOOKING_STATUS[b.paymentStatus] || [String(b.paymentStatus || '').replaceAll('_', ' '), 'bg-white/10 text-slate-300'];
-                      return (<div key={b.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.02] border border-white/5">
+                      const [label, cls] = BOOKING_STATUS[b.paymentStatus] || [String(b.paymentStatus || '').replaceAll('_', ' '), 'bg-veil/10 text-slate-300'];
+                      return (<div key={b.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-veil/[0.02] border border-veil/5">
                         <div className="font-mono"><span className="text-lime-400 font-bold">{b.bookingCode}</span> <span className="text-slate-300">{b.date} · {b.displayTime}</span> <span className="text-slate-500">· {b.teamName}</span></div>
                         <div className="flex items-center gap-2"><span className="font-mono text-slate-300">{money(b.totalPrice)}</span><span className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${cls}`}>{label}</span></div>
                       </div>);
@@ -492,9 +492,9 @@ export default function AdminCustomersPage() {
               {detail.history.registrations.length > 0 && (<div className="space-y-2">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-lime-400 flex items-center gap-1.5"><Trophy className="w-3.5 h-3.5"/> Tournament entries</h4>
                 <div className="space-y-1">
-                  {detail.history.registrations.map(r => (<div key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  {detail.history.registrations.map(r => (<div key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-veil/[0.02] border border-veil/5">
                     <span className="text-slate-200">{r.tournamentTitle} <span className="text-slate-500">· {r.teamName}</span></span>
-                    <span className="flex items-center gap-2"><span className="font-mono text-slate-300">{money(r.amount)}</span><span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white/10 text-slate-300">{r.status}</span></span>
+                    <span className="flex items-center gap-2"><span className="font-mono text-slate-300">{money(r.amount)}</span><span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-veil/10 text-slate-300">{r.status}</span></span>
                   </div>))}
                 </div>
               </div>)}
@@ -502,9 +502,9 @@ export default function AdminCustomersPage() {
               {detail.history.orders.length > 0 && (<div className="space-y-2">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-lime-400 flex items-center gap-1.5"><ShoppingBag className="w-3.5 h-3.5"/> Shop orders</h4>
                 <div className="space-y-1">
-                  {detail.history.orders.map(o => (<div key={o.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  {detail.history.orders.map(o => (<div key={o.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-veil/[0.02] border border-veil/5">
                     <span className="font-mono text-slate-300">{o.reservationCode} <span className="text-slate-500">· pickup {o.pickupDate}</span></span>
-                    <span className="flex items-center gap-2"><span className="font-mono text-slate-300">{money(o.totalAmount)}</span><span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white/10 text-slate-300">{String(o.status).replaceAll('_', ' ')}</span></span>
+                    <span className="flex items-center gap-2"><span className="font-mono text-slate-300">{money(o.totalAmount)}</span><span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase bg-veil/10 text-slate-300">{String(o.status).replaceAll('_', ' ')}</span></span>
                   </div>))}
                 </div>
               </div>)}

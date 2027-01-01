@@ -3,15 +3,16 @@ import React from 'react';
 /**
  * The Crossbar Metro Arena logo, drawn from the brand artwork in public/brand.
  *
- * The site is dark, so these files are the logo recoloured for dark surfaces: the white background
- * is transparent and the black ink (goal frame, wordmark) is white; the greens and the ball are the
- * original ones. The untouched logo on white is public/brand/crossbar-metro-arena-logo.png.
+ * Each part exists twice. `*-dark.webp` is recoloured for dark surfaces (black ink turned white);
+ * `*-light.webp` keeps the original black ink for light ones. Both are rendered and globals.css shows
+ * the one matching the surface (`.logo-on-dark` / `.logo-on-light`), which also covers dark areas
+ * inside the light theme (`.theme-dark`). The untouched logo on white is public/brand/crossbar-metro-arena-logo.png.
  * `w` / `h` are the files' pixel sizes and only reserve the right aspect ratio.
  */
 const ART = {
-    mark: { src: '/brand/logo-mark-dark.webp', w: 520, h: 223 },
-    wordmark: { src: '/brand/logo-wordmark-dark.webp', w: 640, h: 152 },
-    stacked: { src: '/brand/logo-full-dark.webp', w: 900, h: 601 }
+    mark: { src: '/brand/logo-mark', w: 520, h: 223 },
+    wordmark: { src: '/brand/logo-wordmark', w: 640, h: 152 },
+    stacked: { src: '/brand/logo-full', w: 900, h: 601 }
 };
 
 /** Heights per size. `lockup`: emblem + wordmark side by side (headers). `stacked`: the full logo. */
@@ -26,18 +27,19 @@ const SIZES = {
     xl: { mark: 'h-[72px]', wordmark: 'h-16', stacked: 'h-48' }
 };
 
-const Art = ({ part, heightClass, className = '', alt = '' }) => (
+const Art = ({ part, heightClass, className = '', alt = '' }) => ['dark', 'light'].map(theme => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-        src={ART[part].src}
+        key={theme}
+        src={`${ART[part].src}-${theme}.webp`}
         width={ART[part].w}
         height={ART[part].h}
         alt={alt}
         decoding="async"
         draggable={false}
-        className={`w-auto max-w-none shrink-0 ${heightClass} ${className}`}
+        className={`logo-on-${theme} w-auto max-w-none shrink-0 ${heightClass} ${className}`}
     />
-);
+));
 
 /**
  *   variant: 'full'    emblem + wordmark side by side, for headers and bars (default)

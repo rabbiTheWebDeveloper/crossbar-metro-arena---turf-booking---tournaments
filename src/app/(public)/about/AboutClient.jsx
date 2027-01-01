@@ -28,7 +28,7 @@ export default function AboutPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
               The Crossbar Vision
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-white font-display">
+            <h2 className="text-3xl sm:text-4xl font-black uppercase text-fg font-display">
               Elevating Dhaka’s Turf Football Experience
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
@@ -38,19 +38,19 @@ export default function AboutPage() {
               We operate strictly on fixed 90-minute slots to ensure every team enjoys a proper, fulfilling match. With automated digital booking, ৳1,000 advance lock-in, and zero double booking guarantee, Crossbar Metro Arena is your squad’s true home ground.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-veil/5 border border-veil/10">
                 <div className="text-emerald-400 font-bold text-sm">400-Lux Lighting</div>
                 <div className="text-[12px] text-slate-400">Zero-shadow stadium floodlights</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-veil/5 border border-veil/10">
                 <div className="text-emerald-400 font-bold text-sm">2-Min Metro Walk</div>
                 <div className="text-[12px] text-slate-400">Directly beside Uttara Center Station</div>
               </div>
             </div>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
-            <h3 className="text-lg font-bold text-white font-display uppercase tracking-wide">
+          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
+            <h3 className="text-lg font-bold text-fg font-display uppercase tracking-wide">
               Official Facilities &amp; Specifications
             </h3>
             <ul className="space-y-3.5 text-xs text-slate-300">
@@ -82,7 +82,7 @@ export default function AboutPage() {
                 <Calendar className="w-3.5 h-3.5"/>
                 <span>Official Rate Card</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-display">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-fg font-display">
                 Full 12-Slot Price Table · Weekday vs Weekend
               </h2>
               <p className="text-xs text-slate-400">
@@ -97,22 +97,22 @@ export default function AboutPage() {
 
           <DiscountBanner />
 
-          <div className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/60">
+          <div className="overflow-x-auto rounded-3xl border border-veil/10 bg-slate-900/60">
             <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-white/5 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-white/10">
+              <thead className="bg-veil/5 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-veil/10">
                 <tr>
                   <th className="py-3 px-4">Slot #</th>
                   <th className="py-3 px-4">Match Kickoff Time</th>
                   <th className="py-3 px-4">Period</th>
-                  <th className="py-3 px-4 font-bold text-white">Weekday Rate (Sun–Thu)</th>
+                  <th className="py-3 px-4 font-bold text-fg">Weekday Rate (Sun–Thu)</th>
                   <th className="py-3 px-4 font-bold text-emerald-400">Weekend Rate (Fri–Sat)</th>
                   <th className="py-3 px-4 text-right">Online Advance</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-mono">
-                {pricing.slotPrices.map(s => (<tr key={s.slotNumber} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 px-4 font-bold text-white">#{s.slotNumber}</td>
-                    <td className="py-3 px-4 font-sans font-bold text-white">{s.displayTime}</td>
+              <tbody className="divide-y divide-veil/5 font-mono">
+                {pricing.slotPrices.map(s => (<tr key={s.slotNumber} className="hover:bg-veil/[0.02] transition-colors">
+                    <td className="py-3 px-4 font-bold text-fg">#{s.slotNumber}</td>
+                    <td className="py-3 px-4 font-sans font-bold text-fg">{s.displayTime}</td>
                     <td className="py-3 px-4 font-sans uppercase text-[11px] font-bold text-slate-400">
                       {sectionLabel(s.period)}
                     </td>
@@ -138,9 +138,9 @@ export default function AboutPage() {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {activeBookingAddOns.map(addon => (
-                  <div key={addon.id} className="p-4 rounded-2xl bg-slate-900/70 border border-white/10 flex items-center justify-between gap-3">
+                  <div key={addon.id} className="p-4 rounded-2xl bg-slate-900/70 border border-veil/10 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-bold text-white">{addon.name}</div>
+                      <div className="text-xs sm:text-sm font-bold text-fg">{addon.name}</div>
                       {addon.description ? <div className="text-xs text-slate-400 mt-0.5">{addon.description}</div> : null}
                     </div>
                     <span className="text-sm font-mono font-black text-emerald-400 shrink-0">

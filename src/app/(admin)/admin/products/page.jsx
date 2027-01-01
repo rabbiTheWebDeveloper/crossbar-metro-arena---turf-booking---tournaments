@@ -141,9 +141,9 @@ export default function AdminProductsPage() {
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">
+          <h2 className="text-xl font-black text-fg font-display">
             Pro Shop Inventory &amp; Products
           </h2>
           <p className="text-xs text-slate-400">
@@ -158,15 +158,15 @@ export default function AdminProductsPage() {
       </div>
 
       <div className="app-tab-strip text-xs">
-        {[['all', `All (${shopProducts.length})`], ['featured', 'Featured'], ['hidden', 'Hidden'], ['out', 'Out of stock']].map(([k, label]) => (<button key={k} type="button" onClick={() => setFilter(k)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold transition-colors cursor-pointer ${filter === k ? 'bg-lime-400 text-slate-950 font-black' : 'bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white'}`}>
+        {[['all', `All (${shopProducts.length})`], ['featured', 'Featured'], ['hidden', 'Hidden'], ['out', 'Out of stock']].map(([k, label]) => (<button key={k} type="button" onClick={() => setFilter(k)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold transition-colors cursor-pointer ${filter === k ? 'bg-lime-400 text-slate-950 font-black' : 'bg-surface border border-veil/10 text-slate-400 hover:text-fg'}`}>
             {label}
           </button>))}
       </div>
 
       {/* Product Grid */}
       {isLoadingData && shopProducts.length === 0 ? (<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 animate-pulse">
-          {Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-64 rounded-3xl bg-[#0c131a] border border-white/5"/>)}
-        </div>) : products.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/5 text-slate-400 text-xs">
+          {Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-64 rounded-3xl bg-surface border border-veil/5"/>)}
+        </div>) : products.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/5 text-slate-400 text-xs">
           {shopProducts.length === 0 ? 'No products yet. Add your first item to open the shop.' : 'No products match this filter.'}
         </div>) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -175,21 +175,21 @@ export default function AdminProductsPage() {
             const stock = Number(prod.stock) || 0;
             const onSale = prod.salePrice != null && Number(prod.salePrice) < Number(prod.price);
             const isBusy = busyId === prod.id;
-            return (<div key={prod.id} className={`p-4 rounded-3xl bg-[#0c131a] border space-y-3 transition-all flex flex-col justify-between ${hidden ? 'border-white/5 opacity-60' : 'border-white/5 hover:border-lime-400/30'}`}>
+            return (<div key={prod.id} className={`p-4 rounded-3xl bg-surface border space-y-3 transition-all flex flex-col justify-between ${hidden ? 'border-veil/5 opacity-80' : 'border-veil/5 hover:border-lime-400/30'}`}>
             <div>
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#080d12] border border-white/5 mb-3">
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-sunken border border-veil/5 mb-3">
                 <img loading="lazy" decoding="async" src={prod.image || FALLBACK_IMAGE} alt={prod.name} className="w-full h-full object-cover" onError={(e) => { e.target.src = FALLBACK_IMAGE; }}/>
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-bold uppercase font-mono bg-black/70 text-lime-400 border border-lime-400/30">
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-bold uppercase font-mono theme-dark bg-black/70 text-lime-400 border border-lime-400/30">
                   {prod.category}
                 </span>
                 <div className="absolute top-2 right-2 flex items-center gap-1">
                   {prod.featured && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-amber-400/90 text-slate-950">FEATURED</span>}
-                  {hidden && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono bg-black/70 text-slate-300 border border-white/20">HIDDEN</span>}
+                  {hidden && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold font-mono theme-dark bg-black/70 text-slate-300 border border-veil/20">HIDDEN</span>}
                 </div>
-                {prod.badge ? (<span className="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-black/70 text-white border border-white/20">{prod.badge}</span>) : null}
+                {prod.badge ? (<span className="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono theme-dark bg-black/70 text-white border border-veil/20">{prod.badge}</span>) : null}
               </div>
 
-              <h4 className="font-bold text-white text-sm line-clamp-1">{prod.name}</h4>
+              <h4 className="font-bold text-fg text-sm line-clamp-1">{prod.name}</h4>
               {prod.description ? <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">{prod.description}</p> : null}
               <div className="flex items-center justify-between text-xs mt-2">
                 <span className="font-mono font-bold text-base">
@@ -204,18 +204,18 @@ export default function AdminProductsPage() {
               <RecordAuditMeta record={prod} compact className="mt-2" fallbackCreatedBy="Admin" />
             </div>
 
-            <div className="pt-3 border-t border-white/5 flex gap-1.5">
-              <button type="button" disabled={isBusy} onClick={() => handleOpenEdit(prod)} className="flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-xs disabled:opacity-50">
+            <div className="pt-3 border-t border-veil/5 flex gap-1.5">
+              <button type="button" disabled={isBusy} onClick={() => handleOpenEdit(prod)} className="flex-1 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold text-xs disabled:opacity-50">
                 Edit
               </button>
-              <button type="button" disabled={isBusy} onClick={() => toggleFeatured(prod)} title={prod.featured ? 'Remove from featured' : 'Feature on the shop front'} className={`p-1.5 rounded-xl border text-xs disabled:opacity-50 ${prod.featured ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'}`}>
+              <button type="button" disabled={isBusy} onClick={() => toggleFeatured(prod)} title={prod.featured ? 'Remove from featured' : 'Feature on the shop front'} className={`p-1.5 rounded-xl border text-xs disabled:opacity-50 ${prod.featured ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' : 'bg-veil/5 border-veil/10 text-slate-400 hover:text-fg'}`}>
                 <Star className={`w-3.5 h-3.5 ${prod.featured ? 'fill-amber-400' : ''}`}/>
               </button>
-              <button type="button" disabled={isBusy} onClick={() => toggleVisible(prod)} title={hidden ? 'Show in shop' : 'Hide from shop'} className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white text-xs disabled:opacity-50">
+              <button type="button" disabled={isBusy} onClick={() => toggleVisible(prod)} title={hidden ? 'Show in shop' : 'Hide from shop'} className="p-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-400 hover:text-fg text-xs disabled:opacity-50">
                 {hidden ? <EyeOff className="w-3.5 h-3.5"/> : <Eye className="w-3.5 h-3.5"/>}
               </button>
               {isAdmin && (
-                <button type="button" disabled={isBusy} onClick={() => remove(prod)} title="Delete product (Super Admin only)" className="p-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-slate-400 hover:text-rose-300 text-xs cursor-pointer disabled:opacity-50">
+                <button type="button" disabled={isBusy} onClick={() => remove(prod)} title="Delete product (Super Admin only)" className="p-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 border border-veil/10 text-slate-400 hover:text-rose-300 text-xs cursor-pointer disabled:opacity-50">
                   <Trash2 className="w-3.5 h-3.5"/>
                 </button>
               )}
@@ -226,56 +226,56 @@ export default function AdminProductsPage() {
 
       {/* ADD / EDIT PRODUCT MODAL */}
       {showModal && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
-            <h3 className="text-base font-bold text-white font-display">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+            <h3 className="text-base font-bold text-fg font-display">
               {editingProduct ? 'Edit Product' : 'Add New Inventory Item'}
             </h3>
 
             <form onSubmit={handleSubmit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-slate-300 mb-1">Product Name *</label>
-                <input type="text" required placeholder="e.g. Nike Phantom Grip Socks" value={form.name} onChange={e => set('name', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                <input type="text" required placeholder="e.g. Nike Phantom Grip Socks" value={form.name} onChange={e => set('name', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Category</label>
-                  <select value={form.category} onChange={e => set('category', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white">
+                  <select value={form.category} onChange={e => set('category', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg">
                     {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-slate-300 mb-1">Price (৳) *</label>
-                  <input type="number" required min={0} value={form.price} onChange={e => set('price', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" required min={0} value={form.price} onChange={e => set('price', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Sale Price (৳) <span className="text-slate-500">optional</span></label>
-                  <input type="number" min={0} value={form.salePrice} onChange={e => set('salePrice', e.target.value)} placeholder="Leave blank = no sale" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={0} value={form.salePrice} onChange={e => set('salePrice', e.target.value)} placeholder="Leave blank = no sale" className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Stock Quantity</label>
-                  <input type="number" min={0} value={form.stock} onChange={e => set('stock', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={0} value={form.stock} onChange={e => set('stock', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Sizes <span className="text-slate-500">comma separated</span></label>
-                  <input type="text" value={form.sizes} onChange={e => set('sizes', e.target.value)} placeholder="e.g. S, M, L, XL" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" value={form.sizes} onChange={e => set('sizes', e.target.value)} placeholder="e.g. S, M, L, XL" className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Badge Tag</label>
-                  <input type="text" value={form.badge} onChange={e => set('badge', e.target.value)} placeholder="e.g. Best Seller" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" value={form.badge} onChange={e => set('badge', e.target.value)} placeholder="e.g. Best Seller" className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
               </div>
 
               <div>
                 <label className="block text-slate-300 mb-1">Description</label>
-                <textarea rows={2} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Short description shown in the shop" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white resize-none"/>
+                <textarea rows={2} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Short description shown in the shop" className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg resize-none"/>
               </div>
 
               <AdminImageUpload
@@ -290,11 +290,11 @@ export default function AdminProductsPage() {
               />
 
               <div className="grid grid-cols-2 gap-2">
-                <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                <label className="flex items-center gap-2 p-2.5 rounded-xl bg-veil/5 border border-veil/10 cursor-pointer">
                   <input type="checkbox" checked={form.featured} onChange={e => set('featured', e.target.checked)} className="w-4 h-4 accent-lime-400"/>
                   <span className="text-slate-300">Featured</span>
                 </label>
-                <label className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                <label className="flex items-center gap-2 p-2.5 rounded-xl bg-veil/5 border border-veil/10 cursor-pointer">
                   <input type="checkbox" checked={form.visible} onChange={e => set('visible', e.target.checked)} className="w-4 h-4 accent-lime-400"/>
                   <span className="text-slate-300">Visible in shop</span>
                 </label>
@@ -303,7 +303,7 @@ export default function AdminProductsPage() {
               {formError && (<div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px]">{formError}</div>)}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isSubmitting} onClick={() => setShowModal(false)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold disabled:opacity-50">
+                <button type="button" disabled={isSubmitting} onClick={() => setShowModal(false)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold disabled:opacity-50">
                   Cancel
                 </button>
                 <button type="submit" disabled={isSubmitting} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl disabled:opacity-60">

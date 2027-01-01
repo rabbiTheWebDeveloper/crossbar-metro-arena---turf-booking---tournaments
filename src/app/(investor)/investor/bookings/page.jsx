@@ -70,48 +70,48 @@ export default function InvestorBookingsPage() {
 
     if (isLoadingData && finance.slotsBooked === 0 && finance.totalRevenue === 0) {
         return (<div className="w-full max-w-3xl space-y-5" aria-busy="true">
-            <div className="h-8 w-56 rounded-xl bg-white/5 animate-pulse"/>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{[1, 2, 3, 4].map(n => <div key={n} className="h-20 rounded-xl bg-white/5 animate-pulse"/>)}</div>
-            <div className="h-56 rounded-2xl bg-white/5 animate-pulse"/>
-            <div className="h-56 rounded-2xl bg-white/5 animate-pulse"/>
+            <div className="h-8 w-56 rounded-xl bg-veil/5 animate-pulse"/>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{[1, 2, 3, 4].map(n => <div key={n} className="h-20 rounded-xl bg-veil/5 animate-pulse"/>)}</div>
+            <div className="h-56 rounded-2xl bg-veil/5 animate-pulse"/>
+            <div className="h-56 rounded-2xl bg-veil/5 animate-pulse"/>
         </div>);
     }
 
     return (
         <div className="w-full max-w-3xl space-y-5 sm:space-y-6">
             <div className="flex items-center justify-between py-1 max-w-md">
-                <button onClick={handlePrevMonth} disabled={selectedMonthIndex === 0} className="w-8 h-8 rounded-xl bg-[#0c131a] border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Previous month">
+                <button onClick={handlePrevMonth} disabled={selectedMonthIndex === 0} className="w-8 h-8 rounded-xl bg-surface border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Previous month">
                     <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs sm:text-sm font-black tracking-widest font-mono text-white select-none">
+                <span className="text-xs sm:text-sm font-black tracking-widest font-mono text-fg select-none">
                     {currentMonthObj.label}
                 </span>
-                <button onClick={handleNextMonth} disabled={selectedMonthIndex === months.length - 1} className="w-8 h-8 rounded-xl bg-[#0c131a] border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Next month">
+                <button onClick={handleNextMonth} disabled={selectedMonthIndex === months.length - 1} className="w-8 h-8 rounded-xl bg-surface border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Next month">
                     <ChevronRight className="w-4 h-4" />
                 </button>
             </div>
 
             {/* KPI cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
+                <div className="bg-surface/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
                     <div className="text-[12px] sm:text-xs text-slate-400 font-medium">Slots booked</div>
-                    <div className="text-xl sm:text-2xl font-black font-mono text-white mt-1">{finance.slotsBooked}</div>
+                    <div className="text-xl sm:text-2xl font-black font-mono text-fg mt-1">{finance.slotsBooked}</div>
                     <div className="text-[11px] text-emerald-400 font-mono mt-0.5">{finance.occupancyRate.toFixed(1)}% occupancy</div>
                 </div>
 
-                <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
+                <div className="bg-surface/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
                     <div className="text-[12px] sm:text-xs text-slate-400 font-medium">Booking amount</div>
-                    <div className="text-lg sm:text-xl font-black font-mono text-white mt-1 truncate">{formatMoney(finance.bookingMoneyCollected + finance.dueAmountTotal)}</div>
+                    <div className="text-lg sm:text-xl font-black font-mono text-fg mt-1 truncate">{formatMoney(finance.bookingMoneyCollected + finance.dueAmountTotal)}</div>
                     <div className="text-[11px] text-slate-400 font-mono mt-0.5 truncate">incl. due {formatMoney(finance.dueAmountTotal)}</div>
                 </div>
 
-                <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
+                <div className="bg-surface/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
                     <div className="text-[12px] sm:text-xs text-slate-400 font-medium">Collected</div>
                     <div className="text-lg sm:text-xl font-black font-mono text-emerald-400 mt-1 truncate">{formatMoney(finance.bookingMoneyCollected)}</div>
-                    <div className="text-[11px] text-emerald-400/80 font-mono mt-0.5 truncate">refunded {formatMoney(finance.refundsAmount)}</div>
+                    <div className="text-[11px] text-emerald-400/90 font-mono mt-0.5 truncate">refunded {formatMoney(finance.refundsAmount)}</div>
                 </div>
 
-                <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
+                <div className="bg-surface/95 border border-emerald-500/15 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/35 transition-colors">
                     <div className="text-[12px] sm:text-xs text-slate-400 font-medium">Cancelled</div>
                     <div className="text-xl sm:text-2xl font-black font-mono text-rose-400 mt-1">{finance.cancellationsCount}</div>
                     <div className="text-[11px] text-slate-400 font-mono mt-0.5 truncate">Advance on cancelled {formatMoney(finance.cancellationsAmount)}</div>
@@ -119,15 +119,15 @@ export default function InvestorBookingsPage() {
             </div>
 
             {/* Money collected per day */}
-            <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-4 sm:p-6 space-y-4">
+            <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-4 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h3 className="text-sm font-bold text-white">Money collected per day</h3>
+                        <h3 className="text-sm font-bold text-fg">Money collected per day</h3>
                         <p className="text-xs text-slate-400 mt-0.5">Tap a bar to see the day's slots and cash</p>
                     </div>
                     <div className="text-right">
                         <span className="text-[12px] font-mono text-slate-400">Days: </span>
-                        <span className="text-xs font-mono font-bold text-white">{dailyBookingsData.length}</span>
+                        <span className="text-xs font-mono font-bold text-fg">{dailyBookingsData.length}</span>
                     </div>
                 </div>
 
@@ -159,7 +159,7 @@ export default function InvestorBookingsPage() {
                                             <div
                                                 style={{ height: `${d.heightPercent}%` }}
                                                 className={`w-full rounded-xs transition-all duration-200 ${isSelected
-                                                    ? 'bg-white shadow-lg shadow-white/30 scale-y-105'
+                                                    ? 'bg-fg shadow-lg shadow-veil/30 scale-y-105'
                                                     : d.moneyCollected > 0
                                                         ? 'bg-emerald-400 hover:brightness-125'
                                                         : 'bg-slate-800/60 hover:bg-slate-700'}`}
@@ -180,9 +180,9 @@ export default function InvestorBookingsPage() {
             </div>
 
             {/* Most popular slots */}
-            <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-4 sm:p-6 space-y-4">
+            <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-4 sm:p-6 space-y-4">
                 <div>
-                    <h3 className="text-sm font-bold text-white">Most popular slots</h3>
+                    <h3 className="text-sm font-bold text-fg">Most popular slots</h3>
                     <p className="text-xs text-slate-400 mt-0.5">Bookings per slot this month</p>
                 </div>
 
@@ -214,7 +214,7 @@ export default function InvestorBookingsPage() {
                                             <div
                                                 style={{ height: `${slot.heightPercent}%` }}
                                                 className={`w-full rounded-xs transition-all duration-200 ${isSelected
-                                                    ? 'bg-white shadow-lg shadow-white/30 scale-y-105'
+                                                    ? 'bg-fg shadow-lg shadow-veil/30 scale-y-105'
                                                     : slot.count > 0
                                                         ? 'bg-emerald-400 hover:brightness-125'
                                                         : 'bg-slate-800/60 hover:bg-slate-700'}`}

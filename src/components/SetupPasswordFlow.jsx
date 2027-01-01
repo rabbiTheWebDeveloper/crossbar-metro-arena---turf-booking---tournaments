@@ -5,7 +5,7 @@ import { Phone, Lock, KeyRound, User, Eye, EyeOff, ArrowRight, AlertCircle, Chec
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 outline-none';
+const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-fg placeholder:text-slate-500 outline-none';
 
 function normalizeIdentifier(raw) {
     const trimmed = String(raw || '').trim();
@@ -91,7 +91,7 @@ export function SetupPasswordFlow({ initialIdentifier = '', whatsappUrl = '', on
           <div className="flex-1 space-y-1.5">
             <span className="block leading-relaxed">{error}</span>
             {errorCode === 'has_account' && onHasAccount && (<button type="button" onClick={() => onHasAccount(identifier)} className="font-bold text-emerald-300 hover:underline cursor-pointer">Go to sign in →</button>)}
-            {errorCode === 'no_channel' && whatsappUrl && (<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-[#25D366] hover:underline"><MessageSquare className="w-3.5 h-3.5"/> WhatsApp the arena desk</a>)}
+            {errorCode === 'no_channel' && whatsappUrl && (<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-whatsapp hover:underline"><MessageSquare className="w-3.5 h-3.5"/> WhatsApp the arena desk</a>)}
           </div>
         </div>)}
       {info && !error && (<div role="status" className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-start gap-2">
@@ -143,7 +143,7 @@ export function SetupPasswordFlow({ initialIdentifier = '', whatsappUrl = '', on
             <div className="relative flex items-center">
               <Lock className="w-4 h-4 text-emerald-400 absolute left-3.5 pointer-events-none"/>
               <input id="sp-pw" type={showPassword ? 'text' : 'password'} required minLength={6} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Min 6 characters" className={`${inputCls} pr-10`}/>
-              <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute right-3 text-slate-400 hover:text-white cursor-pointer" aria-label={showPassword ? 'Hide password' : 'Show password'}>
+              <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute right-3 text-slate-400 hover:text-fg cursor-pointer" aria-label={showPassword ? 'Hide password' : 'Show password'}>
                 {showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
               </button>
             </div>
@@ -160,10 +160,10 @@ export function SetupPasswordFlow({ initialIdentifier = '', whatsappUrl = '', on
           <button type="submit" disabled={busy} className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black uppercase tracking-wider text-xs transition-colors cursor-pointer disabled:opacity-50">
             {busy ? 'Setting password…' : 'Set password & sign in'}
           </button>
-          <button type="button" onClick={() => { setStep('request'); setCode(''); setError(''); setInfo(''); }} className="w-full text-slate-400 hover:text-white cursor-pointer">Use a different number</button>
+          <button type="button" onClick={() => { setStep('request'); setCode(''); setError(''); setInfo(''); }} className="w-full text-slate-400 hover:text-fg cursor-pointer">Use a different number</button>
         </form>)}
 
-      {onBackToLogin && (<button type="button" onClick={onBackToLogin} className="w-full text-center text-slate-400 hover:text-white cursor-pointer pt-1">← Back to sign in</button>)}
+      {onBackToLogin && (<button type="button" onClick={onBackToLogin} className="w-full text-center text-slate-400 hover:text-fg cursor-pointer pt-1">← Back to sign in</button>)}
     </div>);
 }
 

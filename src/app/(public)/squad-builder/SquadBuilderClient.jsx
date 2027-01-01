@@ -39,8 +39,8 @@ export default function SquadBuilderPage() {
     const kitStyles = {
         volt: { bg: 'bg-[#00E676]', text: 'text-black', border: 'border-white', label: 'Crossbar Volt' },
         black: { bg: 'bg-slate-900', text: 'text-emerald-400', border: 'border-emerald-500', label: 'Stealth Black' },
-        red: { bg: 'bg-rose-600', text: 'text-white', border: 'border-rose-400', label: 'Crimson Fury' },
-        blue: { bg: 'bg-sky-500', text: 'text-white', border: 'border-sky-300', label: 'Metro Blue' }
+        red: { bg: 'bg-rose-600', text: 'text-fg', border: 'border-rose-400', label: 'Crimson Fury' },
+        blue: { bg: 'bg-sky-500', text: 'text-fg', border: 'border-sky-300', label: 'Metro Blue' }
     };
     const handleFormatChange = (newFormat) => {
         setFormat(newFormat);
@@ -102,7 +102,7 @@ export default function SquadBuilderPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Pitch Container */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="w-full max-w-[420px] aspect-[3/4.2] bg-gradient-to-b from-[#15803d] to-[#166534] rounded-2xl border-4 border-slate-900 shadow-2xl relative overflow-hidden select-none p-4 flex flex-col justify-between">
+            <div className="w-full max-w-[420px] aspect-[3/4.2] theme-dark bg-gradient-to-b from-[#15803d] to-[#166534] rounded-2xl border-4 border-slate-900 shadow-2xl relative overflow-hidden select-none p-4 flex flex-col justify-between">
               {/* Pitch Grass Stripes */}
               <div className="absolute inset-0 flex flex-col pointer-events-none opacity-40">
                 <div className="flex-1 bg-emerald-500/20"></div>
@@ -114,24 +114,24 @@ export default function SquadBuilderPage() {
               </div>
 
               {/* Pitch Markings */}
-              <div className="absolute inset-3 border-2 border-white/60 rounded-lg pointer-events-none"></div>
-              <div className="absolute top-1/2 left-3 right-3 h-0.5 bg-white/60 -translate-y-1/2 pointer-events-none"></div>
-              <div className="absolute top-1/2 left-1/2 w-24 h-24 border-2 border-white/60 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+              <div className="absolute inset-3 border-2 border-veil/60 rounded-lg pointer-events-none"></div>
+              <div className="absolute top-1/2 left-3 right-3 h-0.5 bg-veil/60 -translate-y-1/2 pointer-events-none"></div>
+              <div className="absolute top-1/2 left-1/2 w-24 h-24 border-2 border-veil/60 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
               <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-36 h-16 border-b-2 border-l-2 border-r-2 border-white/60 rounded-b-lg pointer-events-none"></div>
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-36 h-16 border-t-2 border-l-2 border-r-2 border-white/60 rounded-t-lg pointer-events-none"></div>
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-36 h-16 border-b-2 border-l-2 border-r-2 border-veil/60 rounded-b-lg pointer-events-none"></div>
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-36 h-16 border-t-2 border-l-2 border-r-2 border-veil/60 rounded-t-lg pointer-events-none"></div>
 
               {/* Watermark */}
               <div className="absolute bottom-16 left-0 right-0 text-center opacity-30 pointer-events-none">
-                <div className="text-xs font-black tracking-widest text-white uppercase font-display">
+                <div className="text-xs font-black tracking-widest text-fg uppercase font-display">
                   CROSSBAR METRO ARENA
                 </div>
               </div>
 
               {/* Pitch Top Banner */}
-              <div className="relative z-10 flex items-center justify-between bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/10">
+              <div className="relative z-10 flex items-center justify-between bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-veil/10">
                 <div className="truncate">
-                  <div className="text-xs font-extrabold text-white uppercase truncate">{teamName}</div>
+                  <div className="text-xs font-extrabold text-fg uppercase truncate">{teamName}</div>
                   <div className="text-[11px] text-emerald-400 font-mono truncate">{matchTag}</div>
                 </div>
                 <div className="text-right shrink-0">
@@ -153,7 +153,7 @@ export default function SquadBuilderPage() {
                       <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${currentKit.bg} ${currentKit.border} border-2 shadow-lg flex items-center justify-center font-black ${currentKit.text} font-mono text-xs sm:text-sm`}>
                         {p.number}
                       </div>
-                      <div className="mt-1 bg-black/80 px-2 py-0.5 rounded text-[11px] sm:text-xs font-bold text-white whitespace-nowrap border border-white/20 shadow">
+                      <div className="mt-1 bg-black/80 px-2 py-0.5 rounded text-[11px] sm:text-xs font-bold text-white whitespace-nowrap border border-veil/20 shadow">
                         {p.name} <span className="text-emerald-400">({p.role})</span>
                       </div>
                     </div>);
@@ -172,8 +172,8 @@ export default function SquadBuilderPage() {
           {/* Controls & Squad Settings */}
           <div className="lg:col-span-6 space-y-6">
             {/* Squad Details Card */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-4">
-              <h3 className="text-base font-bold text-white uppercase font-display flex items-center gap-2">
+            <div className="p-5 rounded-2xl bg-veil/5 border border-veil/10 space-y-4">
+              <h3 className="text-base font-bold text-fg uppercase font-display flex items-center gap-2">
                 <Shirt className="w-4 h-4 text-emerald-400"/>
                 <span>Squad &amp; Match Details</span>
               </h3>
@@ -181,11 +181,11 @@ export default function SquadBuilderPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs text-slate-400 block mb-1">Team Name</label>
-                  <input type="text" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-sm focus:border-emerald-500 outline-none"/>
+                  <input type="text" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-veil/10 rounded-xl text-fg text-sm focus:border-emerald-500 outline-none"/>
                 </div>
                 <div>
                   <label className="text-xs text-slate-400 block mb-1">Match Tag / Description</label>
-                  <input type="text" value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-white/10 rounded-xl text-white text-sm focus:border-emerald-500 outline-none"/>
+                  <input type="text" value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 bg-slate-900 border border-veil/10 rounded-xl text-fg text-sm focus:border-emerald-500 outline-none"/>
                 </div>
               </div>
 
@@ -196,12 +196,12 @@ export default function SquadBuilderPage() {
                   <div className="grid grid-cols-2 gap-1.5">
                     <button type="button" onClick={() => handleFormatChange('7v7')} className={`py-1.5 text-xs font-bold rounded-lg border transition-all ${format === '7v7'
             ? 'bg-emerald-500 text-black border-emerald-400'
-            : 'bg-slate-900 text-slate-300 border-white/10 hover:bg-slate-800'}`}>
+            : 'bg-slate-900 text-slate-300 border-veil/10 hover:bg-slate-800'}`}>
                       7 vs 7
                     </button>
                     <button type="button" onClick={() => handleFormatChange('5v5')} className={`py-1.5 text-xs font-bold rounded-lg border transition-all ${format === '5v5'
             ? 'bg-emerald-500 text-black border-emerald-400'
-            : 'bg-slate-900 text-slate-300 border-white/10 hover:bg-slate-800'}`}>
+            : 'bg-slate-900 text-slate-300 border-veil/10 hover:bg-slate-800'}`}>
                       5 vs 5
                     </button>
                   </div>
@@ -222,16 +222,16 @@ export default function SquadBuilderPage() {
                   <span className="text-xs font-bold text-emerald-400 uppercase">
                     Editing Player Position
                   </span>
-                  <button onClick={() => setEditingPlayerId(null)} className="text-xs text-slate-400 hover:text-white">
+                  <button onClick={() => setEditingPlayerId(null)} className="text-xs text-slate-400 hover:text-fg">
                     Cancel
                   </button>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <input type="text" placeholder="Player Name" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-xs"/>
+                    <input type="text" placeholder="Player Name" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-1.5 bg-slate-900 border border-veil/10 rounded-lg text-fg text-xs"/>
                   </div>
                   <div>
-                    <input type="number" placeholder="No." value={editNumber} onChange={(e) => setEditNumber(parseInt(e.target.value, 10) || 1)} className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-lg text-white text-xs"/>
+                    <input type="number" placeholder="No." value={editNumber} onChange={(e) => setEditNumber(parseInt(e.target.value, 10) || 1)} className="w-full px-3 py-1.5 bg-slate-900 border border-veil/10 rounded-lg text-fg text-xs"/>
                   </div>
                 </div>
                 <button type="button" onClick={handleSavePlayer} className="w-full py-1.5 rounded-lg bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition-colors">
@@ -246,7 +246,7 @@ export default function SquadBuilderPage() {
                 <span>Share Lineup Card on WhatsApp</span>
               </button>
 
-              <button type="button" onClick={handleCopy} className="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-2 border border-white/10 transition-all cursor-pointer">
+              <button type="button" onClick={handleCopy} className="w-full py-3 rounded-2xl bg-veil/10 hover:bg-veil/15 text-fg font-bold text-xs flex items-center justify-center gap-2 border border-veil/10 transition-all cursor-pointer">
                 {copied ? <Check className="w-4 h-4 text-emerald-400"/> : <Copy className="w-4 h-4"/>}
                 <span>{copied ? 'Lineup Copied to Clipboard!' : 'Copy Formatted Squad Text'}</span>
               </button>

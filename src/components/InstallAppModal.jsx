@@ -50,18 +50,18 @@ export const InstallAppModal = () => {
     };
 
     return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="install-title">
-      <div className="relative bg-[#0c131a] border border-white/15 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
-        <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-[#0c131a] p-6 border-b border-white/10 flex items-start justify-between">
+      <div className="relative bg-surface border border-veil/15 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-surface p-6 border-b border-veil/10 flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
               <Smartphone className="w-6 h-6"/>
             </div>
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Web App</span>
-              <h3 id="install-title" className="text-xl font-bold text-white font-display">Crossbar Metro Arena</h3>
+              <h3 id="install-title" className="text-xl font-bold text-fg font-display">Crossbar Metro Arena</h3>
             </div>
           </div>
-          <button type="button" onClick={() => setShowInstallModal(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close">
+          <button type="button" onClick={() => setShowInstallModal(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-fg hover:bg-veil/10 cursor-pointer" aria-label="Close">
             <X className="w-5 h-5"/>
           </button>
         </div>
@@ -71,7 +71,7 @@ export const InstallAppModal = () => {
               <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
                 <CheckCircle className="w-8 h-8"/>
               </div>
-              <h4 className="text-lg font-bold text-white">App installed</h4>
+              <h4 className="text-lg font-bold text-fg">App installed</h4>
               <p className="text-xs text-slate-300 max-w-xs mx-auto">
                 Crossbar Metro Arena is on your home screen. Open it from there for quick slot booking and results.
               </p>
@@ -79,7 +79,7 @@ export const InstallAppModal = () => {
                 Done
               </button>
             </div>) : (<>
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3 text-xs text-slate-300">
+              <div className="p-4 rounded-2xl bg-veil/[0.03] border border-veil/10 space-y-3 text-xs text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
                   <span><strong>Quick booking:</strong> open the arena from your home screen and book a slot in seconds.</span>
@@ -104,8 +104,8 @@ export const InstallAppModal = () => {
                     <li className="flex items-center gap-2"><span className="font-bold text-emerald-400">2.</span> Choose <PlusSquare className="w-4 h-4 inline text-slate-300"/> <strong>Add to Home Screen</strong>.</li>
                     <li className="flex items-center gap-2"><span className="font-bold text-emerald-400">3.</span> Tap <strong>Add</strong>. The arena icon appears on your home screen.</li>
                   </ol>
-                </div>) : (<div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 space-y-2">
-                  <div className="font-bold text-white">Install from your browser menu</div>
+                </div>) : (<div className="p-4 rounded-2xl bg-veil/[0.03] border border-veil/10 text-xs text-slate-300 space-y-2">
+                  <div className="font-bold text-fg">Install from your browser menu</div>
                   <p>Open the browser menu (<MoreVertical className="w-3.5 h-3.5 inline text-slate-300"/>) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. If the option is missing, your browser does not support installing web apps, but the site works the same in a tab.</p>
                 </div>)}
 

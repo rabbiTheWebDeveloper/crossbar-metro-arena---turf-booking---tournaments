@@ -47,8 +47,8 @@ export function ConfirmDeleteModal({
                 }
             }}
         >
-            <div className="bg-[#0c131a] border-t sm:border border-rose-500/35 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full shadow-2xl shadow-black/70 space-y-4 text-xs animate-in slide-in-from-bottom sm:zoom-in-95">
-                <div className="w-10 h-1 rounded-full bg-white/15 mx-auto sm:hidden" aria-hidden="true" />
+            <div className="bg-surface border-t sm:border border-rose-500/35 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full shadow-2xl shadow-black/70 space-y-4 text-xs animate-in slide-in-from-bottom sm:zoom-in-95">
+                <div className="w-10 h-1 rounded-full bg-veil/15 mx-auto sm:hidden" aria-hidden="true" />
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
@@ -58,7 +58,7 @@ export function ConfirmDeleteModal({
                             <div className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-rose-400">
                                 {badge}
                             </div>
-                            <h3 id="confirm-delete-modal-title" className="text-base font-extrabold text-white mt-0.5 leading-snug">
+                            <h3 id="confirm-delete-modal-title" className="text-base font-extrabold text-fg mt-0.5 leading-snug">
                                 {title}
                             </h3>
                         </div>
@@ -67,7 +67,7 @@ export function ConfirmDeleteModal({
                         type="button"
                         disabled={loading}
                         onClick={onCancel}
-                        className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer disabled:opacity-40"
+                        className="p-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg transition-colors cursor-pointer disabled:opacity-40"
                         aria-label="Close dialog"
                     >
                         <X className="w-4 h-4" />
@@ -75,7 +75,7 @@ export function ConfirmDeleteModal({
                 </div>
 
                 {itemName && (
-                    <div className="p-3 rounded-2xl bg-[#080d12] border border-white/10 text-white font-bold break-words">
+                    <div className="p-3 rounded-2xl bg-sunken border border-veil/10 text-fg font-bold break-words">
                         {itemName}
                     </div>
                 )}
@@ -100,7 +100,7 @@ export function ConfirmDeleteModal({
                         type="button"
                         disabled={loading}
                         onClick={onCancel}
-                        className="flex-1 py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold transition-colors cursor-pointer disabled:opacity-50"
+                        className="flex-1 py-2.5 px-4 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold transition-colors cursor-pointer disabled:opacity-50"
                     >
                         {cancelLabel}
                     </button>
@@ -108,7 +108,7 @@ export function ConfirmDeleteModal({
                         type="button"
                         disabled={loading || disabled}
                         onClick={onConfirm}
-                        className="flex-1 py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-lg shadow-rose-500/20 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-600 text-white font-black uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-lg shadow-rose-500/20 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                         <span>{loading ? 'Deleting…' : confirmLabel}</span>

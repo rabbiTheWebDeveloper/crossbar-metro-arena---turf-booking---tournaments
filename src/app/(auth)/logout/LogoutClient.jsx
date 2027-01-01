@@ -42,7 +42,7 @@ export default function LogoutPage() {
     }, [isDone, router]);
 
     return (<div className="w-full">
-      <div className="bg-[#0c131a]/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden text-center">
+      <div className="bg-surface/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden text-center">
         <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
 
         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-5 shadow-xl shadow-emerald-500/20">
@@ -54,7 +54,7 @@ export default function LogoutPage() {
           <span>{isDone ? 'SESSION CLOSED' : 'SIGNING OUT...'}</span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display mb-2">
+        <h2 className="text-2xl sm:text-3xl font-black text-fg tracking-tight font-display mb-2">
           See You Next Match Day!
         </h2>
 
@@ -62,7 +62,7 @@ export default function LogoutPage() {
           {isDone ? 'You have been signed out of Crossbar Metro Arena. Your bookings and team stats stay safe in your account.' : 'Closing your session securely...'}
         </p>
 
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono mb-6" aria-live="polite">
+        <div className="p-3 rounded-xl bg-veil/5 border border-veil/10 text-xs text-slate-300 font-mono mb-6" aria-live="polite">
           {isDone ? (<>
               <span>Redirecting to the arena homepage in </span>
               <span className="font-bold text-emerald-400 text-sm">{countdown}</span>
@@ -75,7 +75,7 @@ export default function LogoutPage() {
             <RotateCcw className="w-3.5 h-3.5"/>
             <span>Sign Back In</span>
           </Link>
-          <Link href="/" className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs tracking-wider text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex items-center justify-center gap-2">
+          <Link href="/" className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs tracking-wider text-slate-300 hover:text-fg bg-veil/5 hover:bg-veil/10 border border-veil/10 transition-colors flex items-center justify-center gap-2">
             <Home className="w-3.5 h-3.5 text-emerald-400"/>
             <span>Go to Arena Home</span>
           </Link>

@@ -63,8 +63,8 @@ export default function AdminMatchResultsPage() {
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="pb-4 border-b border-white/10">
-        <h2 className="text-xl font-black text-white font-display">
+      <div className="pb-4 border-b border-veil/10">
+        <h2 className="text-xl font-black text-fg font-display">
           Match Results &amp; Leaderboard Review
         </h2>
         <p className="text-xs text-slate-400">
@@ -75,14 +75,14 @@ export default function AdminMatchResultsPage() {
 
       {/* Tabs */}
       <div className="app-tab-strip text-xs">
-        {TABS.map(t => (<button key={t.key} type="button" onClick={() => setTab(t.key)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${tab === t.key ? 'bg-lime-400 text-slate-950 font-black' : 'bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white'}`}>
+        {TABS.map(t => (<button key={t.key} type="button" onClick={() => setTab(t.key)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${tab === t.key ? 'bg-lime-400 text-slate-950 font-black' : 'bg-surface border border-veil/10 text-slate-400 hover:text-fg'}`}>
             <span>{t.label}</span>
-            <span className={`px-1.5 rounded-full font-mono text-[10px] ${tab === t.key ? 'bg-slate-950/20 text-slate-950' : 'bg-white/10 text-slate-400'}`}>{counts[t.key]}</span>
+            <span className={`px-1.5 rounded-full font-mono text-[10px] ${tab === t.key ? 'bg-slate-950/20 text-slate-950' : 'bg-veil/10 text-slate-400'}`}>{counts[t.key]}</span>
           </button>))}
       </div>
 
-      {isLoadingData && matchResults.length === 0 ? (<div className="space-y-3 animate-pulse">{[0, 1, 2].map(i => <div key={i} className="h-36 rounded-3xl bg-[#0c131a] border border-white/5"/>)}</div>)
-      : list.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/5 text-slate-400 text-xs">
+      {isLoadingData && matchResults.length === 0 ? (<div className="space-y-3 animate-pulse">{[0, 1, 2].map(i => <div key={i} className="h-36 rounded-3xl bg-surface border border-veil/5"/>)}</div>)
+      : list.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/5 text-slate-400 text-xs">
           {EMPTY_COPY[tab]}
         </div>) : (<div className="space-y-3">
           {list.map(res => {
@@ -92,7 +92,7 @@ export default function AdminMatchResultsPage() {
                 const isBusy = busyId === res.id;
                 const events = Array.isArray(res.events) ? res.events : [];
                 const scorers = Array.isArray(res.scorers) ? res.scorers : [];
-                const cardClass = isPublished ? 'bg-[#0a1210] border-emerald-500/30' : isRejected ? 'bg-[#120a0a]/70 border-rose-500/25 opacity-80' : 'bg-[#0c131a] border-amber-400/30';
+                const cardClass = isPublished ? 'bg-tint-emerald border-emerald-500/30' : isRejected ? 'bg-tint-rose/70 border-rose-500/25 opacity-80' : 'bg-surface border-amber-400/30';
                 const pillClass = isPublished ? 'bg-emerald-500/20 text-emerald-300' : isRejected ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/20 text-amber-300';
                 return (<div key={res.id} className={`p-4 sm:p-5 rounded-3xl border transition-all text-xs space-y-3 ${cardClass}`}>
                 <div className="flex items-center justify-between gap-2">
@@ -106,13 +106,13 @@ export default function AdminMatchResultsPage() {
 
                 {/* Scoreline */}
                 <div className="flex items-center justify-center gap-6 py-2">
-                  <div className="text-right font-bold text-sm sm:text-base text-white flex-1 truncate">
+                  <div className="text-right font-bold text-sm sm:text-base text-fg flex-1 truncate">
                     {res.homeTeam}
                   </div>
-                  <div className={`px-4 py-1.5 rounded-xl bg-black/60 border border-white/10 font-mono font-black text-xl ${isRejected ? 'text-slate-500 line-through' : 'text-lime-400'}`}>
+                  <div className={`px-4 py-1.5 rounded-xl bg-sunken border border-veil/10 font-mono font-black text-xl ${isRejected ? 'text-slate-500 line-through' : 'text-lime-400'}`}>
                     {res.homeScore} : {res.awayScore}
                   </div>
-                  <div className="text-left font-bold text-sm sm:text-base text-white flex-1 truncate">
+                  <div className="text-left font-bold text-sm sm:text-base text-fg flex-1 truncate">
                     {res.awayTeam}
                   </div>
                 </div>
@@ -134,9 +134,9 @@ export default function AdminMatchResultsPage() {
                 {res.matchReport ? <p className="text-[11px] text-slate-400 italic line-clamp-3">{res.matchReport}</p> : null}
 
                 {/* Details */}
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-400 pt-2 border-t border-white/5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-400 pt-2 border-t border-veil/5">
                   <div>
-                    {res.playerOfTheMatch && (<span>★ Player of Match: <strong className="text-white">{res.playerOfTheMatch}</strong></span>)}
+                    {res.playerOfTheMatch && (<span>★ Player of Match: <strong className="text-fg">{res.playerOfTheMatch}</strong></span>)}
                   </div>
                   <div className="text-slate-500">
                     Submitted by: {res.postedBy || 'Unknown'}{res.postedByPhone ? ` (${res.postedByPhone})` : ''}
@@ -149,17 +149,17 @@ export default function AdminMatchResultsPage() {
                   {isPending && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'published')} className="px-4 py-1.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black text-xs cursor-pointer shadow-md shadow-lime-400/10 disabled:opacity-60">
                       {isBusy ? 'Saving…' : 'Approve & Publish'}
                     </button>)}
-                  {isPending && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'rejected')} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold text-xs cursor-pointer disabled:opacity-60">
+                  {isPending && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'rejected')} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold text-xs cursor-pointer disabled:opacity-60">
                       Reject
                     </button>)}
-                  {isPublished && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'rejected')} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold text-xs cursor-pointer disabled:opacity-60" title="Unpublish and reverse team stats">
+                  {isPublished && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'rejected')} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold text-xs cursor-pointer disabled:opacity-60" title="Unpublish and reverse team stats">
                       Unpublish
                     </button>)}
-                  {isRejected && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'published')} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-lime-400/20 text-slate-300 hover:text-lime-300 font-bold text-xs cursor-pointer disabled:opacity-60">
+                  {isRejected && (<button type="button" disabled={isBusy} onClick={() => setStatus(res, 'published')} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-lime-400/20 text-slate-300 hover:text-lime-300 font-bold text-xs cursor-pointer disabled:opacity-60">
                       Publish anyway
                     </button>)}
                   {isAdmin && (
-                    <button type="button" disabled={isBusy} onClick={() => remove(res)} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 font-bold text-xs cursor-pointer flex items-center gap-1 disabled:opacity-60" title="Delete result (Super Admin only)">
+                    <button type="button" disabled={isBusy} onClick={() => remove(res)} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 font-bold text-xs cursor-pointer flex items-center gap-1 disabled:opacity-60" title="Delete result (Super Admin only)">
                       <Trash2 className="w-3.5 h-3.5"/>
                       <span>Delete</span>
                     </button>

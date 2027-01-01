@@ -82,7 +82,7 @@ export function BookingStatusControl({ compact = false }) {
             : { tone: 'bg-rose-500/15 text-rose-300 border-rose-500/30', dot: 'bg-rose-400', label: 'Booking OFF' };
 
     return (
-        <div className={`${compact ? 'p-3.5 sm:p-4 rounded-2xl' : 'p-4 sm:p-5 rounded-3xl'} bg-[#0c131a]/95 border ${isEnabled ? 'border-white/[0.08]' : savedUntil ? 'border-amber-500/35' : 'border-rose-500/35'} shadow-lg shadow-black/20 space-y-3.5 transition-colors`}>
+        <div className={`${compact ? 'p-3.5 sm:p-4 rounded-2xl' : 'p-4 sm:p-5 rounded-3xl'} bg-surface/95 border ${isEnabled ? 'border-veil/[0.08]' : savedUntil ? 'border-amber-500/35' : 'border-rose-500/35'} shadow-lg shadow-black/20 space-y-3.5 transition-colors`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
                     <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${isEnabled ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400' : savedUntil ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-rose-500/10 border-rose-500/30 text-rose-400'}`}>
@@ -90,7 +90,7 @@ export function BookingStatusControl({ compact = false }) {
                     </div>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide">
+                            <h3 className="text-xs sm:text-sm font-bold text-fg tracking-wide">
                                 Online Booking Status
                             </h3>
                             <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border inline-flex items-center gap-1.5 ${statusBadge.tone}`}>
@@ -120,7 +120,7 @@ export function BookingStatusControl({ compact = false }) {
                         aria-label="Toggle online booking status"
                         disabled={saving}
                         onClick={handleToggle}
-                        className={`relative inline-flex h-8 w-16 shrink-0 items-center rounded-full border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${isEnabled ? 'bg-lime-400 border-lime-300' : 'bg-slate-800 border-white/15'}`}
+                        className={`relative inline-flex h-8 w-16 shrink-0 items-center rounded-full border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${isEnabled ? 'bg-lime-400 border-lime-300' : 'bg-slate-800 border-veil/15'}`}
                     >
                         <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full shadow-md transition-transform ${isEnabled ? 'translate-x-8.5 bg-slate-950 text-lime-400' : 'translate-x-1 bg-slate-300 text-slate-900'}`}>
                             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Power className="w-3.5 h-3.5" />}
@@ -131,7 +131,7 @@ export function BookingStatusControl({ compact = false }) {
 
             {/* Cutoff Date Configuration (shown while Booking Status is OFF) */}
             {!isEnabled && (
-                <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                <div className="pt-3 border-t border-veil/[0.07] space-y-3">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
                             Close scope:
@@ -142,7 +142,7 @@ export function BookingStatusControl({ compact = false }) {
                             onClick={handleSelectAllDates}
                             className={`px-3 py-1.5 rounded-xl border font-bold text-xs transition-colors cursor-pointer disabled:opacity-60 ${mode === 'all_dates'
                                 ? 'bg-rose-500/20 border-rose-500/40 text-rose-200'
-                                : 'bg-[#080d12] border-white/10 text-slate-400 hover:text-white'}`}
+                                : 'bg-sunken border-veil/10 text-slate-400 hover:text-fg'}`}
                         >
                             All dates closed
                         </button>
@@ -152,14 +152,14 @@ export function BookingStatusControl({ compact = false }) {
                             onClick={handleSelectUntilDate}
                             className={`px-3 py-1.5 rounded-xl border font-bold text-xs transition-colors cursor-pointer disabled:opacity-60 ${mode === 'until_date'
                                 ? 'bg-amber-500/20 border-amber-500/40 text-amber-200'
-                                : 'bg-[#080d12] border-white/10 text-slate-400 hover:text-white'}`}
+                                : 'bg-sunken border-veil/10 text-slate-400 hover:text-fg'}`}
                         >
                             Close until date (open after)
                         </button>
                     </div>
 
                     {mode === 'until_date' && (
-                        <form onSubmit={handleSaveCutoff} className="flex flex-col sm:flex-row sm:items-end gap-3 p-3 rounded-2xl bg-[#080d12] border border-white/[0.06]">
+                        <form onSubmit={handleSaveCutoff} className="flex flex-col sm:flex-row sm:items-end gap-3 p-3 rounded-2xl bg-sunken border border-veil/[0.06]">
                             <div className="flex-1 min-w-0">
                                 <label htmlFor="booking-closed-until-date" className="block text-[11px] font-semibold text-slate-300 mb-1">
                                     Show all slots as Booked through (inclusive)
@@ -171,7 +171,7 @@ export function BookingStatusControl({ compact = false }) {
                                     min={todayStr}
                                     onChange={e => setCutoffDate(e.target.value)}
                                     required
-                                    className="w-full sm:max-w-[220px] bg-[#0c131a] border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none [color-scheme:dark]"
+                                    className="w-full sm:max-w-[220px] bg-surface border border-veil/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-fg font-mono outline-none [color-scheme:dark]"
                                 />
                             </div>
                             <div className="flex-1 text-[11px] text-slate-400 leading-relaxed">

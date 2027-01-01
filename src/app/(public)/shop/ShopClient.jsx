@@ -126,7 +126,7 @@ export default function ShopPage() {
                     <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-hairline pt-8 lg:grid-cols-4">
                         {FACTS.map(f => (
                             <div key={f.label}>
-                                <dt className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/50">{f.label}</dt>
+                                <dt className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/65">{f.label}</dt>
                                 <dd className="mt-2 font-bigs text-[26px] font-bold uppercase leading-none text-paper">{f.value}</dd>
                             </div>
                         ))}
@@ -149,7 +149,7 @@ export default function ShopPage() {
                                             role="tab"
                                             aria-selected={active}
                                             onClick={() => setSelectedCategory(c.id)}
-                                            className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer ${active ? 'bg-paper text-ink' : 'text-paper/65 hover:text-paper'}`}
+                                            className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer ${active ? 'bg-chip text-on-chip' : 'text-paper/65 hover:text-paper'}`}
                                         >
                                             {c.label}
                                         </button>
@@ -159,12 +159,12 @@ export default function ShopPage() {
                         </div>
                         <label className="relative block lg:w-[300px] shrink-0">
                             <span className="sr-only">Search gear by name</span>
-                            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-paper/50" />
+                            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-paper/65" />
                             <input type="search" placeholder="Search gear by name..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className={`${inputClass} pl-11`} />
                         </label>
                     </div>
 
-                    <div className="mt-6 font-code text-[12px] uppercase tracking-[0.14em] text-paper/50">
+                    <div className="mt-6 font-code text-[12px] uppercase tracking-[0.14em] text-paper/65">
                         {isLoadingData && visibleProducts.length === 0 ? 'Loading the catalogue…' : `${filteredProducts.length} ${filteredProducts.length === 1 ? 'item' : 'items'}${filtering ? ` of ${visibleProducts.length}` : ''}`}
                     </div>
 
@@ -176,7 +176,7 @@ export default function ShopPage() {
                         <div className="mt-6 rounded-[22px] border border-hairline bg-panel px-6 py-16 text-center">
                             <ShoppingBag className="mx-auto h-10 w-10 text-neon" strokeWidth={1.6} />
                             <h2 className="mt-5 font-bigs text-[34px] font-bold uppercase leading-none text-paper">No products found</h2>
-                            <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-[1.5] text-paper/60">
+                            <p className="mx-auto mt-3 max-w-[420px] text-[16px] leading-[1.5] text-paper/65">
                                 {filtering
                                     ? 'No gear matches your current search or category filter. Try clearing filters.'
                                     : 'No products currently listed in the shop catalog. Check back soon!'}
@@ -239,7 +239,7 @@ export default function ShopPage() {
                                         Show your reservation code at Crossbar reception. Pay cash, bKash or card at the desk.
                                     </p>
                                     <div className="rounded-xl border border-hairline bg-panel p-4">
-                                        <div className="font-code text-[11px] uppercase tracking-[0.16em] text-paper/50">Pickup pass code</div>
+                                        <div className="font-code text-[11px] uppercase tracking-[0.16em] text-paper/65">Pickup pass code</div>
                                         <div className="mt-1 font-code text-[26px] font-medium text-neon">{confirmedReservation.reservationCode}</div>
                                     </div>
                                     <Button onClick={() => setSelectedProduct(null)} className="w-full">Done</Button>
@@ -263,7 +263,7 @@ export default function ShopPage() {
 
                                     {Array.isArray(selectedProduct.sizes) && selectedProduct.sizes.length > 0 ? (
                                         <div>
-                                            <div className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/60">Select size</div>
+                                            <div className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/65">Select size</div>
                                             <div className="mt-2.5 flex flex-wrap gap-2">
                                                 {selectedProduct.sizes.map(sz => (
                                                     <button key={sz} type="button" onClick={() => setSelectedSize(sz)} aria-pressed={selectedSize === sz} className={`rounded-xl border px-4 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${selectedSize === sz ? 'border-neon bg-neon text-ink' : 'border-hairline text-paper/80 hover:border-neon/60'}`}>
@@ -275,7 +275,7 @@ export default function ShopPage() {
                                     ) : null}
 
                                     <div>
-                                        <div className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/60">Quantity <span className="normal-case tracking-normal text-paper/40">(max {maxQty(selectedProduct)})</span></div>
+                                        <div className="font-code text-[12px] uppercase tracking-[0.16em] text-paper/65">Quantity <span className="normal-case tracking-normal text-paper/65">(max {maxQty(selectedProduct)})</span></div>
                                         <div className="mt-2.5 inline-flex items-center gap-4 rounded-xl border border-hairline bg-ink p-1.5">
                                             <button type="button" onClick={() => setQuantity(qv => Math.max(1, qv - 1))} disabled={quantity <= 1} aria-label="Decrease" className="flex h-9 w-9 items-center justify-center rounded-lg bg-moss text-paper cursor-pointer disabled:opacity-40">
                                                 <Minus className="h-4 w-4" />

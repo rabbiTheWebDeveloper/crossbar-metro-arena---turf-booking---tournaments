@@ -26,8 +26,8 @@ const POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
 const KIT_STYLES = {
     volt: { bg: 'bg-[#00E676]', text: 'text-black', border: 'border-white', label: 'Crossbar Volt' },
     black: { bg: 'bg-slate-900', text: 'text-emerald-400', border: 'border-emerald-500', label: 'Stealth Black' },
-    red: { bg: 'bg-rose-600', text: 'text-white', border: 'border-rose-400', label: 'Crimson Fury' },
-    blue: { bg: 'bg-sky-500', text: 'text-white', border: 'border-sky-300', label: 'Metro Blue' }
+    red: { bg: 'bg-rose-600', text: 'text-fg', border: 'border-rose-400', label: 'Crimson Fury' },
+    blue: { bg: 'bg-sky-500', text: 'text-fg', border: 'border-sky-300', label: 'Metro Blue' }
 };
 
 /** Build pitch markers from a real roster: GK first, then DEF/MID/FWD, placed on the 2-3-1 template. */
@@ -103,8 +103,8 @@ export const SquadBuilderModal = ({ onClose }) => {
     const currentKit = KIT_STYLES[kitColor];
 
     return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
-        <div className="bg-gradient-to-r from-emerald-950 via-[#0d151c] to-[#0b1016] p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+      <div className="relative bg-sunken border border-emerald-500/40 rounded-2xl w-full max-w-4xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="bg-gradient-to-r from-emerald-950 via-surface to-sunken p-4 sm:p-5 border-b border-veil/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <Users className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400"/>
@@ -114,17 +114,17 @@ export const SquadBuilderModal = ({ onClose }) => {
                 <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5"/>
                 <span>Tag Your Match Squad</span>
               </div>
-              <h2 className="text-lg sm:text-2xl font-black text-white font-display uppercase">Squad Lineup &amp; Tactics</h2>
+              <h2 className="text-lg sm:text-2xl font-black text-fg font-display uppercase">Squad Lineup &amp; Tactics</h2>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <button type="button" onClick={onClose} aria-label="Close" className="p-1.5 rounded-lg text-slate-400 hover:text-fg hover:bg-veil/10 transition-colors cursor-pointer">
             <X className="w-5 h-5"/>
           </button>
         </div>
 
         <div className="p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 max-h-[80vh] overflow-y-auto">
           <div className="lg:col-span-7 flex flex-col items-center">
-            <div className="w-full max-w-[340px] sm:max-w-[420px] aspect-[3/4.2] bg-gradient-to-b from-[#15803d] to-[#166534] rounded-2xl border-4 border-slate-900 shadow-2xl relative overflow-hidden select-none p-3 sm:p-4 flex flex-col justify-between">
+            <div className="w-full max-w-[340px] sm:max-w-[420px] aspect-[3/4.2] theme-dark bg-gradient-to-b from-[#15803d] to-[#166534] rounded-2xl border-4 border-slate-900 shadow-2xl relative overflow-hidden select-none p-3 sm:p-4 flex flex-col justify-between">
               <div className="absolute inset-0 flex flex-col pointer-events-none opacity-40">
                 <div className="flex-1 bg-emerald-500/20"></div>
                 <div className="flex-1 bg-emerald-700/20"></div>
@@ -133,17 +133,17 @@ export const SquadBuilderModal = ({ onClose }) => {
                 <div className="flex-1 bg-emerald-500/20"></div>
                 <div className="flex-1 bg-emerald-700/20"></div>
               </div>
-              <div className="absolute inset-2 sm:inset-3 border-2 border-white/60 rounded-lg pointer-events-none"></div>
-              <div className="absolute top-1/2 left-2 sm:left-3 right-2 sm:right-3 h-0.5 bg-white/60 -translate-y-1/2 pointer-events-none"></div>
-              <div className="absolute top-1/2 left-1/2 w-20 sm:w-24 h-20 sm:h-24 border-2 border-white/60 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+              <div className="absolute inset-2 sm:inset-3 border-2 border-veil/60 rounded-lg pointer-events-none"></div>
+              <div className="absolute top-1/2 left-2 sm:left-3 right-2 sm:right-3 h-0.5 bg-veil/60 -translate-y-1/2 pointer-events-none"></div>
+              <div className="absolute top-1/2 left-1/2 w-20 sm:w-24 h-20 sm:h-24 border-2 border-veil/60 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
               <div className="absolute top-1/2 left-1/2 w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-              <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-28 sm:w-36 h-12 sm:h-16 border-b-2 border-l-2 border-r-2 border-white/60 rounded-b-lg pointer-events-none"></div>
-              <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 w-28 sm:w-36 h-12 sm:h-16 border-t-2 border-l-2 border-r-2 border-white/60 rounded-t-lg pointer-events-none"></div>
+              <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-28 sm:w-36 h-12 sm:h-16 border-b-2 border-l-2 border-r-2 border-veil/60 rounded-b-lg pointer-events-none"></div>
+              <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 w-28 sm:w-36 h-12 sm:h-16 border-t-2 border-l-2 border-r-2 border-veil/60 rounded-t-lg pointer-events-none"></div>
               <div className="absolute bottom-14 sm:bottom-16 left-0 right-0 text-center opacity-30 pointer-events-none">
-                <div className="text-[11px] sm:text-[12px] font-black tracking-widest text-white uppercase font-display">CROSSBAR METRO ARENA</div>
+                <div className="text-[11px] sm:text-[12px] font-black tracking-widest text-fg uppercase font-display">CROSSBAR METRO ARENA</div>
               </div>
 
-              <div className="relative z-10 text-center bg-black/60 backdrop-blur-sm py-0.5 sm:py-1 px-2.5 sm:px-3 rounded-full border border-white/20 mx-auto max-w-[85%] truncate">
+              <div className="relative z-10 text-center bg-black/60 backdrop-blur-sm py-0.5 sm:py-1 px-2.5 sm:px-3 rounded-full border border-veil/20 mx-auto max-w-[85%] truncate">
                 <span className="text-[12px] sm:text-xs font-black uppercase tracking-wider text-emerald-300 font-display truncate block">{teamName}</span>
               </div>
 
@@ -153,14 +153,14 @@ export const SquadBuilderModal = ({ onClose }) => {
                     <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full ${currentKit.bg} ${currentKit.text} font-black text-xs sm:text-sm flex items-center justify-center shadow-lg border-2 ${currentKit.border} ${isSelected ? 'ring-4 ring-yellow-400 scale-110' : ''}`}>
                       {p.number}
                     </div>
-                    <div className="mt-0.5 sm:mt-1 px-1.5 sm:px-2 py-0.5 rounded bg-black/85 backdrop-blur-sm border border-white/30 text-[10px] sm:text-[12px] font-bold text-white max-w-[65px] sm:max-w-[85px] truncate block group-hover:bg-black">
+                    <div className="mt-0.5 sm:mt-1 px-1.5 sm:px-2 py-0.5 rounded bg-black/85 backdrop-blur-sm border border-veil/30 text-[10px] sm:text-[12px] font-bold text-white max-w-[65px] sm:max-w-[85px] truncate block group-hover:bg-black">
                       {p.name}
                     </div>
                   </button>);
               })}
 
               <div className="relative z-10 text-center">
-                <span className="text-[10px] sm:text-[11px] font-semibold text-white/90 bg-emerald-950/80 px-2 sm:px-2.5 py-0.5 rounded-full border border-emerald-500/30">{formation} · Uttara</span>
+                <span className="text-[10px] sm:text-[11px] font-semibold text-fg/90 bg-emerald-950/80 px-2 sm:px-2.5 py-0.5 rounded-full border border-emerald-500/30">{formation} · Uttara</span>
               </div>
             </div>
             <p className="text-[12px] sm:text-xs text-slate-400 mt-2 text-center">
@@ -171,17 +171,17 @@ export const SquadBuilderModal = ({ onClose }) => {
           <div className="lg:col-span-5 space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Your Squad Name</label>
-              <input type="text" maxLength={60} value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white font-bold text-sm focus:border-emerald-500 focus:outline-none"/>
+              <input type="text" maxLength={60} value={teamName} onChange={(e) => setTeamName(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-veil/5 border border-veil/10 text-fg font-bold text-sm focus:border-emerald-500 focus:outline-none"/>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Match Tagline / Opponent</label>
-              <input type="text" maxLength={120} value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:border-emerald-500 focus:outline-none"/>
+              <input type="text" maxLength={120} value={matchTag} onChange={(e) => setMatchTag(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-veil/5 border border-veil/10 text-fg text-xs focus:border-emerald-500 focus:outline-none"/>
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Kit Theme</label>
               <div className="grid grid-cols-2 gap-2">
-                {Object.keys(KIT_STYLES).map((k) => (<button key={k} type="button" onClick={() => setKitColor(k)} className={`p-2 rounded-lg border text-left text-xs font-semibold flex items-center gap-2 cursor-pointer ${kitColor === k ? 'bg-white/10 border-emerald-400 text-white' : 'border-white/10 text-slate-400 hover:text-white'}`}>
-                    <span className={`w-3.5 h-3.5 rounded-full ${KIT_STYLES[k].bg} border border-white/40`}></span>
+                {Object.keys(KIT_STYLES).map((k) => (<button key={k} type="button" onClick={() => setKitColor(k)} className={`p-2 rounded-lg border text-left text-xs font-semibold flex items-center gap-2 cursor-pointer ${kitColor === k ? 'bg-veil/10 border-emerald-400 text-fg' : 'border-veil/10 text-slate-400 hover:text-fg'}`}>
+                    <span className={`w-3.5 h-3.5 rounded-full ${KIT_STYLES[k].bg} border border-veil/40`}></span>
                     <span>{KIT_STYLES[k].label}</span>
                   </button>))}
               </div>
@@ -192,20 +192,20 @@ export const SquadBuilderModal = ({ onClose }) => {
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
                     <label className="text-[11px] text-slate-400 uppercase">Player Name</label>
-                    <input type="text" maxLength={40} value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-xs font-semibold"/>
+                    <input type="text" maxLength={40} value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-2.5 py-1.5 rounded bg-sunken border border-veil/20 text-fg text-xs font-semibold"/>
                   </div>
                   <div>
                     <label className="text-[11px] text-slate-400 uppercase">Number</label>
-                    <input type="number" min={0} max={99} value={editNumber} onChange={(e) => setEditNumber(Number(e.target.value))} className="w-full px-2.5 py-1.5 rounded bg-black/60 border border-white/20 text-white text-xs font-mono font-bold"/>
+                    <input type="number" min={0} max={99} value={editNumber} onChange={(e) => setEditNumber(Number(e.target.value))} className="w-full px-2.5 py-1.5 rounded bg-sunken border border-veil/20 text-fg text-xs font-mono font-bold"/>
                   </div>
                 </div>
                 <div className="flex justify-end gap-2 pt-1">
-                  <button type="button" onClick={() => setEditingPlayerId(null)} className="px-2.5 py-1 rounded text-xs text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+                  <button type="button" onClick={() => setEditingPlayerId(null)} className="px-2.5 py-1 rounded text-xs text-slate-400 hover:text-fg cursor-pointer">Cancel</button>
                   <button type="button" onClick={handleSavePlayer} className="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer">Save</button>
                 </div>
               </div>)}
 
-            <div className="pt-2 border-t border-white/10">
+            <div className="pt-2 border-t border-veil/10">
               <div className="flex items-center justify-between mb-2">
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">Starting Roster</div>
                 <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${isSample ? 'bg-amber-500/10 text-amber-300 border-amber-500/30' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'}`}>
@@ -213,10 +213,10 @@ export const SquadBuilderModal = ({ onClose }) => {
                 </span>
               </div>
               <div className="space-y-1 max-h-36 overflow-y-auto scrollbar-thin pr-1">
-                {players.map((p) => (<div key={p.id} role="button" tabIndex={0} onClick={() => handleEditPlayer(p)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleEditPlayer(p); } }} className="flex items-center justify-between p-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 text-xs cursor-pointer transition-colors">
+                {players.map((p) => (<div key={p.id} role="button" tabIndex={0} onClick={() => handleEditPlayer(p)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleEditPlayer(p); } }} className="flex items-center justify-between p-1.5 rounded-lg bg-veil/[0.02] hover:bg-veil/[0.06] border border-veil/5 text-xs cursor-pointer transition-colors">
                     <div className="flex items-center gap-2">
                       <span className="w-5 text-center font-mono font-bold text-emerald-400">#{p.number}</span>
-                      <span className="text-white font-medium">{p.name}</span>
+                      <span className="text-fg font-medium">{p.name}</span>
                     </div>
                     <span className="text-[11px] font-bold text-slate-400 uppercase">{p.role}</span>
                   </div>))}
@@ -229,7 +229,7 @@ export const SquadBuilderModal = ({ onClose }) => {
                 <Share2 className="w-4 h-4"/>
                 <span>Share Lineup with Squad on WhatsApp</span>
               </button>
-              <button type="button" onClick={handleCopy} className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-white/10">
+              <button type="button" onClick={handleCopy} className="w-full py-2.5 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 text-fg font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-veil/10">
                 {copied ? (<><Check className="w-4 h-4 text-emerald-400"/><span className="text-emerald-400">Squad Lineup Copied!</span></>) : (<><Copy className="w-4 h-4"/><span>Copy Lineup Text</span></>)}
               </button>
             </div>

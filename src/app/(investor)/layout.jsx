@@ -5,7 +5,7 @@ export const metadata = {
     robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } }
 };
 export default function InvestorRootLayout({ children, }) {
-    return (<div className="min-h-screen bg-[#070b0e] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+    return (<div className="min-h-screen bg-canvas text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
       {children}
     </div>);
 }

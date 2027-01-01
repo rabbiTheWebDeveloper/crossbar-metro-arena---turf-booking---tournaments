@@ -12,7 +12,7 @@ export default function ForgotPasswordClient() {
 
     return (
         <div className="w-full space-y-6">
-            <div className="bg-[#0c131a]/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
+            <div className="bg-surface/95 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
 
                 <div className="text-center space-y-2 mb-6">
@@ -20,7 +20,7 @@ export default function ForgotPasswordClient() {
                         <KeyRound className="w-3 h-3 text-emerald-400"/>
                         <span>PASSWORD RECOVERY</span>
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight font-display">
+                    <h2 className="text-2xl sm:text-3xl font-black text-fg tracking-tight font-display">
                         Reset Your Password
                     </h2>
                 </div>

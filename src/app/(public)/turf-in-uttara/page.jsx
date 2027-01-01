@@ -68,7 +68,7 @@ export default async function TurfInUttaraPage() {
             <Calendar className="w-4 h-4"/>
             <span>Book a slot</span>
           </Link>
-          <a href={`tel:${String(venue.phone || VENUE_INFO.phone).replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border border-white/15 text-white hover:bg-white/5 transition-colors">
+          <a href={`tel:${String(venue.phone || VENUE_INFO.phone).replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border border-veil/15 text-fg hover:bg-veil/5 transition-colors">
             <Phone className="w-4 h-4"/>
             <span>{venue.phone || VENUE_INFO.phone}</span>
           </a>
@@ -78,7 +78,7 @@ export default async function TurfInUttaraPage() {
 
         {/* Intro */}
         <section aria-labelledby="intro-title" className="max-w-3xl space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-          <h2 id="intro-title" className="text-2xl sm:text-3xl font-black uppercase text-white font-display">A turf in Uttara built for real football</h2>
+          <h2 id="intro-title" className="text-2xl sm:text-3xl font-black uppercase text-fg font-display">A turf in Uttara built for real football</h2>
           <p>
             Finding a good football turf in Uttara usually means trading off location, lighting, surface and price. Crossbar Metro Arena was built to get all four right: a full-size 7v7 pitch at Uttara Metro Center, Sector 17, with professional floodlights and a cushioned shock-pad surface that is easy on knees and ankles.
           </p>
@@ -89,13 +89,13 @@ export default async function TurfInUttaraPage() {
 
         {/* Why players choose it */}
         <section aria-labelledby="why-title">
-          <h2 id="why-title" className="text-2xl sm:text-3xl font-black uppercase text-white font-display mb-6">Why teams pick Crossbar Metro Arena</h2>
+          <h2 id="why-title" className="text-2xl sm:text-3xl font-black uppercase text-fg font-display mb-6">Why teams pick Crossbar Metro Arena</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {reasons.map(({ icon: Icon, title: t, text }) => (<div key={t} className="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
+            {reasons.map(({ icon: Icon, title: t, text }) => (<div key={t} className="rounded-2xl border border-veil/10 bg-slate-900/60 p-5">
                 <div className="w-10 h-10 rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5"/>
                 </div>
-                <h3 className="text-sm font-black text-white uppercase tracking-wide">{t}</h3>
+                <h3 className="text-sm font-black text-fg uppercase tracking-wide">{t}</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">{text}</p>
               </div>))}
           </div>
@@ -105,16 +105,16 @@ export default async function TurfInUttaraPage() {
         <section aria-labelledby="price-title">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
-              <h2 id="price-title" className="text-2xl sm:text-3xl font-black uppercase text-white font-display">Turf price in Uttara</h2>
+              <h2 id="price-title" className="text-2xl sm:text-3xl font-black uppercase text-fg font-display">Turf price in Uttara</h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-1">Per 90-minute slot. Weekdays are Sunday to Thursday, weekends are Friday and Saturday.</p>
             </div>
             <Link href="/booking" className="text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">Check live availability →</Link>
           </div>
           <DiscountBanner className="mb-5" />
-          <div className="overflow-x-auto rounded-2xl border border-white/10">
+          <div className="overflow-x-auto rounded-2xl border border-veil/10">
             <table className="w-full text-left text-xs sm:text-sm">
               <caption className="sr-only">Football turf slot prices at Crossbar Metro Arena, Uttara</caption>
-              <thead className="bg-white/[0.04] text-slate-400 uppercase text-[11px] tracking-wider">
+              <thead className="bg-veil/[0.04] text-slate-400 uppercase text-[11px] tracking-wider">
                 <tr>
                   <th scope="col" className="px-4 py-3">Slot</th>
                   <th scope="col" className="px-4 py-3">Time</th>
@@ -122,12 +122,12 @@ export default async function TurfInUttaraPage() {
                   <th scope="col" className="px-4 py-3 text-right">Weekend</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-veil/5">
                 {slots.map(s => (<tr key={s.slotNumber} className="text-slate-300">
                     <td className="px-4 py-2.5 font-mono">{s.slotNumber}</td>
                     <td className="px-4 py-2.5 whitespace-nowrap">{s.displayTime}</td>
-                    <td className="px-4 py-2.5 text-right font-bold text-white">{taka(s.weekdayPrice)}</td>
-                    <td className="px-4 py-2.5 text-right font-bold text-white">{taka(s.weekendPrice)}</td>
+                    <td className="px-4 py-2.5 text-right font-bold text-fg">{taka(s.weekdayPrice)}</td>
+                    <td className="px-4 py-2.5 text-right font-bold text-fg">{taka(s.weekendPrice)}</td>
                   </tr>))}
               </tbody>
             </table>
@@ -137,23 +137,23 @@ export default async function TurfInUttaraPage() {
         {/* Getting there */}
         <section aria-labelledby="reach-title" className="grid lg:grid-cols-2 gap-6">
           <div className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <h2 id="reach-title" className="text-2xl sm:text-3xl font-black uppercase text-white font-display">How to reach the turf</h2>
-            <p><strong className="text-white">Address:</strong> {venue.address || VENUE_INFO.address}</p>
-            <p><strong className="text-white">By metro:</strong> take MRT Line-6 to Uttara Center station. The arena is beside the station, about a two-minute walk from the exit.</p>
-            <p><strong className="text-white">By car or bike:</strong> free guarded parking is available on site.</p>
+            <h2 id="reach-title" className="text-2xl sm:text-3xl font-black uppercase text-fg font-display">How to reach the turf</h2>
+            <p><strong className="text-fg">Address:</strong> {venue.address || VENUE_INFO.address}</p>
+            <p><strong className="text-fg">By metro:</strong> take MRT Line-6 to Uttara Center station. The arena is beside the station, about a two-minute walk from the exit.</p>
+            <p><strong className="text-fg">By car or bike:</strong> free guarded parking is available on site.</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={venue.googleMapsUrl || VENUE_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-white/15 text-white hover:bg-white/5">
+              <a href={venue.googleMapsUrl || VENUE_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-veil/15 text-fg hover:bg-veil/5">
                 <MapPin className="w-4 h-4"/> Open in Google Maps
               </a>
-              <Link href="/venue" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-white/15 text-white hover:bg-white/5">
+              <Link href="/venue" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-veil/15 text-fg hover:bg-veil/5">
                 <Train className="w-4 h-4"/> Full metro guide
               </Link>
             </div>
           </div>
 
           {/* Bangla summary for Bangla-language searches */}
-          <div lang="bn" className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <h2 className="text-xl sm:text-2xl font-black text-white">উত্তরায় সেরা ফুটবল টার্ফ</h2>
+          <div lang="bn" className="rounded-2xl border border-veil/10 bg-slate-900/60 p-6 space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            <h2 className="text-xl sm:text-2xl font-black text-fg">উত্তরায় সেরা ফুটবল টার্ফ</h2>
             <p>
               ক্রসবার মেট্রো অ্যারেনা উত্তরা সেক্টর ১৭-এ, উত্তরা সেন্টার মেট্রো স্টেশনের ঠিক পাশে। ১২০ ফুট x ৭৫ ফুট ৭ বনাম ৭ ফুটবল মাঠ, ৫০ মিমি শক-প্যাড আর্টিফিশিয়াল ঘাস এবং ৪০০-লাক্স এলইডি ফ্লাডলাইট, তাই রাতেও দিনের মতো খেলা যায়।
             </p>
@@ -168,10 +168,10 @@ export default async function TurfInUttaraPage() {
 
         {/* More pages */}
         <nav aria-label="More about the arena" className="flex flex-wrap gap-2 text-xs">
-          <Link href="/about" className="px-3 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5">Facilities &amp; full price table</Link>
-          <Link href="/events" className="px-3 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5">Football tournaments in Dhaka</Link>
-          <Link href="/results" className="px-3 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5">Match results &amp; standings</Link>
-          <Link href="/gallery" className="px-3 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5">Photos of the turf</Link>
+          <Link href="/about" className="px-3 py-2 rounded-xl border border-veil/10 text-slate-300 hover:text-fg hover:bg-veil/5">Facilities &amp; full price table</Link>
+          <Link href="/events" className="px-3 py-2 rounded-xl border border-veil/10 text-slate-300 hover:text-fg hover:bg-veil/5">Football tournaments in Dhaka</Link>
+          <Link href="/results" className="px-3 py-2 rounded-xl border border-veil/10 text-slate-300 hover:text-fg hover:bg-veil/5">Match results &amp; standings</Link>
+          <Link href="/gallery" className="px-3 py-2 rounded-xl border border-veil/10 text-slate-300 hover:text-fg hover:bg-veil/5">Photos of the turf</Link>
         </nav>
       </div>
 

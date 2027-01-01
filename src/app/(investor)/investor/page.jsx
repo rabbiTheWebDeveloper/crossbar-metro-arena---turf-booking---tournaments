@@ -61,9 +61,9 @@ export default function InvestorOverviewPage() {
 
     if (isLoadingData && !activeInvestor) {
         return (<div className="w-full max-w-4xl space-y-6" aria-busy="true">
-            <div className="h-8 w-56 rounded-xl bg-white/5 animate-pulse"/>
-            <div className="h-48 rounded-2xl bg-white/5 animate-pulse"/>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[1, 2, 3, 4].map(n => <div key={n} className="h-24 rounded-2xl bg-white/5 animate-pulse"/>)}</div>
+            <div className="h-8 w-56 rounded-xl bg-veil/5 animate-pulse"/>
+            <div className="h-48 rounded-2xl bg-veil/5 animate-pulse"/>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[1, 2, 3, 4].map(n => <div key={n} className="h-24 rounded-2xl bg-veil/5 animate-pulse"/>)}</div>
         </div>);
     }
 
@@ -71,19 +71,19 @@ export default function InvestorOverviewPage() {
 
       {/* Month Selector */}
       <div className="flex items-center justify-between py-1 max-w-md">
-        <button onClick={handlePrevMonth} disabled={selectedMonthIndex === 0} className="w-8 h-8 rounded-xl bg-[#0c131a] border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Previous month">
+        <button onClick={handlePrevMonth} disabled={selectedMonthIndex === 0} className="w-8 h-8 rounded-xl bg-surface border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Previous month">
           <ChevronLeft className="w-4 h-4"/>
         </button>
-        <span className="text-xs sm:text-sm font-black tracking-widest font-mono text-white select-none">
+        <span className="text-xs sm:text-sm font-black tracking-widest font-mono text-fg select-none">
           {currentMonthObj.label}
         </span>
-        <button onClick={handleNextMonth} disabled={selectedMonthIndex === months.length - 1} className="w-8 h-8 rounded-xl bg-[#0c131a] border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Next month">
+        <button onClick={handleNextMonth} disabled={selectedMonthIndex === months.length - 1} className="w-8 h-8 rounded-xl bg-surface border border-emerald-500/25 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer" aria-label="Next month">
           <ChevronRight className="w-4 h-4"/>
         </button>
       </div>
 
       {/* 1. HERO SHARE CARD */}
-      <div className="bg-[#0c131a]/95 border border-emerald-500/25 rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-sm">
+      <div className="bg-surface/95 border border-emerald-500/25 rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-sm">
         <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"/>
 
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -102,7 +102,7 @@ export default function InvestorOverviewPage() {
               <button
                 type="button"
                 onClick={() => openInvoice(buildInvestorStatementInvoice({ investor: activeInvestor, payouts: payouts.filter(p => p.investorId === myInvestorId), month: selectedMonth, monthlyFinance: finance, siteSettings }))}
-                className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 text-emerald-400"/>
                 <span>Statement</span>
@@ -130,46 +130,46 @@ export default function InvestorOverviewPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-5 mt-5 border-t border-emerald-500/15">
           <div>
             <div className="text-[12px] text-slate-400 uppercase tracking-wider font-semibold">Paid for this month</div>
-            <div className="text-sm sm:text-base font-black font-mono text-white mt-1">{formatMoney(paidThisMonth)}</div>
+            <div className="text-sm sm:text-base font-black font-mono text-fg mt-1">{formatMoney(paidThisMonth)}</div>
           </div>
           <div>
             <div className="text-[12px] text-slate-400 uppercase tracking-wider font-semibold">Still owed</div>
-            <div className={`text-sm sm:text-base font-black font-mono mt-1 ${balanceThisMonth > 0 ? 'text-amber-300' : 'text-white'}`}>{formatMoney(balanceThisMonth)}</div>
+            <div className={`text-sm sm:text-base font-black font-mono mt-1 ${balanceThisMonth > 0 ? 'text-amber-300' : 'text-fg'}`}>{formatMoney(balanceThisMonth)}</div>
           </div>
           <div>
             <div className="text-[12px] text-slate-400 uppercase tracking-wider font-semibold">Received to date</div>
-            <div className="text-sm sm:text-base font-black font-mono text-white mt-1">{formatMoney(totalReceivedToDate)}</div>
+            <div className="text-sm sm:text-base font-black font-mono text-fg mt-1">{formatMoney(totalReceivedToDate)}</div>
           </div>
           <div>
             <div className="text-[12px] text-slate-400 uppercase tracking-wider font-semibold">Invested</div>
-            <div className="text-sm sm:text-base font-black font-mono text-white mt-1">{formatMoney(capitalInvested)}</div>
+            <div className="text-sm sm:text-base font-black font-mono text-fg mt-1">{formatMoney(capitalInvested)}</div>
           </div>
         </div>
       </div>
 
       {/* 2. METRIC CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-[#0c131a]/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
+        <div className="bg-surface/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
           <div className="text-xs text-slate-400 font-medium">Slots booked</div>
-          <div className="text-xl sm:text-3xl font-black font-mono text-white mt-1">{finance.slotsBooked}</div>
+          <div className="text-xl sm:text-3xl font-black font-mono text-fg mt-1">{finance.slotsBooked}</div>
           <div className="text-[12px] text-slate-400 mt-1 font-mono truncate">{finance.occupancyRate.toFixed(1)}% occupancy</div>
         </div>
 
-        <div className="bg-[#0c131a]/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
+        <div className="bg-surface/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
           <div className="text-xs text-slate-400 font-medium">Booking money</div>
-          <div className="text-lg sm:text-2xl font-black font-mono text-white mt-1 truncate">{formatMoney(finance.bookingMoneyCollected)}</div>
+          <div className="text-lg sm:text-2xl font-black font-mono text-fg mt-1 truncate">{formatMoney(finance.bookingMoneyCollected)}</div>
           <div className="text-[12px] text-slate-400 mt-1 font-mono truncate">net of refunds {formatMoney(finance.refundsAmount)}</div>
         </div>
 
-        <div className="bg-[#0c131a]/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
+        <div className="bg-surface/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
           <div className="text-xs text-slate-400 font-medium">Total revenue</div>
-          <div className="text-lg sm:text-2xl font-black font-mono text-white mt-1 truncate">{formatMoney(finance.totalRevenue)}</div>
+          <div className="text-lg sm:text-2xl font-black font-mono text-fg mt-1 truncate">{formatMoney(finance.totalRevenue)}</div>
           <div className="text-[12px] text-slate-400 mt-1 font-mono truncate">incl. other {formatMoney(finance.otherIncomeTotal)}</div>
         </div>
 
-        <div className="bg-[#0c131a]/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
+        <div className="bg-surface/90 border border-emerald-500/15 rounded-2xl p-4 sm:p-5 hover:border-emerald-500/30 transition-colors">
           <div className="text-xs text-slate-400 font-medium">Expenses</div>
-          <div className="text-lg sm:text-2xl font-black font-mono text-white mt-1 truncate">{formatMoney(finance.totalExpenses)}</div>
+          <div className="text-lg sm:text-2xl font-black font-mono text-fg mt-1 truncate">{formatMoney(finance.totalExpenses)}</div>
           <div className="text-[12px] text-slate-400 mt-1 font-mono truncate">{finance.expensesByCategory.length} categor{finance.expensesByCategory.length === 1 ? 'y' : 'ies'}</div>
         </div>
       </div>
@@ -177,9 +177,9 @@ export default function InvestorOverviewPage() {
       {/* 3. CHART + P&L */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
-        <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <h3 className="text-sm font-bold text-white">Net profit · {HISTORY_MONTHS} months</h3>
+            <h3 className="text-sm font-bold text-fg">Net profit · {HISTORY_MONTHS} months</h3>
             <p className="text-xs text-slate-400 mt-0.5">Tap a bar to switch month</p>
           </div>
 
@@ -196,7 +196,7 @@ export default function InvestorOverviewPage() {
                         ? (item.isLoss ? 'bg-rose-400 shadow-lg shadow-rose-400/30' : 'bg-emerald-400 shadow-lg shadow-emerald-400/30')
                         : (item.isLoss ? 'bg-rose-500/80 group-hover:bg-rose-400' : 'bg-emerald-400/80 group-hover:bg-emerald-400')}`}/>
                     </div>
-                    <span className={`text-xs font-mono mt-3 transition-colors ${isSelected ? 'text-white font-bold' : 'text-slate-400'}`}>
+                    <span className={`text-xs font-mono mt-3 transition-colors ${isSelected ? 'text-fg font-bold' : 'text-slate-400'}`}>
                       {item.label}
                     </span>
                   </button>);
@@ -205,10 +205,10 @@ export default function InvestorOverviewPage() {
           </div>
         </div>
 
-        <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-6 space-y-4">
-          <h3 className="text-sm font-bold text-white">Profit &amp; loss</h3>
+        <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 className="text-sm font-bold text-fg">Profit &amp; loss</h3>
 
-          <div className="divide-y divide-white/[0.04] text-xs font-sans">
+          <div className="divide-y divide-veil/[0.04] text-xs font-sans">
             <div className="py-2.5 flex items-center justify-between">
               <span className="text-slate-300">Booking money collected</span>
               <span className="font-mono font-medium text-slate-100">{formatMoney(finance.bookingMoneyCollected)}</span>
@@ -222,8 +222,8 @@ export default function InvestorOverviewPage() {
             ))}
 
             <div className="py-2.5 flex items-center justify-between font-bold">
-              <span className="text-white">Total revenue</span>
-              <span className="font-mono text-white">{formatMoney(finance.totalRevenue)}</span>
+              <span className="text-fg">Total revenue</span>
+              <span className="font-mono text-fg">{formatMoney(finance.totalRevenue)}</span>
             </div>
 
             <div className="py-2.5 flex items-center justify-between">
@@ -232,8 +232,8 @@ export default function InvestorOverviewPage() {
             </div>
 
             <div className="py-3 flex items-center justify-between font-bold text-sm">
-              <span className="text-white">Net profit</span>
-              <span className={`font-mono ${finance.isLossMonth ? 'text-rose-400' : 'text-white'}`}>
+              <span className="text-fg">Net profit</span>
+              <span className={`font-mono ${finance.isLossMonth ? 'text-rose-400' : 'text-fg'}`}>
                 {finance.netProfit < 0 ? '-' : ''}{formatMoney(Math.abs(finance.netProfit))}
               </span>
             </div>

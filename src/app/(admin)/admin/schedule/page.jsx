@@ -20,7 +20,7 @@ const PILL = {
     emerald: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30',
     amber: 'bg-amber-950/60 text-amber-300 border-amber-500/30',
     rose: 'bg-rose-950/60 text-rose-300 border-rose-500/30',
-    slate: 'bg-slate-800/60 text-slate-300 border-white/10'
+    slate: 'bg-slate-800/60 text-slate-300 border-veil/10'
 };
 const DOT = { cyan: 'bg-cyan-400', emerald: 'bg-emerald-400', amber: 'bg-amber-400', rose: 'bg-rose-400', slate: 'bg-slate-400' };
 const Pill = ({ color, label, pulse }) => (<span className={`px-3 py-1 rounded-full text-[12px] font-mono font-bold border flex items-center gap-1.5 ${PILL[color]}`}>
@@ -188,7 +188,7 @@ export default function AdminSchedulePage() {
               const isSelected = selectedDate === item.iso;
               return (<button key={item.iso} type="button" onClick={() => setSelectedDate(item.iso)} className={`min-w-[60px] sm:min-w-[70px] py-2 px-1.5 rounded-2xl text-center flex flex-col items-center justify-center transition-all cursor-pointer app-card-press ${isSelected
                       ? 'bg-lime-400 text-slate-950 font-black shadow-lg shadow-lime-400/20'
-                      : 'bg-[#0c131a] border border-white/5 text-slate-300 hover:border-lime-400/30'}`}>
+                      : 'bg-surface border border-veil/5 text-slate-300 hover:border-lime-400/30'}`}>
                 <span className={`text-[11px] font-mono font-bold tracking-wider uppercase ${isSelected ? 'text-slate-950' : 'text-slate-400'}`}>
                   {item.isToday ? 'TODAY' : item.dayName}
                 </span>
@@ -202,11 +202,11 @@ export default function AdminSchedulePage() {
           })}
         </div>
         <div className="flex items-center gap-2 shrink-0 pb-2 lg:pb-0">
-          <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0c131a] border border-white/10 text-xs text-slate-300">
+          <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface border border-veil/10 text-xs text-slate-300">
             <CalendarDays className="w-4 h-4 text-lime-400"/>
-            <input type="date" value={selectedDate} onChange={e => { if (e.target.value) setSelectedDate(e.target.value); }} className="bg-transparent text-white font-mono text-xs outline-none"/>
+            <input type="date" value={selectedDate} onChange={e => { if (e.target.value) setSelectedDate(e.target.value); }} className="bg-transparent text-fg font-mono text-xs outline-none"/>
           </label>
-          {!selectedInStrip && (<button type="button" onClick={() => setSelectedDate(todayStr)} className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 font-bold cursor-pointer">
+          {!selectedInStrip && (<button type="button" onClick={() => setSelectedDate(todayStr)} className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-xs text-slate-300 font-bold cursor-pointer">
               Back to today
             </button>)}
         </div>
@@ -222,7 +222,7 @@ export default function AdminSchedulePage() {
 
       {/* SLOTS SCHEDULE LIST */}
       <div className="space-y-2">
-        {isLoadingData && bookings.length === 0 ? (Array.from({ length: SLOT_COUNT }).map((_, i) => <div key={i} className="h-16 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>))
+        {isLoadingData && bookings.length === 0 ? (Array.from({ length: SLOT_COUNT }).map((_, i) => <div key={i} className="h-16 rounded-2xl bg-surface border border-veil/5 animate-pulse"/>))
         : scheduleSlots.map(slot => {
             const b = slot.booking;
             const isBooked = !!b;
@@ -230,17 +230,17 @@ export default function AdminSchedulePage() {
             const due = Number(b?.dueAmount) || 0;
             const isBusy = b && busyId === b.id;
             const cardClass = !isBooked
-                ? 'bg-[#0c131a]/70 border-white/5 hover:border-lime-400/30'
+                ? 'bg-surface/70 border-veil/5 hover:border-lime-400/30'
                 : b.played
-                    ? 'bg-[#0a1118] border-cyan-500/20'
+                    ? 'bg-tint-cyan border-cyan-500/20'
                     : isHold
-                        ? 'bg-[#0c131a] border-white/10 border-dashed'
+                        ? 'bg-surface border-veil/10 border-dashed'
                         : b.paymentStatus === 'confirmed_unpaid'
-                            ? 'bg-[#141108] border-amber-500/30'
-                            : 'bg-[#0c1613] border-emerald-500/30';
+                            ? 'bg-tint-amber border-amber-500/30'
+                            : 'bg-tint-emerald border-emerald-500/30';
             return (<div key={slot.slotNumber} className={`p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 ${cardClass}`}>
               <div className="flex items-center gap-3 sm:gap-5 min-w-0">
-                <div className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06] font-mono font-bold text-xs text-white shrink-0 tabular-nums">
+                <div className="px-2.5 py-1 rounded-lg bg-veil/[0.04] border border-veil/[0.06] font-mono font-bold text-xs text-fg shrink-0 tabular-nums">
                   {formatTime12(slot.startTime)}
                 </div>
 
@@ -253,12 +253,12 @@ export default function AdminSchedulePage() {
                         ৳{slot.price.toLocaleString()}
                       </div>
                     </div>) : (<div>
-                      <div className="text-xs sm:text-sm font-bold text-white truncate flex items-center gap-2">
+                      <div className="text-xs sm:text-sm font-bold text-fg truncate flex items-center gap-2">
                         <span>{b.captainName || 'Booked'}</span>
                         {b.teamName && (<span className="text-xs text-slate-400 font-normal truncate hidden sm:inline">
                             · {b.teamName}
                           </span>)}
-                        {b.isRecurring && (<span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400">FIXED</span>)}
+                        {b.isRecurring && (<span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-veil/5 border border-veil/10 text-slate-400">FIXED</span>)}
                       </div>
                       <div className="text-[12px] font-mono text-slate-400 mt-0.5">
                         <span className="text-slate-500">{b.bookingCode}</span> · ৳{(Number(b.advanceAmount) || 0).toLocaleString()} of ৳{(Number(b.totalPrice) || 0).toLocaleString()}
@@ -269,7 +269,7 @@ export default function AdminSchedulePage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/[0.06]">
+              <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto pt-2.5 sm:pt-0 border-t sm:border-t-0 border-veil/[0.06]">
                 {!isBooked ? (<button type="button" onClick={() => handleOpenWalkin(slot)} className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-xl bg-lime-400/10 hover:bg-lime-400 text-lime-400 hover:text-slate-950 font-bold text-xs transition-colors cursor-pointer border border-lime-400/20 text-center">
                     + Book Walk-in
                   </button>) : (<div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
@@ -280,7 +280,7 @@ export default function AdminSchedulePage() {
                         <button
                           type="button"
                           onClick={() => openInvoice(buildBookingInvoice(b, siteSettings))}
-                          className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-bold border border-white/10 transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-200 text-xs font-bold border border-veil/10 transition-colors cursor-pointer inline-flex items-center gap-1"
                           title="Open booking invoice & download PDF"
                         >
                           <FileText className="w-3.5 h-3.5 text-lime-400"/>
@@ -290,10 +290,10 @@ export default function AdminSchedulePage() {
                       {!isHold && due > 0 && (<button type="button" disabled={isBusy} onClick={() => openCollect(b)} className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-amber-400/10 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-bold transition-colors cursor-pointer border border-amber-400/30 disabled:opacity-50" title="Record a partial or full payment">
                           Collect
                         </button>)}
-                      {!isHold && due > 0 && (<button type="button" disabled={isBusy} onClick={() => settleInFull(b)} className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50" title="Collect the entire remaining due">
+                      {!isHold && due > 0 && (<button type="button" disabled={isBusy} onClick={() => settleInFull(b)} className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50" title="Collect the entire remaining due">
                           Settle
                         </button>)}
-                      {!isHold && !b.played && (<button type="button" disabled={isBusy} onClick={() => markPlayed(b)} className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50" title="Mark match as played (payment unchanged)">
+                      {!isHold && !b.played && (<button type="button" disabled={isBusy} onClick={() => markPlayed(b)} className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50" title="Mark match as played (payment unchanged)">
                           Played
                         </button>)}
 
@@ -310,21 +310,21 @@ export default function AdminSchedulePage() {
 
       {/* COLLECT BALANCE MODAL */}
       {collectingBooking && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
-            <h3 className="text-base font-bold text-white">Collect Due Balance</h3>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95">
+            <h3 className="text-base font-bold text-fg">Collect Due Balance</h3>
             <p className="text-xs text-slate-400">
-              Team: <strong className="text-white">{collectingBooking.teamName}</strong> ({collectingBooking.captainName}) · {collectingBooking.bookingCode}
+              Team: <strong className="text-fg">{collectingBooking.teamName}</strong> ({collectingBooking.captainName}) · {collectingBooking.bookingCode}
             </p>
             <p className="text-xs font-mono text-slate-300">
               Paid ৳{(Number(collectingBooking.advanceAmount) || 0).toLocaleString()} · Due <span className="text-amber-300 font-bold">৳{(Number(collectingBooking.dueAmount) || 0).toLocaleString()}</span>
             </p>
             <div>
               <label className="text-xs text-slate-300 block mb-1">Amount to Collect (৳)</label>
-              <input type="number" min={1} max={Number(collectingBooking.dueAmount) || 0} value={collectAmount} onChange={e => { setCollectAmount(Number(e.target.value)); setCollectError(''); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono text-sm"/>
+              <input type="number" min={1} max={Number(collectingBooking.dueAmount) || 0} value={collectAmount} onChange={e => { setCollectAmount(Number(e.target.value)); setCollectError(''); }} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono text-sm"/>
             </div>
             {collectError && (<div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px]">{collectError}</div>)}
             <div className="flex gap-2">
-              <button type="button" disabled={isSubmitting} onClick={() => setCollectingBooking(null)} className="flex-1 py-2 bg-white/5 text-slate-300 font-bold rounded-xl text-xs disabled:opacity-50">
+              <button type="button" disabled={isSubmitting} onClick={() => setCollectingBooking(null)} className="flex-1 py-2 bg-veil/5 text-slate-300 font-bold rounded-xl text-xs disabled:opacity-50">
                 Cancel
               </button>
               <button type="button" disabled={isSubmitting} onClick={submitCollect} className="flex-1 py-2 bg-lime-400 text-slate-950 font-bold rounded-xl text-xs disabled:opacity-60">
@@ -336,15 +336,15 @@ export default function AdminSchedulePage() {
 
       {/* QUICK WALK-IN FROM SLOT MODAL */}
       {walkinSlotDef && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+            <div className="flex items-center justify-between pb-2 border-b border-veil/10">
               <div>
-                <h3 className="text-base font-bold text-white font-display">Book Walk-in Slot</h3>
+                <h3 className="text-base font-bold text-fg font-display">Book Walk-in Slot</h3>
                 <p className="text-xs text-lime-400 font-mono">
                   {walkinSlotDef.displayTime} · {selectedDate} · list ৳{walkinListPrice.toLocaleString()}
                 </p>
               </div>
-              <button type="button" onClick={() => setWalkinSlotDef(null)} className="text-slate-400 hover:text-white" aria-label="Close">
+              <button type="button" onClick={() => setWalkinSlotDef(null)} className="text-slate-400 hover:text-fg" aria-label="Close">
                 ✕
               </button>
             </div>
@@ -352,36 +352,36 @@ export default function AdminSchedulePage() {
             <form onSubmit={handleCreateWalkinSubmit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-slate-300 mb-1">Team Name *</label>
-                <input type="text" required placeholder="e.g. Uttara Metro FC" value={walkinTeam} onChange={e => setWalkinTeam(e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                <input type="text" required placeholder="e.g. Uttara Metro FC" value={walkinTeam} onChange={e => setWalkinTeam(e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Captain Name *</label>
-                  <input type="text" required placeholder="Captain Name" value={walkinCaptain} onChange={e => setWalkinCaptain(e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" required placeholder="Captain Name" value={walkinCaptain} onChange={e => setWalkinCaptain(e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Mobile Phone *</label>
-                  <input type="tel" required placeholder="01711223344" value={walkinPhone} onChange={e => setWalkinPhone(e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="tel" required placeholder="01711223344" value={walkinPhone} onChange={e => setWalkinPhone(e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Slot Price (৳)</label>
-                  <input type="number" min={0} value={walkinPriceOverride === '' ? walkinListPrice : walkinPriceOverride} onChange={e => setWalkinPriceOverride(e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={0} value={walkinPriceOverride === '' ? walkinListPrice : walkinPriceOverride} onChange={e => setWalkinPriceOverride(e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                   <span className="text-[10px] text-slate-500">Change only for a counter deal</span>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Collected at Counter (৳)</label>
-                  <input type="number" min={0} max={walkinEffectivePrice} value={walkinPaid} onChange={e => setWalkinPaid(Number(e.target.value))} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={0} max={walkinEffectivePrice} value={walkinPaid} onChange={e => setWalkinPaid(Number(e.target.value))} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                   <span className="text-[10px] text-slate-500">{walkinDue > 0 ? `Due at arena: ৳${walkinDue.toLocaleString()}` : 'Paid in full'}</span>
                 </div>
               </div>
 
               <div>
                 <label className="block text-slate-300 mb-1">Payment Method</label>
-                <select value={walkinMethod} onChange={e => setWalkinMethod(e.target.value)} disabled={Number(walkinPaid) <= 0} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white disabled:opacity-50">
+                <select value={walkinMethod} onChange={e => setWalkinMethod(e.target.value)} disabled={Number(walkinPaid) <= 0} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg disabled:opacity-50">
                   <option value="cash">Cash (Counter)</option>
                   <option value="bkash">bKash Merchant</option>
                   <option value="nagad">Nagad</option>
@@ -393,13 +393,13 @@ export default function AdminSchedulePage() {
 
               <div>
                 <label className="block text-slate-300 mb-1">Notes (optional)</label>
-                <input type="text" value={walkinNotes} onChange={e => setWalkinNotes(e.target.value)} placeholder="e.g. Regular Friday squad" className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                <input type="text" value={walkinNotes} onChange={e => setWalkinNotes(e.target.value)} placeholder="e.g. Regular Friday squad" className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
               </div>
 
               {walkinError && (<div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px]">{walkinError}</div>)}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={walkinSubmitting} onClick={() => setWalkinSlotDef(null)} className="flex-1 py-2 rounded-xl bg-white/5 text-slate-300 font-bold disabled:opacity-50">
+                <button type="button" disabled={walkinSubmitting} onClick={() => setWalkinSlotDef(null)} className="flex-1 py-2 rounded-xl bg-veil/5 text-slate-300 font-bold disabled:opacity-50">
                   Cancel
                 </button>
                 <button type="submit" disabled={walkinSubmitting} className="flex-1 py-2 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black uppercase disabled:opacity-60">

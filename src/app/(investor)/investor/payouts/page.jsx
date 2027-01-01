@@ -29,8 +29,8 @@ export default function InvestorPayoutsPage() {
 
     if (isLoadingData && !activeInvestor) {
         return (<div className="w-full max-w-2xl space-y-4" aria-busy="true">
-            <div className="h-10 w-64 rounded-xl bg-white/5 animate-pulse"/>
-            <div className="h-64 rounded-2xl bg-white/5 animate-pulse"/>
+            <div className="h-10 w-64 rounded-xl bg-veil/5 animate-pulse"/>
+            <div className="h-64 rounded-2xl bg-veil/5 animate-pulse"/>
         </div>);
     }
 
@@ -57,7 +57,7 @@ export default function InvestorPayoutsPage() {
             {activeInvestor && (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                     <div>
-                        <h2 className="text-sm font-bold text-white uppercase tracking-wider font-sans">
+                        <h2 className="text-sm font-bold text-fg uppercase tracking-wider font-sans">
                             {activeInvestor.name} · Payout History &amp; Invoices
                         </h2>
                         <p className="text-xs text-slate-400 mt-0.5">
@@ -72,7 +72,7 @@ export default function InvestorPayoutsPage() {
                             <button
                                 type="button"
                                 onClick={handlePreviewAllStatement}
-                                className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                className="px-3 py-2 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                             >
                                 <FileText className="w-3.5 h-3.5 text-emerald-400"/>
                                 <span>Full Statement</span>
@@ -90,10 +90,10 @@ export default function InvestorPayoutsPage() {
                 </div>
             )}
 
-            <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl">
+            <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl">
                 {isLoadingData && myPayouts.length === 0 ? (
                     <div className="space-y-3" aria-busy="true">
-                        {[1, 2, 3].map(n => <div key={n} className="h-12 rounded-xl bg-white/5 animate-pulse"/>)}
+                        {[1, 2, 3].map(n => <div key={n} className="h-12 rounded-xl bg-veil/5 animate-pulse"/>)}
                     </div>
                 ) : myPayouts.length === 0 ? (
                     <div className="py-10 text-center space-y-2">
@@ -104,7 +104,7 @@ export default function InvestorPayoutsPage() {
                         </div>
                     </div>
                 ) : (
-                    <div className="divide-y divide-white/[0.05]">
+                    <div className="divide-y divide-veil/[0.05]">
                         {myPayouts.map(pay => {
                             const mFin = pay.month ? calculateMonthlyFinance(pay.month) : null;
                             const voucher = buildPayoutInvoice(pay, activeInvestor, mFin, siteSettings);
@@ -115,10 +115,10 @@ export default function InvestorPayoutsPage() {
                                             <CheckCircle2 className="w-4 h-4" />
                                         </div>
                                         <div className="min-w-0">
-                                            <div className="text-xs font-bold text-white truncate flex items-center gap-2 flex-wrap">
+                                            <div className="text-xs font-bold text-fg truncate flex items-center gap-2 flex-wrap">
                                                 <span>{pay.month ? formatMonth(pay.month) : 'Dividend payout'}</span>
                                                 {pay.paymentMethod && (
-                                                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400 font-normal">
+                                                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-veil/5 border border-veil/10 text-slate-400 font-normal">
                                                         {paymentMethodLabel(pay.paymentMethod)}
                                                     </span>
                                                 )}
@@ -141,7 +141,7 @@ export default function InvestorPayoutsPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => openInvoice(voucher, 'a4')}
-                                                className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1.5 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-slate-200 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                                                 title="Preview A4 Payout Voucher"
                                             >
                                                 <FileText className="w-3.5 h-3.5 text-emerald-400"/>
@@ -150,7 +150,7 @@ export default function InvestorPayoutsPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => openInvoice(voucher, 'token')}
-                                                className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-amber-300 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                                className="px-2.5 py-1.5 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-amber-300 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                                                 title="Preview 2nd Token Slip"
                                             >
                                                 <Receipt className="w-3.5 h-3.5"/>
@@ -172,7 +172,7 @@ export default function InvestorPayoutsPage() {
                         })}
 
                         <div className="pt-5 mt-2 flex items-center justify-between border-t border-emerald-500/15">
-                            <span className="text-xs font-bold text-white">Total received</span>
+                            <span className="text-xs font-bold text-fg">Total received</span>
                             <span className="font-mono font-black text-emerald-400 text-sm">
                                 {formatMoney(totalReceived)}
                             </span>
@@ -182,11 +182,11 @@ export default function InvestorPayoutsPage() {
             </div>
 
             {myCustomVouchers.length > 0 && (
-                <div className="bg-[#0c131a]/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl space-y-3">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="bg-surface/95 border border-emerald-500/15 rounded-2xl p-5 sm:p-7 shadow-xl space-y-3">
+                    <h3 className="text-xs font-bold text-fg uppercase tracking-wider">
                         Additional Partner Invoices &amp; Vouchers ({myCustomVouchers.length})
                     </h3>
-                    <div className="divide-y divide-white/[0.05]">
+                    <div className="divide-y divide-veil/[0.05]">
                         {myCustomVouchers.map(inv => (
                             <div key={inv.id || inv.invoiceNumber} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3 text-xs">
                                 <div className="min-w-0">
@@ -195,11 +195,11 @@ export default function InvestorPayoutsPage() {
                                     <div className="text-[11px] font-mono text-slate-500">{inv.issueDate} · {inv.statusBadge}</div>
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
-                                    <span className="font-mono font-bold text-white mr-1">{formatMoney(inv.totalAmount)}</span>
+                                    <span className="font-mono font-bold text-fg mr-1">{formatMoney(inv.totalAmount)}</span>
                                     <button
                                         type="button"
                                         onClick={() => openInvoice(inv)}
-                                        className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 font-bold text-[11px] cursor-pointer"
+                                        className="px-2.5 py-1.5 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-slate-200 font-bold text-[11px] cursor-pointer"
                                     >
                                         View
                                     </button>

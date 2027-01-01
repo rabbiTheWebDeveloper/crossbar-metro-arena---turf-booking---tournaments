@@ -7,7 +7,7 @@ import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
 import { Search, Pencil, Users, Phone, Mail, Shirt, CreditCard, CheckCircle2, AlertTriangle, Loader2, Trash2, FileText, Download } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
-const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-sm text-white placeholder:text-slate-500 outline-none transition-colors';
+const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-sm text-fg placeholder:text-slate-500 outline-none transition-colors';
 const PAYMENT_METHODS = ['bkash', 'nagad', 'rocket', 'bank', 'card', 'cash', 'pay_at_turf'];
 
 const isConfirmed = (r) => r.status === 'confirmed' || r.status === 'verified';
@@ -131,9 +131,9 @@ export default function AdminRegistrationsPage() {
     return (<div className="space-y-5 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">Tournament registrations</h2>
+          <h2 className="text-xl font-black text-fg font-display">Tournament registrations</h2>
           <p className="text-xs text-slate-400">
             Every team that registered for a cup: squad list, captain contact, jersey colour and entry-fee payment. Open a card to view or edit any detail.
           </p>
@@ -144,14 +144,14 @@ export default function AdminRegistrationsPage() {
             <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="Team, captain, phone, player, cup..." className={`${inputCls} pl-9`}/>
           </div>
           <div className="app-tab-strip text-xs">
-            {['all', 'pending', 'confirmed', 'rejected'].map(s => (<button key={s} type="button" onClick={() => setFilter(s)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold capitalize transition-colors cursor-pointer ${filter === s ? 'bg-lime-400 text-slate-950 font-black' : 'bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white'}`}>
-              {s} <span className="font-mono opacity-70">{counts[s]}</span>
+            {['all', 'pending', 'confirmed', 'rejected'].map(s => (<button key={s} type="button" onClick={() => setFilter(s)} className={`px-3 py-2 rounded-xl whitespace-nowrap font-bold capitalize transition-colors cursor-pointer ${filter === s ? 'bg-lime-400 text-slate-950 font-black' : 'bg-surface border border-veil/10 text-slate-400 hover:text-fg'}`}>
+              {s} <span className="font-mono opacity-80">{counts[s]}</span>
             </button>))}
           </div>
         </div>
       </div>
 
-      {filtered.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/5 text-slate-400 text-xs">
+      {filtered.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/5 text-slate-400 text-xs">
         No tournament registrations found.
       </div>) : (<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {filtered.map(reg => {
@@ -159,13 +159,13 @@ export default function AdminRegistrationsPage() {
           const rejected = reg.status === 'rejected';
           const squad = playersOf(reg);
           return (<div key={reg.id} className={`p-5 rounded-3xl border text-xs space-y-3 transition-all ${confirmed
-                ? 'bg-[#0a1210] border-emerald-500/30'
+                ? 'bg-tint-emerald border-emerald-500/30'
                 : rejected
-                    ? 'bg-[#150a0a] border-rose-500/20 opacity-70'
-                    : 'bg-[#0c131a] border-amber-400/30'}`}>
+                    ? 'bg-tint-rose border-rose-500/20 opacity-80'
+                    : 'bg-surface border-amber-400/30'}`}>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="font-bold text-white text-sm truncate">{reg.teamName}</div>
+                <div className="font-bold text-fg text-sm truncate">{reg.teamName}</div>
                 <div className="text-lime-400 font-bold truncate">{reg.tournamentTitle}</div>
               </div>
               <span className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase font-mono shrink-0 ${confirmed
@@ -178,26 +178,26 @@ export default function AdminRegistrationsPage() {
             </div>
 
             <div className="space-y-1 text-slate-400">
-              <div className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-slate-500"/> <span className="text-white font-medium">{reg.captainName}</span> · <span className="font-mono">{reg.captainPhone}</span></div>
+              <div className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-slate-500"/> <span className="text-fg font-medium">{reg.captainName}</span> · <span className="font-mono">{reg.captainPhone}</span></div>
               {reg.captainEmail && <div className="flex items-center gap-1.5 truncate"><Mail className="w-3 h-3 text-slate-500"/> {reg.captainEmail}</div>}
               <div className="flex items-center gap-1.5"><Users className="w-3 h-3 text-slate-500"/> {squad.length || reg.playerCount || 0} players{reg.jerseyColor ? <> · <Shirt className="w-3 h-3 text-slate-500"/> {reg.jerseyColor}</> : null}</div>
               <div className="flex items-center gap-1.5"><CreditCard className="w-3 h-3 text-slate-500"/> ৳{(reg.amount || 0).toLocaleString()} · {reg.paymentMethod}{reg.transactionId ? <span className="font-mono text-slate-500"> · Trx {reg.transactionId}</span> : null}</div>
               {squad.length > 0 && (<div className="pt-1 flex flex-wrap gap-1">
-                {squad.slice(0, 8).map((p, i) => <span key={i} className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 text-[11px]">{p}</span>)}
+                {squad.slice(0, 8).map((p, i) => <span key={i} className="px-1.5 py-0.5 rounded-md bg-veil/5 border border-veil/10 text-slate-300 text-[11px]">{p}</span>)}
                 {squad.length > 8 && <span className="px-1.5 py-0.5 text-slate-500 text-[11px]">+{squad.length - 8} more</span>}
               </div>)}
               {reg.notes && <div className="text-[11px] text-slate-500 italic">“{reg.notes}”</div>}
               <RecordAuditMeta record={reg} compact className="pt-1" fallbackCreatedBy={reg.captainName ? `${reg.captainName} (Online)` : 'Captain'} />
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => openEdit(reg)} className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-bold cursor-pointer flex items-center gap-1">
+            <div className="pt-3 border-t border-veil/10 flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => openEdit(reg)} className="px-2.5 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-200 font-bold cursor-pointer flex items-center gap-1">
                 <Pencil className="w-3 h-3"/> Edit
               </button>
               <button
                 type="button"
                 onClick={() => openInvoice(buildRegistrationInvoice(reg, siteSettings))}
-                className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold cursor-pointer inline-flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold cursor-pointer inline-flex items-center gap-1"
                 title="Preview registration invoice"
               >
                 <FileText className="w-3 h-3 text-lime-400"/> Invoice
@@ -215,15 +215,15 @@ export default function AdminRegistrationsPage() {
                 <button type="button" onClick={() => setStatus(reg, 'confirmed')} className="flex-1 py-1.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black cursor-pointer">
                   Approve
                 </button>
-                <button type="button" onClick={() => setStatus(reg, 'rejected')} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold cursor-pointer">
+                <button type="button" onClick={() => setStatus(reg, 'rejected')} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 font-bold cursor-pointer">
                   Reject
                 </button>
               </>)}
-              {(confirmed || rejected) && (<button type="button" onClick={() => setStatus(reg, 'pending')} className="ml-auto px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 font-bold cursor-pointer">
+              {(confirmed || rejected) && (<button type="button" onClick={() => setStatus(reg, 'pending')} className="ml-auto px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-400 font-bold cursor-pointer">
                 Back to pending
               </button>)}
               {isAdmin && (
-                <button type="button" onClick={() => handleDelete(reg)} title="Delete registration (Super Admin only)" aria-label={`Delete ${reg.teamName}`} className="p-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 cursor-pointer">
+                <button type="button" onClick={() => handleDelete(reg)} title="Delete registration (Super Admin only)" aria-label={`Delete ${reg.teamName}`} className="p-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 cursor-pointer">
                   <Trash2 className="w-3.5 h-3.5"/>
                 </button>
               )}
@@ -234,14 +234,14 @@ export default function AdminRegistrationsPage() {
 
       {/* VIEW / EDIT MODAL */}
       {editing && form && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-        <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
+        <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="flex items-center justify-between pb-3 border-b border-veil/10">
             <div>
-              <h3 className="text-base font-bold text-white font-display">Registration details</h3>
+              <h3 className="text-base font-bold text-fg font-display">Registration details</h3>
               <p className="text-[11px] text-slate-400 font-mono">{editing.tournamentTitle} · submitted {editing.createdAt || editing.registeredAt ? new Date(editing.createdAt || editing.registeredAt).toLocaleString() : '—'}</p>
               <RecordAuditMeta record={editing} className="mt-1.5" fallbackCreatedBy={editing.captainName ? `${editing.captainName} (Online)` : 'Captain'} />
             </div>
-            <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-white cursor-pointer">✕</button>
+            <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-fg cursor-pointer">✕</button>
           </div>
 
           <form onSubmit={handleSave} className="space-y-3 text-xs">
@@ -313,7 +313,7 @@ export default function AdminRegistrationsPage() {
                   <Trash2 className="w-3.5 h-3.5"/> Delete
                 </button>
               )}
-              <button type="button" onClick={() => setEditing(null)} className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer">Cancel</button>
+              <button type="button" onClick={() => setEditing(null)} className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold cursor-pointer">Cancel</button>
               <button type="submit" disabled={saving} className="flex-1 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2">
                 {saving && <Loader2 className="w-4 h-4 animate-spin"/>} Save changes
               </button>

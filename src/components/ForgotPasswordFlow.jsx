@@ -156,7 +156,7 @@ export function ForgotPasswordFlow({
                                 value={identifier}
                                 onChange={e => setIdentifier(e.target.value)}
                                 placeholder="01XXXXXXXXX or name@email.com"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-fg placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>
@@ -174,7 +174,7 @@ export function ForgotPasswordFlow({
             {step === 'reset' && (
                 <form onSubmit={submitReset} className="space-y-3.5">
                     <p className="text-slate-300 leading-relaxed">
-                        Enter the 6-digit code sent to <strong className="text-white">{maskedEmail || 'your email'}</strong> and choose a new password.
+                        Enter the 6-digit code sent to <strong className="text-fg">{maskedEmail || 'your email'}</strong> and choose a new password.
                     </p>
                     <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
@@ -200,7 +200,7 @@ export function ForgotPasswordFlow({
                                 value={code}
                                 onChange={e => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
                                 placeholder="000000"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white font-mono tracking-[0.3em] placeholder:tracking-normal placeholder:text-slate-500 outline-none"
+                                className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-fg font-mono tracking-[0.3em] placeholder:tracking-normal placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>
@@ -218,12 +218,12 @@ export function ForgotPasswordFlow({
                                 value={newPassword}
                                 onChange={e => setNewPassword(e.target.value)}
                                 placeholder="Min 6 characters"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-10 text-sm text-fg placeholder:text-slate-500 outline-none"
                             />
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(v => !v)}
-                                className="absolute right-3 text-slate-400 hover:text-white cursor-pointer"
+                                className="absolute right-3 text-slate-400 hover:text-fg cursor-pointer"
                                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                             >
                                 {showPassword ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
@@ -244,7 +244,7 @@ export function ForgotPasswordFlow({
                                 value={confirmPassword}
                                 onChange={e => setConfirmPassword(e.target.value)}
                                 placeholder="Re-enter new password"
-                                className="w-full bg-[#080d12] border border-white/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 outline-none"
+                                className="w-full bg-sunken border border-veil/10 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-3 text-sm text-fg placeholder:text-slate-500 outline-none"
                             />
                         </div>
                     </div>
@@ -260,7 +260,7 @@ export function ForgotPasswordFlow({
                     <button
                         type="button"
                         onClick={() => { setStep('request'); setError(''); setInfo(''); }}
-                        className="w-full text-center text-slate-400 hover:text-white text-[11px] cursor-pointer"
+                        className="w-full text-center text-slate-400 hover:text-fg text-[11px] cursor-pointer"
                     >
                         Use a different mobile number or email
                     </button>
@@ -283,13 +283,13 @@ export function ForgotPasswordFlow({
             )}
 
             {step !== 'done' && whatsappUrl && (
-                <div className="pt-3 border-t border-white/10 space-y-2 text-[11px] text-slate-400">
+                <div className="pt-3 border-t border-veil/10 space-y-2 text-[11px] text-slate-400">
                     <p>Don&apos;t have an email on your account? Message the arena desk on WhatsApp:</p>
                     <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#25D366] font-bold hover:underline"
+                        className="inline-flex items-center gap-1.5 text-whatsapp font-bold hover:underline"
                     >
                         <MessageSquare className="w-3.5 h-3.5"/>
                         <span>Message the arena desk</span>

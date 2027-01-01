@@ -53,7 +53,7 @@ export function GallerySection() {
 
                 <div className="mt-10 lg:mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.53fr)_minmax(0,1fr)_320px]">
                     {photos.length > 0 ? photos.map((photo, i) => (
-                        <Link key={photo.id || photo.url} href="/gallery" className={`group relative block overflow-hidden rounded-[22px] bg-panel h-[280px] sm:h-[380px] lg:h-[457px] ${i === 1 ? 'hidden sm:block' : ''}`}>
+                        <Link key={photo.id || photo.url} href="/gallery" className={`theme-dark group relative block overflow-hidden rounded-[22px] bg-panel h-[280px] sm:h-[380px] lg:h-[457px] ${i === 1 ? 'hidden sm:block' : ''}`}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={photo.url} alt={photo.title || photo.caption || 'Crossbar Metro Arena'} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                             {photo.title ? (
@@ -64,7 +64,7 @@ export function GallerySection() {
                             ) : null}
                         </Link>
                     )) : (
-                        <div className="flex items-center justify-center rounded-[22px] border border-hairline bg-panel p-8 text-center text-[15px] text-paper/60 h-[220px] lg:h-[457px] lg:col-span-2">
+                        <div className="flex items-center justify-center rounded-[22px] border border-hairline bg-panel p-8 text-center text-[15px] text-paper/65 h-[220px] lg:h-[457px] lg:col-span-2">
                             Photos from the arena will appear here as soon as they are added to the gallery.
                         </div>
                     )}
@@ -90,15 +90,15 @@ export function GallerySection() {
                             {upcoming.map(({ t, availability }) => (
                                 <li key={t.id} className="flex flex-col gap-4 border-t border-hairline py-6 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="min-w-0">
-                                        <div className="font-code text-[12px] uppercase tracking-[0.14em] text-paper/55">{t.dates}{t.format ? ` · ${t.format}` : ''}</div>
+                                        <div className="font-code text-[12px] uppercase tracking-[0.14em] text-paper/65">{t.dates}{t.format ? ` · ${t.format}` : ''}</div>
                                         <div className="mt-1.5 text-[20px] font-semibold text-paper">{t.title}</div>
-                                        <div className="mt-1 text-[15px] text-paper/60">
+                                        <div className="mt-1 text-[15px] text-paper/65">
                                             Entry {bdt(t.entryFee)}{Number(t.prizePool) > 0 ? ` · Prize pool ${bdt(t.prizePool)}` : ''}{Number(t.maxTeams) > 0 ? ` · ${Math.max(0, Number(t.maxTeams) - Number(t.registeredCount || 0))} of ${t.maxTeams} places left` : ''}
                                         </div>
                                     </div>
                                     {availability === 'open'
                                         ? <Button size="sm" onClick={() => setRegistering(t)} className="shrink-0 self-start sm:self-auto">Register team</Button>
-                                        : <span className="shrink-0 self-start rounded-md border border-hairline px-3 py-1.5 font-code text-[12px] uppercase tracking-[0.1em] text-paper/55 sm:self-auto">{availability === 'full' ? 'Full' : 'Registration closed'}</span>}
+                                        : <span className="shrink-0 self-start rounded-md border border-hairline px-3 py-1.5 font-code text-[12px] uppercase tracking-[0.1em] text-paper/65 sm:self-auto">{availability === 'full' ? 'Full' : 'Registration closed'}</span>}
                                 </li>
                             ))}
                         </ul>
@@ -145,7 +145,7 @@ export function MatchdaySection() {
                                     <span className="font-bigs text-[52px] font-bold leading-none text-neon">{latest.homeScore}–{latest.awayScore}</span>
                                     <span className="text-right text-[18px] font-semibold leading-tight text-paper">{latest.awayTeam}</span>
                                 </div>
-                                <p className="mt-5 text-[15px] leading-[1.5] text-paper/60">
+                                <p className="mt-5 text-[15px] leading-[1.5] text-paper/65">
                                     {latest.date}{latest.slotDisplay ? ` · ${latest.slotDisplay}` : ''}
                                     {latest.scorers && latest.scorers.length > 0 ? ` · Goals: ${latest.scorers.map(s => `${s.playerName} (${s.minute}')`).join(', ')}` : ''}
                                 </p>
@@ -154,7 +154,7 @@ export function MatchdaySection() {
                                 ) : null}
                             </>
                         ) : (
-                            <p className="mt-6 text-[16px] leading-[1.5] text-paper/60">No match scores have been posted yet. Results appear here once the arena desk publishes them.</p>
+                            <p className="mt-6 text-[16px] leading-[1.5] text-paper/65">No match scores have been posted yet. Results appear here once the arena desk publishes them.</p>
                         )}
                         <Link href="/results" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-[15px] font-medium text-neon hover:underline underline-offset-4">Results &amp; standings <ArrowRight className="h-4 w-4" /></Link>
                     </article>
@@ -166,10 +166,10 @@ export function MatchdaySection() {
                                 {scorers.map((s, i) => (
                                     <li key={s.id || `${s.name}-${i}`} className="flex items-center justify-between gap-3 border-b border-hairline py-3 last:border-b-0">
                                         <span className="flex min-w-0 items-center gap-3">
-                                            <span className={`font-code text-[13px] ${i === 0 ? 'text-neon' : 'text-paper/45'}`}>{String(i + 1).padStart(2, '0')}</span>
+                                            <span className={`font-code text-[13px] ${i === 0 ? 'text-neon' : 'text-paper/65'}`}>{String(i + 1).padStart(2, '0')}</span>
                                             <span className="min-w-0">
                                                 <span className="block truncate text-[16px] font-medium text-paper">{s.name}</span>
-                                                <span className="block truncate text-[13px] text-paper/50">{s.teamName}</span>
+                                                <span className="block truncate text-[13px] text-paper/65">{s.teamName}</span>
                                             </span>
                                         </span>
                                         <span className="font-bigs text-[26px] font-bold leading-none text-paper">{s.goals}</span>
@@ -177,7 +177,7 @@ export function MatchdaySection() {
                                 ))}
                             </ol>
                         ) : (
-                            <p className="mt-6 text-[16px] leading-[1.5] text-paper/60">No goal scorers registered yet. Match statistics update after certified fixtures.</p>
+                            <p className="mt-6 text-[16px] leading-[1.5] text-paper/65">No goal scorers registered yet. Match statistics update after certified fixtures.</p>
                         )}
                         <Link href="/results" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-[15px] font-medium text-neon hover:underline underline-offset-4">Full leaderboard <ArrowRight className="h-4 w-4" /></Link>
                     </article>
@@ -193,12 +193,12 @@ export function MatchdaySection() {
                                 {open.slice(0, 2).map(c => (
                                     <li key={c.id} className="border-t border-hairline py-3">
                                         <span className="block text-[16px] font-medium text-paper">{c.teamName}</span>
-                                        <span className="block text-[13px] text-paper/50">{c.date} · {c.timeSlot}{c.level ? ` · ${c.level}` : ''}</span>
+                                        <span className="block text-[13px] text-paper/65">{c.date} · {c.timeSlot}{c.level ? ` · ${c.level}` : ''}</span>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <p className="mt-5 text-[16px] leading-[1.5] text-paper/60">Post a challenge and let other squads pick it up.</p>
+                            <p className="mt-5 text-[16px] leading-[1.5] text-paper/65">Post a challenge and let other squads pick it up.</p>
                         )}
                         <div className="mt-auto flex flex-wrap gap-3 pt-8">
                             <Button size="sm" href="/matches">Challenge board</Button>

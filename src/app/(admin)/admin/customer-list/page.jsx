@@ -11,7 +11,7 @@ import { formatMoney, formatDate, paymentMethodLabel } from '@/data/finance';
 export const dynamic = 'force-dynamic';
 
 const PAGE_SIZE = 25;
-const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 outline-none transition-colors';
+const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-xs text-fg placeholder:text-slate-500 outline-none transition-colors';
 
 const BOOKING_STATUS_META = {
     paid_full: { label: 'Paid', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
@@ -217,9 +217,9 @@ export default function AdminCustomerListPage() {
     return (<div className="space-y-5 animate-fade-in font-sans">
 
       {/* HEADER */}
-      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4 border-b border-white/10">
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">Customer Booking List</h2>
+          <h2 className="text-xl font-black text-fg font-display">Customer Booking List</h2>
           <p className="text-xs text-slate-400 max-w-2xl mt-0.5">
             Every customer grouped with all of their bookings in one place. Expand any customer to inspect their complete multi-booking history, teams, payment status, and due balances.
           </p>
@@ -229,7 +229,7 @@ export default function AdminCustomerListPage() {
             type="button"
             onClick={toggleExpandAll}
             disabled={customers.length === 0}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+            className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
           >
             <ChevronsUpDown className="w-3.5 h-3.5"/>
             <span>{allOnPageExpanded ? 'Collapse all' : 'Expand all'}</span>
@@ -238,7 +238,7 @@ export default function AdminCustomerListPage() {
             type="button"
             onClick={exportCsv}
             disabled={customers.length === 0}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+            className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5"/>
             <span>Export CSV</span>
@@ -253,7 +253,7 @@ export default function AdminCustomerListPage() {
           <button
             type="button"
             onClick={load}
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+            className="p-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 hover:text-fg cursor-pointer"
             title="Reload from database"
             aria-label="Reload customer list"
           >
@@ -264,16 +264,16 @@ export default function AdminCustomerListPage() {
 
       {/* KPI CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Booked customers</span>
             <Users className="w-4 h-4 text-emerald-400"/>
           </div>
-          <div className="text-xl sm:text-3xl font-black font-mono text-white">{overview.bookedCustomers}</div>
+          <div className="text-xl sm:text-3xl font-black font-mono text-fg">{overview.bookedCustomers}</div>
           <div className="text-[11px] text-slate-500 font-mono">{overview.totalCustomers} total customers</div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Repeat (2+)</span>
             <Repeat className="w-4 h-4 text-lime-400"/>
@@ -282,16 +282,16 @@ export default function AdminCustomerListPage() {
           <div className="text-[11px] text-slate-500 font-mono">{repeatRate}% repeat rate</div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Active bookings</span>
             <Layers className="w-4 h-4 text-sky-400"/>
           </div>
-          <div className="text-xl sm:text-3xl font-black font-mono text-white">{overview.totalBookings}</div>
+          <div className="text-xl sm:text-3xl font-black font-mono text-fg">{overview.totalBookings}</div>
           <div className="text-[11px] text-slate-500 font-mono">avg {avgBookings} / customer</div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Collected / Due</span>
             <Wallet className="w-4 h-4 text-amber-400"/>
@@ -321,7 +321,7 @@ export default function AdminCustomerListPage() {
                 onClick={() => setSegment(seg.key)}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${active
                   ? 'bg-lime-400 text-slate-950 border-lime-400'
-                  : 'bg-[#0c131a] text-slate-400 border-white/10 hover:text-white'}`}
+                  : 'bg-surface text-slate-400 border-veil/10 hover:text-fg'}`}
               >
                 {seg.label}{' '}
                 <span className={`font-mono ml-1 ${active ? 'text-slate-950/75' : 'text-slate-500'}`}>{count}</span>
@@ -362,7 +362,7 @@ export default function AdminCustomerListPage() {
         <div className="lg:col-span-2 flex gap-2">
           <input type="date" value={toDate} onChange={e => setToDate(e.target.value)} title="Bookings to date" aria-label="To date" className={`${inputCls} font-mono flex-1`}/>
           {hasActiveFilters && (
-            <button type="button" onClick={clearFilters} className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-bold cursor-pointer shrink-0">
+            <button type="button" onClick={clearFilters} className="px-2.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 hover:text-fg text-xs font-bold cursor-pointer shrink-0">
               Clear
             </button>
           )}
@@ -378,12 +378,12 @@ export default function AdminCustomerListPage() {
 
       {/* CUSTOMER MULTI-BOOKING LIST */}
       {loading && customers.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs flex items-center justify-center gap-2">
+        <div className="p-12 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin"/> Loading customers and bookings…
         </div>
       ) : customers.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs space-y-2">
-          <div className="text-sm font-bold text-white">No matching customers found.</div>
+        <div className="p-12 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs space-y-2">
+          <div className="text-sm font-bold text-fg">No matching customers found.</div>
           <p>Try clearing your search or switching to &ldquo;All Customers&rdquo; to include customers with zero bookings.</p>
         </div>
       ) : (
@@ -402,17 +402,17 @@ export default function AdminCustomerListPage() {
               });
 
               return (
-                <div key={c.id} className={`rounded-2xl bg-[#0c131a] border transition-all overflow-hidden ${isExpanded ? 'border-lime-400/35 shadow-lg shadow-black/40' : 'border-white/5 hover:border-white/15'}`}>
+                <div key={c.id} className={`rounded-2xl bg-surface border transition-all overflow-hidden ${isExpanded ? 'border-lime-400/35 shadow-lg shadow-black/40' : 'border-veil/5 hover:border-veil/15'}`}>
                   {/* CUSTOMER SUMMARY HEADER ROW */}
                   <div className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 text-xs">
                     {/* Left: Identity & Contact */}
                     <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                      <div className={`w-10 h-10 rounded-full font-black flex items-center justify-center text-sm font-mono shrink-0 ${isMulti ? 'bg-lime-400 text-slate-950' : 'bg-white/10 text-white'}`}>
+                      <div className={`w-10 h-10 rounded-full font-black flex items-center justify-center text-sm font-mono shrink-0 ${isMulti ? 'bg-lime-400 text-slate-950' : 'bg-veil/10 text-fg'}`}>
                         {(c.name || '?').charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-white text-sm truncate">{c.name}</span>
+                          <span className="font-bold text-fg text-sm truncate">{c.name}</span>
                           {c.hasLogin && (
                             <span title="Has customer login account" className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[10px] font-mono">
                               <ShieldCheck className="w-3 h-3"/> Login
@@ -423,11 +423,11 @@ export default function AdminCustomerListPage() {
                               {st.allBookingsCount} bookings · repeat
                             </span>
                           ) : st.allBookingsCount === 1 ? (
-                            <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 text-[10px] font-mono font-bold uppercase">
+                            <span className="px-2 py-0.5 rounded-md bg-veil/5 border border-veil/10 text-slate-300 text-[10px] font-mono font-bold uppercase">
                               1 booking
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-500 text-[10px] font-mono uppercase">
+                            <span className="px-2 py-0.5 rounded-md bg-veil/5 border border-veil/10 text-slate-500 text-[10px] font-mono uppercase">
                               No bookings
                             </span>
                           )}
@@ -465,7 +465,7 @@ export default function AdminCustomerListPage() {
                           <div className="flex flex-wrap items-center gap-1 pt-0.5">
                             <span className="text-[10px] text-slate-500 uppercase font-mono mr-0.5">Teams:</span>
                             {c.teams.slice(0, 4).map(t => (
-                              <span key={t} className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-slate-300 text-[10px]">
+                              <span key={t} className="px-1.5 py-0.5 rounded bg-veil/[0.04] border border-veil/10 text-slate-300 text-[10px]">
                                 {t}
                               </span>
                             ))}
@@ -478,11 +478,11 @@ export default function AdminCustomerListPage() {
                     </div>
 
                     {/* Right: Stats + Expand toggle */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-2.5 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
-                      <div className="grid grid-cols-3 gap-3 text-center sm:text-right font-mono bg-[#080d12]/70 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-2.5 lg:pt-0 border-t lg:border-t-0 border-veil/[0.06]">
+                      <div className="grid grid-cols-3 gap-3 text-center sm:text-right font-mono bg-sunken/70 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
                         <div>
                           <div className="text-[10px] text-slate-500 uppercase">Bookings</div>
-                          <div className="text-sm font-black text-white">
+                          <div className="text-sm font-black text-fg">
                             {st.totalBookings || 0}
                             {st.cancelledCount > 0 && <span className="text-[10px] text-rose-400 font-normal ml-1">(-{st.cancelledCount})</span>}
                           </div>
@@ -513,7 +513,7 @@ export default function AdminCustomerListPage() {
                         aria-expanded={isExpanded}
                         className={`w-full sm:w-auto justify-center px-3 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 disabled:opacity-35 disabled:cursor-not-allowed ${isExpanded
                           ? 'bg-lime-400 text-slate-950 border-lime-400'
-                          : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'}`}
+                          : 'bg-veil/5 hover:bg-veil/10 text-slate-200 border-veil/10'}`}
                       >
                         <Calendar className="w-3.5 h-3.5"/>
                         <span>{isExpanded ? 'Hide' : `Bookings (${st.allBookingsCount || 0})`}</span>
@@ -524,7 +524,7 @@ export default function AdminCustomerListPage() {
 
                   {/* EXPANDED MULTI-BOOKING TABLE */}
                   {isExpanded && (
-                    <div className="border-t border-white/10 bg-[#080d12]/80 px-4 py-3.5 space-y-3">
+                    <div className="border-t border-veil/10 bg-sunken/80 px-4 py-3.5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                         <div className="flex flex-wrap items-center gap-2 font-mono text-slate-400">
                           <span className="text-lime-400 font-bold uppercase tracking-wider">All Bookings ({c.bookings.length})</span>
@@ -552,7 +552,7 @@ export default function AdminCustomerListPage() {
                                 onClick={() => setBookingStatusFilterById(prev => ({ ...prev, [c.id]: opt.k }))}
                                 className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-colors ${subFilter === opt.k
                                   ? 'bg-lime-400/20 text-lime-300 border border-lime-400/35'
-                                  : 'bg-white/5 text-slate-400 hover:text-white border border-transparent'}`}
+                                  : 'bg-veil/5 text-slate-400 hover:text-fg border border-transparent'}`}
                               >
                                 {opt.l}
                               </button>
@@ -569,11 +569,11 @@ export default function AdminCustomerListPage() {
                           {customerBookings.map(b => {
                             const statusMeta = BOOKING_STATUS_META[b.paymentStatus] || {
                               label: String(b.paymentStatus || '').replaceAll('_', ' '),
-                              cls: 'bg-white/10 text-slate-300 border-white/15'
+                              cls: 'bg-veil/10 text-slate-300 border-veil/15'
                             };
                             const chMeta = CHANNEL_META[b.channel] || CHANNEL_META.online;
                             return (
-                              <div key={b.id} className="p-3 rounded-xl bg-[#0c131a] border border-white/10 space-y-1.5 text-xs">
+                              <div key={b.id} className="p-3 rounded-xl bg-surface border border-veil/10 space-y-1.5 text-xs">
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-1.5 font-mono">
                                     <span className="font-bold text-lime-400">{b.bookingCode}</span>
@@ -586,7 +586,7 @@ export default function AdminCustomerListPage() {
                                 <div className="text-[11px] font-mono text-slate-300">
                                   {formatDate(b.date, { day: 'numeric', month: 'short', year: 'numeric' })} · S{b.slotNumber} ({b.displayTime})
                                 </div>
-                                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-white/[0.05] font-mono">
+                                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-veil/[0.05] font-mono">
                                   <span className="text-slate-300 font-sans truncate max-w-[140px]">{b.teamName}</span>
                                   <span>
                                     <span className="text-emerald-400">{formatMoney(b.collectedAmount)}</span>
@@ -600,9 +600,9 @@ export default function AdminCustomerListPage() {
                         </div>
 
                         {/* DESKTOP BOOKING TABLE */}
-                        <div className="hidden md:block overflow-x-auto rounded-xl border border-white/10">
+                        <div className="hidden md:block overflow-x-auto rounded-xl border border-veil/10">
                           <table className="w-full text-left text-xs">
-                            <thead className="bg-white/[0.03] text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-white/10">
+                            <thead className="bg-veil/[0.03] text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-veil/10">
                               <tr>
                                 <th className="py-2.5 px-3">Code &amp; Type</th>
                                 <th className="py-2.5 px-3">Date &amp; Slot</th>
@@ -613,15 +613,15 @@ export default function AdminCustomerListPage() {
                                 <th className="py-2.5 px-3">Status</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-veil/5">
                               {customerBookings.map(b => {
                                   const statusMeta = BOOKING_STATUS_META[b.paymentStatus] || {
                                       label: String(b.paymentStatus || '').replaceAll('_', ' '),
-                                      cls: 'bg-white/10 text-slate-300 border-white/15'
+                                      cls: 'bg-veil/10 text-slate-300 border-veil/15'
                                   };
                                   const chMeta = CHANNEL_META[b.channel] || CHANNEL_META.online;
                                   return (
-                                    <tr key={b.id} className="hover:bg-white/[0.02]">
+                                    <tr key={b.id} className="hover:bg-veil/[0.02]">
                                       <td className="py-2.5 px-3 whitespace-nowrap">
                                         <div className="font-mono font-bold text-lime-400">{b.bookingCode}</div>
                                         <div className="mt-0.5 flex items-center gap-1">
@@ -636,14 +636,14 @@ export default function AdminCustomerListPage() {
                                         </div>
                                       </td>
                                       <td className="py-2.5 px-3 whitespace-nowrap font-mono">
-                                        <div className="text-white font-semibold">{formatDate(b.date, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+                                        <div className="text-fg font-semibold">{formatDate(b.date, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                                         <div className="text-[11px] text-slate-400 flex items-center gap-1">
                                           <Clock className="w-3 h-3 text-slate-500"/>
                                           <span>S{b.slotNumber} · {b.displayTime}</span>
                                         </div>
                                       </td>
                                       <td className="py-2.5 px-3">
-                                        <div className="text-white font-semibold truncate max-w-[180px]">{b.teamName}</div>
+                                        <div className="text-fg font-semibold truncate max-w-[180px]">{b.teamName}</div>
                                         <div className="text-[11px] text-slate-500 truncate max-w-[180px]">
                                           {b.captainName}{b.seriesLabel ? ` · ${b.seriesLabel}` : ''}
                                         </div>
@@ -677,7 +677,7 @@ export default function AdminCustomerListPage() {
                       </>)}
 
                       {c.notes && (
-                        <div className="text-[11px] text-slate-400 px-3 py-2 rounded-xl bg-white/[0.02] border border-white/5">
+                        <div className="text-[11px] text-slate-400 px-3 py-2 rounded-xl bg-veil/[0.02] border border-veil/5">
                           <span className="text-slate-500 font-semibold">Staff note: </span>{c.notes}
                         </div>
                       )}
@@ -688,7 +688,7 @@ export default function AdminCustomerListPage() {
           })}
 
           {/* PAGINATION */}
-          <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0c131a] border border-white/10 text-[11px] text-slate-400 font-mono">
+          <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-surface border border-veil/10 text-[11px] text-slate-400 font-mono">
             <span>
               Showing {customers.length} of {total} {total === 1 ? 'customer' : 'customers'} · page {page} of {pages}
             </span>
@@ -697,7 +697,7 @@ export default function AdminCustomerListPage() {
                 type="button"
                 disabled={page <= 1 || loading}
                 onClick={() => setPage(p => Math.max(1, p - 1))}
-                className="p-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-white disabled:opacity-30 cursor-pointer"
+                className="p-1.5 rounded-lg bg-veil/5 border border-veil/10 hover:text-fg disabled:opacity-30 cursor-pointer"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="w-4 h-4"/>
@@ -706,7 +706,7 @@ export default function AdminCustomerListPage() {
                 type="button"
                 disabled={page >= pages || loading}
                 onClick={() => setPage(p => Math.min(pages, p + 1))}
-                className="p-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-white disabled:opacity-30 cursor-pointer"
+                className="p-1.5 rounded-lg bg-veil/5 border border-veil/10 hover:text-fg disabled:opacity-30 cursor-pointer"
                 aria-label="Next page"
               >
                 <ChevronRight className="w-4 h-4"/>

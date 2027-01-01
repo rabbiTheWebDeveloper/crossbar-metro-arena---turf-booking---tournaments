@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
 import { CrossbarLogo } from '../../components/CrossbarLogo';
+import { ThemeToggle } from '../../components/ThemeToggle';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../../data/initialData';
 import { slotRate } from '../../lib/pricing';
 import { canOpenAdminPath, canAccessPortal, getDefaultPortalForRole } from '../../lib/permissions';
@@ -24,7 +25,7 @@ const SIDEBAR_COLLAPSE_KEY = 'crossbar_admin_sidebar_collapsed';
 
 const BADGE_STYLES = {
     rose: {
-        active: 'bg-rose-500 text-white shadow-sm shadow-rose-500/30',
+        active: 'bg-rose-600 text-white shadow-sm shadow-rose-500/30',
         idle: 'bg-rose-500/15 text-rose-300 border border-rose-500/30',
         dot: 'bg-rose-400'
     },
@@ -356,17 +357,17 @@ export default function AdminLayout({ children }) {
     // so an allowed user sees the panel at once; anyone else sees the skeleton until the redirect above runs.
     if (!portalAuthorized) {
         return (
-            <div className="admin-app min-h-dvh bg-[#060a0d] text-slate-100 flex items-center justify-center p-6 font-sans">
+            <div className="admin-app min-h-dvh bg-canvas text-slate-100 flex items-center justify-center p-6 font-sans">
                 <div className="w-full max-w-md space-y-4 animate-pulse" aria-busy="true">
-                    <div className="h-10 w-48 rounded-xl bg-[#0c131a] border border-white/5 mx-auto" />
-                    <div className="h-40 rounded-3xl bg-[#0c131a] border border-white/5" />
+                    <div className="h-10 w-48 rounded-xl bg-surface border border-veil/5 mx-auto" />
+                    <div className="h-40 rounded-3xl bg-surface border border-veil/5" />
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="admin-app min-h-dvh bg-[#060a0d] text-slate-100 flex flex-col md:flex-row antialiased font-sans">
+        <div className="admin-app min-h-dvh bg-canvas text-slate-100 flex flex-col md:flex-row antialiased font-sans">
 
             {/* MOBILE BACKDROP OVERLAY */}
             {mobileSidebarOpen && (
@@ -381,7 +382,7 @@ export default function AdminLayout({ children }) {
             <aside
                 aria-label="Admin navigation"
                 className={`
-                    fixed inset-y-0 left-0 z-50 h-dvh bg-[#080d12] border-r border-white/[0.07]
+                    fixed inset-y-0 left-0 z-50 h-dvh bg-sunken border-r border-veil/[0.07]
                     flex flex-col transition-all duration-200 ease-out shadow-2xl shadow-black/60 md:shadow-none
                     ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
                     md:sticky md:top-0 md:h-screen md:shrink-0
@@ -389,7 +390,7 @@ export default function AdminLayout({ children }) {
                 `}
             >
                 {/* SIDEBAR HEADER / BRAND */}
-                <div className={`shrink-0 h-16 px-4 border-b border-white/[0.06] flex items-center ${sidebarCollapsed ? 'justify-between md:justify-center' : 'justify-between'} gap-2`}>
+                <div className={`shrink-0 h-16 px-4 border-b border-veil/[0.06] flex items-center ${sidebarCollapsed ? 'justify-between md:justify-center' : 'justify-between'} gap-2`}>
                     <Link
                         href="/admin"
                         className="flex items-center gap-2.5 min-w-0 group"
@@ -421,7 +422,7 @@ export default function AdminLayout({ children }) {
                     <button
                         type="button"
                         onClick={() => setMobileSidebarOpen(false)}
-                        className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+                        className="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-fg hover:bg-veil/[0.06] transition-colors"
                         aria-label="Close navigation"
                     >
                         <X className="w-5 h-5" />
@@ -432,7 +433,7 @@ export default function AdminLayout({ children }) {
                         <button
                             type="button"
                             onClick={toggleSidebarCollapsed}
-                            className="hidden md:inline-flex p-1.5 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors shrink-0"
+                            className="hidden md:inline-flex p-1.5 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-veil/[0.05] transition-colors shrink-0"
                             title="Collapse sidebar"
                             aria-label="Collapse sidebar"
                         >
@@ -443,11 +444,11 @@ export default function AdminLayout({ children }) {
 
                 {/* Desktop expand button bar when collapsed */}
                 {sidebarCollapsed && (
-                    <div className="hidden md:flex justify-center py-2 border-b border-white/[0.05] shrink-0">
+                    <div className="hidden md:flex justify-center py-2 border-b border-veil/[0.05] shrink-0">
                         <button
                             type="button"
                             onClick={toggleSidebarCollapsed}
-                            className="p-2 rounded-xl text-slate-400 hover:text-emerald-400 hover:bg-white/[0.05] transition-colors"
+                            className="p-2 rounded-xl text-slate-400 hover:text-emerald-400 hover:bg-veil/[0.05] transition-colors"
                             title="Expand sidebar"
                             aria-label="Expand sidebar"
                         >
@@ -457,13 +458,13 @@ export default function AdminLayout({ children }) {
                 )}
 
                 {/* LOGGED-IN USER PROFILE CARD (Sidebar Top) */}
-                <div className={`shrink-0 border-b border-white/[0.06] ${sidebarCollapsed ? 'px-3 py-3 md:px-2 md:py-3' : 'px-3 py-3'}`}>
+                <div className={`shrink-0 border-b border-veil/[0.06] ${sidebarCollapsed ? 'px-3 py-3 md:px-2 md:py-3' : 'px-3 py-3'}`}>
                     {!authChecked ? (
                         <div className={`flex items-center gap-3 px-2 py-1.5 animate-pulse ${sidebarCollapsed ? 'md:justify-center md:px-0' : ''}`}>
-                            <div className="w-10 h-10 rounded-full bg-white/[0.07] shrink-0" />
+                            <div className="w-10 h-10 rounded-full bg-veil/[0.07] shrink-0" />
                             <div className={`min-w-0 flex-1 space-y-1.5 ${sidebarCollapsed ? 'md:hidden' : ''}`}>
-                                <div className="h-3.5 w-24 rounded bg-white/[0.08]" />
-                                <div className="h-2.5 w-16 rounded bg-white/[0.05]" />
+                                <div className="h-3.5 w-24 rounded bg-veil/[0.08]" />
+                                <div className="h-2.5 w-16 rounded bg-veil/[0.05]" />
                             </div>
                         </div>
                     ) : (
@@ -473,8 +474,8 @@ export default function AdminLayout({ children }) {
                             title={`${displayName} · ${roleDisplay}${userSubtext ? ` (${userSubtext})` : ''}`}
                             className={`group flex items-center gap-3 rounded-2xl transition-all duration-150 ${
                                 sidebarCollapsed
-                                    ? 'px-2.5 py-2 md:justify-center md:px-0 md:py-1.5 hover:bg-white/[0.04]'
-                                    : 'px-2.5 py-2 bg-white/[0.025] hover:bg-white/[0.055] border border-white/[0.06] hover:border-amber-400/25'
+                                    ? 'px-2.5 py-2 md:justify-center md:px-0 md:py-1.5 hover:bg-veil/[0.04]'
+                                    : 'px-2.5 py-2 bg-veil/[0.025] hover:bg-veil/[0.055] border border-veil/[0.06] hover:border-amber-400/25'
                             }`}
                         >
                             {/* Circular Avatar with Gold/Sky Ring & Online Green Status Dot */}
@@ -482,21 +483,21 @@ export default function AdminLayout({ children }) {
                                 <div
                                     className={`w-10 h-10 rounded-full flex items-center justify-center font-display font-black text-xs tracking-wide shadow-inner transition-transform duration-150 group-hover:scale-[1.03] ${
                                         isAdmin
-                                            ? 'bg-gradient-to-br from-[#16222c] via-[#101920] to-[#0a1016] text-amber-100 ring-2 ring-amber-400/80 shadow-amber-500/15'
-                                            : 'bg-gradient-to-br from-[#13212c] via-[#0e1821] to-[#091017] text-sky-100 ring-2 ring-sky-400/75 shadow-sky-500/15'
+                                            ? 'bg-gradient-to-br from-raised via-surface to-sunken text-amber-100 ring-2 ring-amber-400/80 shadow-amber-500/15'
+                                            : 'bg-gradient-to-br from-raised via-surface to-sunken text-sky-100 ring-2 ring-sky-400/75 shadow-sky-500/15'
                                     }`}
                                 >
                                     {avatarInitials}
                                 </div>
                                 <span
                                     aria-label="Online"
-                                    className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#080d12] shadow-[0_0_8px_rgba(76,191,2,0.7)]"
+                                    className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-sunken shadow-[0_0_8px_rgba(76,191,2,0.7)]"
                                 />
                             </div>
 
                             {/* User Name, Role & Contact */}
                             <div className={`min-w-0 flex-1 leading-tight ${sidebarCollapsed ? 'md:hidden' : ''}`}>
-                                <div className="text-[13.5px] font-bold text-white group-hover:text-emerald-50 truncate">
+                                <div className="text-[13.5px] font-bold text-fg group-hover:text-emerald-50 truncate">
                                     {displayName}
                                 </div>
                                 <div
@@ -519,7 +520,7 @@ export default function AdminLayout({ children }) {
                 {/* SCROLLABLE GROUPED NAVIGATION */}
                 <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-3 py-4 space-y-5">
                     {navGroups.map((group, groupIdx) => (
-                        <div key={group.id} className={groupIdx > 0 && sidebarCollapsed ? 'md:pt-2 md:border-t md:border-white/[0.05]' : ''}>
+                        <div key={group.id} className={groupIdx > 0 && sidebarCollapsed ? 'md:pt-2 md:border-t md:border-veil/[0.05]' : ''}>
                             <div
                                 className={`px-2.5 mb-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-slate-500 select-none ${
                                     sidebarCollapsed ? 'md:hidden' : ''
@@ -548,8 +549,8 @@ export default function AdminLayout({ children }) {
                                                     : 'justify-between px-3 py-2'
                                             } ${
                                                 isActive
-                                                    ? 'bg-gradient-to-r from-emerald-400/[0.16] via-emerald-400/[0.08] to-transparent text-white font-semibold border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                                                    : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent font-medium'
+                                                    ? 'bg-gradient-to-r from-emerald-400/[0.16] via-emerald-400/[0.08] to-transparent text-fg font-semibold border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                                                    : 'text-slate-400 hover:text-slate-100 hover:bg-veil/[0.04] border border-transparent font-medium'
                                             }`}
                                         >
                                             {/* Left glowing active bar */}
@@ -588,7 +589,7 @@ export default function AdminLayout({ children }) {
                                             {item.badge > 0 && sidebarCollapsed && (
                                                 <span
                                                     aria-hidden="true"
-                                                    className={`hidden md:block absolute top-1.5 right-2.5 w-2 h-2 rounded-full ring-2 ring-[#080d12] ${tone.dot}`}
+                                                    className={`hidden md:block absolute top-1.5 right-2.5 w-2 h-2 rounded-full ring-2 ring-sunken ${tone.dot}`}
                                                 />
                                             )}
                                         </Link>
@@ -600,16 +601,16 @@ export default function AdminLayout({ children }) {
                 </div>
 
                 {/* PINNED BOTTOM UTILITY FOOTER */}
-                <div className="shrink-0 p-3 border-t border-white/[0.07] bg-[#070b10]/80 space-y-1">
+                <div className="shrink-0 p-3 border-t border-veil/[0.07] bg-canvas/80 space-y-1">
                     <Link
                         href="/"
                         title="View website"
-                        className={`flex items-center rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition-colors ${
+                        className={`flex items-center rounded-xl text-xs font-medium text-slate-400 hover:text-fg hover:bg-veil/[0.04] transition-colors ${
                             sidebarCollapsed ? 'gap-2.5 px-3 py-2 md:justify-center md:px-0' : 'justify-between px-3 py-2'
                         }`}
                     >
                         <span className="flex items-center gap-2.5 min-w-0">
-                            <Globe className="w-4 h-4 text-emerald-400/80 shrink-0" />
+                            <Globe className="w-4 h-4 text-emerald-400/90 shrink-0" />
                             <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>View Website</span>
                         </span>
                         {!sidebarCollapsed && <ExternalLink className="w-3 h-3 text-slate-600 shrink-0" />}
@@ -624,11 +625,11 @@ export default function AdminLayout({ children }) {
                                     const r = await switchDemoUser('player');
                                     if (r?.success) router.push('/customer');
                                 }}
-                                className={`w-full flex items-center gap-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition-colors text-left ${
+                                className={`w-full flex items-center gap-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-fg hover:bg-veil/[0.04] transition-colors text-left ${
                                     sidebarCollapsed ? 'px-3 py-2 md:justify-center md:px-0' : 'px-3 py-2'
                                 }`}
                             >
-                                <UserCheck className="w-4 h-4 text-emerald-400/80 shrink-0" />
+                                <UserCheck className="w-4 h-4 text-emerald-400/90 shrink-0" />
                                 <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>Player Demo</span>
                             </button>
 
@@ -639,11 +640,11 @@ export default function AdminLayout({ children }) {
                                     const r = await switchDemoUser('investor');
                                     if (r?.success) router.push('/investor');
                                 }}
-                                className={`w-full flex items-center gap-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.04] transition-colors text-left ${
+                                className={`w-full flex items-center gap-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-fg hover:bg-veil/[0.04] transition-colors text-left ${
                                     sidebarCollapsed ? 'px-3 py-2 md:justify-center md:px-0' : 'px-3 py-2'
                                 }`}
                             >
-                                <TrendingUp className="w-4 h-4 text-emerald-400/80 shrink-0" />
+                                <TrendingUp className="w-4 h-4 text-emerald-400/90 shrink-0" />
                                 <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>Investor Demo</span>
                             </button>
                         </>
@@ -657,35 +658,35 @@ export default function AdminLayout({ children }) {
                             sidebarCollapsed ? 'px-3 py-2 md:justify-center md:px-0' : 'px-3 py-2'
                         }`}
                     >
-                        <LogOut className="w-4 h-4 text-rose-400/80 shrink-0" />
+                        <LogOut className="w-4 h-4 text-rose-400/90 shrink-0" />
                         <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>Log out</span>
                     </button>
                 </div>
             </aside>
 
             {/* MAIN ADMIN WORKSPACE */}
-            <div className="flex-1 flex flex-col min-w-0 min-h-screen bg-[#070b0e] bg-[radial-gradient(900px_480px_at_12%_-8%,rgba(76,191,2,0.08),transparent_62%)]">
+            <div className="flex-1 flex flex-col min-w-0 min-h-screen bg-canvas bg-[radial-gradient(900px_480px_at_12%_-8%,rgba(76,191,2,0.08),transparent_62%)]">
 
                 {/* UNIFIED STICKY TOP APP HEADER */}
-                <header className="sticky top-0 z-30 pt-safe border-b border-white/[0.07] bg-[#080d12]/90 backdrop-blur-xl">
+                <header className="sticky top-0 z-30 pt-safe border-b border-veil/[0.07] bg-sunken/90 backdrop-blur-xl">
                     <div className="h-14 sm:h-16 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5">
                         <div className="flex items-center gap-2.5 min-w-0">
                             <button
                                 type="button"
                                 onClick={() => setMobileSidebarOpen(true)}
-                                className="md:hidden relative w-9 h-9 rounded-xl bg-white/[0.04] active:scale-95 hover:bg-white/[0.08] border border-white/10 text-slate-200 flex items-center justify-center transition-all shrink-0"
+                                className="md:hidden relative w-9 h-9 rounded-xl bg-veil/[0.04] active:scale-95 hover:bg-veil/[0.08] border border-veil/10 text-slate-200 flex items-center justify-center transition-all shrink-0"
                                 aria-label="Open navigation drawer"
                             >
                                 <Menu className="w-4.5 h-4.5" />
                                 {totalPendingAlerts > 0 && (
-                                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#080d12]" />
+                                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-sunken" />
                                 )}
                             </button>
 
                             {!isRootToday && (
                                 <Link
                                     href="/admin"
-                                    className="md:hidden w-8 h-8 rounded-xl bg-white/[0.03] active:scale-95 border border-white/[0.07] text-slate-400 hover:text-white flex items-center justify-center shrink-0"
+                                    className="md:hidden w-8 h-8 rounded-xl bg-veil/[0.03] active:scale-95 border border-veil/[0.07] text-slate-400 hover:text-fg flex items-center justify-center shrink-0"
                                     aria-label="Back to Today"
                                     title="Back to Today"
                                 >
@@ -694,10 +695,10 @@ export default function AdminLayout({ children }) {
                             )}
 
                             <div className="min-w-0 leading-tight">
-                                <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.18em] text-emerald-400/85 font-bold truncate">
+                                <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.18em] text-emerald-400/90 font-bold truncate">
                                     {headerMeta.section}
                                 </div>
-                                <h1 className="text-[14.5px] sm:text-lg font-extrabold text-white tracking-tight font-display truncate">
+                                <h1 className="text-[14.5px] sm:text-lg font-extrabold text-fg tracking-tight font-display truncate">
                                     {headerMeta.title}
                                 </h1>
                             </div>
@@ -718,10 +719,12 @@ export default function AdminLayout({ children }) {
                                 </button>
                             )}
 
+                            <ThemeToggle className="w-9 h-9 rounded-xl bg-veil/[0.04] hover:bg-veil/[0.08] border border-veil/10 text-slate-300 hover:text-fg" />
+
                             <button
                                 type="button"
                                 onClick={() => setMobileLauncherOpen(true)}
-                                className="md:hidden flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full bg-white/[0.05] active:scale-95 border border-white/[0.09]"
+                                className="md:hidden flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full bg-veil/[0.05] active:scale-95 border border-veil/[0.09]"
                                 aria-label="Open quick app menu"
                             >
                                 <div className="w-6.5 h-6.5 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-black flex items-center justify-center text-[11px] shrink-0">
@@ -735,7 +738,7 @@ export default function AdminLayout({ children }) {
                             </button>
 
                             <div
-                                className="hidden md:flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]"
+                                className="hidden md:flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-full bg-veil/[0.04] border border-veil/[0.08]"
                                 title={`${displayName} · ${isAdmin ? 'Full admin access' : `Staff role: ${roleBadge}`}`}
                             >
                                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-black flex items-center justify-center text-xs shadow-sm shadow-emerald-400/30 shrink-0">
@@ -769,20 +772,20 @@ export default function AdminLayout({ children }) {
                 <main className="px-3.5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:p-6 lg:p-8 w-full max-w-[1440px] mx-auto flex-1">
                     {!authChecked ? (
                         <div className="space-y-4 animate-pulse" aria-busy="true">
-                            <div className="h-10 w-64 rounded-xl bg-[#0c131a] border border-white/5" />
+                            <div className="h-10 w-64 rounded-xl bg-surface border border-veil/5" />
                             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                 {[0, 1, 2, 3].map(i => (
-                                    <div key={i} className="h-24 rounded-2xl bg-[#0c131a] border border-white/5" />
+                                    <div key={i} className="h-24 rounded-2xl bg-surface border border-veil/5" />
                                 ))}
                             </div>
-                            <div className="h-64 rounded-3xl bg-[#0c131a] border border-white/5" />
+                            <div className="h-64 rounded-3xl bg-surface border border-veil/5" />
                         </div>
                     ) : pageAllowed ? children : (
-                        <div className="max-w-md mx-auto mt-10 p-8 rounded-3xl bg-[#0c131a] border border-amber-400/25 text-center space-y-4 shadow-xl">
+                        <div className="max-w-md mx-auto mt-10 p-8 rounded-3xl bg-surface border border-amber-400/25 text-center space-y-4 shadow-xl">
                             <div className="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center mx-auto">
                                 <Lock className="w-6 h-6 text-amber-400" />
                             </div>
-                            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+                            <h2 className="text-sm font-bold text-fg uppercase tracking-wider">
                                 {navItems.length <= 1 ? 'No access yet' : 'You do not have access to this page'}
                             </h2>
                             <p className="text-xs text-slate-400 leading-relaxed">
@@ -796,7 +799,7 @@ export default function AdminLayout({ children }) {
                                         <Link
                                             key={item.href}
                                             href={item.href}
-                                            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition-colors"
+                                            className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-xs font-bold text-slate-200 transition-colors"
                                         >
                                             {item.label}
                                         </Link>
@@ -812,7 +815,7 @@ export default function AdminLayout({ children }) {
             {authChecked && navItems.length > 0 && (
                 <nav
                     aria-label="Mobile quick navigation"
-                    className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#080d12]/95 backdrop-blur-xl border-t border-white/[0.09] pb-safe shadow-[0_-10px_30px_rgba(0,0,0,0.65)]"
+                    className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-sunken/95 backdrop-blur-xl border-t border-veil/[0.09] pb-safe shadow-(--bar-shadow)"
                 >
                     <div className="h-16 px-2 flex items-center justify-around gap-1 max-w-lg mx-auto">
                         {mobilePrimaryTabs.slice(0, 2).map(tab => {
@@ -836,7 +839,7 @@ export default function AdminLayout({ children }) {
                                         {tab.shortLabel}
                                     </span>
                                     {tab.badge > 0 && (
-                                        <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#080d12]" />
+                                        <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-sunken" />
                                     )}
                                 </Link>
                             );
@@ -852,7 +855,7 @@ export default function AdminLayout({ children }) {
                                         setShowWalkinModal(true);
                                     }}
                                     aria-label="New walk-in booking"
-                                    className="w-12 h-12 rounded-2xl btn-volt flex items-center justify-center shadow-lg shadow-emerald-500/35 ring-4 ring-[#080d12] active:scale-92 transition-transform"
+                                    className="w-12 h-12 rounded-2xl btn-volt flex items-center justify-center shadow-lg shadow-emerald-500/35 ring-4 ring-sunken active:scale-92 transition-transform"
                                 >
                                     <Plus className="w-6 h-6 stroke-[3]" />
                                 </button>
@@ -880,7 +883,7 @@ export default function AdminLayout({ children }) {
                                         {tab.shortLabel}
                                     </span>
                                     {tab.badge > 0 && (
-                                        <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-[#080d12]" />
+                                        <span className="absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-sunken" />
                                     )}
                                 </Link>
                             );
@@ -899,7 +902,7 @@ export default function AdminLayout({ children }) {
                             <LayoutGrid className={`w-5 h-5 ${mobileLauncherOpen ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
                             <span className="text-[10px] font-semibold tracking-tight">Apps</span>
                             {totalPendingAlerts > 0 && (
-                                <span className="absolute top-0.5 right-3 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-[#080d12]">
+                                <span className="absolute top-0.5 right-3 min-w-4 h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-sunken">
                                     {totalPendingAlerts > 9 ? '9+' : totalPendingAlerts}
                                 </span>
                             )}
@@ -919,16 +922,16 @@ export default function AdminLayout({ children }) {
                         if (e.target === e.currentTarget) setMobileLauncherOpen(false);
                     }}
                 >
-                    <div className="w-full max-h-[84dvh] bg-[#0a1016] border-t border-white/15 rounded-t-3xl flex flex-col shadow-2xl animate-in slide-in-from-bottom pb-safe">
-                        <div className="pt-2.5 pb-3 px-5 border-b border-white/[0.07] shrink-0">
-                            <div className="w-10 h-1 rounded-full bg-white/15 mx-auto mb-3" aria-hidden="true" />
+                    <div className="w-full max-h-[84dvh] bg-sunken border-t border-veil/15 rounded-t-3xl flex flex-col shadow-2xl animate-in slide-in-from-bottom pb-safe">
+                        <div className="pt-2.5 pb-3 px-5 border-b border-veil/[0.07] shrink-0">
+                            <div className="w-10 h-1 rounded-full bg-veil/15 mx-auto mb-3" aria-hidden="true" />
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                     <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-lime-400 text-slate-950 font-black flex items-center justify-center text-xs shrink-0">
                                         {avatarInitials}
                                     </div>
                                     <div className="min-w-0">
-                                        <div className="text-sm font-bold text-white truncate">{displayName}</div>
+                                        <div className="text-sm font-bold text-fg truncate">{displayName}</div>
                                         <div className="text-[11px] font-mono text-emerald-400 truncate">
                                             {roleDisplay}{userSubtext ? ` · ${userSubtext}` : ''}
                                         </div>
@@ -937,7 +940,7 @@ export default function AdminLayout({ children }) {
                                 <button
                                     type="button"
                                     onClick={() => setMobileLauncherOpen(false)}
-                                    className="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white"
+                                    className="p-2 rounded-xl bg-veil/5 text-slate-400 hover:text-fg"
                                     aria-label="Close app menu"
                                 >
                                     <X className="w-4 h-4" />
@@ -964,12 +967,12 @@ export default function AdminLayout({ children }) {
                                                     onClick={() => setMobileLauncherOpen(false)}
                                                     className={`relative p-3 rounded-2xl border flex flex-col items-center justify-center text-center gap-1.5 app-card-press ${
                                                         active
-                                                            ? 'bg-emerald-400/15 border-emerald-400/40 text-white'
-                                                            : 'bg-[#0d151d] border-white/[0.06] text-slate-300 hover:border-white/15'
+                                                            ? 'bg-emerald-400/15 border-emerald-400/40 text-fg'
+                                                            : 'bg-surface border-veil/[0.06] text-slate-300 hover:border-veil/15'
                                                     }`}
                                                 >
                                                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                                                        active ? 'bg-lime-400 text-slate-950' : 'bg-white/[0.05] text-emerald-400'
+                                                        active ? 'bg-lime-400 text-slate-950' : 'bg-veil/[0.05] text-emerald-400'
                                                     }`}>
                                                         <Icon className="w-4.5 h-4.5" />
                                                     </div>
@@ -977,7 +980,7 @@ export default function AdminLayout({ children }) {
                                                         {item.label}
                                                     </span>
                                                     {item.badge > 0 && (
-                                                        <span className="absolute top-1.5 right-1.5 min-w-4.5 h-4.5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold flex items-center justify-center">
+                                                        <span className="absolute top-1.5 right-1.5 min-w-4.5 h-4.5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold flex items-center justify-center">
                                                             {item.badge > 99 ? '99+' : item.badge}
                                                         </span>
                                                     )}
@@ -988,11 +991,11 @@ export default function AdminLayout({ children }) {
                                 </div>
                             ))}
 
-                            <div className="pt-2 border-t border-white/[0.07] grid grid-cols-2 gap-2">
+                            <div className="pt-2 border-t border-veil/[0.07] grid grid-cols-2 gap-2">
                                 <Link
                                     href="/"
                                     onClick={() => setMobileLauncherOpen(false)}
-                                    className="py-2.5 px-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2"
+                                    className="py-2.5 px-3 rounded-xl bg-veil/[0.04] border border-veil/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2"
                                 >
                                     <Globe className="w-4 h-4 text-emerald-400" />
                                     <span>Public Website</span>
@@ -1022,15 +1025,15 @@ export default function AdminLayout({ children }) {
                         if (e.target === e.currentTarget && !walkinSubmitting) setShowWalkinModal(false);
                     }}
                 >
-                    <div className="bg-[#0c131a] border-t sm:border border-emerald-500/25 rounded-t-3xl sm:rounded-3xl p-5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-7 max-w-md w-full shadow-2xl shadow-black/70 relative space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
-                        <div className="w-10 h-1 rounded-full bg-white/15 mx-auto sm:hidden" aria-hidden="true" />
-                        <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
+                    <div className="bg-surface border-t sm:border border-emerald-500/25 rounded-t-3xl sm:rounded-3xl p-5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-7 max-w-md w-full shadow-2xl shadow-black/70 relative space-y-4 max-h-[92dvh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom sm:zoom-in-95">
+                        <div className="w-10 h-1 rounded-full bg-veil/15 mx-auto sm:hidden" aria-hidden="true" />
+                        <div className="flex items-center justify-between pb-3.5 border-b border-veil/[0.08]">
                             <div className="flex items-center gap-3">
                                 <div className="p-2.5 rounded-xl bg-emerald-400/12 text-emerald-400 border border-emerald-400/25">
                                     <Calendar className="w-4 h-4" />
                                 </div>
                                 <div>
-                                    <h3 id="walkin-modal-title" className="text-base font-bold text-white font-display">
+                                    <h3 id="walkin-modal-title" className="text-base font-bold text-fg font-display">
                                         Create Walk-In Booking
                                     </h3>
                                     <p className="text-[11px] text-slate-400">
@@ -1042,7 +1045,7 @@ export default function AdminLayout({ children }) {
                             <button
                                 type="button"
                                 onClick={() => setShowWalkinModal(false)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+                                className="p-1.5 rounded-lg text-slate-400 hover:text-fg hover:bg-veil/[0.06] transition-colors"
                                 aria-label="Close"
                             >
                                 <X className="w-4 h-4" />
@@ -1058,7 +1061,7 @@ export default function AdminLayout({ children }) {
                                         required
                                         value={walkinDate}
                                         onChange={e => setWalkinDate(e.target.value)}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white font-mono text-xs transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg font-mono text-xs transition-colors"
                                     />
                                 </div>
 
@@ -1067,7 +1070,7 @@ export default function AdminLayout({ children }) {
                                     <select
                                         value={walkinSlotNum}
                                         onChange={e => setWalkinSlotNum(Number(e.target.value))}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white text-xs transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg text-xs transition-colors"
                                     >
                                         {slotList.map(s => (
                                             <option key={s.slotNumber} value={s.slotNumber}>
@@ -1086,7 +1089,7 @@ export default function AdminLayout({ children }) {
                                     placeholder="e.g. Uttara Strikers"
                                     value={walkinTeam}
                                     onChange={e => setWalkinTeam(e.target.value)}
-                                    className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white text-xs placeholder:text-slate-600 transition-colors"
+                                    className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg text-xs placeholder:text-slate-600 transition-colors"
                                 />
                             </div>
 
@@ -1099,7 +1102,7 @@ export default function AdminLayout({ children }) {
                                         placeholder="e.g. Rafiqul"
                                         value={walkinCaptain}
                                         onChange={e => setWalkinCaptain(e.target.value)}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white text-xs placeholder:text-slate-600 transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg text-xs placeholder:text-slate-600 transition-colors"
                                     />
                                 </div>
 
@@ -1111,7 +1114,7 @@ export default function AdminLayout({ children }) {
                                         placeholder="01711223344"
                                         value={walkinPhone}
                                         onChange={e => setWalkinPhone(e.target.value)}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white font-mono text-xs placeholder:text-slate-600 transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg font-mono text-xs placeholder:text-slate-600 transition-colors"
                                     />
                                 </div>
                             </div>
@@ -1127,7 +1130,7 @@ export default function AdminLayout({ children }) {
                                         min={0}
                                         value={walkinPriceOverride === '' ? walkinListPrice : walkinPriceOverride}
                                         onChange={e => setWalkinPriceOverride(e.target.value)}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white font-mono text-xs transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg font-mono text-xs transition-colors"
                                     />
                                     <span className="text-[10px] text-slate-500 mt-0.5 block">Change only for a counter deal</span>
                                 </div>
@@ -1140,7 +1143,7 @@ export default function AdminLayout({ children }) {
                                         max={walkinEffectivePrice}
                                         value={walkinPaid}
                                         onChange={e => setWalkinPaid(Number(e.target.value))}
-                                        className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white font-mono text-xs transition-colors"
+                                        className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg font-mono text-xs transition-colors"
                                     />
                                     <span className={`text-[10px] mt-0.5 block font-medium ${walkinDue > 0 ? 'text-amber-300' : 'text-emerald-400'}`}>
                                         {walkinDue > 0 ? `Due at arena: ৳${walkinDue.toLocaleString()}` : 'Paid in full'}
@@ -1154,7 +1157,7 @@ export default function AdminLayout({ children }) {
                                     value={walkinMethod}
                                     onChange={e => setWalkinMethod(e.target.value)}
                                     disabled={Number(walkinPaid) <= 0}
-                                    className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white text-xs disabled:opacity-50 transition-colors"
+                                    className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg text-xs disabled:opacity-50 transition-colors"
                                 >
                                     <option value="cash">Cash (Counter)</option>
                                     <option value="bkash">bKash Merchant</option>
@@ -1176,7 +1179,7 @@ export default function AdminLayout({ children }) {
                                     value={walkinNotes}
                                     onChange={e => setWalkinNotes(e.target.value)}
                                     placeholder="e.g. Regular Friday squad"
-                                    className="w-full px-3 py-2 rounded-xl bg-[#080d12] border border-white/10 focus:border-emerald-400/60 focus:outline-none text-white text-xs placeholder:text-slate-600 transition-colors"
+                                    className="w-full px-3 py-2 rounded-xl bg-sunken border border-veil/10 focus:border-emerald-400/60 focus:outline-none text-fg text-xs placeholder:text-slate-600 transition-colors"
                                 />
                             </div>
 
@@ -1190,7 +1193,7 @@ export default function AdminLayout({ children }) {
                                 <button
                                     type="button"
                                     onClick={() => setShowWalkinModal(false)}
-                                    className="flex-1 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-slate-300 font-bold transition-colors"
+                                    className="flex-1 py-2.5 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.09] border border-veil/10 text-slate-300 font-bold transition-colors"
                                 >
                                     Cancel
                                 </button>

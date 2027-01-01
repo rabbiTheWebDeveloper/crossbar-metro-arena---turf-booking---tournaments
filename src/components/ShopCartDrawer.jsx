@@ -66,18 +66,18 @@ export const ShopCartDrawer = () => {
         : 0;
 
     return (<div className="fixed inset-0 z-50 overflow-hidden bg-black/80 backdrop-blur-sm flex justify-end">
-      <div className="relative w-full max-w-md bg-[#0a0f15] border-l border-emerald-500/30 h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
+      <div className="relative w-full max-w-md bg-sunken border-l border-emerald-500/30 h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
 
         {/* Header */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between bg-slate-900/80">
-          <div className="flex items-center gap-2 text-white font-display">
+        <div className="p-5 border-b border-veil/10 flex items-center justify-between bg-slate-900/80">
+          <div className="flex items-center gap-2 text-fg font-display">
             <ShoppingBag className="w-5 h-5 text-emerald-400"/>
             <h3 className="text-lg font-black uppercase tracking-wide">Arena Shop Bag</h3>
             <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold">
               {cartItems.length} {cartItems.length === 1 ? 'Item' : 'Items'}
             </span>
           </div>
-          <button type="button" onClick={handleClose} disabled={isSubmitting} aria-label="Close" className="p-1.5 rounded-full text-slate-400 hover:text-white bg-white/5 transition-colors cursor-pointer disabled:opacity-50">
+          <button type="button" onClick={handleClose} disabled={isSubmitting} aria-label="Close" className="p-1.5 rounded-full text-slate-400 hover:text-fg bg-veil/5 transition-colors cursor-pointer disabled:opacity-50">
             <X className="w-5 h-5"/>
           </button>
         </div>
@@ -88,7 +88,7 @@ export const ShopCartDrawer = () => {
               <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 mx-auto">
                 <CheckCircle2 className="w-7 h-7"/>
               </div>
-              <h4 className="text-lg font-bold text-white uppercase font-display">
+              <h4 className="text-lg font-bold text-fg uppercase font-display">
                 Gear reserved for counter pickup
               </h4>
               <p className="text-xs text-slate-300">
@@ -97,7 +97,7 @@ export const ShopCartDrawer = () => {
               <div className="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 text-center">
                 <div className="text-[11px] text-slate-400 uppercase font-mono tracking-wider">Pickup Pass Code</div>
                 <div className="text-2xl font-black font-mono text-emerald-400 mt-1">{reservationConfirmed.reservationCode}</div>
-                {confirmedTotal > 0 && <div className="text-xs text-white font-bold mt-1">Total payable: ৳{confirmedTotal.toLocaleString()}</div>}
+                {confirmedTotal > 0 && <div className="text-xs text-fg font-bold mt-1">Total payable: ৳{confirmedTotal.toLocaleString()}</div>}
               </div>
               <button type="button" onClick={handleClose} className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer">
                 Done
@@ -115,9 +115,9 @@ export const ShopCartDrawer = () => {
                     const live = liveProduct(item.product.id) || item.product;
                     const price = Number(live.salePrice) || Number(live.price) || 0;
                     const problem = lineProblems[idx];
-                    return (<div key={`${item.product.id}-${item.selectedSize || idx}`} className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${problem ? 'bg-rose-950/20 border-rose-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+                    return (<div key={`${item.product.id}-${item.selectedSize || idx}`} className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${problem ? 'bg-rose-950/20 border-rose-500/30' : 'bg-veil/[0.03] border-veil/10'}`}>
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm font-bold text-white truncate">{item.product.name}</div>
+                        <div className="text-sm font-bold text-fg truncate">{item.product.name}</div>
                         <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
                           {item.selectedSize && <span className="text-emerald-400">Size: {item.selectedSize}</span>}
                           <span>Qty: {item.quantity}</span>
@@ -137,7 +137,7 @@ export const ShopCartDrawer = () => {
               </div>
 
               {/* Reserve form */}
-              <form onSubmit={handleReserveAll} className="pt-4 border-t border-white/10 space-y-3.5">
+              <form onSubmit={handleReserveAll} className="pt-4 border-t border-veil/10 space-y-3.5">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                   <Store className="w-4 h-4"/>
                   <span>Reserve for desk pickup (pay at the arena)</span>
@@ -150,15 +150,15 @@ export const ShopCartDrawer = () => {
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Your Name</label>
-                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={customerName} onChange={e => setCustomerName(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-veil/10 text-fg text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Mobile Number</label>
-                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-veil/10 text-fg text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between text-xs font-bold text-white">
+                <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/5 flex items-center justify-between text-xs font-bold text-fg">
                   <span>Total due at counter</span>
                   <span className="text-base text-emerald-400 font-mono">৳{totalAmount.toLocaleString()}</span>
                 </div>

@@ -24,7 +24,7 @@ const STATUS_COPY = {
 
 function TranIdText({ tranId }) {
     if (!tranId) return null;
-    return (<>Transaction id: <span className="font-mono text-white font-bold">{tranId}</span>.</>);
+    return (<>Transaction id: <span className="font-mono text-fg font-bold">{tranId}</span>.</>);
 }
 
 /**
@@ -88,7 +88,7 @@ function PaymentNotificationBanner() {
         if (verifyState === 'verifying' || verifyState === 'idle') {
             return (
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                    <div className="p-5 rounded-3xl bg-slate-900/80 border border-white/10 flex items-center gap-3 text-sm text-slate-300">
+                    <div className="p-5 rounded-3xl bg-slate-900/80 border border-veil/10 flex items-center gap-3 text-sm text-slate-300">
                         <Loader2 className="w-5 h-5 text-emerald-400 animate-spin shrink-0" />
                         <span>Verifying your payment with the arena server…</span>
                     </div>
@@ -100,7 +100,7 @@ function PaymentNotificationBanner() {
             const due = Number(verifiedBooking.dueAmount ?? Math.max(0, (verifiedBooking.totalPrice || 0) - paid));
             return (
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                    <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-[#0e1724] border border-emerald-500/50 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-surface border border-emerald-500/50 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-4">
                             <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
                                 <CheckCircle2 className="w-7 h-7" />
@@ -112,7 +112,7 @@ function PaymentNotificationBanner() {
                                         Paid &amp; confirmed
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-black text-white font-display uppercase mt-0.5">
+                                <h3 className="text-lg font-black text-fg font-display uppercase mt-0.5">
                                     Slot locked · Booking code <span className="font-mono text-emerald-400">{verifiedBooking.bookingCode}</span>
                                 </h3>
                                 <p className="text-xs text-slate-300 mt-1">
@@ -120,7 +120,7 @@ function PaymentNotificationBanner() {
                                 </p>
                                 <p className="text-xs text-slate-300 mt-1">
                                     Paid: <span className="font-mono text-emerald-300 font-bold">৳{paid.toLocaleString()}</span>
-                                    {' · '}Due at the arena: <span className="font-mono text-white font-bold">৳{due.toLocaleString()}</span>
+                                    {' · '}Due at the arena: <span className="font-mono text-fg font-bold">৳{due.toLocaleString()}</span>
                                 </p>
                                 <p className="text-[11px] text-slate-400 mt-1">
                                     <TranIdText tranId={result.tranId} /> Confirmation recorded — save your booking code and show the ticket pass at the desk.
@@ -131,7 +131,7 @@ function PaymentNotificationBanner() {
                             <button type="button" onClick={() => setActiveTicketPass(verifiedBooking)} className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1.5">
                                 <Ticket className="w-4 h-4" /> Ticket pass
                             </button>
-                            <button type="button" onClick={dismiss} className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                            <button type="button" onClick={dismiss} className="px-4 py-2.5 rounded-xl bg-veil/10 hover:bg-veil/15 text-fg font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
                                 Dismiss
                             </button>
                         </div>
@@ -146,9 +146,9 @@ function PaymentNotificationBanner() {
                     <div className="flex items-start gap-3">
                         <AlertTriangle className="w-6 h-6 text-amber-400 shrink-0" />
                         <div>
-                            <strong className="text-white text-sm">We could not verify this payment yet</strong>
+                            <strong className="text-fg text-sm">We could not verify this payment yet</strong>
                             <p className="text-xs text-amber-100 mt-1">
-                                The gateway reported success but the booking {result.bookingCode ? <span className="font-mono text-white font-bold">{result.bookingCode}</span> : null} is not showing as paid. Please contact the arena desk with the transaction id <span className="font-mono text-white font-bold">{result.tranId || 'from your payment receipt'}</span>, or try "Find my booking" below in a minute.
+                                The gateway reported success but the booking {result.bookingCode ? <span className="font-mono text-fg font-bold">{result.bookingCode}</span> : null} is not showing as paid. Please contact the arena desk with the transaction id <span className="font-mono text-fg font-bold">{result.tranId || 'from your payment receipt'}</span>, or try "Find my booking" below in a minute.
                             </p>
                             {whatsappUrl && (
                                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold hover:bg-emerald-500/30">
@@ -157,7 +157,7 @@ function PaymentNotificationBanner() {
                             )}
                         </div>
                     </div>
-                    <button type="button" onClick={dismiss} aria-label="Dismiss" className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white cursor-pointer shrink-0">
+                    <button type="button" onClick={dismiss} aria-label="Dismiss" className="p-1.5 rounded-full bg-veil/5 text-slate-400 hover:text-fg cursor-pointer shrink-0">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -170,11 +170,11 @@ function PaymentNotificationBanner() {
     const needsDesk = ['slot_lost', 'error', 'unknown', 'pending_verification'].includes(result.payment);
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-            <div className={`p-5 rounded-3xl border shadow-xl flex items-start justify-between gap-4 ${isSoft ? 'bg-slate-900/80 border-white/10' : 'bg-rose-950/60 border-rose-500/40'}`}>
+            <div className={`p-5 rounded-3xl border shadow-xl flex items-start justify-between gap-4 ${isSoft ? 'bg-slate-900/80 border-veil/10' : 'bg-rose-950/60 border-rose-500/40'}`}>
                 <div className="flex items-start gap-3">
                     <AlertTriangle className={`w-6 h-6 shrink-0 ${isSoft ? 'text-amber-400' : 'text-rose-400'}`} />
                     <div>
-                        <strong className="text-white text-sm">{copy.title}</strong>
+                        <strong className="text-fg text-sm">{copy.title}</strong>
                         <p className={`text-xs mt-1 ${isSoft ? 'text-slate-300' : 'text-rose-200'}`}>{copy.text}</p>
                         {(result.tranId || result.reason) && (
                             <p className="text-[11px] text-slate-400 mt-1">
@@ -188,7 +188,7 @@ function PaymentNotificationBanner() {
                         )}
                     </div>
                 </div>
-                <button type="button" onClick={dismiss} aria-label="Dismiss" className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white cursor-pointer shrink-0">
+                <button type="button" onClick={dismiss} aria-label="Dismiss" className="p-1.5 rounded-full bg-veil/5 text-slate-400 hover:text-fg cursor-pointer shrink-0">
                     <X className="w-5 h-5" />
                 </button>
             </div>
@@ -227,18 +227,18 @@ function FindMyBooking() {
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-            <form onSubmit={handleSubmit} className="p-4 sm:p-5 rounded-3xl bg-slate-900/60 border border-white/10 flex flex-col md:flex-row md:items-end gap-3">
+            <form onSubmit={handleSubmit} className="p-4 sm:p-5 rounded-3xl bg-slate-900/60 border border-veil/10 flex flex-col md:flex-row md:items-end gap-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 md:pb-2.5 md:min-w-[150px]">
                     <Search className="w-4 h-4" />
                     <span>Find my booking</span>
                 </div>
                 <div className="flex-1">
                     <label className="block text-[11px] font-semibold text-slate-400 mb-1">Booking code</label>
-                    <input type="text" value={code} onChange={e => setCode(e.target.value)} placeholder="CMA-XXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs font-mono uppercase placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                    <input type="text" value={code} onChange={e => setCode(e.target.value)} placeholder="CMA-XXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-veil/10 text-fg text-xs font-mono uppercase placeholder:text-slate-500 focus:outline-none focus:border-emerald-500" />
                 </div>
                 <div className="flex-1">
                     <label className="block text-[11px] font-semibold text-slate-400 mb-1">Mobile number used</label>
-                    <input type="tel" inputMode="numeric" value={phone} onChange={e => setPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                    <input type="tel" inputMode="numeric" value={phone} onChange={e => setPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-veil/10 text-fg text-xs placeholder:text-slate-500 focus:outline-none focus:border-emerald-500" />
                 </div>
                 <button type="submit" disabled={isSubmitting} className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5">
                     {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ticket className="w-4 h-4" />}
@@ -294,12 +294,12 @@ export default function BookingPage() {
             <BookingSection hideHeading />
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-                <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-white/10 backdrop-blur-md">
+                <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-veil/10 backdrop-blur-md">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
                         <Shield className="w-4 h-4" />
                         <span>Crossbar Arena Match Day Regulations</span>
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 font-display">
+                    <h3 className="text-xl sm:text-2xl font-bold text-fg mb-6 font-display">
                         Official Booking Policies &amp; Turf Ground Rules
                     </h3>
 
@@ -307,11 +307,11 @@ export default function BookingPage() {
                         {guidelines.map((g, idx) => {
                             const Icon = g.icon;
                             return (
-                                <div key={idx} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <div key={idx} className="p-4 rounded-2xl bg-veil/[0.03] border border-veil/10">
                                     <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
                                         <Icon className="w-4 h-4" />
                                     </div>
-                                    <h4 className="text-sm font-bold text-white mb-1.5">{g.title}</h4>
+                                    <h4 className="text-sm font-bold text-fg mb-1.5">{g.title}</h4>
                                     <p className="text-xs text-slate-300 leading-relaxed">{g.text}</p>
                                 </div>
                             );

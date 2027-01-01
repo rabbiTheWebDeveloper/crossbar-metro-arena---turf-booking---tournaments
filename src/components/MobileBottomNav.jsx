@@ -25,7 +25,7 @@ export const MobileBottomNav = () => {
             action: isVisitor ? () => { setAuthModalInitialTab('login'); setShowAuthModal(true); } : undefined
         }
     ];
-    return (<nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070b0f]/95 backdrop-blur-lg border-t border-white/10 px-2 py-1.5 safe-area-pb">
+    return (<nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-canvas/95 backdrop-blur-lg border-t border-veil/10 px-2 py-1.5 safe-area-pb">
       <div className="grid grid-cols-5 items-center justify-around">
         {navItems.map((item) => {
             const Icon = item.icon;
@@ -45,7 +45,7 @@ export const MobileBottomNav = () => {
                 <span className="text-[11px] font-black text-emerald-400 tracking-tight mt-0.5">{item.label}</span>
               </Link>);
             }
-            return (<Link key={item.label} href={item.href} aria-current={item.isActive ? 'page' : undefined} className={`flex flex-col items-center justify-center py-1 transition-colors ${item.isActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-white'}`}>
+            return (<Link key={item.label} href={item.href} aria-current={item.isActive ? 'page' : undefined} className={`flex flex-col items-center justify-center py-1 transition-colors ${item.isActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-fg'}`}>
               <Icon className="w-5 h-5 mb-0.5 stroke-[1.8]"/>
               <span className="text-[11px] tracking-tight">{item.label}</span>
             </Link>);

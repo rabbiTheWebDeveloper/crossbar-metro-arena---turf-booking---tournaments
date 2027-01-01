@@ -19,7 +19,7 @@ const accents = {
 };
 export const PageHero = ({ eyebrow, eyebrowIcon: EyebrowIcon, title, highlight, description, crumb, accent = 'emerald', stats, actions }) => {
     const a = accents[accent];
-    return (<section className="relative overflow-hidden border-b border-white/5">
+    return (<section className="relative overflow-hidden border-b border-veil/5">
       <div className={`absolute -top-24 left-[10%] w-[420px] h-[280px] ${a.glow} rounded-full blur-[110px] pointer-events-none`}/>
       <div className={`absolute -top-20 right-[8%] w-[380px] h-[260px] ${a.glow2} rounded-full blur-[110px] pointer-events-none`}/>
       <div className="absolute inset-0 pitch-grid pointer-events-none"/>
@@ -42,7 +42,7 @@ export const PageHero = ({ eyebrow, eyebrowIcon: EyebrowIcon, title, highlight, 
               <span>{eyebrow}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display uppercase tracking-tight leading-[1.02] text-white">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display uppercase tracking-tight leading-[1.02] text-fg">
               {title}{' '}
               {highlight && <span className={a.grad}>{highlight}</span>}
             </h1>
@@ -62,7 +62,7 @@ export const PageHero = ({ eyebrow, eyebrowIcon: EyebrowIcon, title, highlight, 
                       <Icon className="w-4.5 h-4.5"/>
                     </div>
                     <div className="text-[12px] uppercase tracking-wider text-slate-400 font-mono">{s.label}</div>
-                    <div className="text-lg sm:text-xl font-black text-white font-display mt-0.5">{s.value}</div>
+                    <div className="text-lg sm:text-xl font-black text-fg font-display mt-0.5">{s.value}</div>
                   </div>);
             })}
             </div>)}

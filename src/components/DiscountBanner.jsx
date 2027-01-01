@@ -7,9 +7,9 @@ import { discountSummary } from '../lib/pricing';
 
 const LOOKS = {
     // light text on the dark pages, dark text on the home page's paper and neon surfaces
-    site: { box: 'border border-emerald-500/40 bg-emerald-500/10 text-white', label: 'text-emerald-300', headline: 'font-display font-black', edit: 'text-emerald-300 hover:text-white' },
+    site: { box: 'border border-emerald-500/40 bg-emerald-500/10 text-fg', label: 'text-emerald-300', headline: 'font-display font-black', edit: 'text-emerald-300 hover:text-fg' },
     neon: { box: 'bg-neon text-ink shadow-lg shadow-black/30', label: 'text-ink', headline: 'font-bigs font-bold', edit: 'text-paper hover:text-neon' },
-    ink: { box: 'bg-ink text-paper', label: 'text-neon', headline: 'font-bigs font-bold', edit: 'text-ink hover:text-pitch' }
+    ink: { box: 'theme-dark bg-ink text-paper', label: 'text-neon', headline: 'font-bigs font-bold', edit: 'text-ink hover:text-pitch' }
 };
 
 /**

@@ -129,15 +129,15 @@ export function AdminImageUpload({
                 className={`rounded-2xl border border-dashed p-3.5 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                     dragOver
                         ? accentBorder
-                        : 'border-white/15 bg-[#080d12]/80 hover:border-white/30 hover:bg-white/[0.03]'
+                        : 'border-veil/15 bg-sunken/80 hover:border-veil/30 hover:bg-veil/[0.03]'
                 } ${uploading ? 'opacity-70 pointer-events-none' : ''}`}
             >
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className={`w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 ${accentText}`}>
+                    <div className={`w-9 h-9 rounded-xl bg-veil/5 border border-veil/10 flex items-center justify-center shrink-0 ${accentText}`}>
                         {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     </div>
                     <div className="min-w-0">
-                        <div className="text-xs font-bold text-white truncate">
+                        <div className="text-xs font-bold text-fg truncate">
                             {uploading ? 'Uploading image to Cloudinary…' : trimmedUrl ? 'Click or drop a new image to replace' : 'Click to upload or drag & drop'}
                         </div>
                         <div className="text-[11px] text-slate-400">
@@ -145,7 +145,7 @@ export function AdminImageUpload({
                         </div>
                     </div>
                 </div>
-                <span className="px-3 py-1.5 rounded-xl bg-white/10 text-white text-[11px] font-bold shrink-0">
+                <span className="px-3 py-1.5 rounded-xl bg-veil/10 text-fg text-[11px] font-bold shrink-0">
                     {uploading ? 'Uploading…' : 'Browse'}
                 </span>
             </div>
@@ -158,7 +158,7 @@ export function AdminImageUpload({
 
             {/* Preview */}
             {trimmedUrl && (
-                <div className="p-2 rounded-2xl bg-black/60 border border-white/10 space-y-1.5">
+                <div className="p-2 rounded-2xl bg-sunken border border-veil/10 space-y-1.5">
                     <div className="flex items-center justify-between px-1">
                         <span className="text-[11px] font-mono text-slate-400 inline-flex items-center gap-1">
                             <ImageIcon className="w-3 h-3" /> Preview
@@ -171,7 +171,7 @@ export function AdminImageUpload({
                             <X className="w-3 h-3" /> Remove
                         </button>
                     </div>
-                    <div className={`relative ${aspectClass} max-h-48 w-full rounded-xl overflow-hidden bg-slate-900 border border-white/5 flex items-center justify-center`}>
+                    <div className={`relative ${aspectClass} max-h-48 w-full rounded-xl overflow-hidden bg-slate-900 border border-veil/5 flex items-center justify-center`}>
                         {previewFailed ? (
                             <span className="text-[11px] text-rose-300 px-3 text-center">
                                 Could not load this image. Check that the URL is public.
@@ -202,7 +202,7 @@ export function AdminImageUpload({
                         onChange?.(e.target.value);
                     }}
                     placeholder={placeholder}
-                    className={`w-full bg-[#080d12] border border-white/10 ${accentFocus} rounded-xl py-2 pl-8 pr-3 text-white text-[12px] font-mono outline-none`}
+                    className={`w-full bg-sunken border border-veil/10 ${accentFocus} rounded-xl py-2 pl-8 pr-3 text-fg text-[12px] font-mono outline-none`}
                 />
             </div>
 

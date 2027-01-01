@@ -91,30 +91,30 @@ export const SSLCommerzModal = () => {
 
     return (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-            <div className="relative bg-[#0c131c] border border-emerald-500/40 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="relative bg-surface border border-emerald-500/40 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
 
                 {/* Header */}
-                <div className="bg-[#101b2b] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div className="bg-raised px-6 py-4 border-b border-veil/10 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                             <Lock className="w-4 h-4" />
                         </div>
                         <div>
-                            <div className="text-sm font-black text-white">Confirm &amp; pay securely</div>
+                            <div className="text-sm font-black text-fg">Confirm &amp; pay securely</div>
                             <div className="text-[12px] text-slate-400">You will be redirected to {gatewayName} (bKash, Nagad, Rocket, OKWallet, cards)</div>
                         </div>
                     </div>
-                    <button type="button" onClick={closeModal} disabled={isSubmitting} aria-label="Close" className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white transition-colors cursor-pointer disabled:opacity-50">
+                    <button type="button" onClick={closeModal} disabled={isSubmitting} aria-label="Close" className="p-1.5 rounded-full bg-veil/5 text-slate-400 hover:text-fg transition-colors cursor-pointer disabled:opacity-50">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
 
                 {/* Booking summary */}
-                <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-950/40 to-slate-900 border-b border-white/10 space-y-3">
+                <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-950/40 to-slate-900 border-b border-veil/10 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                         <div>
                             <div className="text-xs text-slate-400">Slot #{pb.slotNumber} · {estimate.displayTime}</div>
-                            <div className="text-sm font-bold text-white mt-0.5">{formatIsoDate(pb.date)}</div>
+                            <div className="text-sm font-bold text-fg mt-0.5">{formatIsoDate(pb.date)}</div>
                             <div className="text-xs text-slate-300 mt-1">
                                 {pb.teamName} · {pb.captainName} · {pb.captainPhone}
                             </div>
@@ -126,10 +126,10 @@ export const SSLCommerzModal = () => {
                         </div>
                     </div>
 
-                    <div className="rounded-xl bg-black/30 border border-white/10 p-3 text-xs space-y-1">
+                    <div className="rounded-xl bg-sunken border border-veil/10 p-3 text-xs space-y-1">
                         <div className="flex items-center justify-between text-slate-300">
                             <span>Slot price</span>
-                            <span className="font-mono text-white">৳{estimate.listPrice.toLocaleString()}</span>
+                            <span className="font-mono text-fg">৳{estimate.listPrice.toLocaleString()}</span>
                         </div>
                         {estimate.discount > 0 && (
                             <div className="flex items-center justify-between text-emerald-300">
@@ -143,7 +143,7 @@ export const SSLCommerzModal = () => {
                                 <span className="font-mono">৳{a.price.toLocaleString()}</span>
                             </div>
                         ))}
-                        <div className="flex items-center justify-between text-white font-bold border-t border-white/10 pt-1">
+                        <div className="flex items-center justify-between text-fg font-bold border-t border-veil/10 pt-1">
                             <span>Total</span>
                             <span className="font-mono">৳{total.toLocaleString()}</span>
                         </div>
@@ -158,7 +158,7 @@ export const SSLCommerzModal = () => {
                         {serverQuote?.bookingCode && (
                             <div className="flex items-center justify-between text-slate-400 pt-1">
                                 <span>Booking code</span>
-                                <span className="font-mono text-white">{serverQuote.bookingCode}</span>
+                                <span className="font-mono text-fg">{serverQuote.bookingCode}</span>
                             </div>
                         )}
                     </div>
@@ -180,23 +180,23 @@ export const SSLCommerzModal = () => {
                                         </a>
                                     )}
                                     {phoneHref && (
-                                        <a href={phoneHref} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 font-bold hover:bg-white/15">
+                                        <a href={phoneHref} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-veil/10 text-fg border border-veil/10 font-bold hover:bg-veil/15">
                                             <Phone className="w-3.5 h-3.5" /> Call {siteSettings.phoneFormatted || siteSettings.phone}
                                         </a>
                                     )}
                                 </div>
                             )}
                             {(errorKind === 'slot_conflict' || errorKind === 'bad_date') && (
-                                <button type="button" onClick={closeModal} className="px-3 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 font-bold hover:bg-white/15 cursor-pointer">
+                                <button type="button" onClick={closeModal} className="px-3 py-1.5 rounded-lg bg-veil/10 text-fg border border-veil/10 font-bold hover:bg-veil/15 cursor-pointer">
                                     Pick another slot
                                 </button>
                             )}
                         </div>
                     )}
 
-                    <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-950/50 via-slate-900 to-[#0e1724] border border-emerald-500/40 space-y-3">
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-950/50 via-slate-900 to-surface border border-emerald-500/40 space-y-3">
                         <div>
-                            <h4 className="text-sm font-black text-white uppercase tracking-tight flex items-center gap-1.5">
+                            <h4 className="text-sm font-black text-fg uppercase tracking-tight flex items-center gap-1.5">
                                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                                 <span>{gatewayShort} secure checkout</span>
                             </h4>
@@ -225,7 +225,7 @@ export const SSLCommerzModal = () => {
                         </button>
                     </div>
 
-                    <button type="button" onClick={closeModal} disabled={isSubmitting} className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50">
+                    <button type="button" onClick={closeModal} disabled={isSubmitting} className="w-full py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50">
                         Go back
                     </button>
                 </div>

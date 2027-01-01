@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CreditCard, Save, Eye, EyeOff, CheckCircle2, AlertCircle, Loader2, ArrowUpRight } from 'lucide-react';
 
-const INPUT = 'w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
+const INPUT = 'w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg text-xs placeholder:text-slate-600 focus:outline-none focus:border-lime-400/60';
 const LABEL = 'block text-slate-300 font-semibold mb-1';
 
 export function EpsSettingsCard() {
@@ -108,10 +108,10 @@ export function EpsSettingsCard() {
     };
 
     return (
-        <section className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <section className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
                         <CreditCard className="w-4 h-4 text-lime-400"/>
                         <span>EPS Payment Gateway</span>
                     </h3>
@@ -125,7 +125,7 @@ export function EpsSettingsCard() {
                             ? (form.epsSandbox
                                 ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
                                 : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30')
-                            : 'bg-white/5 text-slate-400 border-white/10'
+                            : 'bg-veil/5 text-slate-400 border-veil/10'
                     }`}>
                         {configured ? (form.epsSandbox ? 'Sandbox' : 'Live') : 'Not configured'}
                     </span>
@@ -179,7 +179,7 @@ export function EpsSettingsCard() {
                                 <button
                                     type="button"
                                     onClick={() => setShowSecrets(v => !v)}
-                                    className="text-[11px] text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                                    className="text-[11px] text-slate-400 hover:text-fg inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     {showSecrets ? <EyeOff className="w-3 h-3"/> : <Eye className="w-3 h-3"/>}
                                     <span>{showSecrets ? 'Hide' : 'Show'}</span>
@@ -233,7 +233,7 @@ export function EpsSettingsCard() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                    <div className="flex items-center justify-between pt-2 border-t border-veil/10">
                         <label htmlFor="eps-sandbox-toggle" className="flex items-center gap-3 cursor-pointer select-none">
                             <button
                                 id="eps-sandbox-toggle"
@@ -250,7 +250,7 @@ export function EpsSettingsCard() {
                                 }`}/>
                             </button>
                             <div>
-                                <div className="font-bold text-white">EPS Sandbox Mode</div>
+                                <div className="font-bold text-fg">EPS Sandbox Mode</div>
                                 <div className="text-[11px] text-slate-500">
                                     {form.epsSandbox ? 'ON — using EPS sandbox test gateway' : 'OFF — using EPS live production gateway'}
                                 </div>
@@ -262,7 +262,7 @@ export function EpsSettingsCard() {
                                 type="button"
                                 onClick={handleTestConnection}
                                 disabled={testing || saving}
-                                className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+                                className="px-3.5 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
                             >
                                 {testing && <Loader2 className="w-3.5 h-3.5 animate-spin"/>}
                                 <span>{testing ? 'Testing…' : 'Test Connection'}</span>

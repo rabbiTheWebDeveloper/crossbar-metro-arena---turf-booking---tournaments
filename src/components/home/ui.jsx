@@ -20,8 +20,8 @@ const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-xl fo
 const BUTTON_SIZES = { md: 'h-[52px] px-6 text-[15px]', sm: 'h-11 px-5 text-[14px]' };
 const BUTTON_VARIANTS = {
     neon: 'bg-neon text-ink hover:bg-neon-dim',
-    outline: 'border-[1.5px] border-paper text-paper hover:bg-paper/10',
-    ink: 'bg-ink text-paper hover:bg-ink/85',
+    outline: 'border-[1.5px] border-paper text-paper hover:bg-veil/10',
+    ink: 'theme-dark bg-ink text-paper hover:bg-ink/85',
     'outline-ink': 'border-[1.5px] border-ink text-ink hover:bg-ink/5'
 };
 

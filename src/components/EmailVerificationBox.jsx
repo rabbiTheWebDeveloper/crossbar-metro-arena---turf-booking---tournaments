@@ -82,7 +82,7 @@ export function EmailVerificationBox({ email, accent = 'emerald' }) {
     };
 
     return (
-        <div className="mt-2 p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2.5 text-xs">
+        <div className="mt-2 p-3 rounded-xl bg-veil/[0.03] border border-veil/10 space-y-2.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 {isVerified ? (
                     <div className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
@@ -115,9 +115,9 @@ export function EmailVerificationBox({ email, accent = 'emerald' }) {
             </div>
 
             {!isVerified && step === 'code' && (
-                <div className="space-y-2 pt-1 border-t border-white/10">
+                <div className="space-y-2 pt-1 border-t border-veil/10">
                     <p className="text-[11px] text-slate-400">
-                        Enter the 6-digit code sent to <strong className="text-white">{cleanInput}</strong>:
+                        Enter the 6-digit code sent to <strong className="text-fg">{cleanInput}</strong>:
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                         <input
@@ -128,7 +128,7 @@ export function EmailVerificationBox({ email, accent = 'emerald' }) {
                             onChange={e => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
                             placeholder="6-digit code"
                             aria-label="Email verification code"
-                            className={`w-36 px-3 py-2 rounded-lg bg-[#080d12] border border-white/15 text-white font-mono tracking-[0.25em] text-center text-xs placeholder:tracking-normal placeholder:text-slate-600 focus:outline-none ${accentBorderFocus}`}
+                            className={`w-36 px-3 py-2 rounded-lg bg-sunken border border-veil/15 text-fg font-mono tracking-[0.25em] text-center text-xs placeholder:tracking-normal placeholder:text-slate-600 focus:outline-none ${accentBorderFocus}`}
                         />
                         <button
                             type="button"
@@ -143,7 +143,7 @@ export function EmailVerificationBox({ email, accent = 'emerald' }) {
                             type="button"
                             disabled={busy}
                             onClick={onSendCode}
-                            className="px-2.5 py-2 rounded-lg text-[11px] text-slate-400 hover:text-white cursor-pointer disabled:opacity-50"
+                            className="px-2.5 py-2 rounded-lg text-[11px] text-slate-400 hover:text-fg cursor-pointer disabled:opacity-50"
                         >
                             Resend
                         </button>

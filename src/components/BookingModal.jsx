@@ -108,25 +108,25 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
     };
 
     return (<div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="relative bg-[#0b1016] border border-emerald-500/40 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+      <div className="relative bg-sunken border border-emerald-500/40 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
 
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-32 bg-emerald-500/20 blur-3xl pointer-events-none"></div>
 
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-emerald-950/40 via-slate-900 to-[#0b1016] flex items-center justify-between">
+        <div className="p-5 sm:p-6 border-b border-veil/10 bg-gradient-to-r from-emerald-950/40 via-slate-900 to-sunken flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-bold text-emerald-400 font-mono uppercase tracking-wider">
                 Slot #{slot.slotNumber} · {sectionLabel(slot.period).toUpperCase()}
               </span>
-              <span className="text-white/20">·</span>
+              <span className="text-fg/20">·</span>
               <span className="text-xs text-slate-300 font-semibold">{court.name}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white font-display uppercase tracking-wide">
+            <h3 className="text-xl sm:text-2xl font-black text-fg font-display uppercase tracking-wide">
               {slot.displayTime}
             </h3>
             <div className="text-xs text-slate-300 mt-0.5">
-              Match date: <strong className="text-white">{formatIsoDate(selectedDate)}</strong>
+              Match date: <strong className="text-fg">{formatIsoDate(selectedDate)}</strong>
             </div>
             {isAfterMidnight(slot.startTime) && (<div className="text-xs text-amber-300 mt-0.5">
               After midnight: kick-off is {formatIsoDate(addDaysIso(selectedDate, 1))}, {formatTime12(slot.startTime)}
@@ -141,7 +141,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
               <span>{formatTimer(secondsRemaining)}</span>
             </div>
 
-            <button type="button" onClick={handleClose} className="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Close">
+            <button type="button" onClick={handleClose} className="p-1.5 rounded-full bg-veil/5 text-slate-400 hover:text-fg transition-colors cursor-pointer" aria-label="Close">
               <X className="w-5 h-5"/>
             </button>
           </div>
@@ -165,7 +165,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Captain / Booker Name *</label>
                 <div className="relative">
                   <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={captainName} onChange={e => setCaptainName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="text" required placeholder="e.g. Siam Chowdhury" value={captainName} onChange={e => setCaptainName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg placeholder:text-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
               </div>
 
@@ -173,7 +173,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Bangladeshi Mobile *</label>
                 <div className="relative">
                   <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={captainPhone} onChange={e => setCaptainPhone(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="tel" required inputMode="numeric" placeholder="01XXXXXXXXX" value={captainPhone} onChange={e => setCaptainPhone(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg placeholder:text-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">Used to look up your booking and ticket pass.</p>
               </div>
@@ -184,7 +184,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Squad / Team Name *</label>
                 <div className="relative">
                   <Users className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"/>
-                  <input type="text" required placeholder="e.g. Uttara Metro FC" value={teamName} onChange={e => setTeamName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
+                  <input type="text" required placeholder="e.g. Uttara Metro FC" value={teamName} onChange={e => setTeamName(e.target.value)} className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg placeholder:text-slate-500 text-xs focus:outline-none focus:border-emerald-500"/>
                 </div>
                 {captainTeams.length > 0 && (<div className="flex items-center gap-1.5 mt-1.5 text-[12px] text-slate-400 flex-wrap">
                     <span>Quick select:</span>
@@ -196,7 +196,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">Match Category</label>
-                <select value={matchType} onChange={e => setMatchType(e.target.value)} className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500">
+                <select value={matchType} onChange={e => setMatchType(e.target.value)} className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg text-xs focus:outline-none focus:border-emerald-500">
                   <option value="friendly">Friendly Scrimmage</option>
                   <option value="competitive">Competitive Tournament Match</option>
                   <option value="practice">Squad Tactical Training</option>
@@ -208,7 +208,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
 
           {/* 2. Add-ons (dynamically driven by Admin > Pricing & Add-Ons) */}
           {availableAddOns.length > 0 && (
-            <div className="space-y-3 pt-2 border-t border-white/10">
+            <div className="space-y-3 pt-2 border-t border-veil/10">
               <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                 2. Optional Turf Equipment Add-Ons
               </h4>
@@ -217,15 +217,15 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
                 {availableAddOns.map(addon => {
                     const isSelected = selectedAddOnIds.includes(addon.id);
                     return (<button type="button" key={addon.id} onClick={() => toggleAddOn(addon)} className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between text-left ${isSelected
-                        ? 'bg-emerald-500/15 border-emerald-500 text-white'
-                        : 'bg-white/[0.02] border-white/10 text-slate-300 hover:bg-white/5'}`}>
+                        ? 'bg-emerald-500/15 border-emerald-500 text-fg'
+                        : 'bg-veil/[0.02] border-veil/10 text-slate-300 hover:bg-veil/5'}`}>
                       <div className="min-w-0 pr-2">
                         <div className="text-xs font-bold">{addon.name}</div>
                         {addon.description ? <div className="text-[11px] text-slate-400 mt-0.5">{addon.description}</div> : null}
                       </div>
                       <div className="text-right shrink-0 ml-2">
                         <div className="text-xs font-mono font-bold text-emerald-400">+৳{Number(addon.price || 0).toLocaleString()}</div>
-                        <div className={`w-4 h-4 rounded-md border mt-1 ml-auto flex items-center justify-center ${isSelected ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-white/20'}`}>
+                        <div className={`w-4 h-4 rounded-md border mt-1 ml-auto flex items-center justify-center ${isSelected ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-veil/20'}`}>
                           {isSelected && <Check className="w-3 h-3 stroke-[3]"/>}
                         </div>
                       </div>
@@ -236,7 +236,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
           )}
 
           {/* 3. Payment option */}
-          <div className="space-y-3 pt-2 border-t border-white/10">
+          <div className="space-y-3 pt-2 border-t border-veil/10">
             <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
               {availableAddOns.length > 0 ? '3.' : '2.'} Payment Option (bKash / Nagad / Cards via {gatewayLabel})
             </h4>
@@ -244,25 +244,25 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button type="button" onClick={() => setPaymentChoice('advance_500')} className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${paymentChoice === 'advance_500'
                   ? 'bg-emerald-500/15 border-emerald-500 shadow-md shadow-emerald-500/10'
-                  : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100'}`}>
+                  : 'bg-veil/[0.02] border-veil/10 opacity-75 hover:opacity-100'}`}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-white uppercase">Pay ৳{advanceSetting.toLocaleString()} advance</span>
-                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'advance_500' ? 'border-emerald-400 bg-emerald-400' : 'border-white/30'}`}>
+                  <span className="text-xs font-bold text-fg uppercase">Pay ৳{advanceSetting.toLocaleString()} advance</span>
+                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'advance_500' ? 'border-emerald-400 bg-emerald-400' : 'border-veil/30'}`}>
                     {paymentChoice === 'advance_500' && <div className="w-2 h-2 rounded-full bg-slate-950"></div>}
                   </div>
                 </div>
                 <div className="text-xl font-black font-mono text-emerald-400">৳{Math.min(advanceSetting, totalPrice).toLocaleString()}</div>
                 <div className="text-[12px] text-slate-300 mt-1">
-                  Pay the remaining <strong className="text-white font-mono">৳{Math.max(0, totalPrice - Math.min(advanceSetting, totalPrice)).toLocaleString()}</strong> in cash / bKash at the arena desk on arrival.
+                  Pay the remaining <strong className="text-fg font-mono">৳{Math.max(0, totalPrice - Math.min(advanceSetting, totalPrice)).toLocaleString()}</strong> in cash / bKash at the arena desk on arrival.
                 </div>
               </button>
 
               <button type="button" onClick={() => setPaymentChoice('full_payment')} className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${paymentChoice === 'full_payment'
                   ? 'bg-emerald-500/15 border-emerald-500 shadow-md shadow-emerald-500/10'
-                  : 'bg-white/[0.02] border-white/10 opacity-75 hover:opacity-100'}`}>
+                  : 'bg-veil/[0.02] border-veil/10 opacity-75 hover:opacity-100'}`}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-white uppercase">100% full payment</span>
-                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'full_payment' ? 'border-emerald-400 bg-emerald-400' : 'border-white/30'}`}>
+                  <span className="text-xs font-bold text-fg uppercase">100% full payment</span>
+                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentChoice === 'full_payment' ? 'border-emerald-400 bg-emerald-400' : 'border-veil/30'}`}>
                     {paymentChoice === 'full_payment' && <div className="w-2 h-2 rounded-full bg-slate-950"></div>}
                   </div>
                 </div>
@@ -274,10 +274,10 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
             </div>
 
             {/* Price breakdown */}
-            <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs space-y-1.5">
+            <div className="p-3.5 rounded-2xl bg-veil/[0.02] border border-veil/10 text-xs space-y-1.5">
               <div className="flex items-center justify-between text-slate-300">
                 <span>Slot price ({slot.displayTime})</span>
-                <span className="font-mono text-white">৳{(courtPrice + discount).toLocaleString()}</span>
+                <span className="font-mono text-fg">৳{(courtPrice + discount).toLocaleString()}</span>
               </div>
               {discount > 0 && (<div className="flex items-center justify-between text-emerald-300">
                   <span>{pricing.discount?.label || 'Discount'}</span>
@@ -287,7 +287,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
                   <span>+ {a.name}</span>
                   <span className="font-mono">৳{a.price.toLocaleString()}</span>
                 </div>))}
-              <div className="flex items-center justify-between text-white font-bold border-t border-white/10 pt-1.5">
+              <div className="flex items-center justify-between text-fg font-bold border-t border-veil/10 pt-1.5">
                 <span>Total</span>
                 <span className="font-mono">৳{totalPrice.toLocaleString()}</span>
               </div>
@@ -306,12 +306,12 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
           {/* Notes */}
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1">Notes for the arena desk (optional)</label>
-            <textarea value={notes} onChange={e => setNotes(e.target.value.slice(0, 300))} rows={2} placeholder="e.g. We need 2 extra bibs sets, arriving 10 min early" className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-500 resize-none"/>
+            <textarea value={notes} onChange={e => setNotes(e.target.value.slice(0, 300))} rows={2} placeholder="e.g. We need 2 extra bibs sets, arriving 10 min early" className="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-veil/10 text-fg placeholder:text-slate-500 text-xs focus:outline-none focus:border-emerald-500 resize-none"/>
           </div>
 
           {/* Cancellation policy */}
-          <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs text-slate-300 space-y-1">
-            <div className="font-bold text-white flex items-center gap-1.5">
+          <div className="p-3.5 rounded-2xl bg-veil/[0.02] border border-veil/10 text-xs text-slate-300 space-y-1">
+            <div className="font-bold text-fg flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-emerald-400"/>
               <span>Arena Cancellation Policy</span>
             </div>

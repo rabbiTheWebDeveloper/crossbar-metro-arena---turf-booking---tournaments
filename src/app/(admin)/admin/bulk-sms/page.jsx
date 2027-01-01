@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 
 const PAGE_SIZE = 15;
 
-const INPUT_CLS = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none transition-colors';
+const INPUT_CLS = 'w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-xs text-fg placeholder:text-slate-500 outline-none transition-colors';
 
 const CATEGORY_META = {
     manual: { label: 'Manual SMS', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
@@ -613,7 +613,7 @@ export default function AdminBulkSmsPage() {
             {/* TOP KPI & LIVE BALANCE BAR */}
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
                 {/* 1. Current Balance */}
-                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0e1a18] via-[#0c131a] to-[#0c131a] border border-emerald-500/25 shadow-lg shadow-black/20 flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-tint-emerald via-surface to-surface border border-emerald-500/25 shadow-lg shadow-black/20 flex flex-col justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-start justify-between gap-1.5">
                         <div className="min-w-0">
                             <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-emerald-400 font-bold flex items-center gap-1">
@@ -622,7 +622,7 @@ export default function AdminBulkSmsPage() {
                             </div>
                             <div className="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
                                 {smsInfo.configured && smsInfo.balance !== null ? (
-                                    <span className="text-lg sm:text-3xl font-black font-display text-white tracking-tight truncate">
+                                    <span className="text-lg sm:text-3xl font-black font-display text-fg tracking-tight truncate">
                                         ৳{Number(smsInfo.balance).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </span>
                                 ) : (
@@ -636,14 +636,14 @@ export default function AdminBulkSmsPage() {
                             type="button"
                             onClick={loadHistoryAndStatus}
                             disabled={logsLoading}
-                            className="p-1.5 sm:p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                            className="p-1.5 sm:p-2 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-slate-300 hover:text-fg transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                             title="Refresh live balance & history"
                             aria-label="Refresh live balance"
                         >
                             <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${logsLoading ? 'animate-spin text-emerald-400' : ''}`} />
                         </button>
                     </div>
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-white/[0.06]">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-veil/[0.06]">
                         <span className="truncate">
                             ID: <strong className="text-slate-200 font-mono">{smsInfo.smsSenderId || 'Default'}</strong>
                         </span>
@@ -659,13 +659,13 @@ export default function AdminBulkSmsPage() {
                 </div>
 
                 {/* 2. Dispatched & Recipients */}
-                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#0c131a] border border-white/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-surface border border-veil/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-start justify-between gap-1.5">
                         <div className="min-w-0">
                             <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-slate-400 font-bold truncate">
                                 Dispatched
                             </div>
-                            <div className="mt-1.5 sm:mt-2 text-lg sm:text-3xl font-black font-display text-white">
+                            <div className="mt-1.5 sm:mt-2 text-lg sm:text-3xl font-black font-display text-fg">
                                 {stats.totalRecipients.toLocaleString('en-IN')}
                                 <span className="hidden sm:inline text-xs font-semibold text-slate-400 ml-1.5">recipients</span>
                             </div>
@@ -674,14 +674,14 @@ export default function AdminBulkSmsPage() {
                             <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
                     </div>
-                    <div className="text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1">
+                    <div className="text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-veil/[0.06] flex items-center justify-between gap-1">
                         <span className="truncate">{stats.totalDispatched.toLocaleString('en-IN')} sends</span>
                         <span className="font-mono text-slate-300 shrink-0">{stats.totalSegments.toLocaleString('en-IN')} segs</span>
                     </div>
                 </div>
 
                 {/* 3. Scheduled Queue + 15m Reminder Sync */}
-                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#0c131a] border border-white/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-surface border border-veil/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-start justify-between gap-1.5">
                         <div className="min-w-0">
                             <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-slate-400 font-bold truncate">
@@ -695,7 +695,7 @@ export default function AdminBulkSmsPage() {
                             <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </div>
                     </div>
-                    <div className="pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1.5">
+                    <div className="pt-1.5 border-t border-veil/[0.06] flex items-center justify-between gap-1.5">
                         <span className="hidden sm:inline text-[11px] text-slate-400 truncate">15m pre-match &amp; campaigns</span>
                         <button
                             type="button"
@@ -711,7 +711,7 @@ export default function AdminBulkSmsPage() {
                 </div>
 
                 {/* 4. Gateway Failures */}
-                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#0c131a] border border-white/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
+                <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-surface border border-veil/[0.07] flex flex-col justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-start justify-between gap-1.5">
                         <div className="min-w-0">
                             <div className="text-[9.5px] sm:text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-slate-400 font-bold truncate">
@@ -729,7 +729,7 @@ export default function AdminBulkSmsPage() {
                             {stats.failedCount > 0 ? <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                         </div>
                     </div>
-                    <div className="text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1">
+                    <div className="text-[10px] sm:text-[11px] text-slate-400 pt-1.5 border-t border-veil/[0.06] flex items-center justify-between gap-1">
                         <span className="truncate">{contacts.length.toLocaleString('en-IN')} contacts</span>
                         {stats.failedCount > 0 && (
                             <button
@@ -757,10 +757,10 @@ export default function AdminBulkSmsPage() {
             )}
 
             {/* COMPOSER HUB: RECIPIENTS (LEFT) + MESSAGE & SCHEDULE (RIGHT) */}
-            <form onSubmit={handleFormSubmit} className="rounded-2xl sm:rounded-3xl bg-[#0c131a] border border-white/[0.07] p-4 sm:p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+            <form onSubmit={handleFormSubmit} className="rounded-2xl sm:rounded-3xl bg-surface border border-veil/[0.07] p-4 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-veil/[0.06]">
                     <div>
-                        <h2 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                        <h2 className="text-sm sm:text-base font-extrabold text-fg flex items-center gap-2">
                             <MessageSquare className="w-4 h-4 text-lime-400" />
                             <span>Send Manual or Bulk SMS</span>
                         </h2>
@@ -776,7 +776,7 @@ export default function AdminBulkSmsPage() {
                             <button
                                 type="button"
                                 onClick={clearAllRecipients}
-                                className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-xs text-slate-300 cursor-pointer"
                             >
                                 Clear all
                             </button>
@@ -802,7 +802,7 @@ export default function AdminBulkSmsPage() {
                         <button
                             type="button"
                             onClick={() => setComposerFeedback(null)}
-                            className="text-slate-400 hover:text-white cursor-pointer"
+                            className="text-slate-400 hover:text-fg cursor-pointer"
                             aria-label="Dismiss notification"
                         >
                             <X className="w-4 h-4" />
@@ -814,14 +814,14 @@ export default function AdminBulkSmsPage() {
                     {/* LEFT COLUMN: RECIPIENT SELECTION (7 cols) */}
                     <div className="lg:col-span-7 space-y-4">
                         {/* Recipient Source Tabs */}
-                        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-2xl bg-[#080d12] border border-white/[0.07]">
+                        <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-2xl bg-sunken border border-veil/[0.07]">
                             <button
                                 type="button"
                                 onClick={() => setRecipientTab('manual')}
                                 className={`py-2 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
                                     recipientTab === 'manual'
                                         ? 'bg-lime-400 text-slate-950 shadow-sm'
-                                        : 'text-slate-400 hover:text-white'
+                                        : 'text-slate-400 hover:text-fg'
                                 }`}
                             >
                                 <Phone className="w-3.5 h-3.5 shrink-0" />
@@ -842,7 +842,7 @@ export default function AdminBulkSmsPage() {
                                 className={`py-2 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
                                     recipientTab === 'contacts'
                                         ? 'bg-lime-400 text-slate-950 shadow-sm'
-                                        : 'text-slate-400 hover:text-white'
+                                        : 'text-slate-400 hover:text-fg'
                                 }`}
                             >
                                 <Users className="w-3.5 h-3.5 shrink-0" />
@@ -863,7 +863,7 @@ export default function AdminBulkSmsPage() {
                                 className={`py-2 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
                                     recipientTab === 'audiences'
                                         ? 'bg-lime-400 text-slate-950 shadow-sm'
-                                        : 'text-slate-400 hover:text-white'
+                                        : 'text-slate-400 hover:text-fg'
                                 }`}
                             >
                                 <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -914,7 +914,7 @@ export default function AdminBulkSmsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setManualNumbers('')}
-                                            className="text-slate-400 hover:text-white cursor-pointer"
+                                            className="text-slate-400 hover:text-fg cursor-pointer"
                                         >
                                             Clear numbers
                                         </button>
@@ -935,7 +935,7 @@ export default function AdminBulkSmsPage() {
                                             className={`shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
                                                 contactGroupFilter === f.key
                                                     ? 'bg-emerald-400/20 text-emerald-200 border-emerald-400/40'
-                                                    : 'bg-[#080d12] text-slate-400 border-white/10 hover:text-white'
+                                                    : 'bg-sunken text-slate-400 border-veil/10 hover:text-fg'
                                             }`}
                                         >
                                             {f.label}
@@ -959,7 +959,7 @@ export default function AdminBulkSmsPage() {
                                             type="button"
                                             onClick={selectAllVisibleContacts}
                                             disabled={filteredContacts.length === 0}
-                                            className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-200 cursor-pointer disabled:opacity-40"
+                                            className="px-2.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-[11px] font-bold text-slate-200 cursor-pointer disabled:opacity-40"
                                         >
                                             Select visible ({filteredContacts.length})
                                         </button>
@@ -975,7 +975,7 @@ export default function AdminBulkSmsPage() {
                                     </div>
                                 </div>
 
-                                <div className="max-h-64 overflow-y-auto custom-scrollbar rounded-2xl bg-[#080d12] border border-white/[0.07] divide-y divide-white/[0.05]">
+                                <div className="max-h-64 overflow-y-auto custom-scrollbar rounded-2xl bg-sunken border border-veil/[0.07] divide-y divide-veil/[0.05]">
                                     {contactsLoading ? (
                                         <div className="p-6 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                                             <Loader2 className="w-4 h-4 animate-spin text-lime-400" />
@@ -994,7 +994,7 @@ export default function AdminBulkSmsPage() {
                                                     type="button"
                                                     onClick={() => togglePhone(c.phone)}
                                                     className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
-                                                        checked ? 'bg-lime-400/[0.09]' : 'hover:bg-white/[0.03]'
+                                                        checked ? 'bg-lime-400/[0.09]' : 'hover:bg-veil/[0.03]'
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-2.5 min-w-0">
@@ -1002,7 +1002,7 @@ export default function AdminBulkSmsPage() {
                                                             ? <CheckSquare className="w-4 h-4 text-lime-400 shrink-0" />
                                                             : <Square className="w-4 h-4 text-slate-600 shrink-0" />}
                                                         <div className="min-w-0">
-                                                            <div className="text-xs font-bold text-white truncate">
+                                                            <div className="text-xs font-bold text-fg truncate">
                                                                 {c.name || 'Unnamed Contact'}
                                                                 {c.teamName ? (
                                                                     <span className="text-slate-400 font-normal"> · {c.teamName}</span>
@@ -1026,7 +1026,7 @@ export default function AdminBulkSmsPage() {
                                                             </span>
                                                         )}
                                                         {c.role && (
-                                                            <span className="px-2 py-0.5 rounded-full text-[10px] uppercase font-mono bg-white/[0.06] text-slate-300 border border-white/10">
+                                                            <span className="px-2 py-0.5 rounded-full text-[10px] uppercase font-mono bg-veil/[0.06] text-slate-300 border border-veil/10">
                                                                 {c.role}
                                                             </span>
                                                         )}
@@ -1053,7 +1053,7 @@ export default function AdminBulkSmsPage() {
                                             className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                                                 active
                                                     ? 'bg-lime-400/10 border-lime-400/45 shadow-sm'
-                                                    : 'bg-[#080d12] border-white/[0.08] hover:border-white/20'
+                                                    : 'bg-sunken border-veil/[0.08] hover:border-veil/20'
                                             }`}
                                         >
                                             <div className="flex items-start justify-between gap-2">
@@ -1061,10 +1061,10 @@ export default function AdminBulkSmsPage() {
                                                     {active
                                                         ? <CheckSquare className="w-4 h-4 text-lime-400 shrink-0" />
                                                         : <Square className="w-4 h-4 text-slate-500 shrink-0" />}
-                                                    <span className="text-xs font-bold text-white">{aud.label}</span>
+                                                    <span className="text-xs font-bold text-fg">{aud.label}</span>
                                                 </div>
                                                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                                                    active ? 'bg-lime-400 text-slate-950' : 'bg-white/10 text-slate-200'
+                                                    active ? 'bg-lime-400 text-slate-950' : 'bg-veil/10 text-slate-200'
                                                 }`}>
                                                     {aud.count}
                                                 </span>
@@ -1079,14 +1079,14 @@ export default function AdminBulkSmsPage() {
                         )}
 
                         {/* MERGED RECIPIENTS SUMMARY PREVIEW */}
-                        <div className="p-3.5 rounded-2xl bg-[#080d12] border border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="p-3.5 rounded-2xl bg-sunken border border-veil/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs">
                             <div className="flex flex-wrap items-center gap-2 min-w-0">
                                 <span className="text-slate-400 font-semibold">Target Recipients:</span>
                                 {mergedRecipients.total === 0 ? (
                                     <span className="text-slate-500">None selected yet</span>
                                 ) : (
                                     <>
-                                        <span className="font-bold text-white">{buildRecipientSummary()}</span>
+                                        <span className="font-bold text-fg">{buildRecipientSummary()}</span>
                                         <span className="text-[11px] font-mono text-slate-500 truncate">
                                             ({mergedRecipients.phones.slice(0, 3).join(', ')}{mergedRecipients.phones.length > 3 ? ', …' : ''})
                                         </span>
@@ -1111,7 +1111,7 @@ export default function AdminBulkSmsPage() {
                                             key={tpl.id}
                                             type="button"
                                             onClick={() => setMessage(tpl.text)}
-                                            className="px-2.5 py-1 rounded-xl bg-[#080d12] hover:bg-white/[0.07] border border-white/10 text-[11px] font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer"
+                                            className="px-2.5 py-1 rounded-xl bg-sunken hover:bg-veil/[0.07] border border-veil/10 text-[11px] font-semibold text-slate-300 hover:text-fg transition-colors cursor-pointer"
                                         >
                                             {tpl.label}
                                         </button>
@@ -1128,7 +1128,7 @@ export default function AdminBulkSmsPage() {
                                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
                                         smsMetrics.encoding === 'Unicode'
                                             ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30'
-                                            : 'bg-white/[0.06] text-slate-300 border border-white/10'
+                                            : 'bg-veil/[0.06] text-slate-300 border border-veil/10'
                                     }`}>
                                         {smsMetrics.encoding === 'Unicode' ? 'Unicode / Bangla (70/part)' : 'GSM-7 English (160/part)'}
                                     </span>
@@ -1142,12 +1142,12 @@ export default function AdminBulkSmsPage() {
                                     placeholder="Write your SMS message in English or বাংলা..."
                                     className={`${INPUT_CLS} leading-relaxed resize-y`}
                                 />
-                                <div className="mt-1.5 grid grid-cols-3 gap-2 text-[11px] font-mono text-slate-400 bg-[#080d12] px-3 py-2 rounded-xl border border-white/[0.05]">
+                                <div className="mt-1.5 grid grid-cols-3 gap-2 text-[11px] font-mono text-slate-400 bg-sunken px-3 py-2 rounded-xl border border-veil/[0.05]">
                                     <div>
-                                        Chars: <strong className="text-white">{smsMetrics.length}</strong>
+                                        Chars: <strong className="text-fg">{smsMetrics.length}</strong>
                                     </div>
                                     <div className="text-center">
-                                        Parts/SMS: <strong className="text-white">{smsMetrics.parts}</strong>
+                                        Parts/SMS: <strong className="text-fg">{smsMetrics.parts}</strong>
                                     </div>
                                     <div className="text-right">
                                         Est. Segs: <strong className="text-lime-300">{estimatedTotalSegments}</strong>
@@ -1156,18 +1156,18 @@ export default function AdminBulkSmsPage() {
                             </div>
 
                             {/* Schedule Toggle */}
-                            <div className="p-3 rounded-2xl bg-[#080d12] border border-white/[0.07] space-y-2.5">
+                            <div className="p-3 rounded-2xl bg-sunken border border-veil/[0.07] space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
                                         <Calendar className="w-3.5 h-3.5 text-amber-400" />
                                         <span>Delivery Timing</span>
                                     </span>
-                                    <div className="inline-flex rounded-xl bg-[#0c131a] p-0.5 border border-white/10 text-[11px] font-bold">
+                                    <div className="inline-flex rounded-xl bg-surface p-0.5 border border-veil/10 text-[11px] font-bold">
                                         <button
                                             type="button"
                                             onClick={() => setScheduleEnabled(false)}
                                             className={`px-2.5 py-1 rounded-lg cursor-pointer ${
-                                                !scheduleEnabled ? 'bg-lime-400 text-slate-950' : 'text-slate-400 hover:text-white'
+                                                !scheduleEnabled ? 'bg-lime-400 text-slate-950' : 'text-slate-400 hover:text-fg'
                                             }`}
                                         >
                                             Send Now
@@ -1176,7 +1176,7 @@ export default function AdminBulkSmsPage() {
                                             type="button"
                                             onClick={() => setScheduleEnabled(true)}
                                             className={`px-2.5 py-1 rounded-lg cursor-pointer ${
-                                                scheduleEnabled ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'
+                                                scheduleEnabled ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-fg'
                                             }`}
                                         >
                                             Schedule
@@ -1204,7 +1204,7 @@ export default function AdminBulkSmsPage() {
                                 <button
                                     type="button"
                                     onClick={() => setShowAdvanced(v => !v)}
-                                    className="text-[11px] font-semibold text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                                    className="text-[11px] font-semibold text-slate-400 hover:text-fg inline-flex items-center gap-1 cursor-pointer"
                                 >
                                     {showAdvanced ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                                     <span>Gateway Options (Sender ID / Campaign Content ID)</span>
@@ -1268,10 +1268,10 @@ export default function AdminBulkSmsPage() {
             </form>
 
             {/* SMS HISTORY & LIVE DELIVERY REPORTS */}
-            <section className="rounded-2xl sm:rounded-3xl bg-[#0c131a] border border-white/[0.07] p-4 sm:p-6 space-y-4">
+            <section className="rounded-2xl sm:rounded-3xl bg-surface border border-veil/[0.07] p-4 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                        <h2 className="text-sm sm:text-base font-extrabold text-fg flex items-center gap-2">
                             <FileText className="w-4 h-4 text-emerald-400" />
                             <span>SMS History &amp; Live Delivery Reports</span>
                         </h2>
@@ -1285,7 +1285,7 @@ export default function AdminBulkSmsPage() {
                             type="button"
                             onClick={handleExportCsv}
                             disabled={logs.length === 0}
-                            className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                            className="px-3 py-2 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
                         >
                             <Download className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Export CSV</span>
@@ -1294,7 +1294,7 @@ export default function AdminBulkSmsPage() {
                             type="button"
                             onClick={loadHistoryAndStatus}
                             disabled={logsLoading}
-                            className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            className="px-3 py-2 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                         >
                             <RefreshCw className={`w-3.5 h-3.5 ${logsLoading ? 'animate-spin text-lime-400' : ''}`} />
                             <span>Refresh</span>
@@ -1313,7 +1313,7 @@ export default function AdminBulkSmsPage() {
                                 className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                                     categoryFilter === tab.key
                                         ? 'bg-emerald-400/20 text-emerald-200 border-emerald-400/40'
-                                        : 'bg-[#080d12] text-slate-400 border-white/10 hover:text-white'
+                                        : 'bg-sunken text-slate-400 border-veil/10 hover:text-fg'
                                 }`}
                             >
                                 {tab.label}
@@ -1357,12 +1357,12 @@ export default function AdminBulkSmsPage() {
                 {/* MOBILE APP HISTORY CARDS */}
                 <div className="md:hidden space-y-2.5">
                     {logsLoading && logs.length === 0 ? (
-                        <div className="py-10 text-center text-xs text-slate-400 rounded-2xl border border-white/[0.07] bg-[#080d12] flex items-center justify-center gap-2">
+                        <div className="py-10 text-center text-xs text-slate-400 rounded-2xl border border-veil/[0.07] bg-sunken flex items-center justify-center gap-2">
                             <Loader2 className="w-4 h-4 animate-spin text-lime-400" />
                             <span>Loading SMS history…</span>
                         </div>
                     ) : logs.length === 0 ? (
-                        <div className="py-10 text-center text-xs text-slate-500 rounded-2xl border border-white/[0.07] bg-[#080d12]">
+                        <div className="py-10 text-center text-xs text-slate-500 rounded-2xl border border-veil/[0.07] bg-sunken">
                             No SMS logs match your current filters yet.
                         </div>
                     ) : (
@@ -1372,7 +1372,7 @@ export default function AdminBulkSmsPage() {
                             const isChecking = checkingLogId === log.id;
 
                             return (
-                                <div key={log.id} className="p-3.5 rounded-2xl bg-[#080d12] border border-white/[0.07] space-y-2.5">
+                                <div key={log.id} className="p-3.5 rounded-2xl bg-sunken border border-veil/[0.07] space-y-2.5">
                                     <div className="flex items-center justify-between gap-2 flex-wrap">
                                         <div className="flex items-center gap-1.5 flex-wrap">
                                             <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${catMeta.cls}`}>
@@ -1391,7 +1391,7 @@ export default function AdminBulkSmsPage() {
 
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="min-w-0">
-                                            <div className="text-xs font-bold text-white break-words">
+                                            <div className="text-xs font-bold text-fg break-words">
                                                 {log.recipientSummary || (log.recipients || [])[0] || '—'}
                                             </div>
                                             <div className="mt-0.5 text-[10.5px] text-slate-400 font-mono">
@@ -1406,7 +1406,7 @@ export default function AdminBulkSmsPage() {
                                         </div>
                                     </div>
 
-                                    <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words">
+                                    <div className="p-2.5 rounded-xl bg-veil/[0.02] border border-veil/[0.05] text-xs text-slate-200 leading-relaxed whitespace-pre-wrap break-words">
                                         {log.message}
                                     </div>
 
@@ -1425,7 +1425,7 @@ export default function AdminBulkSmsPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => handleCopyText(log.id, log.requestId)}
-                                                className="inline-flex items-center gap-1 text-slate-400 hover:text-white cursor-pointer"
+                                                className="inline-flex items-center gap-1 text-slate-400 hover:text-fg cursor-pointer"
                                                 title="Copy Request ID"
                                             >
                                                 <span>#{log.requestId}</span>
@@ -1435,7 +1435,7 @@ export default function AdminBulkSmsPage() {
                                     </div>
                                     <RecordAuditMeta record={log} compact fallbackCreatedBy={log.sentBy || 'System'} />
 
-                                    <div className="pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-end gap-1.5">
+                                    <div className="pt-2 border-t border-veil/[0.06] flex flex-wrap items-center justify-end gap-1.5">
                                         {log.requestId && (
                                             <button
                                                 type="button"
@@ -1450,7 +1450,7 @@ export default function AdminBulkSmsPage() {
                                         <button
                                             type="button"
                                             onClick={() => handleReuseInComposer(log)}
-                                            className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-semibold text-slate-300 cursor-pointer"
+                                            className="px-2.5 py-1.5 rounded-xl bg-veil/[0.05] hover:bg-veil/[0.1] border border-veil/10 text-[11px] font-semibold text-slate-300 cursor-pointer"
                                         >
                                             Reuse
                                         </button>
@@ -1473,10 +1473,10 @@ export default function AdminBulkSmsPage() {
                 </div>
 
                 {/* Desktop History Table */}
-                <div className="hidden md:block overflow-x-auto rounded-2xl border border-white/[0.07] bg-[#080d12]">
+                <div className="hidden md:block overflow-x-auto rounded-2xl border border-veil/[0.07] bg-sunken">
                     <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr className="border-b border-white/[0.07] text-[10.5px] font-mono uppercase tracking-wider text-slate-400 bg-white/[0.02]">
+                            <tr className="border-b border-veil/[0.07] text-[10.5px] font-mono uppercase tracking-wider text-slate-400 bg-veil/[0.02]">
                                 <th className="py-3 px-4">Date &amp; Time</th>
                                 <th className="py-3 px-4">Category</th>
                                 <th className="py-3 px-4">Recipients</th>
@@ -1485,7 +1485,7 @@ export default function AdminBulkSmsPage() {
                                 <th className="py-3 px-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-white/[0.05]">
+                        <tbody className="divide-y divide-veil/[0.05]">
                             {logsLoading && logs.length === 0 ? (
                                 <tr>
                                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -1508,7 +1508,7 @@ export default function AdminBulkSmsPage() {
                                     const isChecking = checkingLogId === log.id;
 
                                     return (
-                                        <tr key={log.id} className="hover:bg-white/[0.02] align-top transition-colors">
+                                        <tr key={log.id} className="hover:bg-veil/[0.02] align-top transition-colors">
                                             <td className="py-3.5 px-4 whitespace-nowrap">
                                                 <div className="font-semibold text-slate-200">
                                                     {formatDateTime(log.createdAt)}
@@ -1537,11 +1537,11 @@ export default function AdminBulkSmsPage() {
                                             </td>
 
                                             <td className="py-3.5 px-4">
-                                                <div className="font-bold text-white max-w-[210px] break-words">
+                                                <div className="font-bold text-fg max-w-[210px] break-words">
                                                     {log.recipientSummary || (log.recipients || [])[0] || '—'}
                                                 </div>
                                                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] font-mono text-slate-400">
-                                                    <span className="px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-300">
+                                                    <span className="px-1.5 py-0.5 rounded bg-veil/[0.05] text-slate-300">
                                                         {log.recipientCount || 1} num{(log.recipientCount || 1) === 1 ? '' : 's'}
                                                     </span>
                                                     <span>· {log.totalSegments || 1} seg{(log.totalSegments || 1) === 1 ? '' : 's'}</span>
@@ -1567,7 +1567,7 @@ export default function AdminBulkSmsPage() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleCopyText(log.id, log.requestId)}
-                                                            className="text-slate-500 hover:text-white cursor-pointer"
+                                                            className="text-slate-500 hover:text-fg cursor-pointer"
                                                             title="Copy Request ID"
                                                         >
                                                             {copiedId === log.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -1602,7 +1602,7 @@ export default function AdminBulkSmsPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleReuseInComposer(log)}
-                                                        className="px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] font-semibold text-slate-300 cursor-pointer"
+                                                        className="px-2.5 py-1 rounded-xl bg-veil/[0.04] hover:bg-veil/[0.09] border border-veil/10 text-[11px] font-semibold text-slate-300 cursor-pointer"
                                                     >
                                                         Reuse in Composer
                                                     </button>
@@ -1631,14 +1631,14 @@ export default function AdminBulkSmsPage() {
                 {pagination.pages > 1 && (
                     <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
                         <span>
-                            Page <strong className="text-white">{pagination.page}</strong> of <strong className="text-white">{pagination.pages}</strong> ({pagination.total} records)
+                            Page <strong className="text-fg">{pagination.page}</strong> of <strong className="text-fg">{pagination.pages}</strong> ({pagination.total} records)
                         </span>
                         <div className="flex items-center gap-1.5">
                             <button
                                 type="button"
                                 onClick={() => setPage(p => Math.max(1, p - 1))}
                                 disabled={page <= 1}
-                                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 cursor-pointer disabled:opacity-40"
+                                className="p-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 cursor-pointer disabled:opacity-40"
                                 aria-label="Previous page"
                             >
                                 <ChevronLeft className="w-4 h-4" />
@@ -1647,7 +1647,7 @@ export default function AdminBulkSmsPage() {
                                 type="button"
                                 onClick={() => setPage(p => Math.min(pagination.pages, p + 1))}
                                 disabled={page >= pagination.pages}
-                                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 cursor-pointer disabled:opacity-40"
+                                className="p-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 cursor-pointer disabled:opacity-40"
                                 aria-label="Next page"
                             >
                                 <ChevronRight className="w-4 h-4" />
@@ -1665,30 +1665,30 @@ export default function AdminBulkSmsPage() {
                     aria-modal="true"
                     aria-labelledby="confirm-bulk-sms-title"
                 >
-                    <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl">
-                        <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1" />
+                    <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl">
+                        <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1" />
                         <div className="flex items-center justify-between">
-                            <h3 id="confirm-bulk-sms-title" className="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                            <h3 id="confirm-bulk-sms-title" className="text-sm font-extrabold text-fg uppercase tracking-wider flex items-center gap-2">
                                 <Send className="w-4 h-4 text-lime-400" />
                                 <span>Confirm Bulk SMS Dispatch</span>
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setConfirmBulkOpen(false)}
-                                className="text-slate-400 hover:text-white cursor-pointer"
+                                className="text-slate-400 hover:text-fg cursor-pointer"
                             >
                                 <X className="w-4 h-4" />
                             </button>
                         </div>
 
-                        <div className="p-3.5 rounded-2xl bg-[#080d12] border border-white/10 space-y-2 text-xs">
+                        <div className="p-3.5 rounded-2xl bg-sunken border border-veil/10 space-y-2 text-xs">
                             <div className="flex justify-between">
                                 <span className="text-slate-400">Unique Recipients:</span>
                                 <strong className="text-lime-300 font-mono">{mergedRecipients.total}</strong>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-slate-400">Estimated Total Segments:</span>
-                                <strong className="text-white font-mono">{estimatedTotalSegments} ({smsMetrics.encoding})</strong>
+                                <strong className="text-fg font-mono">{estimatedTotalSegments} ({smsMetrics.encoding})</strong>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-slate-400">Delivery:</span>
@@ -1696,7 +1696,7 @@ export default function AdminBulkSmsPage() {
                                     {scheduleEnabled ? normalizeScheduleInput(scheduleInput) : 'Immediate'}
                                 </strong>
                             </div>
-                            <div className="pt-2 border-t border-white/[0.06] text-slate-300 whitespace-pre-wrap break-words max-h-40 overflow-y-auto custom-scrollbar">
+                            <div className="pt-2 border-t border-veil/[0.06] text-slate-300 whitespace-pre-wrap break-words max-h-40 overflow-y-auto custom-scrollbar">
                                 {message.trim()}
                             </div>
                         </div>
@@ -1705,7 +1705,7 @@ export default function AdminBulkSmsPage() {
                             <button
                                 type="button"
                                 onClick={() => setConfirmBulkOpen(false)}
-                                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 cursor-pointer"
+                                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-xs font-bold text-slate-300 cursor-pointer"
                             >
                                 Cancel
                             </button>
@@ -1734,11 +1734,11 @@ export default function AdminBulkSmsPage() {
                         if (e.target === e.currentTarget) setActiveReportModal(null);
                     }}
                 >
-                    <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full space-y-4 shadow-2xl max-h-[88vh] flex flex-col">
-                        <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1 shrink-0" />
+                    <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full space-y-4 shadow-2xl max-h-[88vh] flex flex-col">
+                        <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1 shrink-0" />
                         <div className="flex items-center justify-between shrink-0">
                             <div>
-                                <h3 id="sms-report-modal-title" className="text-sm font-extrabold text-white uppercase tracking-wider">
+                                <h3 id="sms-report-modal-title" className="text-sm font-extrabold text-fg uppercase tracking-wider">
                                     Gateway Delivery Report
                                 </h3>
                                 <p className="text-[11px] font-mono text-slate-400 mt-0.5">
@@ -1748,7 +1748,7 @@ export default function AdminBulkSmsPage() {
                             <button
                                 type="button"
                                 onClick={() => setActiveReportModal(null)}
-                                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                                className="p-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer"
                             >
                                 <X className="w-4 h-4" />
                             </button>
@@ -1761,27 +1761,27 @@ export default function AdminBulkSmsPage() {
                         ) : (
                             <>
                                 <div className="grid grid-cols-3 gap-2.5 shrink-0 text-xs">
-                                    <div className="p-3 rounded-2xl bg-[#080d12] border border-white/10">
+                                    <div className="p-3 rounded-2xl bg-sunken border border-veil/10">
                                         <div className="text-[10px] font-mono uppercase text-slate-400">Status</div>
                                         <div className="mt-1 font-bold text-emerald-300">
                                             {activeReportModal.report?.request_status || 'Submitted'}
                                         </div>
                                     </div>
-                                    <div className="p-3 rounded-2xl bg-[#080d12] border border-white/10">
+                                    <div className="p-3 rounded-2xl bg-sunken border border-veil/10">
                                         <div className="text-[10px] font-mono uppercase text-slate-400">Total Charge</div>
-                                        <div className="mt-1 font-bold font-mono text-white">
+                                        <div className="mt-1 font-bold font-mono text-fg">
                                             ৳{Number(activeReportModal.report?.request_charge || 0).toFixed(4)}
                                         </div>
                                     </div>
-                                    <div className="p-3 rounded-2xl bg-[#080d12] border border-white/10">
+                                    <div className="p-3 rounded-2xl bg-sunken border border-veil/10">
                                         <div className="text-[10px] font-mono uppercase text-slate-400">Recipients</div>
-                                        <div className="mt-1 font-bold font-mono text-white">
+                                        <div className="mt-1 font-bold font-mono text-fg">
                                             {(activeReportModal.report?.recipients || []).length || activeReportModal.log?.recipientCount || 1}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl bg-[#080d12] border border-white/10 divide-y divide-white/[0.05]">
+                                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar rounded-2xl bg-sunken border border-veil/10 divide-y divide-veil/[0.05]">
                                     {(activeReportModal.report?.recipients || []).length === 0 ? (
                                         <div className="p-5 text-center text-xs text-slate-400">
                                             Per-recipient delivery breakdown is not yet populated by the carrier. Check again shortly.

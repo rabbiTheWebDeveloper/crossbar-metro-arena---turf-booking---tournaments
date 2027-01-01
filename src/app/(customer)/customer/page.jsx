@@ -12,8 +12,8 @@ import { DEFAULT_CUSTOMER_SETTINGS, CONTACT_CHANNELS, CHANNEL_LABELS, REMINDER_H
 import Link from 'next/link';
 import confetti from 'canvas-confetti';
 
-const INPUT = 'w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white text-xs';
-const INPUT_DISABLED = 'w-full px-3 py-2 rounded-xl bg-slate-950/50 border border-white/5 text-slate-500 text-xs';
+const INPUT = 'w-full px-3 py-2 rounded-xl bg-slate-950 border border-veil/10 text-fg text-xs';
+const INPUT_DISABLED = 'w-full px-3 py-2 rounded-xl bg-slate-950/50 border border-veil/5 text-slate-500 text-xs';
 const LEVELS = ['Casual', 'Semi-Pro', 'Competitive', 'Pro'];
 const POSITIONS = [['FWD', 'Forward (FWD)'], ['MID', 'Midfielder (MID)'], ['DEF', 'Defender (DEF)'], ['GK', 'Goalkeeper (GK)']];
 const ROLES = ['Player', 'Captain', 'Vice-Captain', 'Goalkeeper', 'Substitute'];
@@ -28,7 +28,7 @@ const STATUS_META = {
     needs_refund: { label: 'Refund pending', cls: 'bg-violet-500/20 text-violet-300', hint: 'This slot was released. The arena desk will process your refund.' },
     cancelled: { label: 'Cancelled', cls: 'bg-rose-500/20 text-rose-300', hint: '' }
 };
-const statusMeta = (s) => STATUS_META[s] || { label: String(s || 'unknown').replaceAll('_', ' '), cls: 'bg-white/10 text-slate-300', hint: '' };
+const statusMeta = (s) => STATUS_META[s] || { label: String(s || 'unknown').replaceAll('_', ' '), cls: 'bg-veil/10 text-slate-300', hint: '' };
 const RESULT_STATUS = {
     published: 'bg-emerald-500/20 text-emerald-300',
     pending_approval: 'bg-amber-500/20 text-amber-300',
@@ -37,7 +37,7 @@ const RESULT_STATUS = {
 const CHALLENGE_STATUS = {
     open: 'bg-emerald-500/20 text-emerald-300',
     matched: 'bg-sky-500/20 text-sky-300',
-    closed: 'bg-white/10 text-slate-300'
+    closed: 'bg-veil/10 text-slate-300'
 };
 const money = (n) => `৳${(Number(n) || 0).toLocaleString()}`;
 const BOOKING_TYPE_OPTIONS = [['friendly', 'Friendly scrimmage'], ['competitive', 'Competitive match'], ['practice', 'Squad training'], ['corporate', 'Corporate / office game']];
@@ -51,9 +51,9 @@ const NOTIFY_OPTIONS = [
 
 const Skeleton = () => (<div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading your data">
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      {[0, 1, 2, 3].map(i => (<div key={i} className="h-24 rounded-3xl bg-slate-900/80 border border-white/10"/>))}
+      {[0, 1, 2, 3].map(i => (<div key={i} className="h-24 rounded-3xl bg-slate-900/80 border border-veil/10"/>))}
     </div>
-    <div className="h-48 rounded-3xl bg-slate-900/80 border border-white/10"/>
+    <div className="h-48 rounded-3xl bg-slate-900/80 border border-veil/10"/>
     <div className="flex items-center gap-2 text-xs text-slate-400"><Loader2 className="w-4 h-4 animate-spin"/> Loading your bookings, teams and results…</div>
   </div>);
 
@@ -535,16 +535,16 @@ export default function CustomerDashboard() {
         const paid = Number(b?.advanceAmount) || 0;
         const due = Number(b?.dueAmount) || 0;
         const cancelAllowed = !past && !isCancelled && b?.paymentStatus !== 'pending_payment' && canCancelBooking(b);
-        return (<div key={b.id} className={`p-5 rounded-3xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${isCancelled || past ? 'bg-black/30 border-white/5 opacity-75' : 'bg-slate-900/80 border-white/10 hover:border-emerald-500/30'}`}>
+        return (<div key={b.id} className={`p-5 rounded-3xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${isCancelled || past ? 'bg-sunken border-veil/5 opacity-75' : 'bg-slate-900/80 border-veil/10 hover:border-emerald-500/30'}`}>
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-xs font-mono font-black text-emerald-400">{b?.bookingCode}</span>
                 <span className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${meta.cls}`}>{meta.label}</span>
-                {b?.played && <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-slate-300">Played</span>}
+                {b?.played && <span className="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-veil/10 text-slate-300">Played</span>}
               </div>
-              <h4 className="text-base font-bold text-white">{b?.teamName || 'My squad'}{b?.courtName ? ` · ${b.courtName}` : ''}</h4>
+              <h4 className="text-base font-bold text-fg">{b?.teamName || 'My squad'}{b?.courtName ? ` · ${b.courtName}` : ''}</h4>
               <div className="text-xs text-slate-400">
-                Kickoff: <strong className="text-white">{b?.date}</strong> at <strong className="text-emerald-400">{b?.displayTime}</strong>
+                Kickoff: <strong className="text-fg">{b?.date}</strong> at <strong className="text-emerald-400">{b?.displayTime}</strong>
               </div>
               <div className="text-xs text-slate-300 font-mono">
                 Paid: {money(paid)} · Due: <strong className={due > 0 ? 'text-amber-400' : 'text-emerald-400'}>{money(due)}</strong>
@@ -552,7 +552,7 @@ export default function CustomerDashboard() {
               {meta.hint && !past && <div className="text-[11px] text-slate-500">{meta.hint}</div>}
             </div>
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
-              <button type="button" onClick={() => setActiveTicketPass(b)} className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs border border-white/10 transition-colors cursor-pointer">
+              <button type="button" onClick={() => setActiveTicketPass(b)} className="px-3.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 text-fg font-bold text-xs border border-veil/10 transition-colors cursor-pointer">
                 View Pass
               </button>
               {b?.paymentStatus !== 'pending_payment' && (
@@ -560,7 +560,7 @@ export default function CustomerDashboard() {
                   <button
                     type="button"
                     onClick={() => openInvoice(buildBookingInvoice(b, siteSettings), 'a4')}
-                    className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-300 font-bold text-xs border border-emerald-500/25 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 text-emerald-300 font-bold text-xs border border-emerald-500/25 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5"/>
                     <span>Invoice</span>
@@ -568,7 +568,7 @@ export default function CustomerDashboard() {
                   <button
                     type="button"
                     onClick={() => openInvoice(buildTokenInvoice(b, siteSettings), 'token')}
-                    className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-amber-300 font-bold text-xs border border-amber-400/25 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 text-amber-300 font-bold text-xs border border-amber-400/25 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     title="2nd Invoice · Token / Payment Slip"
                   >
                     <Receipt className="w-3.5 h-3.5"/>
@@ -593,7 +593,7 @@ export default function CustomerDashboard() {
                 <button type="button" disabled={cancellingId === b.id} onClick={() => onCancelBooking(b)} className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50">
                   {cancellingId === b.id ? 'Cancelling…' : 'Cancel Slot'}
                 </button>) : (b?.paymentStatus !== 'pending_payment' && (
-                <a href={deskPhone ? `tel:${deskPhone}` : undefined} className="px-3 py-2 rounded-xl bg-white/5 text-slate-400 text-xs border border-white/10 inline-flex items-center gap-1" title={`Online cancellation closes ${pricing?.cancellationHours || 24}h before kick-off. Call ${deskPhoneLabel}.`}>
+                <a href={deskPhone ? `tel:${deskPhone}` : undefined} className="px-3 py-2 rounded-xl bg-veil/5 text-slate-400 text-xs border border-veil/10 inline-flex items-center gap-1" title={`Online cancellation closes ${pricing?.cancellationHours || 24}h before kick-off. Call ${deskPhoneLabel}.`}>
                   <Phone className="w-3 h-3"/> Call to cancel (&lt;{pricing?.cancellationHours || 24}h)
                 </a>)))}
             </div>
@@ -622,10 +622,10 @@ export default function CustomerDashboard() {
             </button>
           </div>)}
 
-        <div className="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-white/10 text-xs font-bold overflow-x-auto pb-2">
+        <div className="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-veil/10 text-xs font-bold overflow-x-auto pb-2">
           {tabs.map(tab => {
             const Icon = tab.icon;
-            return (<button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-2 cursor-pointer ${activeTab === tab.id ? 'bg-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/20' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+            return (<button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 rounded-xl transition-colors whitespace-nowrap flex items-center gap-2 cursor-pointer ${activeTab === tab.id ? 'bg-emerald-500 text-slate-950 font-black shadow-md shadow-emerald-500/20' : 'text-slate-400 hover:text-fg hover:bg-veil/5'}`}>
                 <Icon className="w-4 h-4"/>
                 <span>{tab.label}</span>
               </button>);
@@ -637,40 +637,40 @@ export default function CustomerDashboard() {
         {/* 1. OVERVIEW */}
         {activeTab === 'overview' && (<div className="space-y-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-5 rounded-3xl bg-slate-900/80 border border-white/10">
+              <div className="p-5 rounded-3xl bg-slate-900/80 border border-veil/10">
                 <div className="text-xs text-slate-400">Upcoming Fixtures</div>
-                <div className="text-3xl font-black font-display text-white mt-1">{upcomingBookings.length}</div>
+                <div className="text-3xl font-black font-display text-fg mt-1">{upcomingBookings.length}</div>
                 <div className="text-[12px] text-emerald-400 mt-1">Booked on the turf</div>
               </div>
-              <div className="p-5 rounded-3xl bg-slate-900/80 border border-white/10">
+              <div className="p-5 rounded-3xl bg-slate-900/80 border border-veil/10">
                 <div className="text-xs text-slate-400">My Squads</div>
-                <div className="text-3xl font-black font-display text-white mt-1">{myTeams.length}</div>
+                <div className="text-3xl font-black font-display text-fg mt-1">{myTeams.length}</div>
                 <div className="text-[12px] text-slate-300 mt-1 truncate">{myTeams[0]?.name || 'No team yet'}</div>
               </div>
-              <div className="p-5 rounded-3xl bg-slate-900/80 border border-white/10">
+              <div className="p-5 rounded-3xl bg-slate-900/80 border border-veil/10">
                 <div className="text-xs text-slate-400">Career Goals</div>
                 <div className="text-3xl font-black font-mono text-emerald-400 mt-1">{myGoalsCount}</div>
                 <div className="text-[12px] text-slate-300 mt-1">From published results</div>
               </div>
-              <div className="p-5 rounded-3xl bg-slate-900/80 border border-white/10">
+              <div className="p-5 rounded-3xl bg-slate-900/80 border border-veil/10">
                 <div className="text-xs text-slate-400">Total Bookings</div>
-                <div className="text-3xl font-black font-display text-white mt-1">{myBookings.length}</div>
+                <div className="text-3xl font-black font-display text-fg mt-1">{myBookings.length}</div>
                 <div className="text-[12px] text-emerald-400 mt-1">Customer Profile</div>
               </div>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
+            <div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-white uppercase font-display">Upcoming Match Bookings</h3>
+                <h3 className="text-base font-bold text-fg uppercase font-display">Upcoming Match Bookings</h3>
                 <Link href="/booking" className="text-xs font-bold text-emerald-400 hover:underline">+ Book Another Slot</Link>
               </div>
               {upcomingBookings.length === 0 ? (<div className="text-center py-8 text-xs text-slate-400">
                   {isVisitor ? 'Log in to see your upcoming games.' : 'No upcoming games booked yet. Book a slot to pick your 90-minute kickoff.'}
                 </div>) : (<div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {upcomingBookings.slice(0, 6).map(b => (<div key={b.id} className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-between gap-3">
+                  {upcomingBookings.slice(0, 6).map(b => (<div key={b.id} className="p-4 rounded-2xl bg-veil/[0.02] border border-veil/10 flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="text-xs font-mono font-bold text-emerald-400">{b.bookingCode}</div>
-                        <div className="text-sm font-bold text-white mt-0.5 truncate">{b.teamName || 'My squad'}</div>
+                        <div className="text-sm font-bold text-fg mt-0.5 truncate">{b.teamName || 'My squad'}</div>
                         <div className="text-xs text-slate-400 mt-0.5">{b.date} · {b.displayTime}</div>
                         <div className="text-[12px] text-slate-300 mt-1">
                           Paid: {money(b.advanceAmount)} · Due: <strong className="text-amber-400">{money(b.dueAmount)}</strong>
@@ -680,7 +680,7 @@ export default function CustomerDashboard() {
                         <button
                           type="button"
                           onClick={() => downloadInvoice(buildBookingInvoice(b, siteSettings))}
-                          className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300 transition-colors cursor-pointer"
+                          className="p-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-emerald-300 transition-colors cursor-pointer"
                           title="Download Invoice PDF"
                           aria-label="Download Invoice PDF"
                         >
@@ -699,7 +699,7 @@ export default function CustomerDashboard() {
         {activeTab === 'bookings' && (<div className="space-y-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-black uppercase text-white font-display">My Match Bookings &amp; Passes</h3>
+                <h3 className="text-xl font-black uppercase text-fg font-display">My Match Bookings &amp; Passes</h3>
                 <p className="text-xs text-slate-400">
                   Upcoming and past turf bookings. Online cancellation is open until {pricing?.cancellationHours || 24} hours before kick-off; any amount paid goes to the refund queue.
                 </p>
@@ -707,20 +707,20 @@ export default function CustomerDashboard() {
               <Link href="/booking" className="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase shrink-0">+ Book Slot</Link>
             </div>
 
-            {(myBookings || []).length === 0 ? (<div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-white/5 text-slate-400 space-y-2">
+            {(myBookings || []).length === 0 ? (<div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-veil/5 text-slate-400 space-y-2">
                 <Calendar className="w-10 h-10 text-slate-600 mx-auto"/>
-                <div className="text-sm font-bold text-white">{isVisitor ? 'Log in to see your bookings' : 'No bookings under your account yet'}</div>
+                <div className="text-sm font-bold text-fg">{isVisitor ? 'Log in to see your bookings' : 'No bookings under your account yet'}</div>
                 <p className="text-xs">{isVisitor ? 'Bookings are linked to the mobile number you booked with.' : 'Book your first 90-minute turf slot online, any time.'}</p>
                 {isVisitor && <button type="button" onClick={openLogin} className="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase cursor-pointer">Log In</button>}
               </div>) : (<>
                 <div className="space-y-3">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">Upcoming ({upcomingBookings.length})</h4>
-                  {upcomingBookings.length === 0 ? (<div className="text-xs text-slate-400 p-4 rounded-2xl bg-slate-900/40 border border-white/5">No upcoming bookings.</div>)
+                  {upcomingBookings.length === 0 ? (<div className="text-xs text-slate-400 p-4 rounded-2xl bg-slate-900/40 border border-veil/5">No upcoming bookings.</div>)
                     : upcomingBookings.map(b => renderBookingCard(b, false))}
                 </div>
                 <div className="space-y-3">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Past &amp; cancelled ({pastBookings.length})</h4>
-                  {pastBookings.length === 0 ? (<div className="text-xs text-slate-400 p-4 rounded-2xl bg-slate-900/40 border border-white/5">Nothing here yet.</div>)
+                  {pastBookings.length === 0 ? (<div className="text-xs text-slate-400 p-4 rounded-2xl bg-slate-900/40 border border-veil/5">Nothing here yet.</div>)
                     : pastBookings.map(b => renderBookingCard(b, true))}
                 </div>
               </>)}
@@ -730,7 +730,7 @@ export default function CustomerDashboard() {
         {activeTab === 'invoices' && (<div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-xl font-black uppercase text-white font-display">My Invoices &amp; Official Receipts</h3>
+                <h3 className="text-xl font-black uppercase text-fg font-display">My Invoices &amp; Official Receipts</h3>
                 <p className="text-xs text-slate-400">
                   Preview, print, or download A4 PDF invoices for your turf bookings, Pro Shop gear orders, tournament entries, and arena bills.
                 </p>
@@ -738,20 +738,20 @@ export default function CustomerDashboard() {
             </div>
 
             {customerAllInvoices.length === 0 ? (
-              <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-white/5 text-slate-400 space-y-2">
+              <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-veil/5 text-slate-400 space-y-2">
                 <FileText className="w-10 h-10 text-slate-600 mx-auto"/>
-                <div className="text-sm font-bold text-white">No invoices available yet</div>
+                <div className="text-sm font-bold text-fg">No invoices available yet</div>
                 <p className="text-xs">Once you book a turf slot, reserve gear, or enter a tournament, your downloadable PDF invoice appears here automatically.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {customerAllInvoices.map(({ key, inv, tokenInv }) => (
-                  <div key={key} className="p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-white/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between gap-4 text-xs">
+                  <div key={key} className="p-4 sm:p-5 rounded-3xl bg-slate-900/80 border border-veil/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between gap-4 text-xs">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">{inv.docTypeLabel}</div>
                         <div className="font-mono font-black text-emerald-400 text-sm mt-0.5 truncate">{inv.invoiceNumber}</div>
-                        <div className="text-sm font-bold text-white mt-1 truncate">
+                        <div className="text-sm font-bold text-fg mt-1 truncate">
                           {inv.items?.[0]?.description || inv.recipient?.subtitle || inv.referenceCode}
                         </div>
                         <div className="text-[11px] text-slate-400 font-mono mt-0.5">
@@ -759,7 +759,7 @@ export default function CustomerDashboard() {
                         </div>
                       </div>
                       <div className="text-right font-mono shrink-0">
-                        <div className="text-base font-black text-white">{money(inv.totalAmount)}</div>
+                        <div className="text-base font-black text-fg">{money(inv.totalAmount)}</div>
                         <div className="text-[11px] text-emerald-400">Paid {money(inv.paidAmount)}</div>
                         {Number(inv.dueAmount) > 0 && (
                           <div className="text-[11px] text-amber-300 font-bold">Due {money(inv.dueAmount)}</div>
@@ -767,11 +767,11 @@ export default function CustomerDashboard() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-end gap-2">
+                    <div className="pt-3 border-t border-veil/10 flex flex-wrap items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => openInvoice(inv, 'a4')}
-                        className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-fg font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <FileText className="w-3.5 h-3.5 text-emerald-400"/>
                         <span>1st · A4</span>
@@ -779,7 +779,7 @@ export default function CustomerDashboard() {
                       <button
                         type="button"
                         onClick={() => openInvoice(tokenInv || inv, 'token')}
-                        className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-amber-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Receipt className="w-3.5 h-3.5"/>
                         <span>2nd · Token</span>
@@ -803,7 +803,7 @@ export default function CustomerDashboard() {
         {activeTab === 'teams' && (<div className="space-y-6">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-xl font-black uppercase text-white font-display">My Teams &amp; Squad Rosters</h3>
+                <h3 className="text-xl font-black uppercase text-fg font-display">My Teams &amp; Squad Rosters</h3>
                 <p className="text-xs text-slate-400">Create a team, add players with jersey numbers and positions, and track squad stats. You can captain up to 3 teams.</p>
               </div>
               <button type="button" onClick={() => { if (isVisitor) { openLogin(); return; } setShowCreateTeam(v => !v); setTeamError(''); }} className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0">
@@ -829,10 +829,10 @@ export default function CustomerDashboard() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1">Team Jersey Colour</label>
-                    <input type="color" value={homeColor} onChange={e => setHomeColor(e.target.value)} className="w-full h-9 rounded-xl bg-slate-950 border border-white/10 p-1 cursor-pointer"/>
+                    <input type="color" value={homeColor} onChange={e => setHomeColor(e.target.value)} className="w-full h-9 rounded-xl bg-slate-950 border border-veil/10 p-1 cursor-pointer"/>
                   </div>
                   <div className="sm:col-span-2 text-xs text-slate-400">
-                    Captain: <strong className="text-white">{currentUser?.name}</strong> · <span className="font-mono">{currentUser?.phone}</span> (taken from your account)
+                    Captain: <strong className="text-fg">{currentUser?.name}</strong> · <span className="font-mono">{currentUser?.phone}</span> (taken from your account)
                   </div>
                 </div>
                 <button type="submit" disabled={teamSubmitting} className="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs uppercase disabled:opacity-60 cursor-pointer">
@@ -840,9 +840,9 @@ export default function CustomerDashboard() {
                 </button>
               </form>)}
 
-            {!hasTeam && !showCreateTeam && (<div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-white/5 text-slate-400 space-y-2">
+            {!hasTeam && !showCreateTeam && (<div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-veil/5 text-slate-400 space-y-2">
                 <Users className="w-10 h-10 text-slate-600 mx-auto"/>
-                <div className="text-sm font-bold text-white">{isVisitor ? 'Log in to manage your teams' : 'Create your first team'}</div>
+                <div className="text-sm font-bold text-fg">{isVisitor ? 'Log in to manage your teams' : 'Create your first team'}</div>
                 <p className="text-xs">Register a squad to post match results and challenge other teams.</p>
                 <button type="button" onClick={() => (isVisitor ? openLogin() : setShowCreateTeam(true))} className="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase cursor-pointer">
                   {isVisitor ? 'Log In' : '+ Create Team'}
@@ -851,19 +851,19 @@ export default function CustomerDashboard() {
 
             {myTeams.length > 1 && (<div className="flex items-center gap-2 flex-wrap">
                 <span className="text-xs text-slate-400">Team:</span>
-                {myTeams.map(t => (<button key={t.id} type="button" onClick={() => setSelectedTeamId(t.id)} className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${selectedTeam?.id === t.id ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'}`}>
+                {myTeams.map(t => (<button key={t.id} type="button" onClick={() => setSelectedTeamId(t.id)} className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${selectedTeam?.id === t.id ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-veil/5 text-slate-300 border-veil/10 hover:bg-veil/10'}`}>
                     {t.name}
                   </button>))}
               </div>)}
 
-            {selectedTeam && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+            {selectedTeam && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-veil/10">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-2xl shrink-0 flex items-center justify-center font-black text-xs text-slate-950 shadow-md" style={{ backgroundColor: selectedTeam.homeColor || '#4cbf02' }}>
                       {selectedTeam.shortCode}
                     </span>
                     <div>
-                      <h4 className="text-lg font-black text-white">{selectedTeam.name}</h4>
+                      <h4 className="text-lg font-black text-fg">{selectedTeam.name}</h4>
                       <div className="text-xs text-slate-400">Captain: <strong>{selectedTeam.captainName}</strong> · Area: {selectedTeam.area || 'Dhaka'}</div>
                     </div>
                   </div>
@@ -871,20 +871,20 @@ export default function CustomerDashboard() {
                     <div>Played: <strong>{selectedTeam.stats?.played ?? 0}</strong></div>
                     <div>Won: <strong className="text-emerald-400">{selectedTeam.stats?.won ?? 0}</strong></div>
                     <div>Points: <strong className="text-emerald-400 font-bold">{selectedTeam.stats?.points ?? 0}</strong></div>
-                    <button type="button" onClick={() => { setEditingTeam(v => !v); setEditError(''); }} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sans font-bold inline-flex items-center gap-1 cursor-pointer">
+                    <button type="button" onClick={() => { setEditingTeam(v => !v); setEditError(''); }} className="px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-fg font-sans font-bold inline-flex items-center gap-1 cursor-pointer">
                       <Pencil className="w-3 h-3"/> {editingTeam ? 'Close' : 'Edit'}
                     </button>
                   </div>
                 </div>
 
-                {editingTeam && (<form onSubmit={handleEditTeamSubmit} className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+                {editingTeam && (<form onSubmit={handleEditTeamSubmit} className="p-4 rounded-2xl bg-veil/[0.02] border border-veil/10 space-y-3">
                     <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">Edit team details</div>
                     {editError && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">{editError}</div>}
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                       <input type="text" required minLength={3} maxLength={60} placeholder="Team name" value={editName} onChange={e => setEditName(e.target.value)} className={INPUT}/>
                       <input type="text" maxLength={5} placeholder="Code" value={editShort} onChange={e => setEditShort(e.target.value)} className={`${INPUT} font-mono uppercase`}/>
                       <input type="text" maxLength={60} placeholder="Area" value={editArea} onChange={e => setEditArea(e.target.value)} className={INPUT}/>
-                      <input type="color" value={editColor} onChange={e => setEditColor(e.target.value)} className="w-full h-9 rounded-xl bg-slate-950 border border-white/10 p-1 cursor-pointer"/>
+                      <input type="color" value={editColor} onChange={e => setEditColor(e.target.value)} className="w-full h-9 rounded-xl bg-slate-950 border border-veil/10 p-1 cursor-pointer"/>
                     </div>
                     <button type="submit" disabled={editSubmitting} className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase disabled:opacity-60 cursor-pointer">
                       {editSubmitting ? 'Saving…' : 'Save Changes'}
@@ -895,11 +895,11 @@ export default function CustomerDashboard() {
                   <h5 className="text-xs font-bold uppercase tracking-wider text-emerald-400">Squad Roster ({(selectedTeam.players || []).length} players)</h5>
                   {(selectedTeam.players || []).length === 0 ? (<div className="text-xs text-slate-400">No players yet. Add your first player below.</div>) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                    {(selectedTeam.players || []).map(p => (<div key={p.id} className="p-3 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between gap-2">
+                    {(selectedTeam.players || []).map(p => (<div key={p.id} className="p-3 rounded-2xl bg-veil/[0.02] border border-veil/5 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-emerald-400 shrink-0">#{p.number}</span>
+                          <span className="w-7 h-7 rounded-lg bg-veil/5 border border-veil/10 flex items-center justify-center font-mono font-bold text-xs text-emerald-400 shrink-0">#{p.number}</span>
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-white truncate">{p.name}</div>
+                            <div className="text-xs font-bold text-fg truncate">{p.name}</div>
                             <div className="text-[11px] text-slate-400">{p.position} · {p.role}</div>
                           </div>
                         </div>
@@ -913,8 +913,8 @@ export default function CustomerDashboard() {
                   </div>)}
                 </div>
 
-                <form onSubmit={handleAddPlayerSubmit} className="pt-4 border-t border-white/10 space-y-3">
-                  <div className="text-xs font-bold text-white uppercase tracking-wider">+ Add Player to Squad</div>
+                <form onSubmit={handleAddPlayerSubmit} className="pt-4 border-t border-veil/10 space-y-3">
+                  <div className="text-xs font-bold text-fg uppercase tracking-wider">+ Add Player to Squad</div>
                   {playerError && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">{playerError}</div>}
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
                     <input type="text" required minLength={2} maxLength={40} placeholder="Player name" value={playerName} onChange={e => setPlayerName(e.target.value)} className={`${INPUT} col-span-2 sm:col-span-1`}/>
@@ -936,9 +936,9 @@ export default function CustomerDashboard() {
 
         {/* 4. POST MATCH RESULT (captains only) */}
         {activeTab === 'post_score' && hasTeam && (<div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-white/10 space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-6">
               <div>
-                <h3 className="text-xl font-black uppercase text-white font-display">Post Match Result &amp; Events</h3>
+                <h3 className="text-xl font-black uppercase text-fg font-display">Post Match Result &amp; Events</h3>
                 <p className="text-xs text-slate-400">
                   Captains submit scores, scorers with minutes, cards and player of the match. {pricing?.approveResultsFirst ? 'Results are checked by the arena desk before they go live.' : 'Published results update the Match Day leaderboard immediately.'}
                 </p>
@@ -964,7 +964,7 @@ export default function CustomerDashboard() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-2xl bg-veil/[0.02] border border-veil/5">
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1">Home Team (your team) *</label>
                     <select required value={postHomeTeamId} onChange={e => setPostHomeTeamId(e.target.value)} className={`${INPUT} font-bold`}>
@@ -972,7 +972,7 @@ export default function CustomerDashboard() {
                     </select>
                     <div className="mt-2">
                       <label className="block text-xs text-slate-400 mb-1">Home Score</label>
-                      <input type="number" min={0} max={50} value={postHomeScore} onChange={e => setPostHomeScore(Number(e.target.value))} className="w-20 px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white font-mono text-base font-bold"/>
+                      <input type="number" min={0} max={50} value={postHomeScore} onChange={e => setPostHomeScore(Number(e.target.value))} className="w-20 px-3 py-2 rounded-xl bg-slate-950 border border-veil/10 text-fg font-mono text-base font-bold"/>
                     </div>
                   </div>
                   <div>
@@ -985,12 +985,12 @@ export default function CustomerDashboard() {
                     {postAwayTeamId === '__other__' && (<input type="text" required maxLength={60} placeholder="Opponent team name" value={postAwayFreeText} onChange={e => setPostAwayFreeText(e.target.value)} className={`${INPUT} mt-2`}/>)}
                     <div className="mt-2">
                       <label className="block text-xs text-slate-400 mb-1">Opponent Score</label>
-                      <input type="number" min={0} max={50} value={postAwayScore} onChange={e => setPostAwayScore(Number(e.target.value))} className="w-20 px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-white font-mono text-base font-bold"/>
+                      <input type="number" min={0} max={50} value={postAwayScore} onChange={e => setPostAwayScore(Number(e.target.value))} className="w-20 px-3 py-2 rounded-xl bg-slate-950 border border-veil/10 text-fg font-mono text-base font-bold"/>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+                <div className="p-4 rounded-2xl bg-veil/[0.02] border border-veil/5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">Match Events &amp; Goal Scorers</div>
                     <span className="text-[12px] text-slate-400">{matchEvents.length} events logged</span>
@@ -1008,11 +1008,11 @@ export default function CustomerDashboard() {
                     <button type="button" onClick={handleAddEvent} className="py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold transition-colors cursor-pointer">+ Add Event</button>
                   </div>
                   {matchEvents.length > 0 && (<div className="space-y-1 pt-2">
-                      {matchEvents.map((ev, i) => (<div key={ev.id} className="p-2 rounded-xl bg-slate-950 border border-white/5 flex items-center justify-between text-xs">
+                      {matchEvents.map((ev, i) => (<div key={ev.id} className="p-2 rounded-xl bg-slate-950 border border-veil/5 flex items-center justify-between text-xs">
                           <div>
-                            <span className="font-bold text-white">{ev.playerName}</span>
+                            <span className="font-bold text-fg">{ev.playerName}</span>
                             <span className="text-slate-400 ml-2">({ev.side === 'home' ? postHomeName : postAwayName})</span>
-                            <span className="ml-2 px-1.5 py-0.5 rounded text-[11px] bg-white/5 uppercase">{String(ev.type).replaceAll('_', ' ')}</span>
+                            <span className="ml-2 px-1.5 py-0.5 rounded text-[11px] bg-veil/5 uppercase">{String(ev.type).replaceAll('_', ' ')}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="font-mono text-emerald-400 font-bold">{ev.minute}&apos;</span>
@@ -1039,17 +1039,17 @@ export default function CustomerDashboard() {
               </form>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
-              <h4 className="text-sm font-bold uppercase text-white font-display">My Submitted Results ({(myMatchResults || []).length})</h4>
+            <div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
+              <h4 className="text-sm font-bold uppercase text-fg font-display">My Submitted Results ({(myMatchResults || []).length})</h4>
               {(myMatchResults || []).length === 0 ? (<div className="text-xs text-slate-400">You have not submitted any results yet.</div>) : (
               <div className="space-y-2">
-                {(myMatchResults || []).map(m => (<div key={m.id} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                {(myMatchResults || []).map(m => (<div key={m.id} className="p-4 rounded-2xl bg-veil/[0.02] border border-veil/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${RESULT_STATUS[m.status] || 'bg-white/10 text-slate-300'}`}>{String(m.status || '').replaceAll('_', ' ')}</span>
+                        <span className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${RESULT_STATUS[m.status] || 'bg-veil/10 text-slate-300'}`}>{String(m.status || '').replaceAll('_', ' ')}</span>
                         <span className="text-xs text-slate-400">{m.date} · {m.slotDisplay}</span>
                       </div>
-                      <div className="text-sm font-bold text-white mt-1">{m.homeTeam} <span className="font-mono text-emerald-400">{m.homeScore}–{m.awayScore}</span> {m.awayTeam}</div>
+                      <div className="text-sm font-bold text-fg mt-1">{m.homeTeam} <span className="font-mono text-emerald-400">{m.homeScore}–{m.awayScore}</span> {m.awayTeam}</div>
                       {m.playerOfTheMatch && <div className="text-[11px] text-slate-400">MOTM: {m.playerOfTheMatch}</div>}
                     </div>
                     {m.status === 'pending_approval' && (<button type="button" disabled={withdrawingId === m.id} onClick={() => onWithdrawResult(m)} className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold disabled:opacity-50 cursor-pointer shrink-0">
@@ -1062,16 +1062,16 @@ export default function CustomerDashboard() {
 
         {/* 5. FIND OPPONENT */}
         {activeTab === 'find_opponent' && (<div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-white/10 space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-6">
               <div>
-                <h3 className="text-xl font-black uppercase text-white font-display">Post an Opponent-Wanted Challenge</h3>
+                <h3 className="text-xl font-black uppercase text-fg font-display">Post an Opponent-Wanted Challenge</h3>
                 <p className="text-xs text-slate-400">Post your squad&apos;s preferred date and slot to challenge other squads on the public Match Day board.</p>
               </div>
 
               {isVisitor ? (<div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span>Log in to post a challenge for your team.</span>
                   <button type="button" onClick={openLogin} className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs uppercase cursor-pointer shrink-0">Log In</button>
-                </div>) : !hasTeam ? (<div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                </div>) : !hasTeam ? (<div className="p-5 rounded-2xl bg-veil/[0.03] border border-veil/10 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span>You need a registered team before you can post a challenge.</span>
                   <button type="button" onClick={() => { setActiveTab('teams'); setShowCreateTeam(true); }} className="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs uppercase cursor-pointer shrink-0">Create a Team</button>
                 </div>) : (<>
@@ -1136,24 +1136,24 @@ export default function CustomerDashboard() {
               </>)}
             </div>
 
-            {!isVisitor && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
-                <h4 className="text-sm font-bold uppercase text-white font-display">My Challenges ({(myChallenges || []).length})</h4>
+            {!isVisitor && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
+                <h4 className="text-sm font-bold uppercase text-fg font-display">My Challenges ({(myChallenges || []).length})</h4>
                 {(myChallenges || []).length === 0 ? (<div className="text-xs text-slate-400">You have not posted any challenges yet.</div>) : (
                 <div className="space-y-2">
-                  {(myChallenges || []).map(c => (<div key={c.id} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  {(myChallenges || []).map(c => (<div key={c.id} className="p-4 rounded-2xl bg-veil/[0.02] border border-veil/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${CHALLENGE_STATUS[c.status] || 'bg-white/10 text-slate-300'}`}>{String(c.status || '').replaceAll('_', ' ')}</span>
+                          <span className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${CHALLENGE_STATUS[c.status] || 'bg-veil/10 text-slate-300'}`}>{String(c.status || '').replaceAll('_', ' ')}</span>
                           <span className="text-xs text-slate-400">{c.date} · {c.timeSlot}</span>
                         </div>
-                        <div className="text-sm font-bold text-white mt-1">{c.teamName} <span className="text-slate-400 font-normal">· {c.format} · {c.level}</span></div>
+                        <div className="text-sm font-bold text-fg mt-1">{c.teamName} <span className="text-slate-400 font-normal">· {c.format} · {c.level}</span></div>
                         {c.status === 'matched' && (c.matchedTeamName || c.matchedCaptainName) && (<div className="text-[11px] text-sky-300">
                             Accepted by {c.matchedTeamName || c.matchedCaptainName}{c.matchedCaptainName && c.matchedTeamName ? ` (${c.matchedCaptainName})` : ''}{c.matchedPhone ? ` · ${c.matchedPhone}` : ''}
                           </div>)}
                         {c.notes && <div className="text-[11px] text-slate-400 truncate">{c.notes}</div>}
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        {c.status === 'open' && (<button type="button" disabled={challengeBusyId === c.id} onClick={() => onCloseChallenge(c)} className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold disabled:opacity-50 cursor-pointer">Close</button>)}
+                        {c.status === 'open' && (<button type="button" disabled={challengeBusyId === c.id} onClick={() => onCloseChallenge(c)} className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 text-fg border border-veil/10 text-xs font-bold disabled:opacity-50 cursor-pointer">Close</button>)}
                         <button type="button" disabled={challengeBusyId === c.id} onClick={() => onDeleteChallenge(c)} className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold disabled:opacity-50 cursor-pointer">Delete</button>
                       </div>
                     </div>))}
@@ -1164,8 +1164,8 @@ export default function CustomerDashboard() {
         {/* 6. PROFILE & SETTINGS */}
         {activeTab === 'profile' && (<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-8">
-              <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
-                <h3 className="text-lg font-black uppercase text-white font-display">Customer Profile</h3>
+              <div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
+                <h3 className="text-lg font-black uppercase text-fg font-display">Customer Profile</h3>
                 {isVisitor ? (<div className="text-xs text-slate-400">
                     Log in to edit your profile. <button type="button" onClick={openLogin} className="text-emerald-400 font-bold hover:underline cursor-pointer">Log in</button>
                   </div>) : (<>
@@ -1196,7 +1196,7 @@ export default function CustomerDashboard() {
                 </>)}
               </div>
 
-              {!isVisitor && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
+              {!isVisitor && (<div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
                     <Lock className="w-4 h-4"/><span>Change Password</span>
                   </div>
@@ -1216,7 +1216,7 @@ export default function CustomerDashboard() {
                         <input type="password" required minLength={6} autoComplete="new-password" value={pwConfirm} onChange={e => setPwConfirm(e.target.value)} className={INPUT}/>
                       </div>
                     </div>
-                    <button type="submit" disabled={pwSubmitting} className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold uppercase text-xs disabled:opacity-60 cursor-pointer">
+                    <button type="submit" disabled={pwSubmitting} className="px-4 py-2 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold uppercase text-xs disabled:opacity-60 cursor-pointer">
                       {pwSubmitting ? 'Updating…' : 'Update Password'}
                     </button>
                   </form>
@@ -1224,7 +1224,7 @@ export default function CustomerDashboard() {
             </div>
 
             <div className="space-y-8">
-            <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
+            <div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
                 <SlidersHorizontal className="w-4 h-4"/><span>Preferences</span>
               </div>
@@ -1237,7 +1237,7 @@ export default function CustomerDashboard() {
                   <div>
                     <div className="block text-slate-300 font-semibold mb-1.5">Preferred way to reach me</div>
                     <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Preferred contact method">
-                      {CONTACT_CHANNELS.map(ch => (<button key={ch} type="button" role="radio" aria-checked={prefChannel === ch} onClick={() => setPrefChannel(ch)} className={`py-2 rounded-xl border font-bold transition-colors cursor-pointer ${prefChannel === ch ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'}`}>
+                      {CONTACT_CHANNELS.map(ch => (<button key={ch} type="button" role="radio" aria-checked={prefChannel === ch} onClick={() => setPrefChannel(ch)} className={`py-2 rounded-xl border font-bold transition-colors cursor-pointer ${prefChannel === ch ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-veil/5 text-slate-300 border-veil/10 hover:bg-veil/10'}`}>
                           {CHANNEL_LABELS[ch]}
                         </button>))}
                     </div>
@@ -1260,7 +1260,7 @@ export default function CustomerDashboard() {
                       </div>)}
                   </fieldset>
 
-                  <div className="space-y-3 pt-4 border-t border-white/10">
+                  <div className="space-y-3 pt-4 border-t border-veil/10">
                     <div className="block text-slate-300 font-semibold">Booking defaults</div>
                     <div>
                       <label htmlFor="pref-team" className="block text-slate-400 mb-1">Default squad name</label>
@@ -1291,14 +1291,14 @@ export default function CustomerDashboard() {
               </>)}
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4">
+            <div className="p-6 rounded-3xl bg-slate-900/80 border border-veil/10 space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
                 <Bell className="w-4 h-4"/><span>Notification log</span>
               </div>
               <p className="text-[11px] text-slate-500">Confirmations recorded for your number on this device.</p>
               <div className="space-y-2.5 max-h-72 overflow-y-auto">
                 {myNotifications.length === 0 ? (<div className="text-xs text-slate-400 py-6 text-center">{isVisitor ? 'Log in to see your notifications.' : 'No notifications recorded yet.'}</div>)
-                : myNotifications.slice(0, 10).map(log => (<div key={log.id} className="p-3 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1 text-xs">
+                : myNotifications.slice(0, 10).map(log => (<div key={log.id} className="p-3 rounded-2xl bg-veil/[0.02] border border-veil/5 space-y-1 text-xs">
                     <div className="flex items-center justify-between text-[11px] text-slate-400">
                       <span className="uppercase">{String(log.event || 'notification').replaceAll('_', ' ')}</span>
                       <span className="font-mono">{String(log.sentAt || '').split('T')[0]}</span>

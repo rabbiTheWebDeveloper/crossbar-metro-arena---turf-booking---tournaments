@@ -210,9 +210,9 @@ export default function AdminSlotPricingPage() {
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">
+          <h2 className="text-xl font-black text-fg font-display">
             Slot Pricing, Rules &amp; Turf Equipment Add-Ons
           </h2>
           <p className="text-xs text-slate-400">
@@ -228,16 +228,16 @@ export default function AdminSlotPricingPage() {
       </div>
 
       {isLoadingData ? (<div className="space-y-4 animate-pulse">
-          <div className="h-32 rounded-3xl bg-[#0c131a] border border-white/5"/>
-          <div className="h-96 rounded-3xl bg-[#0c131a] border border-white/5"/>
+          <div className="h-32 rounded-3xl bg-surface border border-veil/5"/>
+          <div className="h-96 rounded-3xl bg-surface border border-veil/5"/>
         </div>) : (
       <div className="space-y-6">
         <BookingStatusControl />
       <form onSubmit={handleSave} className="space-y-6">
 
         {/* Arena Rules & Policy Settings */}
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
-          <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
+          <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-lime-400"/>
             <span>Booking Rules &amp; Hold Timeouts</span>
           </h3>
@@ -245,36 +245,36 @@ export default function AdminSlotPricingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Advance Booking Deposit (৳)</label>
-              <input type="number" min={1} value={advanceAmount} onChange={e => { touch(); setAdvanceAmount(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+              <input type="number" min={1} value={advanceAmount} onChange={e => { touch(); setAdvanceAmount(Number(e.target.value)); }} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
               <span className="text-[11px] text-slate-500">Online advance payment</span>
             </div>
 
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Slot Hold Lock (Minutes)</label>
-              <input type="number" min={1} value={holdMinutes} onChange={e => { touch(); setHoldMinutes(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+              <input type="number" min={1} value={holdMinutes} onChange={e => { touch(); setHoldMinutes(Number(e.target.value)); }} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
               <span className="text-[11px] text-slate-500">Gateway holds expire after this</span>
             </div>
 
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Booking Window (Days)</label>
-              <input type="number" min={1} value={bookingWindowDays} onChange={e => { touch(); setBookingWindowDays(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+              <input type="number" min={1} value={bookingWindowDays} onChange={e => { touch(); setBookingWindowDays(Number(e.target.value)); }} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
               <span className="text-[11px] text-slate-500">How far ahead players can book</span>
             </div>
 
             <div>
               <label className="block text-slate-300 font-semibold mb-1">Cancellation Cutoff (Hours)</label>
-              <input type="number" min={0} value={cancellationHours} onChange={e => { touch(); setCancellationHours(Number(e.target.value)); }} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+              <input type="number" min={0} value={cancellationHours} onChange={e => { touch(); setCancellationHours(Number(e.target.value)); }} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
               <span className="text-[11px] text-slate-500">Online cancellation closes this many hours before kick-off</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 text-xs">
-            <div className="p-3 rounded-2xl bg-[#080d12] border border-white/5">
+            <div className="p-3 rounded-2xl bg-sunken border border-veil/5">
               <div className="font-semibold text-slate-300 mb-2">Weekend days (weekend price applies)</div>
               <div className="flex flex-wrap gap-2">
                 {DAY_NAMES.map(day => {
                     const on = weekendDays.includes(day);
-                    return (<label key={day} className={`px-2.5 py-1.5 rounded-lg border cursor-pointer select-none font-mono text-[11px] transition-colors ${on ? 'bg-lime-400/15 border-lime-400/40 text-lime-300' : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'}`}>
+                    return (<label key={day} className={`px-2.5 py-1.5 rounded-lg border cursor-pointer select-none font-mono text-[11px] transition-colors ${on ? 'bg-lime-400/15 border-lime-400/40 text-lime-300' : 'bg-veil/5 border-veil/10 text-slate-400 hover:text-fg'}`}>
                         <input type="checkbox" className="sr-only" checked={on} onChange={() => toggleWeekendDay(day)}/>
                         {day.slice(0, 3)}
                       </label>);
@@ -283,7 +283,7 @@ export default function AdminSlotPricingPage() {
               <div className="text-[11px] text-slate-500 mt-2">Weekday: {weekdayLabel} · Weekend: {weekendLabel}</div>
             </div>
 
-            <label className="p-3 rounded-2xl bg-[#080d12] border border-white/5 flex items-start justify-between gap-3 cursor-pointer">
+            <label className="p-3 rounded-2xl bg-sunken border border-veil/5 flex items-start justify-between gap-3 cursor-pointer">
               <div>
                 <div className="font-semibold text-slate-300 flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-lime-400"/>
@@ -299,16 +299,16 @@ export default function AdminSlotPricingPage() {
         </div>
 
         {/* Slot Pricing Table */}
-        <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/5 space-y-4">
+        <div className="p-5 rounded-3xl bg-surface border border-veil/5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
               <Clock className="w-4 h-4 text-lime-400"/>
               <span>{SLOT_COUNT} Slot Schedule &amp; Price List (per 90 minutes)</span>
             </h3>
             <span className="text-[11px] font-mono text-slate-500">Weekday: {weekdayLabel} · Weekend: {weekendLabel}</span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-[#080d12] border border-white/5 text-[12px] text-slate-400 leading-relaxed">
+          <div className="p-3 rounded-2xl bg-sunken border border-veil/5 text-[12px] text-slate-400 leading-relaxed">
             <strong className="text-slate-200">Offer price</strong> is what the customer is charged. <strong className="text-slate-200">Actual price</strong> is the regular rate: when it is higher, the booking pages show it struck through next to the offer price. Set the actual price to 0 (or equal to the offer price) to end the offer for that slot.
             {maxDiscount > 0
                 ? <span className="block mt-1 text-lime-300 font-semibold">Offer is live: customers see &quot;up to ৳{maxDiscount.toLocaleString()} off&quot;.</span>
@@ -319,7 +319,7 @@ export default function AdminSlotPricingPage() {
           {/* MOBILE / TABLET APP SLOT CARDS */}
           <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
             {slotPrices.map(slot => (
-              <div key={slot.slotNumber} className="p-3.5 rounded-2xl bg-[#080d12] border border-white/10 space-y-3 text-xs">
+              <div key={slot.slotNumber} className="p-3.5 rounded-2xl bg-sunken border border-veil/10 space-y-3 text-xs">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="px-2 py-0.5 rounded-lg bg-lime-400/15 border border-lime-400/30 text-lime-300 font-mono font-bold text-[11px]">
@@ -327,36 +327,36 @@ export default function AdminSlotPricingPage() {
                     </span>
                     <span className="text-[11px] uppercase text-slate-400 font-semibold">{sectionLabel(slot.period)}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-white font-bold">{slot.displayTime}</span>
+                  <span className="font-mono text-[11px] text-fg font-bold">{slot.displayTime}</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-[10px] uppercase font-mono text-slate-500 mb-1">Start</label>
-                    <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
+                    <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="w-full bg-surface border border-veil/10 rounded-xl px-2.5 py-1.5 text-fg font-mono text-xs [color-scheme:dark]"/>
                   </div>
                   <div>
                     <label className="block text-[10px] uppercase font-mono text-slate-500 mb-1">End</label>
-                    <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs [color-scheme:dark]"/>
+                    <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="w-full bg-surface border border-veil/10 rounded-xl px-2.5 py-1.5 text-fg font-mono text-xs [color-scheme:dark]"/>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/[0.06] font-mono">
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-veil/[0.06] font-mono">
                   <div>
                     <label className="block text-[10px] font-sans text-slate-400 mb-1">Weekday Actual (৳)</label>
-                    <input type="number" min={0} step={50} value={slot.weekdayActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayActualPrice', Number(e.target.value))} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-slate-300 text-xs"/>
+                    <input type="number" min={0} step={50} value={slot.weekdayActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayActualPrice', Number(e.target.value))} className="w-full bg-surface border border-veil/10 rounded-xl px-2.5 py-1.5 text-slate-300 text-xs"/>
                   </div>
                   <div>
                     <label className="block text-[10px] font-sans text-lime-300 font-bold mb-1">Weekday Offer (৳)</label>
-                    <input type="number" min={0} step={50} value={slot.weekdayPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayPrice', Number(e.target.value))} className="w-full bg-[#0c131a] border border-lime-400/35 rounded-xl px-2.5 py-1.5 text-lime-400 font-bold text-xs"/>
+                    <input type="number" min={0} step={50} value={slot.weekdayPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayPrice', Number(e.target.value))} className="w-full bg-surface border border-lime-400/35 rounded-xl px-2.5 py-1.5 text-lime-400 font-bold text-xs"/>
                   </div>
                   <div>
                     <label className="block text-[10px] font-sans text-slate-400 mb-1">Weekend Actual (৳)</label>
-                    <input type="number" min={0} step={50} value={slot.weekendActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendActualPrice', Number(e.target.value))} className="w-full bg-[#0c131a] border border-white/10 rounded-xl px-2.5 py-1.5 text-slate-300 text-xs"/>
+                    <input type="number" min={0} step={50} value={slot.weekendActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendActualPrice', Number(e.target.value))} className="w-full bg-surface border border-veil/10 rounded-xl px-2.5 py-1.5 text-slate-300 text-xs"/>
                   </div>
                   <div>
                     <label className="block text-[10px] font-sans text-lime-300 font-bold mb-1">Weekend Offer (৳)</label>
-                    <input type="number" min={0} step={50} value={slot.weekendPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendPrice', Number(e.target.value))} className="w-full bg-[#0c131a] border border-lime-400/35 rounded-xl px-2.5 py-1.5 text-lime-400 font-bold text-xs"/>
+                    <input type="number" min={0} step={50} value={slot.weekendPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendPrice', Number(e.target.value))} className="w-full bg-surface border border-lime-400/35 rounded-xl px-2.5 py-1.5 text-lime-400 font-bold text-xs"/>
                   </div>
                 </div>
               </div>
@@ -366,7 +366,7 @@ export default function AdminSlotPricingPage() {
           {/* DESKTOP TABLE */}
           <div className="hidden lg:block overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="text-[11px] text-slate-500 uppercase border-b border-white/5">
+              <thead className="text-[11px] text-slate-500 uppercase border-b border-veil/5">
                 <tr>
                   <th className="py-2.5 px-3">Slot</th>
                   <th className="py-2.5 px-3">Start</th>
@@ -378,32 +378,32 @@ export default function AdminSlotPricingPage() {
                   <th className="py-2.5 px-3 text-lime-300">Weekend Offer (৳)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-mono">
-                {slotPrices.map(slot => (<tr key={slot.slotNumber} className="hover:bg-white/[0.02]">
-                    <td className="py-2 px-3 font-bold text-white font-sans">
+              <tbody className="divide-y divide-veil/5 font-mono">
+                {slotPrices.map(slot => (<tr key={slot.slotNumber} className="hover:bg-veil/[0.02]">
+                    <td className="py-2 px-3 font-bold text-fg font-sans">
                       Slot {slot.slotNumber}
                     </td>
                     <td className="py-2 px-3">
-                      <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
+                      <input type="time" step={900} value={toTimeInput(slot.startTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'startTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} start time`} className="bg-sunken border border-veil/10 rounded-lg px-2 py-1 text-fg font-mono text-xs [color-scheme:dark]"/>
                     </td>
                     <td className="py-2 px-3">
-                      <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-xs [color-scheme:dark]"/>
+                      <input type="time" step={900} value={toTimeInput(slot.endTime)} onChange={e => handleUpdateTime(slot.slotNumber, 'endTime', e.target.value)} aria-label={`Slot ${slot.slotNumber} end time`} className="bg-sunken border border-veil/10 rounded-lg px-2 py-1 text-fg font-mono text-xs [color-scheme:dark]"/>
                       <div className="text-[10px] text-slate-500 font-sans mt-0.5 whitespace-nowrap">{slot.displayTime}</div>
                     </td>
                     <td className="py-2 px-3 uppercase text-[11px] text-slate-400 font-sans">
                       {sectionLabel(slot.period)}
                     </td>
                     <td className="py-2 px-3">
-                      <input type="number" min={0} step={50} value={slot.weekdayActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayActualPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekday actual price`} className="w-24 bg-[#080d12] border border-white/10 rounded-lg px-2.5 py-1 text-slate-300 font-mono text-xs"/>
+                      <input type="number" min={0} step={50} value={slot.weekdayActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayActualPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekday actual price`} className="w-24 bg-sunken border border-veil/10 rounded-lg px-2.5 py-1 text-slate-300 font-mono text-xs"/>
                     </td>
                     <td className="py-2 px-3">
-                      <input type="number" min={0} step={50} value={slot.weekdayPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekday offer price`} className="w-24 bg-[#080d12] border border-lime-400/30 rounded-lg px-2.5 py-1 text-lime-400 font-bold font-mono text-xs"/>
+                      <input type="number" min={0} step={50} value={slot.weekdayPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekdayPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekday offer price`} className="w-24 bg-sunken border border-lime-400/30 rounded-lg px-2.5 py-1 text-lime-400 font-bold font-mono text-xs"/>
                     </td>
                     <td className="py-2 px-3">
-                      <input type="number" min={0} step={50} value={slot.weekendActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendActualPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekend actual price`} className="w-24 bg-[#080d12] border border-white/10 rounded-lg px-2.5 py-1 text-slate-300 font-mono text-xs"/>
+                      <input type="number" min={0} step={50} value={slot.weekendActualPrice ?? 0} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendActualPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekend actual price`} className="w-24 bg-sunken border border-veil/10 rounded-lg px-2.5 py-1 text-slate-300 font-mono text-xs"/>
                     </td>
                     <td className="py-2 px-3">
-                      <input type="number" min={0} step={50} value={slot.weekendPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekend offer price`} className="w-24 bg-[#080d12] border border-lime-400/30 rounded-lg px-2.5 py-1 text-lime-400 font-bold font-mono text-xs"/>
+                      <input type="number" min={0} step={50} value={slot.weekendPrice} onChange={e => handleUpdatePrice(slot.slotNumber, 'weekendPrice', Number(e.target.value))} aria-label={`Slot ${slot.slotNumber} weekend offer price`} className="w-24 bg-sunken border border-lime-400/30 rounded-lg px-2.5 py-1 text-lime-400 font-bold font-mono text-xs"/>
                     </td>
                   </tr>))}
               </tbody>
@@ -416,7 +416,7 @@ export default function AdminSlotPricingPage() {
         {error && (<div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">{error}</div>)}
 
         {/* OPTIONAL TURF EQUIPMENT ADD-ONS MANAGER */}
-        <div id="addons" className="p-5 rounded-3xl bg-[#0c131a] border border-emerald-500/20 space-y-4">
+        <div id="addons" className="p-5 rounded-3xl bg-surface border border-emerald-500/20 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
@@ -437,7 +437,7 @@ export default function AdminSlotPricingPage() {
                   type="button"
                   disabled={addonBusy}
                   onClick={handleRestoreDefaultAddOns}
-                  className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-2 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-emerald-400"/>
                   <span>Restore Defaults</span>
@@ -456,8 +456,8 @@ export default function AdminSlotPricingPage() {
           </div>
 
           {bookingAddOns.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#080d12] border border-white/10 text-center space-y-2 text-xs text-slate-400">
-              <p className="font-bold text-white">No turf equipment add-ons configured</p>
+            <div className="p-8 rounded-2xl bg-sunken border border-veil/10 text-center space-y-2 text-xs text-slate-400">
+              <p className="font-bold text-fg">No turf equipment add-ons configured</p>
               <p>The &quot;Optional Turf Equipment Add-Ons&quot; step is currently hidden on public booking checkout. Click &quot;Add Add-On&quot; or &quot;Restore Defaults&quot; to publish items.</p>
             </div>
           ) : (
@@ -469,18 +469,18 @@ export default function AdminSlotPricingPage() {
                     key={addon.id}
                     className={`p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
                       active
-                        ? 'bg-[#080d12] border-white/10 hover:border-emerald-400/35'
-                        : 'bg-[#080d12]/60 border-white/5 opacity-65'
+                        ? 'bg-sunken border-veil/10 hover:border-emerald-400/35'
+                        : 'bg-sunken/60 border-veil/5 opacity-65'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-bold text-white">{addon.name}</span>
+                          <span className="text-sm font-bold text-fg">{addon.name}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${
                             active
                               ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                              : 'bg-white/5 text-slate-400 border-white/10'
+                              : 'bg-veil/5 text-slate-400 border-veil/10'
                           }`}>
                             {active ? 'Live' : 'Hidden'}
                           </span>
@@ -498,12 +498,12 @@ export default function AdminSlotPricingPage() {
                       </div>
                     </div>
 
-                    <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-end gap-1.5 text-xs">
+                    <div className="pt-2.5 border-t border-veil/[0.06] flex items-center justify-end gap-1.5 text-xs">
                       <button
                         type="button"
                         disabled={addonBusy}
                         onClick={() => handleToggleAddonEnabled(addon)}
-                        className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-300 hover:text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-2.5 py-1.5 rounded-xl bg-veil/[0.04] hover:bg-veil/[0.09] border border-veil/10 text-slate-300 hover:text-fg font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                         title={active ? 'Hide from public booking form' : 'Show on public booking form'}
                       >
                         {active ? <EyeOff className="w-3.5 h-3.5"/> : <Eye className="w-3.5 h-3.5 text-emerald-400"/>}
@@ -514,7 +514,7 @@ export default function AdminSlotPricingPage() {
                         type="button"
                         disabled={addonBusy}
                         onClick={() => openEditAddon(addon)}
-                        className="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-2.5 py-1.5 rounded-xl bg-veil/[0.06] hover:bg-veil/[0.12] border border-veil/10 text-fg font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         <Pencil className="w-3.5 h-3.5 text-lime-400"/>
                         <span>Edit</span>
@@ -541,7 +541,7 @@ export default function AdminSlotPricingPage() {
         </div>
 
         {/* Save button (sticky above mobile app dock when dirty) */}
-        <div className={`flex items-center justify-between sm:justify-end gap-3 ${dirty ? 'sticky bottom-[4.75rem] md:bottom-3 z-20 p-3 rounded-2xl bg-[#0c131a]/95 border border-amber-400/30 backdrop-blur-md shadow-2xl' : ''}`}>
+        <div className={`flex items-center justify-between sm:justify-end gap-3 ${dirty ? 'sticky bottom-[4.75rem] md:bottom-3 z-20 p-3 rounded-2xl bg-surface/95 border border-amber-400/30 backdrop-blur-md shadow-2xl' : ''}`}>
           {dirty && !isSubmitting ? <span className="text-[11px] text-amber-300 font-mono">Unsaved changes</span> : <span className="sm:hidden" />}
           <button type="submit" disabled={isSubmitting} className="w-full sm:w-auto justify-center px-6 py-3 rounded-2xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-lime-400/20 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
             <Save className="w-4 h-4"/>
@@ -561,17 +561,17 @@ export default function AdminSlotPricingPage() {
           aria-labelledby="addon-modal-title"
           onClick={(e) => { if (e.target === e.currentTarget && !addonBusy) setAddonModal(null); }}
         >
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
-              <h3 id="addon-modal-title" className="text-base font-bold text-white font-display">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <div className="flex items-center justify-between pb-2 border-b border-veil/10">
+              <h3 id="addon-modal-title" className="text-base font-bold text-fg font-display">
                 {addonModal.mode === 'edit' ? 'Edit Turf Equipment Add-On' : 'Add Turf Equipment Add-On'}
               </h3>
               <button
                 type="button"
                 disabled={addonBusy}
                 onClick={() => setAddonModal(null)}
-                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4"/>
@@ -591,7 +591,7 @@ export default function AdminSlotPricingPage() {
                   placeholder="e.g. Certified Match Referee"
                   value={addonModal.name}
                   onChange={e => setAddonModal(m => ({ ...m, name: e.target.value }))}
-                  className="w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-white outline-none"
+                  className="w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-fg outline-none"
                 />
               </div>
 
@@ -608,7 +608,7 @@ export default function AdminSlotPricingPage() {
                   step={10}
                   value={addonModal.price}
                   onChange={e => setAddonModal(m => ({ ...m, price: e.target.value }))}
-                  className="w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-white font-mono outline-none"
+                  className="w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-fg font-mono outline-none"
                 />
               </div>
 
@@ -623,13 +623,13 @@ export default function AdminSlotPricingPage() {
                   placeholder="e.g. Official referee for 90 minutes match"
                   value={addonModal.description}
                   onChange={e => setAddonModal(m => ({ ...m, description: e.target.value }))}
-                  className="w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-white outline-none"
+                  className="w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2.5 text-fg outline-none"
                 />
               </div>
 
-              <label className="p-3 rounded-xl bg-[#080d12] border border-white/10 flex items-center justify-between gap-3 cursor-pointer select-none">
+              <label className="p-3 rounded-xl bg-sunken border border-veil/10 flex items-center justify-between gap-3 cursor-pointer select-none">
                 <div>
-                  <div className="font-semibold text-white">Show on public website</div>
+                  <div className="font-semibold text-fg">Show on public website</div>
                   <div className="text-[11px] text-slate-400">Customers can select this add-on during online booking</div>
                 </div>
                 <input
@@ -649,7 +649,7 @@ export default function AdminSlotPricingPage() {
                   type="button"
                   disabled={addonBusy}
                   onClick={() => setAddonModal(null)}
-                  className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold cursor-pointer disabled:opacity-50"
                 >
                   Cancel
                 </button>

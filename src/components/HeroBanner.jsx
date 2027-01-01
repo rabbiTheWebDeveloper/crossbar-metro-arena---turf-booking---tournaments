@@ -34,15 +34,15 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
 
     const liveStats = [
         { icon: Clock, label: "Today's open slots", value: isLoadingData ? '…' : `${stats.slotsLeft} / ${TOTAL_DAILY_SLOTS}`, tone: stats.slotsLeft > 0 ? 'text-emerald-400' : 'text-amber-400', onClick: onBookClick },
-        { icon: Flag, label: 'Published results', value: isLoadingData ? '…' : String(stats.published), tone: 'text-white', href: '/results' },
-        { icon: Swords, label: 'Open challenges', value: isLoadingData ? '…' : String(stats.openChallenges), tone: 'text-white', href: '/matches' }
+        { icon: Flag, label: 'Published results', value: isLoadingData ? '…' : String(stats.published), tone: 'text-fg', href: '/results' },
+        { icon: Swords, label: 'Open challenges', value: isLoadingData ? '…' : String(stats.openChallenges), tone: 'text-fg', href: '/matches' }
     ];
 
-    return (<section className="relative min-h-[100svh] flex items-center overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20 md:pt-16 md:pb-24 bg-[#070b0e]">
+    return (<section className="theme-dark relative min-h-[100svh] flex items-center overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20 md:pt-16 md:pb-24 bg-canvas">
       <div className="pointer-events-none absolute inset-0 z-0 select-none" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/hero/hero_crossbar_arena_1795877110635.jpg" alt="" width={1376} height={768} fetchPriority="high" loading="eager" decoding="async" sizes="100vw" className="h-full w-full min-h-full min-w-full object-cover object-[60%_52%] sm:object-[55%_48%] lg:object-[center_45%] opacity-55"/>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070b0e]/65 via-[#070b0e]/45 to-[#070b0e]"/>
+        <div className="absolute inset-0 bg-gradient-to-b from-canvas/65 via-canvas/45 to-canvas"/>
       </div>
       <div className="absolute -top-12 -left-20 w-[450px] sm:w-[750px] h-[500px] sm:h-[750px] pointer-events-none animate-floodlight-left z-0">
         <div className="w-full h-full bg-[radial-gradient(ellipse_at_top_left,rgba(95,216,15,0.35)_0%,rgba(76,191,2,0.12)_35%,transparent_70%)] blur-[40px] sm:blur-[60px]"/>
@@ -65,7 +65,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
               13 daily slots · 90 mins each{advance > 0 ? ` · ৳${advance.toLocaleString()} advance` : ''}
             </span>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[12px] sm:text-xs font-semibold backdrop-blur-md">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-veil/5 border border-veil/10 text-slate-300 text-[12px] sm:text-xs font-semibold backdrop-blur-md">
             <Train className="w-3.5 h-3.5 text-emerald-400"/>
             <span>{siteSettings.metroStation || 'Uttara Center Metro Station'}</span>
           </div>
@@ -76,7 +76,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
             <CrossbarLogo variant="stacked" size="lg"/>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight uppercase font-display leading-[1.05] mb-4 sm:mb-6 page-enter-2">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-fg tracking-tight uppercase font-display leading-[1.05] mb-4 sm:mb-6 page-enter-2">
             <span className="block text-slate-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">Dhaka’s Premier</span>
             <span className="relative inline-block mt-1 sm:mt-2">
               <span className="animate-neon-pulse inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-green-200 via-emerald-400 to-lime-300 animate-text-shimmer font-black">
@@ -109,7 +109,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
           {/* Live arena stats (from the database, not placeholders) */}
           <div className="max-w-3xl mx-auto glass rounded-2xl p-4 sm:p-5 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-75"/>
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10 text-[12px] sm:text-xs">
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-veil/10 text-[12px] sm:text-xs">
               <span className="uppercase tracking-wider text-emerald-400 font-extrabold flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"/>
                 <span>Live arena status</span>
@@ -124,7 +124,7 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
                     <div className={`text-xl sm:text-2xl font-black font-mono ${s.tone}`}>{s.value}</div>
                     <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-semibold">{s.label}</div>
                   </>);
-                const cls = 'block text-center px-2 py-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors';
+                const cls = 'block text-center px-2 py-2.5 rounded-xl bg-black/40 border border-veil/10 hover:border-emerald-500/40 transition-colors';
                 return s.href
                     ? (<a key={s.label} href={s.href} className={cls}>{inner}</a>)
                     : (<button key={s.label} type="button" onClick={s.onClick} className={`${cls} w-full cursor-pointer`}>{inner}</button>);
@@ -138,28 +138,28 @@ export const HeroBanner = ({ onBookClick, onTagSquadClick, onTournamentsClick })
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-2.5">
               <Sparkles className="w-5 h-5"/>
             </div>
-            <div className="text-white font-bold text-sm sm:text-base font-display">Pro Artificial Turf</div>
+            <div className="text-fg font-bold text-sm sm:text-base font-display">Pro Artificial Turf</div>
             <div className="text-slate-400 text-xs mt-1 leading-relaxed">50mm monofilament grass with shock-pad cushioning</div>
           </div>
           <div className="glass glass-hover p-4 sm:p-5 rounded-2xl text-left">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-2.5">
               <Clock className="w-5 h-5"/>
             </div>
-            <div className="text-white font-bold text-sm sm:text-base font-display">Night Floodlights</div>
+            <div className="text-fg font-bold text-sm sm:text-base font-display">Night Floodlights</div>
             <div className="text-slate-400 text-xs mt-1 leading-relaxed">High-mast LED floodlights for evening matches</div>
           </div>
           <div className="glass glass-hover p-4 sm:p-5 rounded-2xl text-left">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-2.5">
               <Train className="w-5 h-5"/>
             </div>
-            <div className="text-white font-bold text-sm sm:text-base font-display">Direct Metro Access</div>
+            <div className="text-fg font-bold text-sm sm:text-base font-display">Direct Metro Access</div>
             <div className="text-slate-400 text-xs mt-1 leading-relaxed">{siteSettings.metroDetails || 'Beside Uttara Center Metro Station'}</div>
           </div>
           <div className="glass glass-hover p-4 sm:p-5 rounded-2xl text-left">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-2.5">
               <Shield className="w-5 h-5"/>
             </div>
-            <div className="text-white font-bold text-sm sm:text-base font-display">Player Amenities</div>
+            <div className="text-fg font-bold text-sm sm:text-base font-display">Player Amenities</div>
             <div className="text-slate-400 text-xs mt-1 leading-relaxed">Changing room, dugouts &amp; parking</div>
           </div>
         </div>

@@ -34,7 +34,7 @@ const formFromTournament = (t) => ({
 const STATUS_STYLE = {
     open: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
     closed: 'bg-amber-400/15 text-amber-300 border-amber-400/30',
-    completed: 'bg-slate-500/15 text-slate-300 border-white/10',
+    completed: 'bg-slate-500/15 text-slate-300 border-veil/10',
     cancelled: 'bg-rose-500/15 text-rose-300 border-rose-500/30'
 };
 
@@ -122,9 +122,9 @@ export default function AdminEventsPage() {
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-veil/10">
         <div>
-          <h2 className="text-xl font-black text-white font-display">
+          <h2 className="text-xl font-black text-fg font-display">
             Tournaments &amp; Events Hub
           </h2>
           <p className="text-xs text-slate-400">
@@ -139,8 +139,8 @@ export default function AdminEventsPage() {
       </div>
 
       {/* Tournaments Grid */}
-      {isLoadingData && tournaments.length === 0 ? (<div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-pulse">{[0, 1].map(i => <div key={i} className="h-56 rounded-3xl bg-[#0c131a] border border-white/5"/>)}</div>)
-      : sorted.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-[#0c131a] border border-white/5 text-slate-400 text-xs">
+      {isLoadingData && tournaments.length === 0 ? (<div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-pulse">{[0, 1].map(i => <div key={i} className="h-56 rounded-3xl bg-surface border border-veil/5"/>)}</div>)
+      : sorted.length === 0 ? (<div className="p-12 text-center rounded-2xl bg-surface border border-veil/5 text-slate-400 text-xs">
           No tournaments yet. Create one to open registrations on the public events page.
         </div>) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -149,8 +149,8 @@ export default function AdminEventsPage() {
             const isBusy = busyId === t.id;
             const registered = Math.max(Number(t.registeredCount) || 0, regCount(t));
             const full = registered >= (Number(t.maxTeams) || 0);
-            return (<div key={t.id} className={`p-5 rounded-3xl bg-[#0c131a] border space-y-3 transition-all text-xs ${status === 'open' ? 'border-white/5 hover:border-lime-400/30' : 'border-white/5 opacity-85'}`}>
-            {t.bannerUrl ? (<div className="aspect-[3/1] rounded-2xl overflow-hidden bg-[#080d12] border border-white/5"><img loading="lazy" decoding="async" src={t.bannerUrl} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }}/></div>) : null}
+            return (<div key={t.id} className={`p-5 rounded-3xl bg-surface border space-y-3 transition-all text-xs ${status === 'open' ? 'border-veil/5 hover:border-lime-400/30' : 'border-veil/5 opacity-85'}`}>
+            {t.bannerUrl ? (<div className="aspect-[3/1] rounded-2xl overflow-hidden bg-sunken border border-veil/5"><img loading="lazy" decoding="async" src={t.bannerUrl} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }}/></div>) : null}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="px-2.5 py-1 rounded-lg bg-lime-400/10 text-lime-400 border border-lime-400/20 font-bold uppercase font-mono text-[11px] truncate">
@@ -160,20 +160,20 @@ export default function AdminEventsPage() {
                   {status.replaceAll('_', ' ')}
                 </span>
               </div>
-              <span className={`font-mono font-bold shrink-0 ${full ? 'text-amber-300' : 'text-white'}`}>
+              <span className={`font-mono font-bold shrink-0 ${full ? 'text-amber-300' : 'text-fg'}`}>
                 {registered} / {t.maxTeams} teams{full ? ' · full' : ''}
               </span>
             </div>
 
             <div>
-              <h4 className="text-base font-black text-white font-display">{t.title}</h4>
+              <h4 className="text-base font-black text-fg font-display">{t.title}</h4>
               <p className="text-slate-400 text-xs mt-1">{t.edition ? `${t.edition} · ` : ''}{t.format}</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-[#080d12] border border-white/5 font-mono">
+            <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-sunken border border-veil/5 font-mono">
               <div>
                 <span className="text-slate-500 text-[11px] block">Entry Fee</span>
-                <span className="font-bold text-white">৳{(Number(t.entryFee) || 0).toLocaleString()}</span>
+                <span className="font-bold text-fg">৳{(Number(t.entryFee) || 0).toLocaleString()}</span>
               </div>
               <div>
                 <span className="text-slate-500 text-[11px] block">Prize Pool</span>
@@ -184,7 +184,7 @@ export default function AdminEventsPage() {
                 </div>)}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[12px] pt-2 border-t border-white/5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-slate-400 text-[12px] pt-2 border-t border-veil/5">
               <span>Dates: <span className="text-slate-200">{t.dates}</span></span>
               <span>Deadline: <span className="text-slate-200">{/^\d{4}-\d{2}-\d{2}$/.test(t.registrationDeadline || '') ? parseLocalDate(t.registrationDeadline).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : (t.registrationDeadline || '—')}</span></span>
             </div>
@@ -192,16 +192,16 @@ export default function AdminEventsPage() {
             <RecordAuditMeta record={t} compact fallbackCreatedBy="Admin" />
 
             <div className="flex flex-wrap gap-1.5 pt-1">
-              <button type="button" disabled={isBusy} onClick={() => openEdit(t)} className="flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-50">
+              <button type="button" disabled={isBusy} onClick={() => openEdit(t)} className="flex-1 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 text-slate-300 font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-50">
                 <Pencil className="w-3.5 h-3.5"/><span>Edit</span>
               </button>
               {status === 'open' ? (<button type="button" disabled={isBusy} onClick={() => setStatus(t, 'closed')} className="flex-1 py-1.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 text-amber-300 font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-50">
                   <Lock className="w-3.5 h-3.5"/><span>Close registration</span>
-                </button>) : (<button type="button" disabled={isBusy} onClick={() => setStatus(t, 'open')} className="flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-50">
+                </button>) : (<button type="button" disabled={isBusy} onClick={() => setStatus(t, 'open')} className="flex-1 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-50">
                   <Unlock className="w-3.5 h-3.5"/><span>Reopen</span>
                 </button>)}
               {isAdmin && (
-                <button type="button" disabled={isBusy} onClick={() => remove(t)} className="p-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-50" title="Delete tournament (Super Admin only)">
+                <button type="button" disabled={isBusy} onClick={() => remove(t)} className="p-1.5 rounded-xl bg-veil/5 hover:bg-rose-500/20 border border-veil/10 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-50" title="Delete tournament (Super Admin only)">
                   <Trash2 className="w-3.5 h-3.5"/>
                 </button>
               )}
@@ -212,9 +212,9 @@ export default function AdminEventsPage() {
 
       {/* CREATE / EDIT TOURNAMENT MODAL */}
       {showModal && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full space-y-4 max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full space-y-4 max-h-[92dvh] overflow-y-auto animate-in slide-in-from-bottom sm:zoom-in-95">
             <div>
-              <h3 className="text-base font-bold text-white font-display">{editing ? 'Edit Tournament' : 'Create Tournament'}</h3>
+              <h3 className="text-base font-bold text-fg font-display">{editing ? 'Edit Tournament' : 'Create Tournament'}</h3>
               <p className="text-xs text-slate-400">{editing ? 'Update the fixture details.' : 'Add a new competitive championship fixture. It opens for registration immediately.'}</p>
               {editing && (<p className="text-[11px] text-amber-300 mt-1">Note: the server currently saves changes to title, dates, entry fee, prize pool and max teams on existing tournaments. Other fields apply on creation.</p>)}
             </div>
@@ -223,23 +223,23 @@ export default function AdminEventsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div className="sm:col-span-2">
                   <label className="block text-slate-300 mb-1">Title *</label>
-                  <input type="text" required placeholder="e.g. Winter Cup" value={form.title} onChange={e => set('title', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" required placeholder="e.g. Winter Cup" value={form.title} onChange={e => set('title', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Edition</label>
-                  <input type="text" placeholder="e.g. Season 3" value={form.edition} onChange={e => set('edition', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" placeholder="e.g. Season 3" value={form.edition} onChange={e => set('edition', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Category</label>
-                  <input list="cma-category-options" value={form.category} onChange={e => set('category', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input list="cma-category-options" value={form.category} onChange={e => set('category', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                   <datalist id="cma-category-options">{CATEGORY_OPTIONS.map(o => <option key={o} value={o}/>)}</datalist>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Format</label>
-                  <input list="cma-format-options" value={form.format} onChange={e => set('format', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input list="cma-format-options" value={form.format} onChange={e => set('format', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                   <datalist id="cma-format-options">{FORMAT_OPTIONS.map(o => <option key={o} value={o}/>)}</datalist>
                 </div>
               </div>
@@ -247,37 +247,37 @@ export default function AdminEventsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Tournament Dates *</label>
-                  <input type="text" required placeholder="e.g. Nov 20 – Nov 22" value={form.dates} onChange={e => set('dates', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" required placeholder="e.g. Nov 20 – Nov 22" value={form.dates} onChange={e => set('dates', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Registration Deadline</label>
-                  <input type="date" value={form.registrationDeadline} onChange={e => set('registrationDeadline', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="date" value={form.registrationDeadline} onChange={e => set('registrationDeadline', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Entry Fee (৳) *</label>
-                  <input type="number" required min={0} value={form.entryFee} onChange={e => set('entryFee', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" required min={0} value={form.entryFee} onChange={e => set('entryFee', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Prize Pool (৳)</label>
-                  <input type="number" min={0} value={form.prizePool} onChange={e => set('prizePool', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={0} value={form.prizePool} onChange={e => set('prizePool', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Max Teams</label>
-                  <input type="number" min={2} value={form.maxTeams} onChange={e => set('maxTeams', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white font-mono"/>
+                  <input type="number" min={2} value={form.maxTeams} onChange={e => set('maxTeams', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg font-mono"/>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">First Prize</label>
-                  <input type="text" placeholder="e.g. ৳20,000 + Trophy" value={form.firstPrize} onChange={e => set('firstPrize', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" placeholder="e.g. ৳20,000 + Trophy" value={form.firstPrize} onChange={e => set('firstPrize', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Runner-up Prize</label>
-                  <input type="text" placeholder="e.g. ৳10,000" value={form.runnerUpPrize} onChange={e => set('runnerUpPrize', e.target.value)} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white"/>
+                  <input type="text" placeholder="e.g. ৳10,000" value={form.runnerUpPrize} onChange={e => set('runnerUpPrize', e.target.value)} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg"/>
                 </div>
               </div>
 
@@ -295,18 +295,18 @@ export default function AdminEventsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="block text-slate-300 mb-1">Highlights <span className="text-slate-500">one per line</span></label>
-                  <textarea rows={4} value={form.highlights} onChange={e => set('highlights', e.target.value)} placeholder={'Floodlit night matches\nCertified referees\nLive scoreboard'} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white resize-none"/>
+                  <textarea rows={4} value={form.highlights} onChange={e => set('highlights', e.target.value)} placeholder={'Floodlit night matches\nCertified referees\nLive scoreboard'} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg resize-none"/>
                 </div>
                 <div>
                   <label className="block text-slate-300 mb-1">Rules <span className="text-slate-500">one per line</span></label>
-                  <textarea rows={4} value={form.rules} onChange={e => set('rules', e.target.value)} placeholder={'Squad of 7–12 players\n2 × 15 minute halves\nRolling substitutions'} className="w-full bg-[#080d12] border border-white/10 rounded-xl px-3 py-2 text-white resize-none"/>
+                  <textarea rows={4} value={form.rules} onChange={e => set('rules', e.target.value)} placeholder={'Squad of 7–12 players\n2 × 15 minute halves\nRolling substitutions'} className="w-full bg-sunken border border-veil/10 rounded-xl px-3 py-2 text-fg resize-none"/>
                 </div>
               </div>
 
               {formError && (<div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px]">{formError}</div>)}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isSubmitting} onClick={() => setShowModal(false)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold disabled:opacity-50">
+                <button type="button" disabled={isSubmitting} onClick={() => setShowModal(false)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold disabled:opacity-50">
                   Cancel
                 </button>
                 <button type="submit" disabled={isSubmitting} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl disabled:opacity-60">

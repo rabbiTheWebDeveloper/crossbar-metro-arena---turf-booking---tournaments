@@ -591,30 +591,30 @@ export default function AdminInvestorsPage() {
         return u ? `${u.name} (${u.phone})` : '';
     };
 
-    const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-white outline-none placeholder:text-slate-600';
+    const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400/60 rounded-xl px-3 py-2 text-fg outline-none placeholder:text-slate-600';
 
     return (<div className="space-y-6 animate-fade-in font-sans">
 
       {/* MONTH SELECTOR */}
       <div className="flex items-center justify-center gap-4 py-2">
-        <button type="button" onClick={handlePrevMonth} className="p-1.5 rounded-lg bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white cursor-pointer" aria-label="Previous month">
+        <button type="button" onClick={handlePrevMonth} className="p-1.5 rounded-lg bg-surface border border-veil/10 text-slate-400 hover:text-fg cursor-pointer" aria-label="Previous month">
           <ChevronLeft className="w-4 h-4"/>
         </button>
-        <span className="font-mono font-bold text-sm text-white tracking-widest uppercase">{formatMonth(selectedMonth)}</span>
-        <button type="button" onClick={handleNextMonth} className="p-1.5 rounded-lg bg-[#0c131a] border border-white/10 text-slate-400 hover:text-white cursor-pointer" aria-label="Next month">
+        <span className="font-mono font-bold text-sm text-fg tracking-widest uppercase">{formatMonth(selectedMonth)}</span>
+        <button type="button" onClick={handleNextMonth} className="p-1.5 rounded-lg bg-surface border border-veil/10 text-slate-400 hover:text-fg cursor-pointer" aria-label="Next month">
           <ChevronRight className="w-4 h-4"/>
         </button>
       </div>
 
       {/* KPI CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="text-xs text-slate-400">Active investor share</div>
-          <div className="text-xl sm:text-3xl font-black font-mono text-white">{totalInvestorPct}%</div>
+          <div className="text-xl sm:text-3xl font-black font-mono text-fg">{totalInvestorPct}%</div>
           <div className="text-[11px] sm:text-[12px] text-slate-500">Owners keep {Math.max(0, Math.round((100 - totalInvestorPct) * 100) / 100)}% · {activeInvestors.length} active</div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="text-xs text-slate-400">Total invested</div>
           <div className="text-xl sm:text-3xl font-black font-mono text-lime-400">{formatMoney(totalActiveCapital)}</div>
           <div className="text-[11px] sm:text-[12px] text-slate-500">
@@ -622,7 +622,7 @@ export default function AdminInvestorsPage() {
           </div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="text-xs text-slate-400">Net profit</div>
           <div className={`text-xl sm:text-3xl font-black font-mono ${financeReport.isLossMonth ? 'text-rose-400' : 'text-emerald-400'}`}>
             {financeReport.netProfit < 0 ? '-' : ''}{formatMoney(Math.abs(financeReport.netProfit))}
@@ -630,9 +630,9 @@ export default function AdminInvestorsPage() {
           <div className="text-[11px] sm:text-[12px] text-slate-500">{formatMonth(selectedMonth)}{financeReport.isLossMonth ? ' · no dividend' : ''}</div>
         </div>
 
-        <div className="p-3.5 sm:p-5 rounded-2xl bg-[#0c131a] border border-white/5 space-y-1">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-surface border border-veil/5 space-y-1">
           <div className="text-xs text-slate-400">Partner share</div>
-          <div className="text-xl sm:text-3xl font-black font-mono text-white">{formatMoney(financeReport.totalInvestorShare)}</div>
+          <div className="text-xl sm:text-3xl font-black font-mono text-fg">{formatMoney(financeReport.totalInvestorShare)}</div>
           <div className="text-[11px] sm:text-[12px] text-slate-500">
             paid {formatMoney((financeReport.investorShares || []).reduce((s, i) => s + i.paidAmount, 0))} · owed {formatMoney((financeReport.investorShares || []).reduce((s, i) => s + i.balance, 0))}
           </div>
@@ -641,8 +641,8 @@ export default function AdminInvestorsPage() {
 
       {/* SMS TOOLBAR */}
       {investors.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-[#0c131a] border border-white/5 text-xs">
-          <button type="button" onClick={toggleSelectAll} className="inline-flex items-center gap-2 text-slate-300 hover:text-white font-semibold cursor-pointer">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-surface border border-veil/5 text-xs">
+          <button type="button" onClick={toggleSelectAll} className="inline-flex items-center gap-2 text-slate-300 hover:text-fg font-semibold cursor-pointer">
             {allSelected ? <CheckSquare className="w-4 h-4 text-lime-400"/> : <Square className="w-4 h-4 text-slate-500"/>}
             <span>{selectedInvestors.length > 0 ? `${selectedInvestors.length} of ${investors.length} selected` : 'Select all partners'}</span>
           </button>
@@ -660,7 +660,7 @@ export default function AdminInvestorsPage() {
               type="button"
               disabled={activeInvestors.length === 0}
               onClick={() => openSms(activeInvestors)}
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold cursor-pointer disabled:opacity-40 inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold cursor-pointer disabled:opacity-40 inline-flex items-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5 text-lime-400"/>
               <span>SMS all active ({activeInvestors.length})</span>
@@ -672,16 +672,16 @@ export default function AdminInvestorsPage() {
       {/* INVESTOR LIST */}
       <div className="space-y-3">
         {isLoadingData && investors.length === 0 ? (
-          [1, 2, 3].map(n => <div key={n} className="h-24 rounded-2xl bg-[#0c131a] border border-white/5 animate-pulse"/>)
+          [1, 2, 3].map(n => <div key={n} className="h-24 rounded-2xl bg-surface border border-veil/5 animate-pulse"/>)
         ) : investors.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-[#0c131a] border border-white/5 text-slate-400 text-xs">No partners yet. Add the first equity partner below.</div>
+          <div className="p-6 rounded-2xl bg-surface border border-veil/5 text-slate-400 text-xs">No partners yet. Add the first equity partner below.</div>
         ) : investors.map(inv => {
             const share = shareById[inv.id];
             const isActive = (inv.status || 'active') === 'active';
             const busy = busyId === inv.id;
             const acct = loginAccountFor(inv);
             const emailText = bestEmailFor(inv);
-            return (<div key={inv.id} className={`p-4 rounded-2xl bg-[#0c131a] border transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs ${isActive ? 'border-white/5 hover:border-lime-400/20' : 'border-white/5 opacity-70'}`}>
+            return (<div key={inv.id} className={`p-4 rounded-2xl bg-surface border transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs ${isActive ? 'border-veil/5 hover:border-lime-400/20' : 'border-veil/5 opacity-80'}`}>
               <div className="flex items-center gap-3.5 min-w-0">
                 <button
                   type="button"
@@ -696,7 +696,7 @@ export default function AdminInvestorsPage() {
                   {(inv.name || 'P').charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-white text-sm truncate flex items-center gap-2 flex-wrap">
+                  <div className="font-bold text-fg text-sm truncate flex items-center gap-2 flex-wrap">
                     <span>{inv.name}</span>
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-lime-400/10 text-lime-300 border border-lime-400/20">
                       {inv.sharePercentage}%
@@ -704,7 +704,7 @@ export default function AdminInvestorsPage() {
                     {!isActive && <span className="px-1.5 py-0.5 rounded text-[10px] uppercase bg-slate-700 text-slate-300 font-mono">inactive</span>}
                   </div>
                   <div className="text-[12px] text-slate-300 font-mono mt-0.5 truncate">
-                    Invested <strong className="text-white">{formatMoney(inv.capitalInvested)}</strong>
+                    Invested <strong className="text-fg">{formatMoney(inv.capitalInvested)}</strong>
                     {inv.phone ? ` · ${inv.phone}` : ''}
                     {inv.joinedDate ? ` · joined ${formatDate(inv.joinedDate, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
                   </div>
@@ -721,9 +721,9 @@ export default function AdminInvestorsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-2.5 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
-                <div className="flex sm:block items-baseline justify-between gap-2 text-left sm:text-right font-mono bg-[#080d12]/70 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
-                  <div className="text-white font-bold text-sm">{formatMoney(share ? share.shareAmount : 0)} <span className="text-[10px] text-slate-500 font-normal">share</span></div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 w-full lg:w-auto pt-2.5 lg:pt-0 border-t lg:border-t-0 border-veil/[0.06]">
+                <div className="flex sm:block items-baseline justify-between gap-2 text-left sm:text-right font-mono bg-sunken/70 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
+                  <div className="text-fg font-bold text-sm">{formatMoney(share ? share.shareAmount : 0)} <span className="text-[10px] text-slate-500 font-normal">share</span></div>
                   <div>
                     <div className="text-[11px] text-slate-400">
                       paid {formatMoney(share ? share.paidAmount : 0)}{share && share.balance > 0 ? <span className="text-amber-300"> · owed {formatMoney(share.balance)}</span> : share && share.isPaid ? <span className="text-emerald-400"> · settled</span> : null}
@@ -733,26 +733,26 @@ export default function AdminInvestorsPage() {
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" disabled={busy} onClick={() => openEditModal(inv)} title="Edit partner details & invested amount" className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-[12px] font-bold cursor-pointer disabled:opacity-50 inline-flex items-center gap-1">
+                  <button type="button" disabled={busy} onClick={() => openEditModal(inv)} title="Edit partner details & invested amount" className="px-2.5 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg text-[12px] font-bold cursor-pointer disabled:opacity-50 inline-flex items-center gap-1">
                     <Pencil className="w-3 h-3"/><span>Edit</span>
                   </button>
-                  <button type="button" disabled={busy} onClick={() => openMailModal(inv)} title="Send / resend email" className="p-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 cursor-pointer disabled:opacity-50" aria-label="Send or resend email">
+                  <button type="button" disabled={busy} onClick={() => openMailModal(inv)} title="Send / resend email" className="p-1.5 rounded-lg bg-veil/5 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 cursor-pointer disabled:opacity-50" aria-label="Send or resend email">
                     <Mail className="w-3.5 h-3.5"/>
                   </button>
-                  <button type="button" disabled={busy || !isValidBdPhone(inv.phone)} onClick={() => openSms([inv])} title={isValidBdPhone(inv.phone) ? 'Send SMS' : 'No valid mobile number'} className="p-1.5 rounded-lg bg-white/5 hover:bg-lime-400/20 text-slate-300 hover:text-lime-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Send SMS">
+                  <button type="button" disabled={busy || !isValidBdPhone(inv.phone)} onClick={() => openSms([inv])} title={isValidBdPhone(inv.phone) ? 'Send SMS' : 'No valid mobile number'} className="p-1.5 rounded-lg bg-veil/5 hover:bg-lime-400/20 text-slate-300 hover:text-lime-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Send SMS">
                     <MessageSquare className="w-3.5 h-3.5"/>
                   </button>
-                  <button type="button" disabled={busy} onClick={() => openReset(inv)} title={acct ? 'Reset password & send mail' : 'Create login & send mail'} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer disabled:opacity-50" aria-label={acct ? 'Reset password' : 'Create login account'}>
+                  <button type="button" disabled={busy} onClick={() => openReset(inv)} title={acct ? 'Reset password & send mail' : 'Create login & send mail'} className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg cursor-pointer disabled:opacity-50" aria-label={acct ? 'Reset password' : 'Create login account'}>
                     <KeyRound className="w-3.5 h-3.5"/>
                   </button>
-                  <button type="button" disabled={busy} onClick={() => openLink(inv)} title="Link login account" className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer disabled:opacity-50" aria-label="Link login account">
+                  <button type="button" disabled={busy} onClick={() => openLink(inv)} title="Link login account" className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg cursor-pointer disabled:opacity-50" aria-label="Link login account">
                     <Link2 className="w-3.5 h-3.5"/>
                   </button>
-                  <button type="button" disabled={busy} onClick={() => handleToggleStatus(inv)} title={isActive ? 'Deactivate' : 'Reactivate'} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer disabled:opacity-50" aria-label={isActive ? 'Deactivate partner' : 'Reactivate partner'}>
+                  <button type="button" disabled={busy} onClick={() => handleToggleStatus(inv)} title={isActive ? 'Deactivate' : 'Reactivate'} className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg cursor-pointer disabled:opacity-50" aria-label={isActive ? 'Deactivate partner' : 'Reactivate partner'}>
                     {isActive ? <UserMinus className="w-3.5 h-3.5"/> : <UserCheck className="w-3.5 h-3.5 text-emerald-400"/>}
                   </button>
                   {isAdmin && (
-                    <button type="button" disabled={busy} onClick={() => openDelete(inv)} title="Delete partner (Super Admin only)" className="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-50" aria-label="Delete partner">
+                    <button type="button" disabled={busy} onClick={() => openDelete(inv)} title="Delete partner (Super Admin only)" className="p-1.5 rounded-lg bg-veil/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 cursor-pointer disabled:opacity-50" aria-label="Delete partner">
                       <Trash2 className="w-3.5 h-3.5"/>
                     </button>
                   )}
@@ -760,7 +760,7 @@ export default function AdminInvestorsPage() {
                     type="button"
                     onClick={() => openInvoice(buildInvestorStatementInvoice({ investor: inv, payouts: payouts.filter(p => p.investorId === inv.id), month: selectedMonth, monthlyFinance: financeReport, siteSettings }))}
                     title={`Monthly statement invoice for ${formatMonth(selectedMonth)}`}
-                    className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[12px] font-bold cursor-pointer inline-flex items-center gap-1"
+                    className="px-2.5 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-[12px] font-bold cursor-pointer inline-flex items-center gap-1"
                   >
                     <FileText className="w-3 h-3 text-emerald-400"/>
                     <span>Statement</span>
@@ -778,10 +778,10 @@ export default function AdminInvestorsPage() {
       </button>
 
       {/* INVESTOR PAYOUT LEDGER & DOWNLOADABLE VOUCHERS */}
-      <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/10 space-y-4">
+      <div className="p-5 rounded-3xl bg-surface border border-veil/10 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-xs font-bold text-fg uppercase tracking-wider flex items-center gap-2">
               <FileText className="w-4 h-4 text-lime-400"/>
               <span>Investor Dividend Payout Ledger &amp; Vouchers ({payouts.length})</span>
             </h3>
@@ -796,7 +796,7 @@ export default function AdminInvestorsPage() {
             No investor dividend payouts recorded yet. Click &ldquo;Payout&rdquo; on any active partner above to record a distribution.
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.06] text-xs">
+          <div className="divide-y divide-veil/[0.06] text-xs">
             {[...payouts]
               .sort((a, b) => String(b.datePaid || b.createdAt || '').localeCompare(String(a.datePaid || a.createdAt || '')))
               .slice(0, 30)
@@ -808,7 +808,7 @@ export default function AdminInvestorsPage() {
                   <div key={pay.id} className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-white">{pay.investorName || partner?.name || 'Partner'}</span>
+                        <span className="font-bold text-fg">{pay.investorName || partner?.name || 'Partner'}</span>
                         <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-lime-400/10 border border-lime-400/25 text-lime-300">
                           {pay.month ? formatMonth(pay.month) : 'Dividend'}
                         </span>
@@ -831,7 +831,7 @@ export default function AdminInvestorsPage() {
                         <button
                           type="button"
                           onClick={() => openInvoice(voucher)}
-                          className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                         >
                           <FileText className="w-3 h-3 text-emerald-400"/>
                           <span>Voucher</span>
@@ -856,15 +856,15 @@ export default function AdminInvestorsPage() {
 
       {/* ADD INVESTOR MODAL */}
       {showAddModal && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="add-investor-title">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <h3 id="add-investor-title" className="text-base font-bold text-white font-display">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <h3 id="add-investor-title" className="text-base font-bold text-fg font-display">
               {createdSummary ? 'Investor Partner Created' : 'Add Equity Partner'}
             </h3>
 
             {createdSummary ? (<div className="space-y-3.5">
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 font-mono">
-                <div className="text-white font-bold font-sans text-sm">{createdSummary.investor?.name}</div>
+              <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 space-y-1 font-mono">
+                <div className="text-fg font-bold font-sans text-sm">{createdSummary.investor?.name}</div>
                 <div className="text-slate-400">
                   {createdSummary.investor?.sharePercentage}% equity · Invested {formatMoney(createdSummary.investor?.capitalInvested)}
                 </div>
@@ -874,9 +874,9 @@ export default function AdminInvestorsPage() {
               {createdSummary.accountCreated && createdSummary.password && (
                 <div className="space-y-2">
                   <p className="text-slate-300">Investor portal login created. Share these credentials now; the password is not shown again:</p>
-                  <div className="p-3 rounded-xl bg-[#080d12] border border-lime-400/30 font-mono space-y-1">
-                    <div><span className="text-slate-500">Mobile: </span><span className="text-white select-all">{createdSummary.investor?.phone}</span></div>
-                    {createdSummary.investor?.email && <div><span className="text-slate-500">Email: </span><span className="text-white select-all">{createdSummary.investor.email}</span></div>}
+                  <div className="p-3 rounded-xl bg-sunken border border-lime-400/30 font-mono space-y-1">
+                    <div><span className="text-slate-500">Mobile: </span><span className="text-fg select-all">{createdSummary.investor?.phone}</span></div>
+                    {createdSummary.investor?.email && <div><span className="text-slate-500">Email: </span><span className="text-fg select-all">{createdSummary.investor.email}</span></div>}
                     <div><span className="text-slate-500">Password: </span><span className="text-lime-300 select-all break-all">{createdSummary.password}</span></div>
                   </div>
                 </div>
@@ -901,7 +901,7 @@ export default function AdminInvestorsPage() {
                   <button
                     type="button"
                     onClick={() => copyText(`Investor Portal Login\nMobile: ${createdSummary.investor?.phone}\n${createdSummary.investor?.email ? `Email: ${createdSummary.investor.email}\n` : ''}Password: ${createdSummary.password}`, setCopiedCreated)}
-                    className="flex-1 py-2.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl text-white font-bold cursor-pointer flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 bg-veil/10 hover:bg-veil/15 border border-veil/10 rounded-xl text-fg font-bold cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     {copiedCreated ? <Check className="w-3.5 h-3.5 text-lime-400"/> : <Copy className="w-3.5 h-3.5"/>}
                     <span>{copiedCreated ? 'Copied' : 'Copy credentials'}</span>
@@ -943,7 +943,7 @@ export default function AdminInvestorsPage() {
                 </div>
 
                 {/* Portal Login & Welcome Mail */}
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2.5">
+                <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 space-y-2.5">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -951,7 +951,7 @@ export default function AdminInvestorsPage() {
                       onChange={e => setNewInv(f => ({ ...f, createLogin: e.target.checked, password: f.password || makeRandomPassword() }))}
                       className="accent-lime-400 w-3.5 h-3.5 rounded"
                     />
-                    <span className="text-white font-semibold">Create investor portal login account</span>
+                    <span className="text-fg font-semibold">Create investor portal login account</span>
                   </label>
 
                   {newInv.createLogin && (
@@ -981,7 +981,7 @@ export default function AdminInvestorsPage() {
                 {addError && <p className="text-rose-400 text-[12px]" role="alert">{addError}</p>}
 
                 <div className="flex gap-2 pt-2">
-                  <button type="button" disabled={isAdding} onClick={closeAddModal} className="flex-1 py-2.5 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                  <button type="button" disabled={isAdding} onClick={closeAddModal} className="flex-1 py-2.5 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                   <button type="submit" disabled={isAdding} className="flex-1 py-2.5 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isAdding ? 'Creating…' : 'Create investor'}</button>
                 </div>
               </form>
@@ -991,9 +991,9 @@ export default function AdminInvestorsPage() {
 
       {/* EDIT INVESTOR MODAL */}
       {editInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="edit-investor-title">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <h3 id="edit-investor-title" className="text-base font-bold text-white font-display">Edit Equity Partner</h3>
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <h3 id="edit-investor-title" className="text-base font-bold text-fg font-display">Edit Equity Partner</h3>
             <p className="text-xs text-slate-400">
               Update partner details, equity share (up to {editAvailableShare}% available), and invested amount.
             </p>
@@ -1038,7 +1038,7 @@ export default function AdminInvestorsPage() {
               </div>
 
               {loginAccountFor(editInvestor)?.role === 'investor' && (
-                <label className="flex items-start gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer select-none">
+                <label className="flex items-start gap-2 p-3 rounded-xl bg-veil/[0.03] border border-veil/10 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={editForm.syncAccount}
@@ -1052,7 +1052,7 @@ export default function AdminInvestorsPage() {
               {editError && <p className="text-rose-400 text-[12px]" role="alert">{editError}</p>}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isEditing} onClick={closeEditModal} className="flex-1 py-2.5 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                <button type="button" disabled={isEditing} onClick={closeEditModal} className="flex-1 py-2.5 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                 <button type="submit" disabled={isEditing} className="flex-1 py-2.5 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isEditing ? 'Saving…' : 'Save changes'}</button>
               </div>
             </form>
@@ -1061,12 +1061,12 @@ export default function AdminInvestorsPage() {
 
       {/* SEND / RESEND EMAIL MODAL */}
       {mailInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="mail-investor-title">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"><Mail className="w-4 h-4"/></div>
               <div>
-                <h3 id="mail-investor-title" className="text-base font-bold text-white">Send Email to Investor</h3>
+                <h3 id="mail-investor-title" className="text-base font-bold text-fg">Send Email to Investor</h3>
                 <p className="text-[11px] text-slate-400">{mailInvestor.name} · {mailInvestor.sharePercentage}% · {formatMoney(mailInvestor.capitalInvested)}</p>
               </div>
             </div>
@@ -1092,9 +1092,9 @@ export default function AdminInvestorsPage() {
             )}
 
             <div className="space-y-2.5">
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-bold text-white">Welcome &amp; Partner Summary Email</div>
+                  <div className="font-bold text-fg">Welcome &amp; Partner Summary Email</div>
                   <div className="text-[11px] text-slate-400">Sends equity share, invested amount, login info &amp; portal link.</div>
                 </div>
                 <button
@@ -1108,9 +1108,9 @@ export default function AdminInvestorsPage() {
                 </button>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="font-bold text-white">Password Reset Code (OTP) Email</div>
+                  <div className="font-bold text-fg">Password Reset Code (OTP) Email</div>
                   <div className="text-[11px] text-slate-400">
                     {mailAccount
                       ? 'Emails a 6-digit code valid for 15 minutes so the partner can set a new password.'
@@ -1122,7 +1122,7 @@ export default function AdminInvestorsPage() {
                     type="button"
                     disabled={Boolean(mailBusyAction)}
                     onClick={() => handleSendMailAction('send_reset_code')}
-                    className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold cursor-pointer disabled:opacity-50 shrink-0 inline-flex items-center gap-1.5"
+                    className="px-3 py-2 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold cursor-pointer disabled:opacity-50 shrink-0 inline-flex items-center gap-1.5"
                   >
                     <KeyRound className="w-3.5 h-3.5"/>
                     <span>{mailBusyAction === 'send_reset_code' ? 'Sending…' : 'Send OTP'}</span>
@@ -1140,19 +1140,19 @@ export default function AdminInvestorsPage() {
               </div>
             </div>
 
-            <button type="button" disabled={Boolean(mailBusyAction)} onClick={closeMailModal} className="w-full py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Close</button>
+            <button type="button" disabled={Boolean(mailBusyAction)} onClick={closeMailModal} className="w-full py-2.5 bg-veil/5 hover:bg-veil/10 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Close</button>
           </div>
         </div>)}
 
       {/* SEND SMS MODAL */}
       {smsTargets && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="sms-investor-title">
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-lime-400/10 border border-lime-400/30 text-lime-400"><MessageSquare className="w-4 h-4"/></div>
                 <div>
-                  <h3 id="sms-investor-title" className="text-base font-bold text-white">
+                  <h3 id="sms-investor-title" className="text-base font-bold text-fg">
                     {smsTargets.length === 1 ? `SMS ${smsTargets[0].name}` : `SMS ${smsTargets.length} Investors`}
                   </h3>
                   <p className={`text-[11px] ${smsStatus && !smsStatus.configured ? 'text-amber-300' : 'text-slate-400'}`}>
@@ -1164,7 +1164,7 @@ export default function AdminInvestorsPage() {
                   </p>
                 </div>
               </div>
-              <button type="button" disabled={smsSending} onClick={closeSms} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer disabled:opacity-50" aria-label="Close">
+              <button type="button" disabled={smsSending} onClick={closeSms} className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer disabled:opacity-50" aria-label="Close">
                 <X className="w-4 h-4"/>
               </button>
             </div>
@@ -1194,7 +1194,7 @@ export default function AdminInvestorsPage() {
                     key={t.id}
                     type="button"
                     onClick={() => { setSmsTemplateId(t.id); setSmsText(t.text); setSmsFeedback(null); }}
-                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${smsTemplateId === t.id ? 'bg-lime-400 text-slate-950 border-lime-400' : 'bg-[#080d12] text-slate-300 border-white/10 hover:text-white'}`}
+                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${smsTemplateId === t.id ? 'bg-lime-400 text-slate-950 border-lime-400' : 'bg-sunken text-slate-300 border-veil/10 hover:text-fg'}`}
                   >
                     {t.label}
                   </button>
@@ -1219,7 +1219,7 @@ export default function AdminInvestorsPage() {
             </div>
 
             {smsPreviewTarget && (
-              <div className="p-3 rounded-xl bg-[#080d12] border border-white/10 space-y-1.5">
+              <div className="p-3 rounded-xl bg-sunken border border-veil/10 space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
                   <span>Preview · {smsPreviewTarget.name}</span>
                   <span className={`font-mono ${smsPreviewParts.encoding === 'Unicode' ? 'text-amber-300' : ''}`}>
@@ -1233,7 +1233,7 @@ export default function AdminInvestorsPage() {
               </div>
             )}
 
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+            <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 space-y-2">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <input type="checkbox" checked={smsScheduleOn} onChange={e => setSmsScheduleOn(e.target.checked)} className="accent-lime-400 w-3.5 h-3.5 rounded"/>
                 <span className="text-slate-300">Schedule for later (Bangladesh time)</span>
@@ -1266,7 +1266,7 @@ export default function AdminInvestorsPage() {
             )}
 
             <div className="flex gap-2 pt-1">
-              <button type="button" disabled={smsSending} onClick={closeSms} className="flex-1 py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">
+              <button type="button" disabled={smsSending} onClick={closeSms} className="flex-1 py-2.5 bg-veil/5 hover:bg-veil/10 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">
                 {smsFeedback && smsFeedback.type !== 'error' ? 'Done' : 'Cancel'}
               </button>
               <button
@@ -1284,16 +1284,16 @@ export default function AdminInvestorsPage() {
 
       {/* RECORD PAYOUT MODAL */}
       {payoutInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <h3 className="text-base font-bold text-white">Record Investor Payout</h3>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <h3 className="text-base font-bold text-fg">Record Investor Payout</h3>
             <p className="text-xs text-slate-400">
-              <strong className="text-white">{payoutInvestor.name}</strong> ({payoutInvestor.sharePercentage}%) · {formatMonth(selectedMonth)}
+              <strong className="text-fg">{payoutInvestor.name}</strong> ({payoutInvestor.sharePercentage}%) · {formatMonth(selectedMonth)}
               {shareById[payoutInvestor.id] && (<span className="block mt-1 font-mono">share {formatMoney(shareById[payoutInvestor.id].shareAmount)} · paid {formatMoney(shareById[payoutInvestor.id].paidAmount)} · owed {formatMoney(shareById[payoutInvestor.id].balance)}</span>)}
             </p>
-            <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+            <div className="px-3 py-2 rounded-xl bg-veil/[0.03] border border-veil/10 text-xs">
               <span className="text-slate-500">Partner prefers: </span>
-              <span className="text-white font-semibold break-words">{payoutDetailsSummary(payoutInvestor.payoutDetails) || 'no preference set'}</span>
+              <span className="text-fg font-semibold break-words">{payoutDetailsSummary(payoutInvestor.payoutDetails) || 'no preference set'}</span>
               {payoutInvestor.payoutDetails?.method && payoutInvestor.payoutDetails?.note && (<span className="block text-slate-400 mt-0.5">Note: {payoutInvestor.payoutDetails.note}</span>)}
             </div>
 
@@ -1328,14 +1328,14 @@ export default function AdminInvestorsPage() {
                   className="accent-lime-400 w-3.5 h-3.5 rounded"
                 />
                 <span className="text-slate-300">
-                  Send SMS confirmation to <span className="font-mono text-white">{isValidBdPhone(payoutInvestor.phone) ? payoutInvestor.phone : 'no valid mobile'}</span>
+                  Send SMS confirmation to <span className="font-mono text-fg">{isValidBdPhone(payoutInvestor.phone) ? payoutInvestor.phone : 'no valid mobile'}</span>
                 </span>
               </label>
 
               {payoutError && <p className="text-rose-400 text-[12px]">{payoutError}</p>}
 
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isPayingOut} onClick={() => setPayoutInvestor(null)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                <button type="button" disabled={isPayingOut} onClick={() => setPayoutInvestor(null)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                 <button type="submit" disabled={isPayingOut} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isPayingOut ? 'Recording…' : 'Confirm payout'}</button>
               </div>
             </form>
@@ -1344,10 +1344,10 @@ export default function AdminInvestorsPage() {
 
       {/* LINK LOGIN MODAL */}
       {linkInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
-            <h3 className="text-base font-bold text-white">Link login account</h3>
-            <p className="text-xs text-slate-400">Choose which login sees <strong className="text-white">{linkInvestor.name}</strong>&rsquo;s portal. Only accounts with the investor role are listed; change a user&rsquo;s role under Users first.</p>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
+            <h3 className="text-base font-bold text-fg">Link login account</h3>
+            <p className="text-xs text-slate-400">Choose which login sees <strong className="text-fg">{linkInvestor.name}</strong>&rsquo;s portal. Only accounts with the investor role are listed; change a user&rsquo;s role under Users first.</p>
 
             <form onSubmit={handleLinkSubmit} className="space-y-3 text-xs">
               <select value={linkUserId} onChange={e => setLinkUserId(e.target.value)} className={inputCls}>
@@ -1356,7 +1356,7 @@ export default function AdminInvestorsPage() {
               </select>
               {investorUsers.length === 0 && <p className="text-[11px] text-amber-300">No user accounts have the investor role yet.</p>}
               <div className="flex gap-2 pt-2">
-                <button type="button" disabled={isLinking} onClick={() => setLinkInvestor(null)} className="flex-1 py-2 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                <button type="button" disabled={isLinking} onClick={() => setLinkInvestor(null)} className="flex-1 py-2 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                 <button type="submit" disabled={isLinking} className="flex-1 py-2 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">{isLinking ? 'Saving…' : 'Save link'}</button>
               </div>
             </form>
@@ -1365,18 +1365,18 @@ export default function AdminInvestorsPage() {
 
       {/* DELETE PARTNER MODAL */}
       {deleteInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="delete-partner-title">
-          <div className="bg-[#0c131a] border-t sm:border border-rose-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
+          <div className="bg-surface border-t sm:border border-rose-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-sm w-full space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300"><AlertTriangle className="w-4 h-4"/></div>
               <div>
                 <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-400">Delete Partner · Super Admin</div>
-                <h3 id="delete-partner-title" className="text-base font-bold text-white">Are you sure you want to delete this investor?</h3>
+                <h3 id="delete-partner-title" className="text-base font-bold text-fg">Are you sure you want to delete this investor?</h3>
               </div>
             </div>
 
             <p className="text-slate-400">
-              <strong className="text-white">{deleteInvestor.name}</strong> · {deleteInvestor.sharePercentage}% share · invested {formatMoney(deleteInvestor.capitalInvested)}
+              <strong className="text-fg">{deleteInvestor.name}</strong> · {deleteInvestor.sharePercentage}% share · invested {formatMoney(deleteInvestor.capitalInvested)}
             </p>
 
             {deletePayoutCount === 0 ? (
@@ -1387,13 +1387,13 @@ export default function AdminInvestorsPage() {
                 <p className="text-amber-200/80">Deactivating keeps the partner and their history, and stops their profit share. Deleting permanently removes the partner record; the past payouts stay in the ledger so earlier reports do not change. This cannot be undone.</p>
               </div>
               <div>
-                <label htmlFor="delete-partner-confirm" className="block text-slate-300 mb-1">To delete permanently, type the partner&rsquo;s name: <strong className="text-white">{deleteInvestor.name}</strong></label>
+                <label htmlFor="delete-partner-confirm" className="block text-slate-300 mb-1">To delete permanently, type the partner&rsquo;s name: <strong className="text-fg">{deleteInvestor.name}</strong></label>
                 <input id="delete-partner-confirm" type="text" autoComplete="off" value={deleteConfirmText} onChange={e => setDeleteConfirmText(e.target.value)} className={inputCls}/>
               </div>
             </>)}
 
             {canDeleteLinkedLogin ? (
-              <label className="flex items-start gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/10 cursor-pointer select-none">
+              <label className="flex items-start gap-2 p-3 rounded-xl bg-veil/[0.03] border border-veil/10 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={deleteAlsoAccount}
@@ -1401,7 +1401,7 @@ export default function AdminInvestorsPage() {
                   className="accent-rose-500 w-3.5 h-3.5 rounded mt-0.5"
                 />
                 <span className="text-slate-300">
-                  Also permanently delete the linked investor login (<span className="font-mono text-white">{deleteAccount.phone}</span>)
+                  Also permanently delete the linked investor login (<span className="font-mono text-fg">{deleteAccount.phone}</span>)
                 </span>
               </label>
             ) : (
@@ -1411,11 +1411,11 @@ export default function AdminInvestorsPage() {
             {deleteError && <p className="text-rose-400 text-[12px]" role="alert">{deleteError}</p>}
 
             <div className="flex flex-wrap gap-2 pt-1">
-              <button type="button" disabled={isDeleting} onClick={closeDelete} className="flex-1 py-2 px-3 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+              <button type="button" disabled={isDeleting} onClick={closeDelete} className="flex-1 py-2 px-3 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
               {deletePayoutCount > 0 && (deleteInvestor.status || 'active') === 'active' && (
-                <button type="button" disabled={isDeleting} onClick={() => handleDeleteConfirm('deactivate')} className="flex-1 py-2 px-3 bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl text-white font-bold cursor-pointer disabled:opacity-50">Deactivate</button>
+                <button type="button" disabled={isDeleting} onClick={() => handleDeleteConfirm('deactivate')} className="flex-1 py-2 px-3 bg-veil/10 hover:bg-veil/15 border border-veil/10 rounded-xl text-fg font-bold cursor-pointer disabled:opacity-50">Deactivate</button>
               )}
-              <button type="button" disabled={isDeleting || (deletePayoutCount > 0 && !deleteNameMatches)} onClick={() => handleDeleteConfirm(deletePayoutCount > 0 ? 'permanent' : 'delete')} className="flex-1 py-2 px-3 bg-rose-500 hover:bg-rose-400 text-white font-black rounded-xl cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
+              <button type="button" disabled={isDeleting || (deletePayoutCount > 0 && !deleteNameMatches)} onClick={() => handleDeleteConfirm(deletePayoutCount > 0 ? 'permanent' : 'delete')} className="flex-1 py-2 px-3 bg-rose-600 hover:bg-rose-600 text-white font-black rounded-xl cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
                 {isDeleting ? 'Working…' : deletePayoutCount > 0 ? 'Delete permanently' : 'Delete partner'}
               </button>
             </div>
@@ -1424,13 +1424,13 @@ export default function AdminInvestorsPage() {
 
       {/* RESET PASSWORD / CREATE LOGIN MODAL */}
       {resetInvestor && (<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-labelledby="reset-password-title">
-          <div className="bg-[#0c131a] border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 text-xs">
-            <div className="sm:hidden w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-1"/>
+          <div className="bg-surface border-t sm:border border-emerald-500/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 text-xs">
+            <div className="sm:hidden w-10 h-1 rounded-full bg-veil/15 mx-auto -mt-1 mb-1"/>
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-lime-400/10 border border-lime-400/30 text-lime-400">
                 {resetAccount ? <KeyRound className="w-4 h-4"/> : <UserPlus className="w-4 h-4"/>}
               </div>
-              <h3 id="reset-password-title" className="text-base font-bold text-white">
+              <h3 id="reset-password-title" className="text-base font-bold text-fg">
                 {resetResult?.mode === 'otp'
                   ? 'Password Reset Code Sent'
                   : resetResult?.mode === 'created'
@@ -1452,13 +1452,13 @@ export default function AdminInvestorsPage() {
               ) : (<>
                 <p className="text-slate-300">
                   {resetResult.mode === 'created'
-                    ? <>Portal login created for <strong className="text-white">{resetResult.name}</strong> (<span className="font-mono">{resetResult.phone}</span>).</>
-                    : <>The password for <strong className="text-white">{resetResult.name}</strong> (<span className="font-mono">{resetResult.phone}</span>) has been updated.</>}
+                    ? <>Portal login created for <strong className="text-fg">{resetResult.name}</strong> (<span className="font-mono">{resetResult.phone}</span>).</>
+                    : <>The password for <strong className="text-fg">{resetResult.name}</strong> (<span className="font-mono">{resetResult.phone}</span>) has been updated.</>}
                   {' '}Save or share it now; it is not shown again.
                 </p>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 px-3 py-2 rounded-xl bg-[#080d12] border border-lime-400/30 text-lime-300 font-mono text-sm break-all select-all">{resetResult.password}</code>
-                  <button type="button" onClick={() => copyText(resetResult.password, setResetCopied)} className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold cursor-pointer flex items-center gap-1.5" aria-label="Copy password">
+                  <code className="flex-1 px-3 py-2 rounded-xl bg-sunken border border-lime-400/30 text-lime-300 font-mono text-sm break-all select-all">{resetResult.password}</code>
+                  <button type="button" onClick={() => copyText(resetResult.password, setResetCopied)} className="px-3 py-2 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold cursor-pointer flex items-center gap-1.5" aria-label="Copy password">
                     {resetCopied ? <Check className="w-3.5 h-3.5 text-lime-400"/> : <Copy className="w-3.5 h-3.5"/>}
                     <span>{resetCopied ? 'Copied' : 'Copy'}</span>
                   </button>
@@ -1476,11 +1476,11 @@ export default function AdminInvestorsPage() {
               <form onSubmit={handleResetSubmit} className="space-y-3">
                 {resetAccount ? (
                   <p className="text-slate-400">
-                    Set a new password for <strong className="text-white">{resetInvestor.name}</strong>&rsquo;s login: <span className="text-white">{resetAccount.name}</span> · <span className="font-mono text-white">{resetAccount.phone}</span> · {resetAccount.role}
+                    Set a new password for <strong className="text-fg">{resetInvestor.name}</strong>&rsquo;s login: <span className="text-fg">{resetAccount.name}</span> · <span className="font-mono text-fg">{resetAccount.phone}</span> · {resetAccount.role}
                   </p>
                 ) : (
                   <p className="text-slate-300">
-                    <strong className="text-white">{resetInvestor.name}</strong> (<span className="font-mono">{resetInvestor.phone}</span>) has no login account yet. Create their investor portal login right now and email their credentials.
+                    <strong className="text-fg">{resetInvestor.name}</strong> (<span className="font-mono">{resetInvestor.phone}</span>) has no login account yet. Create their investor portal login right now and email their credentials.
                   </p>
                 )}
 
@@ -1496,7 +1496,7 @@ export default function AdminInvestorsPage() {
                   {resetAccount && <p className="text-[11px] text-slate-500 mt-1">Their current password stops working as soon as you save.</p>}
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+                <div className="p-3 rounded-xl bg-veil/[0.03] border border-veil/10 space-y-2">
                   <div>
                     <label htmlFor="reset-email-input" className="block text-slate-300 font-semibold mb-1">Investor email</label>
                     <input id="reset-email-input" type="email" placeholder="partner@email.com" value={resetEmail} onChange={e => { setResetEmail(e.target.value); setResetError(''); }} className={inputCls}/>
@@ -1517,20 +1517,20 @@ export default function AdminInvestorsPage() {
                 {resetError && <p className="text-rose-400 text-[12px]" role="alert">{resetError}</p>}
 
                 <div className="flex gap-2 pt-1">
-                  <button type="button" disabled={isResetting || isSendingOtp} onClick={closeReset} className="flex-1 py-2.5 bg-white/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
+                  <button type="button" disabled={isResetting || isSendingOtp} onClick={closeReset} className="flex-1 py-2.5 bg-veil/5 rounded-xl text-slate-300 font-bold cursor-pointer disabled:opacity-50">Cancel</button>
                   <button type="submit" disabled={isResetting || isSendingOtp} className="flex-1 py-2.5 bg-lime-400 text-slate-950 font-black rounded-xl cursor-pointer disabled:opacity-50">
                     {isResetting ? 'Saving…' : resetAccount ? (resetSendEmail ? 'Reset & Email' : 'Reset Password') : 'Create Login'}
                   </button>
                 </div>
 
                 {resetAccount && !resetAccount.disabled && (
-                  <div className="pt-3 border-t border-white/10 space-y-2">
+                  <div className="pt-3 border-t border-veil/10 space-y-2">
                     <p className="text-[11px] text-slate-400">Or let the partner pick their own password by emailing a 6-digit verification code:</p>
                     <button
                       type="button"
                       disabled={isResetting || isSendingOtp}
                       onClick={handleSendResetOtpFromModal}
-                      className="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                      className="w-full py-2 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
                     >
                       <Send className="w-3.5 h-3.5 text-emerald-400"/>
                       <span>{isSendingOtp ? 'Sending reset code…' : 'Send 6-digit password reset code email'}</span>

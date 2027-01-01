@@ -147,11 +147,11 @@ function PaymentResultContent({ variant }) {
         if (verifyState === 'verifying') {
             return (
                 <section className="py-16 sm:py-24 px-4">
-                    <div className="max-w-xl mx-auto rounded-3xl bg-[#0c131a] border border-emerald-500/25 p-8 sm:p-10 text-center space-y-4 shadow-2xl">
+                    <div className="max-w-xl mx-auto rounded-3xl bg-surface border border-emerald-500/25 p-8 sm:p-10 text-center space-y-4 shadow-2xl">
                         <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto">
                             <Loader2 className="w-8 h-8 text-emerald-400 animate-spin"/>
                         </div>
-                        <h1 className="text-xl sm:text-2xl font-black text-white font-display uppercase">
+                        <h1 className="text-xl sm:text-2xl font-black text-fg font-display uppercase">
                             Confirming Your Payment…
                         </h1>
                         <p className="text-sm text-slate-400">
@@ -174,11 +174,11 @@ function PaymentResultContent({ variant }) {
                 <section className="py-10 sm:py-16 px-4">
                     <div className="max-w-2xl mx-auto space-y-6">
                         {/* HERO THANK-YOU CARD */}
-                        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emerald-950/70 via-[#0c131a] to-[#0b1016] border border-emerald-500/40 shadow-2xl">
+                        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emerald-950/70 via-surface to-sunken border border-emerald-500/40 shadow-2xl">
                             <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-emerald-500/20 blur-3xl pointer-events-none"/>
 
                             {/* Header */}
-                            <div className="relative p-6 sm:p-8 text-center border-b border-white/10 space-y-3">
+                            <div className="relative p-6 sm:p-8 text-center border-b border-veil/10 space-y-3">
                                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider">
                                     <Sparkles className="w-3.5 h-3.5"/>
                                     <span>Payment Verified · {isFull ? 'Paid in Full' : 'Advance Confirmed'}</span>
@@ -186,18 +186,18 @@ function PaymentResultContent({ variant }) {
                                 <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mx-auto shadow-lg shadow-emerald-500/20">
                                     <CheckCircle2 className="w-9 h-9"/>
                                 </div>
-                                <h1 className="text-3xl sm:text-4xl font-black text-white font-display uppercase tracking-tight">
+                                <h1 className="text-3xl sm:text-4xl font-black text-fg font-display uppercase tracking-tight">
                                     Thank You! Slot Locked
                                 </h1>
                                 <p className="text-sm text-slate-300 max-w-md mx-auto">
-                                    Your turf booking at <strong className="text-white">{venueName}</strong> is confirmed. Save your booking code and show your Match Pass at reception.
+                                    Your turf booking at <strong className="text-fg">{venueName}</strong> is confirmed. Save your booking code and show your Match Pass at reception.
                                 </p>
                             </div>
 
                             {/* Body */}
                             <div className="p-6 sm:p-8 space-y-5">
                                 {/* Booking Code & Squad */}
-                                <div className="p-4 rounded-2xl bg-white/[0.04] border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="p-4 rounded-2xl bg-veil/[0.04] border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
                                         <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Booking Reference Code</div>
                                         <div className="flex items-center gap-2 mt-0.5">
@@ -207,7 +207,7 @@ function PaymentResultContent({ variant }) {
                                             <button
                                                 type="button"
                                                 onClick={() => copyValue('code', code)}
-                                                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-300 hover:text-white cursor-pointer"
+                                                className="p-1.5 rounded-lg bg-veil/10 hover:bg-veil/15 text-slate-300 hover:text-fg cursor-pointer"
                                                 title="Copy booking code"
                                                 aria-label="Copy booking code"
                                             >
@@ -217,42 +217,42 @@ function PaymentResultContent({ variant }) {
                                     </div>
                                     <div className="sm:text-right">
                                         <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">Squad / Team</div>
-                                        <div className="text-lg font-bold text-white mt-0.5">{booking.teamName || '—'}</div>
+                                        <div className="text-lg font-bold text-fg mt-0.5">{booking.teamName || '—'}</div>
                                     </div>
                                 </div>
 
                                 {/* Match Details Grid */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                    <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
+                                    <div className="p-3.5 rounded-2xl bg-veil/[0.025] border border-veil/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-emerald-400"/> Match Date</div>
-                                        <div className="text-sm font-bold text-white">{booking.date ? formatIsoDate(booking.date) : '—'}</div>
+                                        <div className="text-sm font-bold text-fg">{booking.date ? formatIsoDate(booking.date) : '—'}</div>
                                     </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
+                                    <div className="p-3.5 rounded-2xl bg-veil/[0.025] border border-veil/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-emerald-400"/> Kickoff Time</div>
                                         <div className="text-sm font-bold text-emerald-300 font-mono">
                                             Slot #{booking.slotNumber} · {booking.displayTime || '—'}
                                         </div>
                                     </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
+                                    <div className="p-3.5 rounded-2xl bg-veil/[0.025] border border-veil/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-emerald-400"/> Captain / Contact</div>
-                                        <div className="text-sm font-bold text-white">{booking.captainName || '—'}</div>
+                                        <div className="text-sm font-bold text-fg">{booking.captainName || '—'}</div>
                                         {booking.captainPhone && <div className="text-[11px] font-mono text-slate-400">{booking.captainPhone}</div>}
                                     </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 space-y-1">
+                                    <div className="p-3.5 rounded-2xl bg-veil/[0.025] border border-veil/10 space-y-1">
                                         <div className="text-slate-400 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-emerald-400"/> Venue</div>
-                                        <div className="text-sm font-bold text-white">{booking.courtName || venueName}</div>
+                                        <div className="text-sm font-bold text-fg">{booking.courtName || venueName}</div>
                                         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-[11px] text-emerald-400 hover:underline">{venueAddress} · Open Map →</a>
                                     </div>
                                 </div>
 
                                 {/* Payment Summary */}
-                                <div className="p-4 rounded-2xl bg-[#080d12] border border-white/10 text-xs space-y-2">
-                                    <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold pb-1 border-b border-white/10">
+                                <div className="p-4 rounded-2xl bg-sunken border border-veil/10 text-xs space-y-2">
+                                    <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold pb-1 border-b border-veil/10">
                                         Payment Receipt
                                     </div>
                                     <div className="flex items-center justify-between text-slate-300">
                                         <span>Turf Slot Price</span>
-                                        <span className="font-mono text-white">{formatMoney((booking.courtPrice ?? total) + (booking.discountAmount || 0))}</span>
+                                        <span className="font-mono text-fg">{formatMoney((booking.courtPrice ?? total) + (booking.discountAmount || 0))}</span>
                                     </div>
                                     {booking.discountAmount > 0 && (
                                         <div className="flex items-center justify-between text-emerald-300">
@@ -266,7 +266,7 @@ function PaymentResultContent({ variant }) {
                                             <span className="font-mono">{formatMoney(a.price)}</span>
                                         </div>
                                     ))}
-                                    <div className="flex items-center justify-between text-white font-bold pt-2 border-t border-white/10">
+                                    <div className="flex items-center justify-between text-fg font-bold pt-2 border-t border-veil/10">
                                         <span>Total Booking Value</span>
                                         <span className="font-mono">{formatMoney(total)}</span>
                                     </div>
@@ -281,7 +281,7 @@ function PaymentResultContent({ variant }) {
                                         </span>
                                     </div>
                                     {(tranId || booking.epsTransactionId || booking.transactionId) && (
-                                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-veil/10 text-[11px] text-slate-400">
                                             <span>Transaction ID</span>
                                             <button
                                                 type="button"
@@ -310,7 +310,7 @@ function PaymentResultContent({ variant }) {
                                     <button
                                         type="button"
                                         onClick={shareMatchPassOnWhatsApp}
-                                        className="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                                        className="py-3 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
                                     >
                                         <Share2 className="w-4 h-4 text-emerald-400"/>
                                         <span>Share with Squad</span>
@@ -329,7 +329,7 @@ function PaymentResultContent({ variant }) {
                                         <button
                                             type="button"
                                             onClick={() => openInvoice(buildBookingInvoice(booking, siteSettings), 'a4')}
-                                            className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                                            className="py-2.5 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                                         >
                                             <FileText className="w-4 h-4 text-emerald-400"/>
                                             <span>1st Invoice · Full A4</span>
@@ -339,7 +339,7 @@ function PaymentResultContent({ variant }) {
                                         <button
                                             type="button"
                                             onClick={() => openInvoice(buildTokenInvoice(booking, siteSettings), 'token')}
-                                            className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                                            className="py-2.5 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                                         >
                                             <Receipt className="w-4 h-4"/>
                                             <span>2nd Invoice · Token Slip</span>
@@ -348,14 +348,14 @@ function PaymentResultContent({ variant }) {
                                     <button
                                         type="button"
                                         onClick={() => window.print()}
-                                        className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                                        className="py-2.5 px-4 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                                     >
                                         <Printer className="w-4 h-4"/>
                                         <span>Print Receipt</span>
                                     </button>
                                     <Link
                                         href={!isVisitor && currentUser?.role === 'player' ? '/customer' : '/booking'}
-                                        className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                                        className="py-2.5 px-4 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                                     >
                                         <span>{!isVisitor && currentUser?.role === 'player' ? 'View My Bookings' : 'Book Another Slot'}</span>
                                         <ArrowRight className="w-4 h-4"/>
@@ -370,7 +370,7 @@ function PaymentResultContent({ variant }) {
                         </div>
 
                         <div className="text-center print:hidden">
-                            <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white font-semibold">
+                            <Link href="/" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-fg font-semibold">
                                 <Home className="w-3.5 h-3.5"/> Return to Crossbar Metro Arena Home
                             </Link>
                         </div>
@@ -383,22 +383,22 @@ function PaymentResultContent({ variant }) {
         const waUrl = buildSupportWhatsappUrl();
         return (
             <section className="py-14 sm:py-20 px-4">
-                <div className="max-w-xl mx-auto rounded-3xl bg-[#0c131a] border border-amber-500/40 p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+                <div className="max-w-xl mx-auto rounded-3xl bg-surface border border-amber-500/40 p-6 sm:p-8 text-center space-y-5 shadow-2xl">
                     <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 mx-auto">
                         <AlertTriangle className="w-8 h-8"/>
                     </div>
                     <div className="space-y-2">
-                        <h1 className="text-2xl font-black text-white font-display uppercase">Payment Verification Pending</h1>
+                        <h1 className="text-2xl font-black text-fg font-display uppercase">Payment Verification Pending</h1>
                         <p className="text-sm text-slate-300">
-                            We could not confirm the paid booking yet{bookingCodeParam ? <> for <span className="font-mono text-white font-bold">{bookingCodeParam}</span></> : ''}.
+                            We could not confirm the paid booking yet{bookingCodeParam ? <> for <span className="font-mono text-fg font-bold">{bookingCodeParam}</span></> : ''}.
                             If you just completed payment, tap retry below or contact our arena desk with your Transaction ID.
                         </p>
                     </div>
                     {tranId && (
-                        <div className="p-3 rounded-xl bg-[#080d12] border border-white/10 inline-flex items-center gap-2 text-xs font-mono">
+                        <div className="p-3 rounded-xl bg-sunken border border-veil/10 inline-flex items-center gap-2 text-xs font-mono">
                             <span className="text-slate-500">Transaction ID:</span>
-                            <span className="text-white font-bold">{tranId}</span>
-                            <button type="button" onClick={() => copyValue('tran', tranId)} className="text-slate-400 hover:text-white cursor-pointer" aria-label="Copy transaction ID">
+                            <span className="text-fg font-bold">{tranId}</span>
+                            <button type="button" onClick={() => copyValue('tran', tranId)} className="text-slate-400 hover:text-fg cursor-pointer" aria-label="Copy transaction ID">
                                 {copiedField === 'tran' ? <Check className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
                             </button>
                         </div>
@@ -414,7 +414,7 @@ function PaymentResultContent({ variant }) {
                             </button>
                         )}
                         {waUrl && (
-                            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="flex-1 py-3 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
                                 <MessageCircle className="w-4 h-4 text-emerald-400"/> WhatsApp Desk
                             </a>
                         )}
@@ -434,7 +434,7 @@ function PaymentResultContent({ variant }) {
         const waUrl = buildSupportWhatsappUrl();
         return (
             <section className="py-14 sm:py-20 px-4">
-                <div className="max-w-xl mx-auto rounded-3xl bg-[#0c131a] border border-amber-500/35 p-6 sm:p-9 text-center space-y-5 shadow-2xl">
+                <div className="max-w-xl mx-auto rounded-3xl bg-surface border border-amber-500/35 p-6 sm:p-9 text-center space-y-5 shadow-2xl">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
                         <Ban className="w-3.5 h-3.5"/>
                         <span>Payment Cancelled</span>
@@ -445,7 +445,7 @@ function PaymentResultContent({ variant }) {
                     </div>
 
                     <div className="space-y-2">
-                        <h1 className="text-2xl sm:text-3xl font-black text-white font-display uppercase">
+                        <h1 className="text-2xl sm:text-3xl font-black text-fg font-display uppercase">
                             Payment Cancelled
                         </h1>
                         <p className="text-sm text-slate-300">
@@ -454,10 +454,10 @@ function PaymentResultContent({ variant }) {
                     </div>
 
                     {tranId && (
-                        <div className="p-3 rounded-xl bg-[#080d12] border border-white/10 inline-flex items-center gap-2 text-xs font-mono">
+                        <div className="p-3 rounded-xl bg-sunken border border-veil/10 inline-flex items-center gap-2 text-xs font-mono">
                             <span className="text-slate-500">Reference ID:</span>
                             <span className="text-slate-200">{tranId}</span>
-                            <button type="button" onClick={() => copyValue('tran', tranId)} className="text-slate-400 hover:text-white cursor-pointer" aria-label="Copy reference ID">
+                            <button type="button" onClick={() => copyValue('tran', tranId)} className="text-slate-400 hover:text-fg cursor-pointer" aria-label="Copy reference ID">
                                 {copiedField === 'tran' ? <Check className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
                             </button>
                         </div>
@@ -473,20 +473,20 @@ function PaymentResultContent({ variant }) {
                         </Link>
                         <Link
                             href="/"
-                            className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
                         >
                             <Home className="w-4 h-4"/>
                             <span>Back to Home</span>
                         </Link>
                     </div>
 
-                    <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+                    <div className="pt-3 border-t border-veil/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
                         {waUrl && (
                             <a href={waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline font-semibold">
                                 <MessageCircle className="w-3.5 h-3.5"/> Need help? WhatsApp Desk
                             </a>
                         )}
-                        <a href={hotlineHref} className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-mono">
+                        <a href={hotlineHref} className="inline-flex items-center gap-1.5 text-slate-300 hover:text-fg font-mono">
                             <Phone className="w-3.5 h-3.5"/> {hotlineDisplay}
                         </a>
                     </div>
@@ -504,7 +504,7 @@ function PaymentResultContent({ variant }) {
 
     return (
         <section className="py-14 sm:py-20 px-4">
-            <div className="max-w-xl mx-auto rounded-3xl bg-gradient-to-b from-rose-950/40 via-[#0c131a] to-[#0b1016] border border-rose-500/40 p-6 sm:p-9 text-center space-y-5 shadow-2xl">
+            <div className="max-w-xl mx-auto rounded-3xl bg-gradient-to-b from-rose-950/40 via-surface to-sunken border border-rose-500/40 p-6 sm:p-9 text-center space-y-5 shadow-2xl">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-mono font-bold uppercase tracking-wider">
                     <XCircle className="w-3.5 h-3.5"/>
                     <span>{variant === 'rejected' ? 'Transaction Rejected' : reason === 'slot_lost' ? 'Refund Queued' : 'Payment Unsuccessful'}</span>
@@ -515,7 +515,7 @@ function PaymentResultContent({ variant }) {
                 </div>
 
                 <div className="space-y-2">
-                    <h1 className="text-2xl sm:text-3xl font-black text-white font-display uppercase">
+                    <h1 className="text-2xl sm:text-3xl font-black text-fg font-display uppercase">
                         {copy.title}
                     </h1>
                     <p className="text-sm text-rose-200/90 font-medium">{copy.subtitle}</p>
@@ -523,15 +523,15 @@ function PaymentResultContent({ variant }) {
                 </div>
 
                 {tranId && (
-                    <div className="p-3.5 rounded-2xl bg-[#080d12] border border-white/10 text-xs font-mono flex items-center justify-between gap-2 text-left">
+                    <div className="p-3.5 rounded-2xl bg-sunken border border-veil/10 text-xs font-mono flex items-center justify-between gap-2 text-left">
                         <div className="min-w-0">
                             <div className="text-[10px] uppercase text-slate-500">Transaction ID ({gatewayLabel})</div>
-                            <div className="text-white font-bold truncate">{tranId}</div>
+                            <div className="text-fg font-bold truncate">{tranId}</div>
                         </div>
                         <button
                             type="button"
                             onClick={() => copyValue('tran', tranId)}
-                            className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 inline-flex items-center gap-1 cursor-pointer shrink-0"
+                            className="px-2.5 py-1.5 rounded-lg bg-veil/10 hover:bg-veil/15 text-slate-200 inline-flex items-center gap-1 cursor-pointer shrink-0"
                         >
                             {copiedField === 'tran' ? <Check className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
                             <span>{copiedField === 'tran' ? 'Copied' : 'Copy'}</span>
@@ -552,7 +552,7 @@ function PaymentResultContent({ variant }) {
                             href={waUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
                         >
                             <MessageCircle className="w-4 h-4 text-emerald-400"/>
                             <span>Contact Desk</span>
@@ -560,7 +560,7 @@ function PaymentResultContent({ variant }) {
                     ) : (
                         <a
                             href={hotlineHref}
-                            className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl bg-veil/10 hover:bg-veil/15 border border-veil/10 text-fg font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
                         >
                             <Phone className="w-4 h-4 text-emerald-400"/>
                             <span>Call Desk</span>
@@ -568,11 +568,11 @@ function PaymentResultContent({ variant }) {
                     )}
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-                    <a href={hotlineHref} className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white font-mono">
+                <div className="pt-3 border-t border-veil/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+                    <a href={hotlineHref} className="inline-flex items-center gap-1.5 text-slate-300 hover:text-fg font-mono">
                         <Phone className="w-3.5 h-3.5"/> Hotline: {hotlineDisplay}
                     </a>
-                    <Link href="/" className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white">
+                    <Link href="/" className="inline-flex items-center gap-1.5 text-slate-400 hover:text-fg">
                         <Home className="w-3.5 h-3.5"/> Back to Home
                     </Link>
                 </div>
@@ -586,7 +586,7 @@ export function PaymentResultView({ variant = 'success' }) {
         <Suspense
             fallback={
                 <section className="py-20 px-4">
-                    <div className="max-w-xl mx-auto rounded-3xl bg-[#0c131a] border border-white/10 p-10 text-center flex items-center justify-center gap-2 text-sm text-slate-400">
+                    <div className="max-w-xl mx-auto rounded-3xl bg-surface border border-veil/10 p-10 text-center flex items-center justify-center gap-2 text-sm text-slate-400">
                         <Loader2 className="w-5 h-5 text-emerald-400 animate-spin"/>
                         <span>Loading payment details…</span>
                     </div>

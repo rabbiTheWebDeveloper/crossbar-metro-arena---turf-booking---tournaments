@@ -39,7 +39,7 @@ export function PricingSection({ onBook }) {
                         <Eyebrow tone="pitch">Pricing</Eyebrow>
                         <SectionTitle className="mt-3">Pay for the slot. Nothing else.</SectionTitle>
                         {discount > 0 ? (
-                            <p className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-ink px-4 py-2.5 text-paper">
+                            <p className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 theme-dark rounded-xl bg-ink px-4 py-2.5 text-paper">
                                 <span className="font-code text-[12px] uppercase tracking-[0.16em] text-neon">Grand opening launch offer</span>
                                 <span className="font-bigs text-[24px] font-bold uppercase leading-none">Up to {bdt(discount)} off</span>
                             </p>
@@ -56,24 +56,24 @@ export function PricingSection({ onBook }) {
                         const dark = card.featured;
                         const from = card.weekdayMin !== card.weekdayMax;
                         return (
-                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-7 sm:p-8 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${dark ? 'border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
+                            <article key={card.key} className={`flex flex-col rounded-[22px] border p-7 sm:p-8 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${dark ? 'theme-dark border-ink bg-ink text-paper' : 'border-sage bg-white text-ink'}`}>
                                 <div className="flex items-center justify-between gap-3">
                                     <h3 className="font-bigs text-[34px] font-bold uppercase leading-none">{card.label}</h3>
                                     {dark ? <span className="rounded-md bg-neon-dim px-2.5 py-1 font-code text-[12px] tracking-[0.04em] text-ink">Prime time</span> : null}
                                 </div>
-                                <div className={`mt-9 font-code text-[12px] uppercase tracking-[0.16em] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>{card.tier} · {card.range}</div>
+                                <div className={`mt-9 font-code text-[12px] uppercase tracking-[0.16em] ${dark ? 'text-paper/65' : 'text-ink/65'}`}>{card.tier} · {card.range}</div>
                                 {card.weekdayMinActual > 0 ? (
-                                    <div className={`mt-3 font-code text-[15px] ${dark ? 'text-paper/55' : 'text-ink/50'}`}>
+                                    <div className={`mt-3 font-code text-[15px] ${dark ? 'text-paper/65' : 'text-ink/65'}`}>
                                         <s>{bdt(card.weekdayMinActual)}</s>
                                         <span className={`ml-2 rounded px-1.5 py-0.5 text-[12px] ${dark ? 'bg-neon/15 text-neon' : 'bg-pitch/10 text-pitch'}`}>Save {bdt(card.weekdayMinActual - card.weekdayMin)}</span>
                                     </div>
                                 ) : null}
                                 <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
-                                    {from ? <span className={`text-[16px] ${dark ? 'text-paper/60' : 'text-ink/55'}`}>from</span> : null}
+                                    {from ? <span className={`text-[16px] ${dark ? 'text-paper/65' : 'text-ink/65'}`}>from</span> : null}
                                     <span className={`font-bigs text-[60px] sm:text-[72px] font-bold leading-none ${dark ? 'text-neon' : 'text-ink'}`}>{bdt(card.weekdayMin)}</span>
-                                    <span className={`text-[16px] ${dark ? 'text-paper/60' : 'text-ink/55'}`}>/ slot</span>
+                                    <span className={`text-[16px] ${dark ? 'text-paper/65' : 'text-ink/65'}`}>/ slot</span>
                                 </div>
-                                <div className={`mt-2 text-[14px] ${dark ? 'text-paper/60' : 'text-ink/60'}`}>
+                                <div className={`mt-2 text-[14px] ${dark ? 'text-paper/65' : 'text-ink/65'}`}>
                                     {from ? `Up to ${bdt(card.weekdayMax)} on weekdays · ` : ''}{card.weekendMin === card.weekendMax ? bdt(card.weekendMin) : `${bdt(card.weekendMin)} – ${bdt(card.weekendMax).replace('BDT ', '')}`} on {weekendLabel}
                                 </div>
                                 <ul className="mt-8 space-y-3.5 text-[16px]">

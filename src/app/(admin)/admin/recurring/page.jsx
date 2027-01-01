@@ -63,7 +63,7 @@ const countWeekdaysInRange = (startIso, endIso) => {
     return counts;
 };
 
-const inputCls = 'w-full bg-[#080d12] border border-white/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 outline-none transition-colors';
+const inputCls = 'w-full bg-sunken border border-veil/10 focus:border-lime-400 focus:ring-1 focus:ring-lime-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-fg placeholder:text-slate-500 outline-none transition-colors';
 
 export default function AdminRecurringBookingsPage() {
     const {
@@ -586,7 +586,7 @@ export default function AdminRecurringBookingsPage() {
           <Repeat className="w-5 h-5"/>
         </div>
         <div>
-          <h2 className="text-lg font-black text-white font-display">Bulk &amp; Fixed-Slot Bookings (Date · Day · Time)</h2>
+          <h2 className="text-lg font-black text-fg font-display">Bulk &amp; Fixed-Slot Bookings (Date · Day · Time)</h2>
           <p className="text-xs text-slate-400 max-w-2xl">
             Schedule weekly recurring slots or custom multi-date packages. Pick exact <strong className="text-slate-200">Dates</strong>, <strong className="text-slate-200">Days of the week</strong>, and <strong className="text-slate-200">Kickoff Times</strong>, customize individual sessions in Preview, or reschedule existing series anytime.
           </p>
@@ -596,27 +596,27 @@ export default function AdminRecurringBookingsPage() {
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
 
         {/* FORM */}
-        <div className="xl:col-span-3 space-y-5 p-5 sm:p-6 rounded-3xl bg-[#0c131a] border border-white/10">
+        <div className="xl:col-span-3 space-y-5 p-5 sm:p-6 rounded-3xl bg-surface border border-veil/10">
 
           {/* 1. DATE SELECTION (Recurring Range vs Specific Dates) */}
-          <div className="space-y-3 p-4 rounded-2xl bg-[#080d12]/80 border border-lime-400/20">
+          <div className="space-y-3 p-4 rounded-2xl bg-sunken/80 border border-lime-400/20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="text-[11px] font-mono font-bold tracking-widest text-lime-400 uppercase flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5"/>
                 <span>1 · Match Dates</span>
               </div>
-              <div className="inline-flex p-1 rounded-xl bg-[#0c131a] border border-white/10 text-[11px] font-bold">
+              <div className="inline-flex p-1 rounded-xl bg-surface border border-veil/10 text-[11px] font-bold">
                 <button
                   type="button"
                   onClick={() => { invalidatePreview(); setScheduleMode('recurring'); }}
-                  className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${scheduleMode === 'recurring' ? 'bg-lime-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${scheduleMode === 'recurring' ? 'bg-lime-400 text-slate-950 font-black' : 'text-slate-400 hover:text-fg'}`}
                 >
                   Date Range + Days
                 </button>
                 <button
                   type="button"
                   onClick={() => { invalidatePreview(); setScheduleMode('specific'); }}
-                  className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${scheduleMode === 'specific' ? 'bg-lime-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${scheduleMode === 'specific' ? 'bg-lime-400 text-slate-950 font-black' : 'text-slate-400 hover:text-fg'}`}
                 >
                   Specific Dates ({specificDates.length})
                 </button>
@@ -640,7 +640,7 @@ export default function AdminRecurringBookingsPage() {
                   </div>
                 </div>
                 <div className="app-tab-strip sm:flex-wrap">
-                  {presets.map(p => (<button key={p.label} type="button" onClick={() => { invalidatePreview(); setEndDate(p.apply(startDate || todayStr)); }} className="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/5 border border-white/10 text-slate-300 hover:border-lime-400/40 cursor-pointer flex items-center gap-1">
+                  {presets.map(p => (<button key={p.label} type="button" onClick={() => { invalidatePreview(); setEndDate(p.apply(startDate || todayStr)); }} className="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-veil/5 border border-veil/10 text-slate-300 hover:border-lime-400/40 cursor-pointer flex items-center gap-1">
                     <CalendarRange className="w-3 h-3 text-lime-400"/> {p.label}
                   </button>))}
                 </div>
@@ -687,7 +687,7 @@ export default function AdminRecurringBookingsPage() {
 
           {/* 2. DAYS OF THE WEEK (Recurring Mode) */}
           {scheduleMode === 'recurring' && (
-            <div className="space-y-2.5 p-4 rounded-2xl bg-[#080d12]/80 border border-white/10">
+            <div className="space-y-2.5 p-4 rounded-2xl bg-sunken/80 border border-veil/10">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="text-[11px] font-mono font-bold tracking-widest text-lime-400 uppercase">
                   2 · Days of the Week
@@ -696,21 +696,21 @@ export default function AdminRecurringBookingsPage() {
                   <button
                     type="button"
                     onClick={() => { invalidatePreview(); setWeekdays([5, 6]); }}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold cursor-pointer"
                   >
                     Fri &amp; Sat
                   </button>
                   <button
                     type="button"
                     onClick={() => { invalidatePreview(); setWeekdays([0, 1, 2, 3, 4]); }}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold cursor-pointer"
                   >
                     Sun–Thu
                   </button>
                   <button
                     type="button"
                     onClick={() => { invalidatePreview(); setWeekdays(weekdays.length === 7 ? [] : [0, 1, 2, 3, 4, 5, 6]); }}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold cursor-pointer"
                   >
                     {weekdays.length === 7 ? 'Clear' : 'Every Day'}
                   </button>
@@ -729,7 +729,7 @@ export default function AdminRecurringBookingsPage() {
                       className={`px-2.5 py-2.5 rounded-xl text-left transition-all cursor-pointer border ${
                         on
                           ? 'bg-lime-400 text-slate-950 border-lime-400 shadow-md shadow-lime-400/15'
-                          : 'bg-[#0c131a] border-white/10 text-slate-300 hover:border-lime-400/40'
+                          : 'bg-surface border-veil/10 text-slate-300 hover:border-lime-400/40'
                       }`}
                     >
                       <div className="text-xs font-black">{d.full}</div>
@@ -747,7 +747,7 @@ export default function AdminRecurringBookingsPage() {
           )}
 
           {/* 3. KICKOFF TIME SLOTS */}
-          <div className="space-y-2.5 p-4 rounded-2xl bg-[#080d12]/80 border border-white/10">
+          <div className="space-y-2.5 p-4 rounded-2xl bg-sunken/80 border border-veil/10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="text-[11px] font-mono font-bold tracking-widest text-lime-400 uppercase flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5"/>
@@ -763,7 +763,7 @@ export default function AdminRecurringBookingsPage() {
                     type="button"
                     onClick={() => setSlotPeriodFilter(k)}
                     className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
-                      slotPeriodFilter === k ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-white/5 text-slate-400 hover:text-white'
+                      slotPeriodFilter === k ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-veil/5 text-slate-400 hover:text-fg'
                     }`}
                   >
                     {lbl}
@@ -783,7 +783,7 @@ export default function AdminRecurringBookingsPage() {
                     className={`px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer border ${
                       on
                         ? 'bg-lime-400 text-slate-950 border-lime-400 shadow-md shadow-lime-400/15'
-                        : 'bg-[#0c131a] border-white/10 text-slate-300 hover:border-lime-400/40'
+                        : 'bg-surface border-veil/10 text-slate-300 hover:border-lime-400/40'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -805,7 +805,7 @@ export default function AdminRecurringBookingsPage() {
           <div className="p-3.5 rounded-2xl bg-emerald-500/[0.08] border border-emerald-500/25 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <div>
               <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Date Span</div>
-              <div className="font-mono font-bold text-white mt-0.5">
+              <div className="font-mono font-bold text-fg mt-0.5">
                 {scheduleMode === 'specific'
                   ? (specificDates.length ? `${specificDates[0]} → ${specificDates[specificDates.length - 1]}` : 'No dates')
                   : `${startDate} → ${endDate}`}
@@ -813,7 +813,7 @@ export default function AdminRecurringBookingsPage() {
             </div>
             <div>
               <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Selected Day(s)</div>
-              <div className="font-bold text-white mt-0.5 truncate" title={selectedWeekdaySummary}>{selectedWeekdaySummary}</div>
+              <div className="font-bold text-fg mt-0.5 truncate" title={selectedWeekdaySummary}>{selectedWeekdaySummary}</div>
             </div>
             <div>
               <div className="text-[10px] font-mono uppercase text-emerald-400 font-bold">Time &amp; Total Sessions</div>
@@ -911,7 +911,7 @@ export default function AdminRecurringBookingsPage() {
           </div>)}
 
           <div className="flex flex-col sm:flex-row gap-2 pt-1">
-            <button type="button" onClick={() => runPreviewCheck(null)} disabled={isChecking || isSubmitting} className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2">
+            <button type="button" onClick={() => runPreviewCheck(null)} disabled={isChecking || isSubmitting} className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-fg font-bold text-xs sm:text-sm cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2">
               {isChecking ? <Loader2 className="w-4 h-4 animate-spin"/> : <Search className="w-4 h-4"/>}
               <span>Check Schedule Availability</span>
             </button>
@@ -937,16 +937,16 @@ export default function AdminRecurringBookingsPage() {
         <div className="xl:col-span-2 space-y-4">
           {result && (<div role="status" className="p-5 rounded-3xl bg-emerald-950/40 border border-emerald-500/30 space-y-2">
             <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm"><CheckCircle2 className="w-4 h-4"/> {result.message}</div>
-            <div className="text-xs text-slate-300 font-mono">Series ID: <span className="text-white">{result.seriesId}</span></div>
+            <div className="text-xs text-slate-300 font-mono">Series ID: <span className="text-fg">{result.seriesId}</span></div>
             <div className="text-xs text-slate-400 font-mono">
               {result.summary?.firstDate} → {result.summary?.lastDate} · {result.summary?.created} created · {result.summary?.conflicts || 0} skipped
             </div>
             <div className="text-xs font-mono text-slate-300">
-              Value <strong className="text-white">{formatMoney(result.summary?.totalValue)}</strong> · Collected <strong className="text-emerald-400">{formatMoney(result.summary?.totalCollected)}</strong> · Due <strong className="text-amber-300">{formatMoney(result.summary?.totalDue)}</strong>
+              Value <strong className="text-fg">{formatMoney(result.summary?.totalValue)}</strong> · Collected <strong className="text-emerald-400">{formatMoney(result.summary?.totalCollected)}</strong> · Due <strong className="text-amber-300">{formatMoney(result.summary?.totalDue)}</strong>
             </div>
           </div>)}
 
-          <div className="p-5 rounded-3xl bg-[#0c131a] border border-white/10 space-y-3.5 min-h-[260px]">
+          <div className="p-5 rounded-3xl bg-surface border border-veil/10 space-y-3.5 min-h-[260px]">
             <div className="flex items-center justify-between gap-2">
               <div className="text-[11px] font-mono font-bold tracking-widest text-lime-400 uppercase">
                 Editable Schedule Preview
@@ -959,7 +959,7 @@ export default function AdminRecurringBookingsPage() {
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer inline-flex items-center gap-1 ${
                     sessionsDirty
                       ? 'bg-amber-400 text-slate-950 font-black animate-pulse'
-                      : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10'
+                      : 'bg-veil/5 text-slate-300 hover:bg-veil/10 border border-veil/10'
                   }`}
                 >
                   <RefreshCw className={`w-3 h-3 ${isChecking ? 'animate-spin' : ''}`}/>
@@ -975,20 +975,20 @@ export default function AdminRecurringBookingsPage() {
             ) : (
               <>
                 <div className="grid grid-cols-2 gap-2 text-center">
-                  <div className="p-3 rounded-2xl bg-white/5">
-                    <div className="text-xl font-black text-white font-display">{preview.summary?.bookable || 0}</div>
+                  <div className="p-3 rounded-2xl bg-veil/5">
+                    <div className="text-xl font-black text-fg font-display">{preview.summary?.bookable || 0}</div>
                     <div className="text-[11px] text-slate-400">bookable slots</div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-white/5">
+                  <div className="p-3 rounded-2xl bg-veil/5">
                     <div className="text-xl font-black text-amber-300 font-display">{preview.summary?.conflicts || 0}</div>
                     <div className="text-[11px] text-slate-400">already booked</div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-white/5">
+                  <div className="p-3 rounded-2xl bg-veil/5">
                     <div className="text-lg font-black text-emerald-400 font-mono">{formatMoney(preview.summary?.totalValue || 0)}</div>
                     <div className="text-[11px] text-slate-400">total slot value</div>
                   </div>
-                  <div className="p-3 rounded-2xl bg-white/5">
-                    <div className="text-sm font-black font-mono text-white">{formatMoney(preview.summary?.totalCollected || 0)}</div>
+                  <div className="p-3 rounded-2xl bg-veil/5">
+                    <div className="text-sm font-black font-mono text-fg">{formatMoney(preview.summary?.totalCollected || 0)}</div>
                     <div className="text-[11px] font-mono text-amber-300">due {formatMoney(preview.summary?.totalDue || 0)}</div>
                   </div>
                 </div>
@@ -1023,7 +1023,7 @@ export default function AdminRecurringBookingsPage() {
                         const matchedPlan = (preview.plan || []).find(p => p.date === sess.date && Number(p.slotNumber) === Number(sess.slotNumber));
                         const dName = dayNameOf(sess.date);
                         return (
-                          <div key={`${idx}-${sess.date}-${sess.slotNumber}`} className="p-2 rounded-xl bg-[#080d12] border border-white/10 space-y-1.5 text-[11px]">
+                          <div key={`${idx}-${sess.date}-${sess.slotNumber}`} className="p-2 rounded-xl bg-sunken border border-veil/10 space-y-1.5 text-[11px]">
                             <div className="flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-1.5 min-w-0">
                                 <span className="px-1.5 py-0.5 rounded bg-lime-400/15 border border-lime-400/30 text-lime-300 font-mono font-bold uppercase text-[10px]">
@@ -1035,7 +1035,7 @@ export default function AdminRecurringBookingsPage() {
                                   min={todayStr}
                                   onChange={e => updatePreviewSession(idx, 'date', e.target.value)}
                                   aria-label={`Session ${idx + 1} date`}
-                                  className="bg-[#0c131a] border border-white/10 rounded-lg px-2 py-1 text-white font-mono text-[11px] [color-scheme:dark]"
+                                  className="bg-surface border border-veil/10 rounded-lg px-2 py-1 text-fg font-mono text-[11px] [color-scheme:dark]"
                                 />
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0">
@@ -1058,7 +1058,7 @@ export default function AdminRecurringBookingsPage() {
                               value={sess.slotNumber}
                               onChange={e => updatePreviewSession(idx, 'slotNumber', Number(e.target.value))}
                               aria-label={`Session ${idx + 1} time slot`}
-                              className="w-full bg-[#0c131a] border border-white/10 rounded-lg px-2 py-1 text-slate-200 font-mono text-[11px] outline-none"
+                              className="w-full bg-surface border border-veil/10 rounded-lg px-2 py-1 text-slate-200 font-mono text-[11px] outline-none"
                             >
                               {slotDefs.map(sd => (
                                 <option key={sd.slotNumber} value={sd.slotNumber}>
@@ -1072,7 +1072,7 @@ export default function AdminRecurringBookingsPage() {
                     </div>
 
                     {/* Add Extra Single Session Row */}
-                    <div className="pt-2 border-t border-white/10 space-y-1.5">
+                    <div className="pt-2 border-t border-veil/10 space-y-1.5">
                       <div className="text-[10.5px] font-mono uppercase text-slate-400">Add extra date / time to this batch</div>
                       <div className="flex flex-wrap gap-1.5">
                         <input
@@ -1080,12 +1080,12 @@ export default function AdminRecurringBookingsPage() {
                           value={extraSessionDate}
                           min={todayStr}
                           onChange={e => setExtraSessionDate(e.target.value)}
-                          className="bg-[#080d12] border border-white/10 rounded-lg px-2 py-1.5 text-white font-mono text-[11px] [color-scheme:dark]"
+                          className="bg-sunken border border-veil/10 rounded-lg px-2 py-1.5 text-fg font-mono text-[11px] [color-scheme:dark]"
                         />
                         <select
                           value={extraSessionSlot}
                           onChange={e => setExtraSessionSlot(Number(e.target.value))}
-                          className="flex-1 min-w-[140px] bg-[#080d12] border border-white/10 rounded-lg px-2 py-1.5 text-white font-mono text-[11px]"
+                          className="flex-1 min-w-[140px] bg-sunken border border-veil/10 rounded-lg px-2 py-1.5 text-fg font-mono text-[11px]"
                         >
                           {slotDefs.map(sd => (
                             <option key={sd.slotNumber} value={sd.slotNumber}>
@@ -1114,8 +1114,8 @@ export default function AdminRecurringBookingsPage() {
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-black text-white font-display">Existing Bulk &amp; Fixed-Slot Series</h3>
-            <button type="button" onClick={loadSeries} className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer" title="Refresh series" aria-label="Refresh series">
+            <h3 className="text-base font-black text-fg font-display">Existing Bulk &amp; Fixed-Slot Series</h3>
+            <button type="button" onClick={loadSeries} className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-400 hover:text-fg cursor-pointer" title="Refresh series" aria-label="Refresh series">
               <RefreshCw className={`w-3.5 h-3.5 ${seriesLoading ? 'animate-spin' : ''}`}/>
             </button>
           </div>
@@ -1128,7 +1128,7 @@ export default function AdminRecurringBookingsPage() {
         {seriesLoading ? (
           <div className="p-8 text-center text-xs text-slate-500">Loading series schedules…</div>
         ) : filteredSeries.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-[#0c131a] border border-white/10 text-slate-400 text-xs">No recurring series yet.</div>
+          <div className="p-10 text-center rounded-2xl bg-surface border border-veil/10 text-slate-400 text-xs">No recurring series yet.</div>
         ) : (
           <div className="space-y-3">
             {filteredSeries.map(s => {
@@ -1144,18 +1144,18 @@ export default function AdminRecurringBookingsPage() {
                   : (s.slots || []).map(sn => `Slot #${sn}`);
 
               return (
-                <div key={s.seriesId} className="rounded-2xl bg-[#0c131a] border border-white/10 hover:border-lime-400/30 transition-all overflow-hidden">
+                <div key={s.seriesId} className="rounded-2xl bg-surface border border-veil/10 hover:border-lime-400/30 transition-all overflow-hidden">
                   <div className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                     <div className="min-w-0 space-y-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-white text-sm">{s.teamName}</span>
+                        <span className="font-bold text-fg text-sm">{s.teamName}</span>
                         <span className="text-xs text-slate-400">· {s.captainName} · <span className="font-mono">{s.captainPhone}</span></span>
                         <span className="text-[11px] font-mono text-slate-500">({s.seriesId})</span>
                       </div>
 
                       {/* Clear Date + Day + Time Badges */}
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-white">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-veil/[0.05] border border-veil/10 font-mono text-fg">
                           <Calendar className="w-3 h-3 text-lime-400"/>
                           <span>{s.firstDate} → {s.lastDate}</span>
                         </span>
@@ -1173,7 +1173,7 @@ export default function AdminRecurringBookingsPage() {
                       </div>
 
                       <div className="text-[11px] font-mono text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
-                        <span className="text-white font-bold">{s.active} active</span>
+                        <span className="text-fg font-bold">{s.active} active</span>
                         {s.cancelled > 0 && <span className="text-rose-400">{s.cancelled} cancelled</span>}
                         <span className={finished ? 'text-slate-500' : 'text-emerald-400'}>{s.upcoming} upcoming</span>
                         <span className="text-emerald-400">Paid {formatMoney(s.collected)} of {formatMoney(s.totalValue)}</span>
@@ -1187,7 +1187,7 @@ export default function AdminRecurringBookingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedSeriesId(isExpanded ? '' : s.seriesId)}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                       >
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5 text-lime-400"/> : <ChevronDown className="w-3.5 h-3.5 text-lime-400"/>}
                         <span>Dates ({(s.bookings || []).length})</span>
@@ -1208,7 +1208,7 @@ export default function AdminRecurringBookingsPage() {
                       <button
                         type="button"
                         onClick={() => openInvoice(buildBulkSeriesInvoice(s, siteSettings))}
-                        className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                         title="Preview Bulk Series Invoice"
                       >
                         <FileText className="w-3.5 h-3.5 text-emerald-400"/>
@@ -1218,7 +1218,7 @@ export default function AdminRecurringBookingsPage() {
                       <button
                         type="button"
                         onClick={() => downloadInvoice(buildBulkSeriesInvoice(s, siteSettings))}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-lime-400 text-slate-300 hover:text-slate-950 border border-white/10 cursor-pointer"
+                        className="p-1.5 rounded-lg bg-veil/5 hover:bg-lime-400 text-slate-300 hover:text-slate-950 border border-veil/10 cursor-pointer"
                         title="Download Series Schedule Invoice PDF"
                         aria-label="Download Series Invoice PDF"
                       >
@@ -1226,7 +1226,7 @@ export default function AdminRecurringBookingsPage() {
                       </button>
 
                       {finished ? (
-                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/5 text-slate-400 border border-white/10">Finished</span>
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-veil/5 text-slate-400 border border-veil/10">Finished</span>
                       ) : (
                         <button type="button" disabled={busyUpcoming || busyAll} onClick={() => handleCancel(s, 'upcoming')} className="px-2.5 py-1.5 rounded-lg bg-amber-400/10 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-bold border border-amber-400/20 transition-colors cursor-pointer disabled:opacity-50">
                           {busyUpcoming ? 'Cancelling…' : 'Cancel upcoming'}
@@ -1243,7 +1243,7 @@ export default function AdminRecurringBookingsPage() {
 
                   {/* Expanded Per-Session Date · Day · Time Breakdown */}
                   {isExpanded && Array.isArray(s.bookings) && (
-                    <div className="border-t border-white/10 bg-[#080d12] p-4 space-y-2">
+                    <div className="border-t border-veil/10 bg-sunken p-4 space-y-2">
                       <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">
                         Individual Sessions in {s.seriesId} — Tap &ldquo;Edit Date/Time&rdquo; to reschedule a single match
                       </div>
@@ -1251,13 +1251,13 @@ export default function AdminRecurringBookingsPage() {
                         {s.bookings.map(b => {
                           const isCanc = b.paymentStatus === 'cancelled';
                           return (
-                            <div key={b.id} className={`p-3 rounded-xl border flex items-center justify-between gap-2 text-xs ${isCanc ? 'bg-white/[0.01] border-white/5 opacity-55' : 'bg-[#0c131a] border-white/10'}`}>
+                            <div key={b.id} className={`p-3 rounded-xl border flex items-center justify-between gap-2 text-xs ${isCanc ? 'bg-veil/[0.01] border-veil/5 opacity-80' : 'bg-surface border-veil/10'}`}>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span className="px-1.5 py-0.5 rounded bg-lime-400/15 text-lime-300 font-mono font-bold text-[10.5px]">
                                     {(b.dayName || dayNameOf(b.date)).slice(0, 3).toUpperCase()}
                                   </span>
-                                  <span className="font-mono font-bold text-white">{b.date}</span>
+                                  <span className="font-mono font-bold text-fg">{b.date}</span>
                                   <span className="font-mono text-emerald-300">{b.displayTime}</span>
                                 </div>
                                 <div className="text-[11px] font-mono text-slate-400 mt-0.5">
@@ -1272,7 +1272,7 @@ export default function AdminRecurringBookingsPage() {
                                   <button
                                     type="button"
                                     onClick={() => openInvoice(buildBookingInvoice(b, siteSettings))}
-                                    className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-veil/5 hover:bg-veil/10 text-slate-300 hover:text-fg cursor-pointer"
                                     title="Session Invoice"
                                     aria-label="Session Invoice"
                                   >
@@ -1311,17 +1311,17 @@ export default function AdminRecurringBookingsPage() {
           aria-modal="true"
           onClick={(e) => { if (e.target === e.currentTarget && !editSeriesSaving) setEditSeriesModal(null); }}
         >
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full max-h-[92dvh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl text-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-2xl w-full max-h-[92dvh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl text-xs">
+            <div className="flex items-center justify-between pb-3 border-b border-veil/10">
               <div>
-                <h3 className="text-base font-bold text-white font-display">
+                <h3 className="text-base font-bold text-fg font-display">
                   Edit Bulk Series Date, Day &amp; Time ({editSeriesModal.seriesId})
                 </h3>
                 <p className="text-[11px] text-slate-400">
                   Change the date range, days of the week, or kickoff time slots. Collected payments carry over automatically.
                 </p>
               </div>
-              <button type="button" onClick={() => setEditSeriesModal(null)} className="p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white cursor-pointer">
+              <button type="button" onClick={() => setEditSeriesModal(null)} className="p-1.5 rounded-xl bg-veil/5 text-slate-400 hover:text-fg cursor-pointer">
                 <X className="w-4 h-4"/>
               </button>
             </div>
@@ -1383,7 +1383,7 @@ export default function AdminRecurringBookingsPage() {
                           }));
                         }}
                         className={`px-3 py-1.5 rounded-xl font-bold cursor-pointer border ${
-                          on ? 'bg-lime-400 text-slate-950 border-lime-400' : 'bg-[#080d12] border-white/10 text-slate-300'
+                          on ? 'bg-lime-400 text-slate-950 border-lime-400' : 'bg-sunken border-veil/10 text-slate-300'
                         }`}
                       >
                         {d.full}
@@ -1412,7 +1412,7 @@ export default function AdminRecurringBookingsPage() {
                           }));
                         }}
                         className={`px-2.5 py-2 rounded-xl text-left font-mono cursor-pointer border ${
-                          on ? 'bg-lime-400 text-slate-950 border-lime-400 font-black' : 'bg-[#080d12] border-white/10 text-slate-300'
+                          on ? 'bg-lime-400 text-slate-950 border-lime-400 font-black' : 'bg-sunken border-veil/10 text-slate-300'
                         }`}
                       >
                         <div className="text-[10px]">Slot #{s.slotNumber}</div>
@@ -1439,7 +1439,7 @@ export default function AdminRecurringBookingsPage() {
               </div>
 
               {editSeriesPreview && (
-                <div className="p-3.5 rounded-2xl bg-[#080d12] border border-emerald-500/30 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-sunken border border-emerald-500/30 space-y-2">
                   <div className="font-bold text-emerald-300">
                     New Schedule Preview: {editSeriesPreview.summary?.bookable || 0} bookable session(s)
                     {editSeriesPreview.summary?.conflicts > 0 ? ` · ${editSeriesPreview.summary.conflicts} clash(es)` : ''}
@@ -1449,7 +1449,7 @@ export default function AdminRecurringBookingsPage() {
                   </div>
                   <div className="max-h-32 overflow-y-auto custom-scrollbar space-y-1">
                     {(editSeriesPreview.plan || []).map(p => (
-                      <div key={`${p.date}-${p.slotNumber}`} className="text-[11px] font-mono text-slate-300 flex justify-between px-2 py-1 rounded bg-white/[0.03]">
+                      <div key={`${p.date}-${p.slotNumber}`} className="text-[11px] font-mono text-slate-300 flex justify-between px-2 py-1 rounded bg-veil/[0.03]">
                         <span>{p.date} ({p.dayName?.slice(0, 3)}) · {p.displayTime}</span>
                         <span className="text-emerald-400">{formatMoney(p.price)}</span>
                       </div>
@@ -1465,7 +1465,7 @@ export default function AdminRecurringBookingsPage() {
                   type="button"
                   disabled={editSeriesChecking || editSeriesSaving}
                   onClick={runEditSeriesPreview}
-                  className="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-fg font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   {editSeriesChecking ? <Loader2 className="w-4 h-4 animate-spin"/> : <Search className="w-4 h-4"/>}
                   <span>Preview New Schedule</span>
@@ -1492,13 +1492,13 @@ export default function AdminRecurringBookingsPage() {
           aria-modal="true"
           onClick={(e) => { if (e.target === e.currentTarget && !editBookingSaving) setEditBookingModal(null); }}
         >
-          <div className="bg-[#0c131a] border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl text-xs">
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+          <div className="bg-surface border-t sm:border border-lime-400/30 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-6 max-w-md w-full space-y-4 shadow-2xl text-xs">
+            <div className="flex items-center justify-between pb-2 border-b border-veil/10">
               <div>
-                <h3 className="text-base font-bold text-white font-display">Reschedule Session Date &amp; Time</h3>
+                <h3 className="text-base font-bold text-fg font-display">Reschedule Session Date &amp; Time</h3>
                 <p className="text-[11px] text-slate-400 font-mono">{editBookingModal.bookingCode} · {editBookingModal.teamName}</p>
               </div>
-              <button type="button" onClick={() => setEditBookingModal(null)} className="p-1.5 rounded-xl bg-white/5 text-slate-400 hover:text-white cursor-pointer">
+              <button type="button" onClick={() => setEditBookingModal(null)} className="p-1.5 rounded-xl bg-veil/5 text-slate-400 hover:text-fg cursor-pointer">
                 <X className="w-4 h-4"/>
               </button>
             </div>
@@ -1545,7 +1545,7 @@ export default function AdminRecurringBookingsPage() {
               {editBookingError && <p role="alert" className="text-rose-400">{editBookingError}</p>}
 
               <div className="flex gap-2 pt-1">
-                <button type="button" disabled={editBookingSaving} onClick={() => setEditBookingModal(null)} className="flex-1 py-2.5 rounded-xl bg-white/5 text-slate-300 font-bold cursor-pointer">
+                <button type="button" disabled={editBookingSaving} onClick={() => setEditBookingModal(null)} className="flex-1 py-2.5 rounded-xl bg-veil/5 text-slate-300 font-bold cursor-pointer">
                   Cancel
                 </button>
                 <button type="submit" disabled={editBookingSaving} className="flex-1 py-2.5 rounded-xl bg-lime-400 text-slate-950 font-black uppercase tracking-wider cursor-pointer inline-flex items-center justify-center gap-1.5">

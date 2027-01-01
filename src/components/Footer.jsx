@@ -25,9 +25,9 @@ export const Footer = () => {
     // Pages in the main design render their own footer (src/components/home/InfoSections.jsx)
     if (usesMainDesign(pathname)) return null;
 
-    return (<footer className="bg-[#05080b] border-t border-white/10 pt-12 pb-24 md:pb-8 text-slate-400 text-xs">
+    return (<footer className="bg-canvas border-t border-veil/10 pt-12 pb-24 md:pb-8 text-slate-400 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-12 border-b border-veil/10">
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block" aria-label="Crossbar Metro Arena home">
               <CrossbarLogo variant="stacked" size="md"/>
@@ -46,11 +46,11 @@ export const Footer = () => {
                 <Smartphone className="w-3.5 h-3.5"/>
                 <span>Install web app</span>
               </button>
-              {siteSettings.facebookUrl && (<a href={siteSettings.facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold text-xs transition-colors">
+              {siteSettings.facebookUrl && (<a href={siteSettings.facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold text-xs transition-colors">
                   <Facebook className="w-3.5 h-3.5 text-sky-400"/>
                   <span>Facebook</span>
                 </a>)}
-              {siteSettings.instagramUrl && (<a href={siteSettings.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-bold text-xs transition-colors">
+              {siteSettings.instagramUrl && (<a href={siteSettings.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-veil/5 hover:bg-veil/10 border border-veil/10 text-slate-300 font-bold text-xs transition-colors">
                   <Instagram className="w-3.5 h-3.5 text-pink-400"/>
                   <span>Instagram</span>
                 </a>)}
@@ -58,7 +58,7 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-white font-bold uppercase tracking-wider font-mono text-xs">Arena Pages</div>
+            <div className="text-fg font-bold uppercase tracking-wider font-mono text-xs">Arena Pages</div>
             <ul className="space-y-0.5 md:space-y-2">
               <li><Link href="/" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Home</Link></li>
               <li><Link href="/booking" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-emerald-400 font-medium">Book a Slot (13 slots · 90 min)</Link></li>
@@ -74,7 +74,7 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-white font-bold uppercase tracking-wider font-mono text-xs">{dashboards.length ? 'Your Dashboards' : 'Your Account'}</div>
+            <div className="text-fg font-bold uppercase tracking-wider font-mono text-xs">{dashboards.length ? 'Your Dashboards' : 'Your Account'}</div>
             <ul className="space-y-0.5 md:space-y-2">
               {dashboards.length === 0 ? (<>
                   <li><Link href="/login" className="inline-block py-1.5 md:py-0 hover:text-emerald-400 transition-colors">Log in</Link></li>
@@ -93,16 +93,16 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-white font-bold uppercase tracking-wider font-mono text-xs">Turf Hotline</div>
+            <div className="text-fg font-bold uppercase tracking-wider font-mono text-xs">Turf Hotline</div>
             <ul className="space-y-1 md:space-y-2.5">
               {telHref && (<li>
-                  <a href={telHref} className="flex items-center gap-2 py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-white font-mono font-bold">
+                  <a href={telHref} className="flex items-center gap-2 py-1.5 md:py-0 hover:text-emerald-400 transition-colors text-fg font-mono font-bold">
                     <Phone className="w-3.5 h-3.5 text-emerald-400"/>
                     <span>{siteSettings.phoneFormatted || siteSettings.phone}</span>
                   </a>
                 </li>)}
               {siteSettings.whatsappUrl && (<li>
-                  <a href={siteSettings.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-1.5 md:py-0 text-[#25D366] hover:underline font-semibold">
+                  <a href={siteSettings.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-1.5 md:py-0 text-whatsapp hover:underline font-semibold">
                     <MessageSquare className="w-3.5 h-3.5"/>
                     <span>WhatsApp booking chat</span>
                   </a>
@@ -126,7 +126,7 @@ export const Footer = () => {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-400">
           <span>© {year} {siteSettings.businessName || 'Crossbar Metro Arena'} ({siteSettings.website || 'bookcrossbar.com'}). All rights reserved.</span>
           <div className="flex items-center gap-4">
-            <span className="text-emerald-400/80">Payments via bKash, Nagad &amp; card (EPS)</span>
+            <span className="text-emerald-400/90">Payments via bKash, Nagad &amp; card (EPS)</span>
             <button type="button" onClick={scrollToTop} className="flex items-center gap-1 text-slate-400 hover:text-emerald-400 transition-colors px-2 py-2 -mx-2 cursor-pointer" title="Back to top">
               <span>Back to Top</span>
               <ArrowUp className="w-3 h-3"/>
