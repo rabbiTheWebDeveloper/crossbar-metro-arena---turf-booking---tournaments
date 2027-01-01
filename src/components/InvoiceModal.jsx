@@ -29,27 +29,6 @@ const money = (n) => {
     return `${sign}৳${Math.abs(val).toLocaleString()}`;
 };
 
-function SoccerSwooshCrest() {
-    return (
-        <svg width="48" height="40" viewBox="0 0 56 46" fill="none" aria-hidden="true" className="shrink-0">
-            <path d="M2 39C7 23 15 9 31 5C21 14 17 26 17 39H2Z" fill="#173a22"/>
-            <path d="M5 21C9 11 18 5 29 4C20 9 13 15 9 24L5 21Z" fill="#173a22"/>
-            <circle cx="35" cy="23" r="18" fill="#ffffff" stroke="#173a22" strokeWidth="2"/>
-            <polygon points="35,14 43,20 40,29 30,29 27,20" fill="#122618"/>
-            <line x1="35" y1="14" x2="35" y2="5" stroke="#122618" strokeWidth="1.6"/>
-            <line x1="43" y1="20" x2="52" y2="17" stroke="#122618" strokeWidth="1.6"/>
-            <line x1="40" y1="29" x2="46" y2="37" stroke="#122618" strokeWidth="1.6"/>
-            <line x1="30" y1="29" x2="24" y2="37" stroke="#122618" strokeWidth="1.6"/>
-            <line x1="27" y1="20" x2="18" y2="17" stroke="#122618" strokeWidth="1.6"/>
-            <polygon points="31,6 39,6 35,9" fill="#122618"/>
-            <polygon points="50,13 53,21 49,18" fill="#122618"/>
-            <polygon points="48,34 42,40 44,35" fill="#122618"/>
-            <polygon points="22,34 28,40 26,35" fill="#122618"/>
-            <polygon points="20,13 17,21 21,18" fill="#122618"/>
-        </svg>
-    );
-}
-
 const ColonRow = ({ label, value }) => (
     <div className="grid grid-cols-[106px_12px_1fr] items-baseline py-[1.5px] text-[12.5px] leading-snug">
         <span className="font-bold text-[#0b140e]">{label}</span>
@@ -85,7 +64,9 @@ function TokenReceipt({ invoice }) {
                 <div className="px-5 sm:px-6 py-3">
                     {/* Brand Header */}
                     <div className="flex items-center justify-center gap-2.5">
-                        <SoccerSwooshCrest/>
+                        {/* the slip is always light paper, so always the light-surface logo */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/brand/logo-full-light.webp" width={48} height={32} alt="" className="shrink-0 w-12 h-8 max-w-none"/>
                         <div>
                             <div className="text-[21px] font-black tracking-tight text-[#0b140e] leading-tight">
                                 {venue.name || 'Crossbar Metro Arena'}

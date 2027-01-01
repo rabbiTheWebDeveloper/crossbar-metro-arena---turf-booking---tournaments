@@ -1,4 +1,5 @@
 import { extractTokenSlipFields } from './invoice';
+import { INVOICE_LOGO } from './invoiceLogo';
 
 /**
  * Pure, zero-dependency A4 & 80mm POS Token Slip Vector PDF 1.4 Generator & Clean Print Utility
@@ -91,7 +92,8 @@ const TONE_RGB = {
     slate: [0.32, 0.38, 0.45]
 };
 
-function assemblePdf(pages, pageW, pageH) {
+/** `logo`: also embed the main logo, drawn by the page content as `/Logo Do`. */
+function assemblePdf(pages, pageW, pageH, { logo = false } = {}) {
     const f = (n) => Number(n).toFixed(2);
     // Obj 1: Catalog, Obj 2: Pages, Obj 3: F1 Helvetica, Obj 4: F2 Helvetica-Bold, Obj 5: F3 Helvetica-Bold, Obj 6: F4 Helvetica-Oblique
     const objects = [];
@@ -108,13 +110,19 @@ function assemblePdf(pages, pageW, pageH) {
     const f4Id = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>');
 
     const utf8Len = (s) => new TextEncoder().encode(s).length;
+    const logoId = logo && addObj(
+        `<< /Type /XObject /Subtype /Image /Width ${INVOICE_LOGO.width} /Height ${INVOICE_LOGO.height} ` +
+        `/ColorSpace [/Indexed /DeviceRGB ${INVOICE_LOGO.paletteHex.length / 6 - 1} <${INVOICE_LOGO.paletteHex}>] /BitsPerComponent 8 ` +
+        `/Filter [/ASCII85Decode /FlateDecode] /Length ${INVOICE_LOGO.data.length} >>\nstream\n${INVOICE_LOGO.data}\nendstream`
+    );
+    const xObjects = logoId ? `/XObject << /Logo ${logoId} 0 R >> ` : '';
     const pageIds = [];
     for (const streamContent of pages) {
         const streamBytesLen = utf8Len(streamContent);
         const contentId = addObj(`<< /Length ${streamBytesLen} >>\nstream\n${streamContent}\nendstream`);
         const pageId = addObj(
             `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${f(pageW)} ${f(pageH)}] ` +
-            `/Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R /F3 ${f3Id} 0 R /F4 ${f4Id} 0 R >> >> ` +
+            `/Resources << /Font << /F1 ${f1Id} 0 R /F2 ${f2Id} 0 R /F3 ${f3Id} 0 R /F4 ${f4Id} 0 R >> ${xObjects}>> ` +
             `/Contents ${contentId} 0 R >>`
         );
         pageIds.push(pageId);
@@ -471,7 +479,7 @@ function wrapByWidth(text, size, bold, maxW) {
  * 2nd Invoice — Exact Image-Matched Crossbar Metro Arena Serrated POS / Token Receipt PDF!
  * Features:
  *   - Top & bottom serrated zigzag paper edges
- *   - Vector soccer-ball & forest-green swoosh emblem + bold title + italic tagline + centered address
+ *   - Main logo + bold title + italic tagline + centered address
  *   - Dark forest-green (#173a22) rounded "TOKEN / PAYMENT INVOICE" banner
  *   - Centered receipt code + outlined rounded status stamp (FAILED / PAID / ADVANCE PAID / PENDING)
  *   - Dotted horizontal dividers & colon-aligned Key : Value metadata blocks
@@ -563,55 +571,9 @@ export function generateReceiptPdfBytes(invoice) {
         y -= 11;
     };
 
-    const drawSoccerCrest = (cx, cy, r) => {
-        const k = 0.55228475 * r;
-        // Left dynamic forest-green swoosh arc + wedge
-        bodyOps.push(
-            `${f(forest[0])} ${f(forest[1])} ${f(forest[2])} rg`,
-            `${f(cx - r * 1.48)} ${f(cy - r * 0.78)} m`,
-            `${f(cx - r * 1.15)} ${f(cy - r * 0.05)} ${f(cx - r * 0.85)} ${f(cy + r * 0.65)} ${f(cx - r * 0.25)} ${f(cy + r * 0.92)} c`,
-            `${f(cx - r * 0.62)} ${f(cy + r * 0.35)} ${f(cx - r * 0.78)} ${f(cy - r * 0.25)} ${f(cx - r * 0.72)} ${f(cy - r * 0.78)} c`,
-            'h f'
-        );
-        // Outer white soccer ball circle + dark border
-        bodyOps.push(
-            '1 1 1 rg',
-            `${f(forest[0])} ${f(forest[1])} ${f(forest[2])} RG`,
-            '1.2 w',
-            `${f(cx + r)} ${f(cy)} m`,
-            `${f(cx + r)} ${f(cy + k)} ${f(cx + k)} ${f(cy + r)} ${f(cx)} ${f(cy + r)} c`,
-            `${f(cx - k)} ${f(cy + r)} ${f(cx - r)} ${f(cy + k)} ${f(cx - r)} ${f(cy)} c`,
-            `${f(cx - r)} ${f(cy - k)} ${f(cx - k)} ${f(cy - r)} ${f(cx)} ${f(cy - r)} c`,
-            `${f(cx + k)} ${f(cy - r)} ${f(cx + r)} ${f(cy - k)} ${f(cx + r)} ${f(cy)} c`,
-            'B'
-        );
-        // Center pentagon + outer patches + seams
-        const pts = [];
-        for (let i = 0; i < 5; i++) {
-            const ang = (Math.PI / 2) + (i * 2 * Math.PI) / 5;
-            pts.push([cx + Math.cos(ang) * (r * 0.38), cy + Math.sin(ang) * (r * 0.38)]);
-        }
-        bodyOps.push('0.08 0.14 0.10 rg', `${f(pts[0][0])} ${f(pts[0][1])} m`);
-        for (let i = 1; i < 5; i++) bodyOps.push(`${f(pts[i][0])} ${f(pts[i][1])} l`);
-        bodyOps.push('h f');
-
-        bodyOps.push('0.75 w', '0.08 0.14 0.10 RG');
-        for (let i = 0; i < 5; i++) {
-            const ang = (Math.PI / 2) + (i * 2 * Math.PI) / 5;
-            const ox = cx + Math.cos(ang) * (r * 0.92);
-            const oy = cy + Math.sin(ang) * (r * 0.92);
-            bodyOps.push(`${f(pts[i][0])} ${f(pts[i][1])} m ${f(ox)} ${f(oy)} l S`);
-            // Small dark edge patch at rim
-            const a1 = ang - 0.22;
-            const a2 = ang + 0.22;
-            bodyOps.push(
-                '0.08 0.14 0.10 rg',
-                `${f(cx + Math.cos(ang) * (r * 0.72))} ${f(cy + Math.sin(ang) * (r * 0.72))} m`,
-                `${f(cx + Math.cos(a1) * (r * 0.97))} ${f(cy + Math.sin(a1) * (r * 0.97))} l`,
-                `${f(cx + Math.cos(a2) * (r * 0.97))} ${f(cy + Math.sin(a2) * (r * 0.97))} l`,
-                'h f'
-            );
-        }
+    const drawLogo = (x, topY, w) => {
+        const h = (w * INVOICE_LOGO.height) / INVOICE_LOGO.width;
+        bodyOps.push('q', `${f(w)} 0 0 ${f(h)} ${f(x)} ${f(topY - h)} cm`, '/Logo Do', 'Q');
     };
 
     const colonRow = (label, valStr, colonX = M + 74) => {
@@ -626,8 +588,8 @@ export function generateReceiptPdfBytes(invoice) {
         y -= Math.max(1, lines.length) * 11 + 2;
     };
 
-    // ---- 1. Brand Header (Soccer Crest + Bold Name + Italic Tagline + Centered Address) ----
-    drawSoccerCrest(M + 25, y - 9, 13.5);
+    // ---- 1. Brand Header (Main Logo + Bold Name + Italic Tagline + Centered Address) ----
+    drawLogo(M, y + 6, 41);
     text(venue.name || 'Crossbar Metro Arena', M + 45, y - 5, { font: 'F2', size: 14, color: ink });
     text(venue.tagline || "Dhaka's Premier Floodlit Outdoor Turf", M + 45, y - 17.5, { font: 'F4', size: 8, color: mute });
     y -= 31;
@@ -782,7 +744,7 @@ export function generateReceiptPdfBytes(invoice) {
     bgOps.push('h B');
 
     const stream = [`q 1 0 0 1 0 ${f(pageH - TOP)} cm`, ...bgOps, ...bodyOps, 'Q'].join('\n');
-    return assemblePdf([stream], W, pageH);
+    return assemblePdf([stream], W, pageH, { logo: true });
 }
 
 export function buildInvoiceFilename(invoice, options = {}) {
@@ -820,23 +782,6 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 }
-
-const SOCCER_LOGO_SVG = `<svg width="46" height="38" viewBox="0 0 56 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
-  <path d="M2 39C7 23 15 9 31 5C21 14 17 26 17 39H2Z" fill="#173a22"/>
-  <path d="M5 21C9 11 18 5 29 4C20 9 13 15 9 24L5 21Z" fill="#173a22"/>
-  <circle cx="35" cy="23" r="18" fill="#ffffff" stroke="#173a22" stroke-width="2"/>
-  <polygon points="35,14 43,20 40,29 30,29 27,20" fill="#122618"/>
-  <line x1="35" y1="14" x2="35" y2="5" stroke="#122618" stroke-width="1.6"/>
-  <line x1="43" y1="20" x2="52" y2="17" stroke="#122618" stroke-width="1.6"/>
-  <line x1="40" y1="29" x2="46" y2="37" stroke="#122618" stroke-width="1.6"/>
-  <line x1="30" y1="29" x2="24" y2="37" stroke="#122618" stroke-width="1.6"/>
-  <line x1="27" y1="20" x2="18" y2="17" stroke="#122618" stroke-width="1.6"/>
-  <polygon points="31,6 39,6 35,9" fill="#122618"/>
-  <polygon points="50,13 53,21 49,18" fill="#122618"/>
-  <polygon points="48,34 42,40 44,35" fill="#122618"/>
-  <polygon points="22,34 28,40 26,35" fill="#122618"/>
-  <polygon points="20,13 17,21 21,18" fill="#122618"/>
-</svg>`;
 
 function buildReceiptHtml(inv) {
     const venue = inv.venue || {};
@@ -892,7 +837,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial
   <svg class="zigzag-top" viewBox="0 0 340 10" preserveAspectRatio="none"><polygon fill="#e8eae7" points="0,0 340,0 340,10 330,2 320,10 310,2 300,10 290,2 280,10 270,2 260,10 250,2 240,10 230,2 220,10 210,2 200,10 190,2 180,10 170,2 160,10 150,2 140,10 130,2 120,10 110,2 100,10 90,2 80,10 70,2 60,10 50,2 40,10 30,2 20,10 10,2 0,10"/></svg>
   <div class="inner">
     <div class="hdr">
-      ${SOCCER_LOGO_SVG}
+      <img src="${window.location.origin}/brand/logo-full-light.webp" width="46" height="31" alt="" style="flex-shrink:0"/>
       <div>
         <div class="bname">${escapeHtml(venue.name || 'Crossbar Metro Arena')}</div>
         <div class="tag">${escapeHtml(venue.tagline || "Dhaka's Premier Floodlit Outdoor Turf")}</div>

@@ -200,6 +200,7 @@ describe('invoice normalizers, schemas, and vector PDF generator', () => {
         const pdfText = new TextDecoder('utf-8').decode(tokenPdf);
         expect(pdfText.startsWith('%PDF-1.4\n')).toBe(true);
         expect(pdfText).toContain('/F4'); // Helvetica-Oblique italic font
+        expect(pdfText).toContain('/Logo Do'); // the main logo in the header
         expect(pdfText).toContain('TOKEN / PAYMENT INVOICE');
         expect(pdfText).toContain('RCPT-CMA-TAH3MD');
         expect(pdfText).toContain('FAILED');
