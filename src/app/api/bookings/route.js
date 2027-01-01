@@ -9,7 +9,7 @@ import { trackCustomer } from '@/lib/customers';
 import { createPaymentRecord } from '@/queries/payment-queries';
 import { notifyBookingConfirmed, notifyPaymentSuccess } from '@/service/sms-service';
 import {
-    loadPricing, slotDefinition, slotPrice, resolveAddOns, validateBookingDate, generateBookingCode,
+    loadPricing, slotDefinition, slotQuote, resolveAddOns, validateBookingDate, generateBookingCode,
     expireStaleHolds, findActiveBooking, statusFromPayment, publicBookingView, todayDhaka, addDays, isIsoDate
 } from '@/lib/booking';
 
@@ -122,9 +122,12 @@ export async function POST(request) {
             }, { status: 409 });
         }
 
-        const listPrice = slotPrice(pricing, date, slotNumber);
+        const quote = slotQuote(pricing, date, slotNumber);
         const override = body.courtPrice !== undefined && body.courtPrice !== null ? Number(body.courtPrice) : (body.totalPrice !== undefined ? Number(body.totalPrice) : NaN);
-        const courtPrice = !Number.isNaN(override) && override >= 0 ? override : listPrice;
+        // A hand-typed counter price replaces the discount as well
+        const { courtPrice, discountAmount, discountLabel } = !Number.isNaN(override) && override >= 0
+            ? { courtPrice: override, discountAmount: 0, discountLabel: '' }
+            : quote;
         const { addOns, addOnsPrice } = resolveAddOns(body.addOns, pricing.bookingAddOns);
         const totalPrice = courtPrice + addOnsPrice;
         const advance = Math.min(Math.max(0, Number(body.advanceAmount ?? body.collected ?? 0) || 0), totalPrice);
@@ -154,6 +157,8 @@ export async function POST(request) {
                     matchType: ['friendly', 'competitive', 'practice', 'corporate'].includes(body.matchType) ? body.matchType : 'friendly',
                     addOns,
                     courtPrice,
+                    discountAmount,
+                    discountLabel,
                     addOnsPrice,
                     totalPrice,
                     paymentType: advance >= totalPrice ? 'full_payment' : (advance > 0 ? 'advance_500' : 'pay_at_turf'),

@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { addDaysIso, nowDhakaMinutes } from '../../lib/dateUtils';
 import { Container, Button } from './ui';
+import { DiscountBanner } from '../DiscountBanner';
 import { PERIODS, PRIMARY_COURT, bdt, dayParts, maxDiscount, openingWindow, periodSummary } from './slots';
 
 const HERO_IMAGE_SRC = '/hero/hero_crossbar_arena_1795877110635.jpg';
@@ -125,6 +126,8 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
                                 <span className="font-bigs text-[22px] sm:text-[24px] font-bold uppercase leading-none">Up to {bdt(discount)} off</span>
                             </p>
                         ) : null}
+
+                        <DiscountBanner look="neon" className="mt-5 sm:mt-6" />
 
                         <div className="mt-6 sm:mt-8 flex flex-col min-[420px]:flex-row flex-wrap gap-3 sm:gap-3.5">
                             <Button onClick={() => onCheck(today, 'evening')} className="w-full min-[420px]:w-auto shadow-lg shadow-black/30">See tonight&apos;s slots</Button>

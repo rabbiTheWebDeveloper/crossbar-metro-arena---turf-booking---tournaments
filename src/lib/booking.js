@@ -4,6 +4,7 @@ import { Booking } from '@/models/booking-model';
 import { BookingAddOn } from '@/models/booking-addon-model';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
 import { isDateClosedForBooking, kickoffDate } from './dateUtils';
+import { slotRate } from './pricing';
 
 export { isDateClosedForBooking, kickoffDate };
 
@@ -45,6 +46,7 @@ export async function loadPricing() {
         settings,
         slotPrices,
         bookingAddOns,
+        discount: settings.discount,
         weekendDays: settings.weekendDays && settings.weekendDays.length ? settings.weekendDays : ['Friday', 'Saturday'],
         advanceAmount: settings.advanceAmount ?? 1000,
         holdMinutes: settings.holdMinutes ?? 10,
@@ -60,12 +62,16 @@ export function slotDefinition(slotPrices, slotNumber) {
     return slotPrices.find(s => Number(s.slotNumber) === n) || SCHEDULE_SLOTS_DEFINITION.find(s => s.slotNumber === n) || null;
 }
 
-/** Court price for one slot on one date according to admin pricing. */
-export function slotPrice(pricing, dateIso, slotNumber) {
+/** The price fields to store on a booking of one slot on one date (admin pricing, discount applied). */
+export function slotQuote(pricing, dateIso, slotNumber) {
     const def = slotDefinition(pricing.slotPrices, slotNumber);
     if (!def) return null;
-    return isWeekend(dateIso, pricing.weekendDays) ? Number(def.weekendPrice) : Number(def.weekdayPrice);
+    const { price, discount } = slotRate(pricing, dateIso, def);
+    return { courtPrice: price, discountAmount: discount, discountLabel: discount > 0 ? (pricing.discount?.label || 'Discount') : '' };
 }
+
+/** Court price the customer pays for one slot on one date. */
+export const slotPrice = (pricing, dateIso, slotNumber) => slotQuote(pricing, dateIso, slotNumber)?.courtPrice ?? null;
 
 /** Resolve add-on ids (MongoDB ObjectId or slug) to active BookingAddOn model entries and their total. */
 export function resolveAddOns(input, catalogue = BOOKING_ADDONS) {

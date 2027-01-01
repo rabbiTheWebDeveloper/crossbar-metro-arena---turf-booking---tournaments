@@ -4,7 +4,8 @@ import { Calendar } from 'lucide-react-native';
 import { useArena } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { Sheet, Input, Select, DateField, Button, Notice, Row, AppText } from '@/components/ui';
-import { todayDhakaIso, isWeekendDate } from '@/lib/dateUtils';
+import { todayDhakaIso } from '@/lib/dateUtils';
+import { slotRate } from '@/lib/pricing';
 import { formatMoney } from '@/lib/format';
 
 const PHONE_RE = /^01[3-9]\d{8}$/;
@@ -45,12 +46,12 @@ export function WalkInBookingSheet({ visible, onClose, initialDate, initialSlot 
         setTeam(''); setCaptain(''); setPhone(''); setNotes(''); setPriceOverride(''); setError(''); setMethod('cash');
     }, [visible, initialDate, initialSlot]);
 
-    // List price follows the admin pricing matrix + weekend rule
+    // List price follows the admin pricing matrix, weekend rule and discount
     const listPrice = useMemo(() => {
         const def = slotList.find(s => Number(s.slotNumber) === Number(slotNum)) || slotList[0];
         if (!def) return 0;
-        return Number(isWeekendDate(date, pricing?.weekendDays) ? def.weekendPrice : def.weekdayPrice) || 0;
-    }, [slotList, slotNum, date, pricing?.weekendDays]);
+        return slotRate(pricing, date, def).price;
+    }, [slotList, slotNum, date, pricing]);
 
     useEffect(() => {
         setPriceOverride('');

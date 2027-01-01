@@ -4,11 +4,11 @@ import { Setting } from '@/models/setting-model';
 import { requirePermission, can } from '@/lib/apiAuth';
 import { applyUpdateAudit } from '@/lib/audit';
 import { readJson, validate, badRequest, errorResponse } from '@/lib/validate';
-import { SETTINGS_SCHEMA, validateSlotPrices, isDayName } from '@/lib/schemas';
+import { SETTINGS_SCHEMA, validateSlotPrices, validateDiscount, discountPriceError, isDayName } from '@/lib/schemas';
 import { isEpsConfigured } from '@/service/eps-service';
 
 const BOOKING_STATUS_KEYS = ['bookingEnabled', 'bookingClosedUntil'];
-const PRICING_KEYS = ['slotPrices', 'morningSlotPrice', 'afternoonSlotPrice', 'eveningSlotPrice', 'weekendSurcharge', 'advanceAmount', 'holdMinutes', 'bookingWindowDays', 'cancellationHours', 'weekendDays', 'approveResultsFirst', ...BOOKING_STATUS_KEYS];
+const PRICING_KEYS = ['slotPrices', 'discount', 'morningSlotPrice', 'afternoonSlotPrice', 'eveningSlotPrice', 'weekendSurcharge', 'advanceAmount', 'holdMinutes', 'bookingWindowDays', 'cancellationHours', 'weekendDays', 'approveResultsFirst', ...BOOKING_STATUS_KEYS];
 
 /** Split one Setting document into the two shapes the client uses. */
 function shape(settings, paymentGateways) {
@@ -55,7 +55,7 @@ export async function PUT(request) {
 
         const keys = Object.keys(data);
         const touchesBookingStatus = keys.some(k => BOOKING_STATUS_KEYS.includes(k));
-        const touchesPricingOnly = merged.slotPrices !== undefined || keys.some(k => PRICING_KEYS.includes(k) && !BOOKING_STATUS_KEYS.includes(k));
+        const touchesPricingOnly = merged.slotPrices !== undefined || merged.discount !== undefined || keys.some(k => PRICING_KEYS.includes(k) && !BOOKING_STATUS_KEYS.includes(k));
         const touchesVenue = keys.some(k => !PRICING_KEYS.includes(k));
         if (
             (touchesPricingOnly && !can(user, 'pricing')) ||
@@ -76,10 +76,22 @@ export async function PUT(request) {
             return badRequest('Slot prices must be a list of slots.');
         }
 
+        let discount;
+        if (merged.discount !== undefined) {
+            const checked = validateDiscount(merged.discount);
+            if (checked.error) return badRequest(checked.error);
+            discount = checked.value;
+        }
+
         await connectToDatabase();
         const settings = await Setting.getOrCreateSettings();
         settings.set(data);
         if (slotPrices) settings.slotPrices = slotPrices;
+        if (discount) settings.discount = discount;
+        if (slotPrices || discount) {
+            const priceError = discountPriceError(settings.discount, settings.slotPrices);
+            if (priceError) return badRequest(priceError);
+        }
         applyUpdateAudit(settings, user, { fallback: 'Admin Desk', backfillUserId: true });
         await settings.save();
 

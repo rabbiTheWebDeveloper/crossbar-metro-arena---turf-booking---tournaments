@@ -4,6 +4,7 @@ import { PageHero } from '../../../components/PageHero';
 import { VenueLocationSection } from '../../../components/VenueLocationSection';
 import { ArenaFaq } from '../../../components/ArenaFaq';
 import { ABOUT_FAQ } from '../../../data/faq';
+import { DiscountBanner } from '../../../components/DiscountBanner';
 import { useArena } from '../../../context/ArenaContext';
 import { sectionLabel } from '../../../data/initialData';
 import { Info, MapPin, Train, ShieldCheck, Clock, CheckCircle2, Calendar } from 'lucide-react';
@@ -93,6 +94,8 @@ export default function AboutPage() {
               Book Any Slot Now
             </Link>
           </div>
+
+          <DiscountBanner />
 
           <div className="overflow-x-auto rounded-3xl border border-white/10 bg-slate-900/60">
             <table className="w-full text-left text-xs text-slate-300">

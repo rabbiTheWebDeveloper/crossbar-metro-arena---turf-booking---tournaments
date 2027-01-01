@@ -5,6 +5,8 @@ import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, sectionLabel } from '@/data/init
 import { SLOT_START_REGEX, formatTime12, toSlotStart } from '@/lib/dateUtils';
 import { ConfirmDeleteModal } from '@/components/ConfirmDeleteModal';
 import RecordAuditMeta from '@/components/admin/RecordAuditMeta';
+import { DiscountCard } from '@/components/admin/DiscountCard';
+import { DEFAULT_DISCOUNT } from '@/lib/pricing';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import { Clock, Save, CheckCircle2, ShieldCheck, Award, Plus, Pencil, Trash2, Sparkles, Eye, EyeOff, X, RotateCcw, Loader2 } from 'lucide-react';
 export const dynamic = 'force-dynamic';
@@ -38,6 +40,7 @@ export default function AdminSlotPricingPage() {
     const [cancellationHours, setCancellationHours] = useState(24);
     const [weekendDays, setWeekendDays] = useState(['Friday', 'Saturday']);
     const [approveResultsFirst, setApproveResultsFirst] = useState(false);
+    const [discount, setDiscount] = useState(DEFAULT_DISCOUNT);
     const [dirty, setDirty] = useState(false);
     const [savedSuccess, setSavedSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,6 +63,7 @@ export default function AdminSlotPricingPage() {
         setCancellationHours(nonNeg(pricing.cancellationHours ?? 24));
         setWeekendDays(Array.isArray(pricing.weekendDays) && pricing.weekendDays.length ? pricing.weekendDays : ['Friday', 'Saturday']);
         setApproveResultsFirst(!!pricing.approveResultsFirst);
+        setDiscount({ ...DEFAULT_DISCOUNT, ...pricing.discount });
         setDirty(false);
     }, [pricing]);
 
@@ -185,7 +189,8 @@ export default function AdminSlotPricingPage() {
             bookingWindowDays: nonNeg(bookingWindowDays),
             cancellationHours: nonNeg(cancellationHours),
             weekendDays,
-            approveResultsFirst
+            approveResultsFirst,
+            discount
         });
         setIsSubmitting(false);
         if (res?.ok) {
@@ -405,6 +410,8 @@ export default function AdminSlotPricingPage() {
             </table>
           </div>
         </div>
+
+        <DiscountCard discount={discount} onChange={next => { touch(); setDiscount(next); }} slotPrices={slotPrices} />
 
         {error && (<div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">{error}</div>)}
 

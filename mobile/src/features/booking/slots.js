@@ -5,7 +5,8 @@
  */
 import { useEffect, useState } from 'react';
 import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, BOOKING_ADDONS } from '@/data/initialData';
-import { isWeekendDate, nowDhakaMinutes, timeToMinutes, todayDhakaIso } from '@/lib/dateUtils';
+import { nowDhakaMinutes, timeToMinutes, todayDhakaIso } from '@/lib/dateUtils';
+import { slotRate } from '@/lib/pricing';
 
 /** Booking statuses that occupy a slot. */
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -44,9 +45,8 @@ export function buildDaySlots({ date, bookings, slotHolds, pricing, today, nowMi
     const now = Date.now();
     const isPastDate = date < today;
     const isToday = date === today;
-    const weekend = isWeekendDate(date, pricing?.weekendDays);
     return slotDefinitions(pricing).map((def) => {
-        const price = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
+        const { price, actualPrice } = slotRate(pricing, date, def);
         const existing = (bookings || []).find(b => b.date === date && Number(b.slotNumber) === Number(def.slotNumber) && ACTIVE_STATUSES.includes(b.paymentStatus));
         const slotKey = `${date}_${def.slotNumber}`;
         const activeHold = (slotHolds || []).find(h => h.slotKey === slotKey && h.expiresAt > now);
@@ -80,6 +80,7 @@ export function buildDaySlots({ date, bookings, slotHolds, pricing, today, nowMi
             durationMinutes: 90,
             period: def.period,
             price,
+            actualPrice, // struck-through figure, 0 when no offer or discount is running
             weekdayPrice: Number(def.weekdayPrice) || 0,
             weekendPrice: Number(def.weekendPrice) || 0,
             isPeak: def.period === 'evening',
@@ -98,8 +99,7 @@ export function buildDaySlots({ date, bookings, slotHolds, pricing, today, nowMi
 export function estimateBooking(draft, pricing) {
     if (!draft) return null;
     const def = slotDefinitions(pricing).find(d => Number(d.slotNumber) === Number(draft.slotNumber)) || {};
-    const weekend = isWeekendDate(draft.date, pricing?.weekendDays);
-    const courtPrice = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
+    const courtPrice = slotRate(pricing, draft.date, def).price;
     const addOns = BOOKING_ADDONS.filter(a => (draft.addOns || []).includes(a.id));
     const addOnsPrice = addOns.reduce((sum, a) => sum + a.price, 0);
     const totalPrice = courtPrice + addOnsPrice;

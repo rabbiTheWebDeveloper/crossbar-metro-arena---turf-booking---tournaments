@@ -4,6 +4,8 @@ import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, SLOT_SECTIONS } from '..
 import { useArena, todayDhaka } from '../context/ArenaContext';
 import { Calendar, Clock, Sparkles, Timer, ArrowRight, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BookingModal } from './BookingModal';
+import { DiscountBanner } from './DiscountBanner';
+import { slotRate } from '../lib/pricing';
 import {
     parseLocalDate, toIsoLocal, addDaysIso, isWeekendDate, weekendDaysLabel,
     nowDhakaMinutes, timeToMinutes, isDateClosedForBooking
@@ -133,7 +135,7 @@ export const BookingSection = ({ hideHeading = false }) => {
         const closedByAdmin = isDateClosedForBooking(selectedDate, pricing);
         const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return defs.map((def) => {
-            const price = isWeekendSelected ? Number(def.weekendPrice) : Number(def.weekdayPrice);
+            const rate = slotRate(pricing, selectedDate, def);
             const existingBooking = bookings.find(b => b.date === selectedDate && Number(b.slotNumber) === Number(def.slotNumber) && ACTIVE_STATUSES.includes(b.paymentStatus));
             const slotKey = `${selectedDate}_${def.slotNumber}`;
             const activeHold = slotHolds.find(h => h.slotKey === slotKey && h.expiresAt > now);
@@ -168,9 +170,10 @@ export const BookingSection = ({ hideHeading = false }) => {
                 displayTime: def.displayTime,
                 durationMinutes: 90,
                 period: def.period,
-                price,
-                // regular ("actual") price while an offer is running on this slot, otherwise 0
-                actualPrice: (() => { const actual = Number(isWeekendSelected ? def.weekendActualPrice : def.weekdayActualPrice) || 0; return actual > price ? actual : 0; })(),
+                price: rate.price,
+                listPrice: rate.listPrice,
+                discount: rate.discount,
+                actualPrice: rate.actualPrice, // struck through while an offer or discount is running, otherwise 0
                 weekdayPrice: Number(def.weekdayPrice),
                 weekendPrice: Number(def.weekendPrice),
                 isPeak: def.period === 'evening',
@@ -182,7 +185,7 @@ export const BookingSection = ({ hideHeading = false }) => {
             };
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedDate, todayStr, isWeekendSelected, pricing, bookings, slotHolds, primaryCourt.id, clockTick]);
+    }, [selectedDate, todayStr, pricing, bookings, slotHolds, primaryCourt.id, clockTick]);
 
     const filteredSlots = useMemo(() => (selectedPeriod === 'all' ? slots : slots.filter(s => s.period === selectedPeriod)), [slots, selectedPeriod]);
     const availableCount = slots.filter(s => s.status === 'available').length;
@@ -214,6 +217,8 @@ export const BookingSection = ({ hideHeading = false }) => {
               </p>
             </div>
           </div>)}
+
+        <DiscountBanner />
 
         {/* Refresh indicator (always visible so the grid can be refreshed on every page) */}
         <div className="flex items-center justify-end">

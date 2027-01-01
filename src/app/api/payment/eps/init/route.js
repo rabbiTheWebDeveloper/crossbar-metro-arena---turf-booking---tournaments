@@ -7,7 +7,7 @@ import { getEpsConfig, initiateEpsBookingPayment } from '@/service/eps-service';
 import { optionalAuth, cleanPhone, rateLimit } from '@/lib/apiAuth';
 import { applyUpdateAudit, stampCreate } from '@/lib/audit';
 import {
-    loadPricing, slotDefinition, slotPrice, resolveAddOns, validateBookingDate,
+    loadPricing, slotDefinition, slotQuote, resolveAddOns, validateBookingDate,
     generateBookingCode, expireStaleHolds, findActiveBooking, isDateClosedForBooking, isIsoDate
 } from '@/lib/booking';
 
@@ -86,7 +86,7 @@ export async function POST(request) {
         }
 
         // Server-computed pricing (client prices are never trusted)
-        const courtPrice = slotPrice(pricing, pb.date, slotNumber);
+        const { courtPrice, discountAmount, discountLabel } = slotQuote(pricing, pb.date, slotNumber);
         const { addOns, addOnsPrice } = resolveAddOns(pb.addOns, pricing.bookingAddOns);
         const totalPrice = courtPrice + addOnsPrice;
         const paymentType = pb.paymentType === 'full_payment' ? 'full_payment' : 'advance_500';
@@ -114,6 +114,8 @@ export async function POST(request) {
                     matchType: ['friendly', 'competitive', 'practice', 'corporate'].includes(pb.matchType) ? pb.matchType : 'friendly',
                     addOns,
                     courtPrice,
+                    discountAmount,
+                    discountLabel,
                     addOnsPrice,
                     totalPrice,
                     paymentType,

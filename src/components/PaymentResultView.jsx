@@ -252,8 +252,14 @@ function PaymentResultContent({ variant }) {
                                     </div>
                                     <div className="flex items-center justify-between text-slate-300">
                                         <span>Turf Slot Price</span>
-                                        <span className="font-mono text-white">{formatMoney(booking.courtPrice ?? total)}</span>
+                                        <span className="font-mono text-white">{formatMoney((booking.courtPrice ?? total) + (booking.discountAmount || 0))}</span>
                                     </div>
+                                    {booking.discountAmount > 0 && (
+                                        <div className="flex items-center justify-between text-emerald-300">
+                                            <span>{booking.discountLabel || 'Discount'}</span>
+                                            <span className="font-mono">− {formatMoney(booking.discountAmount)}</span>
+                                        </div>
+                                    )}
                                     {addOns.map(a => (
                                         <div key={a.id || a.name} className="flex items-center justify-between text-slate-400">
                                             <span>+ {a.name}</span>

@@ -2,7 +2,8 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { useArena } from '../context/ArenaContext';
 import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../data/initialData';
-import { isWeekendDate, formatIsoDate } from '../lib/dateUtils';
+import { formatIsoDate } from '../lib/dateUtils';
+import { slotRate } from '../lib/pricing';
 import { X, AlertTriangle, ExternalLink, Loader2, ShieldCheck, MessageCircle, Phone, Lock } from 'lucide-react';
 
 const MATCH_TYPE_LABEL = { friendly: 'Friendly Scrimmage', competitive: 'Competitive Match', practice: 'Tactical Training', corporate: 'Corporate Game' };
@@ -43,15 +44,14 @@ export const SSLCommerzModal = () => {
         if (!pb) return null;
         const defs = Array.isArray(pricing.slotPrices) && pricing.slotPrices.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         const def = defs.find(d => Number(d.slotNumber) === Number(pb.slotNumber)) || {};
-        const weekend = isWeekendDate(pb.date, pricing.weekendDays);
-        const courtPrice = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
+        const { price: courtPrice, listPrice, discount } = slotRate(pricing, pb.date, def);
         const addOns = (activeBookingAddOns || []).filter(a => (pb.addOns || []).includes(a.id));
         const addOnsPrice = addOns.reduce((s, a) => s + (Number(a.price) || 0), 0);
         const totalPrice = courtPrice + addOnsPrice;
         const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
         const amount = pb.paymentType === 'full_payment' ? totalPrice : Math.min(advanceSetting, totalPrice);
-        return { displayTime: def.displayTime || `Slot #${pb.slotNumber}`, courtPrice, addOns, addOnsPrice, totalPrice, amount, dueAfterPayment: Math.max(0, totalPrice - amount) };
-    }, [pb, pricing.slotPrices, pricing.weekendDays, pricing.advanceAmount, activeBookingAddOns]);
+        return { displayTime: def.displayTime || `Slot #${pb.slotNumber}`, courtPrice, listPrice, discount, addOns, addOnsPrice, totalPrice, amount, dueAfterPayment: Math.max(0, totalPrice - amount) };
+    }, [pb, pricing, activeBookingAddOns]);
 
     if (!pb || !estimate) return null;
 
@@ -129,8 +129,14 @@ export const SSLCommerzModal = () => {
                     <div className="rounded-xl bg-black/30 border border-white/10 p-3 text-xs space-y-1">
                         <div className="flex items-center justify-between text-slate-300">
                             <span>Slot price</span>
-                            <span className="font-mono text-white">৳{estimate.courtPrice.toLocaleString()}</span>
+                            <span className="font-mono text-white">৳{estimate.listPrice.toLocaleString()}</span>
                         </div>
+                        {estimate.discount > 0 && (
+                            <div className="flex items-center justify-between text-emerald-300">
+                                <span>{pricing.discount?.label || 'Discount'}</span>
+                                <span className="font-mono">− ৳{estimate.discount.toLocaleString()}</span>
+                            </div>
+                        )}
                         {estimate.addOns.map(a => (
                             <div key={a.id} className="flex items-center justify-between text-slate-400">
                                 <span>+ {a.name}</span>

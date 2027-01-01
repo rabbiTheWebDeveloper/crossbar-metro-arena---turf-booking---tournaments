@@ -1,5 +1,6 @@
 'use client';
 import { formatTime12, toIsoLocal, parseLocalDate } from '@/lib/dateUtils';
+import { slotRate } from '@/lib/pricing';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useArena, todayDhaka } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
@@ -67,13 +68,11 @@ export default function AdminSchedulePage() {
 
     // Slots for the selected date
     const scheduleSlots = useMemo(() => {
-        const isWeekend = weekendDays.includes(DAY_NAMES[parseLocalDate(selectedDate).getDay()]);
         return slotList.map(def => {
             const b = bookings.find(item => item.date === selectedDate && Number(item.slotNumber) === Number(def.slotNumber) && item.paymentStatus !== 'cancelled');
-            const price = Number(isWeekend ? def.weekendPrice : def.weekdayPrice) || 0;
-            return { ...def, booking: b, price };
+            return { ...def, booking: b, price: slotRate(pricing, selectedDate, def).price };
         });
-    }, [bookings, selectedDate, slotList, weekendDays]);
+    }, [bookings, selectedDate, slotList, pricing]);
 
     // Collect balance modal
     const [collectingBooking, setCollectingBooking] = useState(null);
@@ -97,9 +96,8 @@ export default function AdminSchedulePage() {
     const walkinListPrice = useMemo(() => {
         if (!walkinSlotDef) return 0;
         const def = slotList.find(s => Number(s.slotNumber) === Number(walkinSlotDef.slotNumber)) || walkinSlotDef;
-        const isWeekend = weekendDays.includes(DAY_NAMES[parseLocalDate(selectedDate).getDay()]);
-        return Number(isWeekend ? def.weekendPrice : def.weekdayPrice) || 0;
-    }, [walkinSlotDef, selectedDate, slotList, weekendDays]);
+        return slotRate(pricing, selectedDate, def).price;
+    }, [walkinSlotDef, selectedDate, slotList, pricing]);
     useEffect(() => { if (walkinSlotDef) { setWalkinPriceOverride(''); setWalkinPaid(walkinListPrice); } }, [walkinListPrice, walkinSlotDef]);
     const walkinEffectivePrice = walkinPriceOverride === '' ? walkinListPrice : Math.max(0, Number(walkinPriceOverride) || 0);
     const walkinDue = Math.max(0, walkinEffectivePrice - (Number(walkinPaid) || 0));

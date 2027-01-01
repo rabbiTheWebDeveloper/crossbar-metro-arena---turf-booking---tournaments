@@ -3,6 +3,7 @@ import { MapPin, Train, Lightbulb, Clock, Ruler, Wallet, Car, Trophy, ShieldChec
 import { buildMetadata, webPageSchema, faqSchema } from '../../../lib/seo';
 import { JsonLd } from '../../../components/JsonLd';
 import { PageHero } from '../../../components/PageHero';
+import { DiscountBanner } from '../../../components/DiscountBanner';
 import { ArenaFaq } from '../../../components/ArenaFaq';
 import { UTTARA_TURF_FAQ } from '../../../data/faq';
 import { fetchSiteSettings } from '../../../lib/seoData';
@@ -109,6 +110,7 @@ export default async function TurfInUttaraPage() {
             </div>
             <Link href="/booking" className="text-xs font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300">Check live availability →</Link>
           </div>
+          <DiscountBanner className="mb-5" />
           <div className="overflow-x-auto rounded-2xl border border-white/10">
             <table className="w-full text-left text-xs sm:text-sm">
               <caption className="sr-only">Football turf slot prices at Crossbar Metro Arena, Uttara</caption>

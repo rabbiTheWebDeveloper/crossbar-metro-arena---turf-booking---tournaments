@@ -4,6 +4,8 @@
  */
 import { SLOT_COUNT, SLOT_SECTIONS } from '../data/initialData.js';
 import { SLOT_START_REGEX, toSlotStart } from './dateUtils.js';
+import { DISCOUNT_MODES, DISCOUNT_TYPES, arenaMinutes, discountAmount, discountRule } from './pricing.js';
+import { validate } from './validate.js';
 
 export const EXPENSE_CATEGORY_KEYS = ['turf_maintenance', 'floodlight_electricity', 'staff_wages', 'rent', 'equipment', 'marketing', 'other'];
 export const INCOME_SOURCE_KEYS = ['shop_sales', 'event_fees', 'sponsorship', 'other'];
@@ -198,6 +200,59 @@ export function validateSlotPrices(slots) {
         });
     }
     return { value: out.sort((a, b) => a.slotNumber - b.slotNumber) };
+}
+
+const DISCOUNT_SCHEMA = {
+    enabled: { type: 'bool', default: false, label: 'Discount status' },
+    label: { type: 'string', max: 40, default: '', label: 'Discount name' },
+    mode: { type: 'enum', values: DISCOUNT_MODES, default: 'common', label: 'Discount mode' },
+    type: { type: 'enum', values: DISCOUNT_TYPES, default: 'percent', label: 'Discount type' },
+    value: { type: 'money', default: 0, label: 'Discount value' },
+    startDate: { type: 'date', default: '', label: 'Discount start date' },
+    endDate: { type: 'date', default: '', label: 'Discount end date' },
+    startTime: { type: 'string', default: '', label: 'Discount start time' },
+    endTime: { type: 'string', default: '', label: 'Discount end time' }
+};
+const DISCOUNT_SLOT_SCHEMA = {
+    slotNumber: { type: 'int', required: true, min: 1, max: SLOT_COUNT, label: 'Discount slot' },
+    type: { type: 'enum', values: DISCOUNT_TYPES, default: 'percent', label: 'Discount type' },
+    value: { type: 'money', default: 0, label: 'Discount value' }
+};
+
+/** The admin's discount (shape: lib/pricing.js). Returns { value } (cleaned) or { error }. */
+export function validateDiscount(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'Discount must be an object.' };
+    const { data, error } = validate(raw, DISCOUNT_SCHEMA);
+    if (error) return { error };
+    if (raw.slots !== undefined && !Array.isArray(raw.slots)) return { error: 'Discount slots must be a list.' };
+    const slots = [];
+    for (const item of raw.slots || []) {
+        const row = validate(item || {}, DISCOUNT_SLOT_SCHEMA);
+        if (row.error) return { error: row.error };
+        if (slots.some(s => s.slotNumber === row.data.slotNumber)) return { error: `Slot ${row.data.slotNumber} has more than one discount.` };
+        if (row.data.value > 0) slots.push(row.data);
+    }
+    for (const rule of [data, ...slots]) {
+        if (rule.type === 'percent' && rule.value >= 100) return { error: 'A percentage discount must be below 100%.' };
+    }
+    for (const time of [data.startTime, data.endTime]) {
+        if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return { error: 'Discount times must look like 18:00.' };
+    }
+    if (data.startDate && data.endDate && data.endDate < data.startDate) return { error: 'The discount end date is before its start date.' };
+    if (data.startTime && data.endTime && arenaMinutes(data.endTime) <= arenaMinutes(data.startTime)) return { error: 'The discount end time must be after its start time.' };
+    if (data.enabled && data.mode === 'common' && !data.value) return { error: 'Enter how much the discount takes off.' };
+    if (data.enabled && data.mode === 'slot' && !slots.length) return { error: 'Enter a discount for at least one slot.' };
+    return { value: { ...data, slots } };
+}
+
+/** An error when the discount would give a slot away for nothing (checkout cannot charge ৳0), otherwise ''. */
+export function discountPriceError(discount, slotPrices) {
+    for (const def of slotPrices) {
+        const rule = discountRule(discount, def);
+        const free = rule && [def.weekdayPrice, def.weekendPrice].some(p => p > 0 && discountAmount(p, rule) >= p);
+        if (free) return `The discount on slot ${def.slotNumber} is as large as its price. Lower the discount.`;
+    }
+    return '';
 }
 
 export const isDayName = (d) => DAY_NAMES.includes(d);

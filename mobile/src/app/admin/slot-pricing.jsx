@@ -4,10 +4,12 @@ import { Save, CheckCircle2 } from 'lucide-react-native';
 import { useArena } from '@/context/ArenaContext';
 import { AdminScreen } from '@/features/admin/AdminScreen';
 import { RulesCard } from '@/features/admin/slot-pricing/RulesCard';
+import { DiscountCard } from '@/features/admin/slot-pricing/DiscountCard';
 import { PriceMatrix } from '@/features/admin/slot-pricing/PriceMatrix';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { AppText, Badge, Button, Heading, Loading, Notice, Row } from '@/components/ui';
 import { DAY_NAMES } from '@/lib/dateUtils';
+import { DEFAULT_DISCOUNT } from '@/lib/pricing';
 
 const nonNeg = (v) => Math.max(0, Number(v) || 0);
 const DEFAULT_RULES = { advanceAmount: '1000', holdMinutes: '10', bookingWindowDays: '60', cancellationHours: '24' };
@@ -19,6 +21,7 @@ export default function AdminSlotPricingScreen() {
     const [rules, setRules] = useState(DEFAULT_RULES);
     const [weekendDays, setWeekendDays] = useState(['Friday', 'Saturday']);
     const [approveResultsFirst, setApproveResultsFirst] = useState(false);
+    const [discount, setDiscount] = useState(DEFAULT_DISCOUNT);
     const [dirty, setDirty] = useState(false);
     const [savedSuccess, setSavedSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,6 +40,7 @@ export default function AdminSlotPricingScreen() {
         });
         setWeekendDays(Array.isArray(pricing.weekendDays) && pricing.weekendDays.length ? pricing.weekendDays : ['Friday', 'Saturday']);
         setApproveResultsFirst(!!pricing.approveResultsFirst);
+        setDiscount({ ...DEFAULT_DISCOUNT, ...pricing.discount });
         setDirty(false);
     }, [pricing]);
 
@@ -70,7 +74,8 @@ export default function AdminSlotPricingScreen() {
             bookingWindowDays: nonNeg(bookingWindowDays),
             cancellationHours: nonNeg(cancellationHours),
             weekendDays,
-            approveResultsFirst
+            approveResultsFirst,
+            discount
         });
         setIsSubmitting(false);
         if (res?.ok) {
@@ -91,13 +96,13 @@ export default function AdminSlotPricingScreen() {
         <View style={{ gap: 6 }}>
             {error ? <Notice type="error" message={error} /> : null}
             {dirty && !isSubmitting ? <AppText size="xs" tone="warning" mono center>Unsaved changes</AppText> : null}
-            <Button title={isSubmitting ? 'Saving…' : 'Save 24-slot matrix & rules'} icon={Save} loading={isSubmitting} onPress={handleSave} />
+            <Button title={isSubmitting ? 'Saving…' : 'Save prices, discount & rules'} icon={Save} loading={isSubmitting} onPress={handleSave} />
         </View>
     );
 
     return (
         // Pull-to-refresh reloads the pricing and would overwrite edits, so it is off while there are unsaved changes
-        <AdminScreen title="Slot pricing" subtitle="Price matrix and booking rules" footer={footer} refreshable={!dirty}>
+        <AdminScreen title="Slot pricing" subtitle="Price matrix, discount and booking rules" footer={footer} refreshable={!dirty}>
             <Row justify="space-between" align="flex-start">
                 <View style={{ flex: 1, gap: 2 }}>
                     <Heading level={3}>{'24 slot pricing matrix & turf rules'}</Heading>
@@ -119,6 +124,7 @@ export default function AdminSlotPricingScreen() {
                         onApproveChange={(v) => { touch(); setApproveResultsFirst(!!v); }}
                     />
                     <PriceMatrix slotPrices={slotPrices} onChange={updatePrice} weekdayLabel={weekdayLabel} weekendLabel={weekendLabel} />
+                    <DiscountCard discount={discount} onChange={(next) => { touch(); setDiscount(next); }} slotPrices={slotPrices} />
                 </>
             )}
         </AdminScreen>

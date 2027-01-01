@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
 import { CrossbarLogo } from '../../components/CrossbarLogo';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '../../data/initialData';
+import { slotRate } from '../../lib/pricing';
 import { canOpenAdminPath, canAccessPortal, getDefaultPortalForRole } from '../../lib/permissions';
 import {
     Clock, Calendar, Layers, TrendingUp, Users, Tag, AlertCircle, ShoppingBag,
@@ -14,7 +15,6 @@ import {
     LayoutGrid, ChevronLeft, FileText
 } from 'lucide-react';
 
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const parseLocalDate = (iso) => {
     const [y, m, d] = String(iso || '').split('-').map(Number);
     return new Date(y || 1970, (m || 1) - 1, d || 1);
@@ -122,14 +122,12 @@ export default function AdminLayout({ children }) {
     useEffect(() => {
         const def = slotList.find(s => Number(s.slotNumber) === Number(walkinSlotNum)) || slotList[0];
         if (!def) return;
-        const weekendDays = pricing?.weekendDays?.length ? pricing.weekendDays : ['Friday', 'Saturday'];
-        const weekend = weekendDays.includes(DAY_NAMES[parseLocalDate(walkinDate).getDay()]);
-        const price = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
+        const { price } = slotRate(pricing, walkinDate, def);
         setWalkinListPrice(price);
         setWalkinPriceOverride('');
         setWalkinPaid(price);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [walkinSlotNum, walkinDate, pricing?.weekendDays, slotList]);
+    }, [walkinSlotNum, walkinDate, pricing?.weekendDays, pricing?.discount, slotList]);
 
     const walkinEffectivePrice = walkinPriceOverride === '' ? walkinListPrice : Math.max(0, Number(walkinPriceOverride) || 0);
     const walkinDue = Math.max(0, walkinEffectivePrice - (Number(walkinPaid) || 0));

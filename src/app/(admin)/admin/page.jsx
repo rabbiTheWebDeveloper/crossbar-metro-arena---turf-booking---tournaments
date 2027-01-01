@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useArena, todayDhaka, collectedAmount } from '@/context/ArenaContext';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT } from '@/data/initialData';
 import { formatTime12 } from '@/lib/dateUtils';
+import { slotRate } from '@/lib/pricing';
 import { permissionLabel } from '@/lib/permissions';
 import { BookingStatusControl } from '@/components/admin/BookingStatusControl';
 import {
@@ -14,7 +15,6 @@ import {
 } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const parseLocalDate = (iso) => {
     const [y, m, d] = String(iso || '').split('-').map(Number);
     return new Date(y || 1970, (m || 1) - 1, d || 1);
@@ -300,15 +300,12 @@ export default function AdminTodayPage() {
 
     // Today's slots
     const todaySlots = useMemo(() => {
-        const weekendDays = pricing?.weekendDays?.length ? pricing.weekendDays : ['Friday', 'Saturday'];
-        const isWeekend = weekendDays.includes(DAY_NAMES[parseLocalDate(todayStr).getDay()]);
         const slotList = pricing?.slotPrices?.length === SLOT_COUNT ? pricing.slotPrices : SCHEDULE_SLOTS_DEFINITION;
         return slotList.map(def => {
             const b = bookings.find(item => item.date === todayStr && Number(item.slotNumber) === Number(def.slotNumber) && item.paymentStatus !== 'cancelled');
-            const price = Number(isWeekend ? def.weekendPrice : def.weekdayPrice) || 0;
-            return { ...def, booking: b, price };
+            return { ...def, booking: b, price: slotRate(pricing, todayStr, def).price };
         });
-    }, [bookings, todayStr, pricing?.slotPrices, pricing?.weekendDays]);
+    }, [bookings, todayStr, pricing]);
 
     // 6 months net profit from the finance engine
     const sixMonthsProfit = useMemo(() => {

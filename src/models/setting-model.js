@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { SCHEDULE_SLOTS_DEFINITION, SLOT_SCHEDULE_VERSION, SLOT_SECTIONS, VENUE_INFO } from '../data/initialData.js';
 import { AUDIT_SCHEMA_FIELDS } from '../lib/audit.js';
+import { DISCOUNT_MODES, DISCOUNT_TYPES } from '../lib/pricing.js';
 const SlotPriceSchema = new Schema({
     slotNumber: { type: Number, required: true },
     startTime: { type: String, required: true },
@@ -13,6 +14,26 @@ const SlotPriceSchema = new Schema({
     // Regular ("actual") price, shown struck through while it is higher than the price above. 0 = no offer.
     weekdayActualPrice: { type: Number, default: 0 },
     weekendActualPrice: { type: Number, default: 0 }
+}, { _id: false });
+/** Time-limited discount on top of the slot prices; the rules live in lib/pricing.js. */
+const DiscountSchema = new Schema({
+    enabled: { type: Boolean, default: false },
+    label: { type: String, trim: true, default: '' },
+    mode: { type: String, enum: DISCOUNT_MODES, default: 'common' },
+    type: { type: String, enum: DISCOUNT_TYPES, default: 'percent' },
+    value: { type: Number, default: 0 },
+    slots: {
+        type: [new Schema({
+            slotNumber: { type: Number, required: true },
+            type: { type: String, enum: DISCOUNT_TYPES, default: 'percent' },
+            value: { type: Number, required: true }
+        }, { _id: false })],
+        default: []
+    },
+    startDate: { type: String, default: '' },
+    endDate: { type: String, default: '' },
+    startTime: { type: String, default: '' },
+    endTime: { type: String, default: '' }
 }, { _id: false });
 const SettingSchema = new Schema({
     businessName: { type: String, default: VENUE_INFO.businessName },
@@ -35,6 +56,7 @@ const SettingSchema = new Schema({
         type: [SlotPriceSchema],
         default: SCHEDULE_SLOTS_DEFINITION
     },
+    discount: { type: DiscountSchema, default: () => ({}) },
     // Tracks one-time initial seed of the BookingAddOn collection (models/booking-addon-model.js)
     bookingAddOnsSeeded: { type: Boolean, default: false },
     // Which built-in slot schedule this document was last brought in line with (see getOrCreateSettings)

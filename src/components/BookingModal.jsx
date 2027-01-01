@@ -58,6 +58,7 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
     // Price preview (same rules the server applies; the server recomputes before payment)
     const advanceSetting = Number(pricing.advanceAmount) > 0 ? Number(pricing.advanceAmount) : 1000;
     const courtPrice = Number(slot.price) || 0;
+    const discount = Number(slot.discount) || 0;
     const availableAddOns = Array.isArray(activeBookingAddOns) ? activeBookingAddOns : [];
     const selectedAddOns = availableAddOns.filter(a => selectedAddOnIds.includes(a.id));
     const addOnsTotal = selectedAddOns.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
@@ -276,8 +277,12 @@ export const BookingModal = ({ court, slot, selectedDate, onClose }) => {
             <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs space-y-1.5">
               <div className="flex items-center justify-between text-slate-300">
                 <span>Slot price ({slot.displayTime})</span>
-                <span className="font-mono text-white">৳{courtPrice.toLocaleString()}</span>
+                <span className="font-mono text-white">৳{(courtPrice + discount).toLocaleString()}</span>
               </div>
+              {discount > 0 && (<div className="flex items-center justify-between text-emerald-300">
+                  <span>{pricing.discount?.label || 'Discount'}</span>
+                  <span className="font-mono">− ৳{discount.toLocaleString()}</span>
+                </div>)}
               {selectedAddOns.map(a => (<div key={a.id} className="flex items-center justify-between text-slate-400">
                   <span>+ {a.name}</span>
                   <span className="font-mono">৳{a.price.toLocaleString()}</span>

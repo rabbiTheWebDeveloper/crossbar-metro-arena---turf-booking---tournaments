@@ -200,7 +200,8 @@ export function SlotPicker({ availability, ready, date, onDateChange, period, on
                                 {selected && selected.actualPrice > 0 ? (
                                     <>
                                         <SummaryRow label={ready && weekend ? 'Actual price (weekend)' : 'Actual price'} value={<s className="text-paper/50">{bdt(selected.actualPrice)}</s>} mono />
-                                        <SummaryRow label="Launch offer" value={<span className="text-neon">− {bdt(selected.actualPrice - selected.price)}</span>} mono />
+                                        {selected.actualPrice > selected.listPrice ? <SummaryRow label="Launch offer" value={<span className="text-neon">− {bdt(selected.actualPrice - selected.listPrice)}</span>} mono /> : null}
+                                        {selected.discount > 0 ? <SummaryRow label={pricing.discount?.label || 'Discount'} value={<span className="text-neon">− {bdt(selected.discount)}</span>} mono /> : null}
                                     </>
                                 ) : (
                                     <SummaryRow label={selected?.isPeak ? 'Peak slot rate' : ready && weekend ? 'Weekend slot rate' : 'Slot rate'} value={selected ? bdt(selected.price) : '—'} mono />

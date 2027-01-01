@@ -172,7 +172,7 @@ export function ToggleRow({ label, description, value, onValueChange, disabled, 
                 <AppText size="sm" weight="700">{label}</AppText>
                 {description ? <AppText size="xs" tone="muted">{description}</AppText> : null}
             </View>
-            <Switch value={!!value} onValueChange={onValueChange} disabled={disabled} trackColor={{ false: '#334155', true: colors.brandDark }} thumbColor={value ? colors.brand : '#94a3b8'} />
+            <Switch accessibilityLabel={label} value={!!value} onValueChange={onValueChange} disabled={disabled} trackColor={{ false: '#334155', true: colors.brandDark }} thumbColor={value ? colors.brand : '#94a3b8'} />
         </Row>
     );
 }

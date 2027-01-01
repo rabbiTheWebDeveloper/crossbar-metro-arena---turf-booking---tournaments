@@ -39,7 +39,9 @@ const BookingSchema = new Schema({
         default: 'friendly'
     },
     addOns: { type: [BookingAddOnSchema], default: [] },
-    courtPrice: { type: Number, required: true },
+    courtPrice: { type: Number, required: true }, // what the slot is sold for, discount already taken off
+    discountAmount: { type: Number, default: 0 }, // taka the discount took off the rate card price
+    discountLabel: { type: String, trim: true, default: '' },
     addOnsPrice: { type: Number, default: 0 },
     totalPrice: { type: Number, required: true },
     paymentType: {

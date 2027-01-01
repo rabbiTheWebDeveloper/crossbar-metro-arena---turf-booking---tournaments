@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { COURTS, SCHEDULE_SLOTS_DEFINITION, SLOT_COUNT, SLOT_SECTIONS } from '../../data/initialData';
 import { useArena, todayDhaka } from '../../context/ArenaContext';
-import { addDaysIso, isDateClosedForBooking, isWeekendDate, nowDhakaMinutes, parseLocalDate, timeToMinutes } from '../../lib/dateUtils';
+import { addDaysIso, isDateClosedForBooking, nowDhakaMinutes, parseLocalDate, timeToMinutes } from '../../lib/dateUtils';
+import { slotRate } from '../../lib/pricing';
 
 /** Booking statuses that occupy a slot (same list the booking page and the server use). */
 export const ACTIVE_STATUSES = ['pending_payment', 'confirmed_unpaid', 'paid_advance', 'paid_full', 'needs_refund'];
@@ -86,14 +87,14 @@ export function periodTiers(pricing) {
 export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
     const now = Date.now();
     const nowMins = nowDhakaMinutes();
-    const weekend = isWeekendDate(date, pricing?.weekendDays);
     const defs = slotDefinitions(pricing);
-    const dayPrices = defs.map(d => Number(weekend ? d.weekendPrice : d.weekdayPrice) || 0);
+    // peak is judged on the rate card, so a discounted evening slot is still a peak slot
+    const dayPrices = defs.map(d => slotRate(pricing, date, d).listPrice);
     const maxPrice = Math.max(...dayPrices);
     const hasPeak = maxPrice > Math.min(...dayPrices); // a flat price list has no peak rate
     const closedByAdmin = isDateClosedForBooking(date, pricing);
     return defs.map((def) => {
-        const price = Number(weekend ? def.weekendPrice : def.weekdayPrice) || 0;
+        const { price, listPrice, discount, actualPrice } = slotRate(pricing, date, def);
         const booking = (bookings || []).find(b => b.date === date && Number(b.slotNumber) === Number(def.slotNumber) && ACTIVE_STATUSES.includes(b.paymentStatus));
         const hold = (slotHolds || []).find(h => h.slotKey === `${date}_${def.slotNumber}` && h.expiresAt > now);
         const passed = date < today || (date === today && nowMins >= timeToMinutes(def.startTime));
@@ -113,10 +114,12 @@ export function buildSlots({ date, today, bookings, slotHolds, pricing }) {
             durationMinutes: 90,
             period: def.period,
             price,
-            actualPrice: actualPriceOf(def, weekend), // 0 when there is no offer on this slot
+            listPrice,
+            discount,
+            actualPrice, // struck-through figure, 0 when no offer or discount is running on this slot
             weekdayPrice: Number(def.weekdayPrice),
             weekendPrice: Number(def.weekendPrice),
-            isPeak: hasPeak && price === maxPrice,
+            isPeak: hasPeak && listPrice === maxPrice,
             status,
             closedByAdmin: !booking && closedByAdmin
         };

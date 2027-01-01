@@ -4,7 +4,7 @@ import { Booking } from '@/models/booking-model';
 import { Refund } from '@/models/refund-model';
 import { can, requirePermission, optionalAuth, requireAuth, isObjectId, cleanPhone } from '@/lib/apiAuth';
 import { actorId, actorLabel, applyUpdateAudit, stampCreate } from '@/lib/audit';
-import { ACTIVE_STATUSES, loadPricing, slotDefinition, slotPrice, kickoffDate, statusFromPayment, publicBookingView } from '@/lib/booking';
+import { ACTIVE_STATUSES, loadPricing, slotDefinition, slotQuote, kickoffDate, statusFromPayment, publicBookingView } from '@/lib/booking';
 import { readJson, validate, badRequest } from '@/lib/validate';
 import { BOOKING_UPDATE_SCHEMA } from '@/lib/schemas';
 import { createPaymentRecord } from '@/queries/payment-queries';
@@ -95,10 +95,10 @@ export async function PATCH(request, { params }) {
                 booking.displayTime = def.displayTime;
             }
             if (body.courtPrice !== undefined && !Number.isNaN(Number(body.courtPrice))) {
-                booking.courtPrice = Math.max(0, Number(body.courtPrice));
+                const typed = Math.max(0, Number(body.courtPrice));
+                if (typed !== booking.courtPrice) booking.set({ courtPrice: typed, discountAmount: 0, discountLabel: '' });
             } else if (body.keepPrice === false || (!booking.isRecurring && body.keepPrice !== true && (body.date !== undefined || body.slotNumber !== undefined))) {
-                const computed = slotPrice(pricing, nextDate, nextSlot);
-                if (computed !== null) booking.courtPrice = computed;
+                booking.set(slotQuote(pricing, nextDate, nextSlot));
             }
             booking.totalPrice = Math.max(0, (Number(booking.courtPrice) || 0) + (Number(booking.addOnsPrice) || 0));
             if ((Number(booking.advanceAmount) || 0) > booking.totalPrice) {

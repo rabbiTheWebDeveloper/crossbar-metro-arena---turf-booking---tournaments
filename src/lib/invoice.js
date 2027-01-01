@@ -55,6 +55,7 @@ export function buildBookingInvoice(booking, siteSettings) {
     const addOnsSum = addOns.reduce((s, a) => s + (Number(a?.price) || 0), 0);
     const total = Number(b.totalPrice ?? 0) || 0;
     const courtPrice = Number(b.courtPrice ?? Math.max(0, total - addOnsSum)) || 0;
+    const discount = Number(b.discountAmount) || 0; // already taken off courtPrice
     const paid = Number(b.advanceAmount ?? 0) || 0;
     const due = b.paymentStatus === 'cancelled'
         ? 0
@@ -75,8 +76,8 @@ export function buildBookingInvoice(booking, siteSettings) {
             description: `${b.courtName || venue.name} — 90-Minute Turf Slot`,
             meta: `Match Date: ${b.date || '—'} · Slot #${b.slotNumber || '—'} (${b.displayTime || `${b.startTime || ''} - ${b.endTime || ''}`})${b.matchType ? ` · ${String(b.matchType).toUpperCase()}` : ''}`,
             quantity: 1,
-            unitPrice: courtPrice,
-            amount: courtPrice
+            unitPrice: courtPrice + discount,
+            amount: courtPrice + discount
         },
         ...addOns.map(a => ({
             description: `Equipment Add-On: ${typeof a === 'string' ? a : (a?.name || 'Match Extra')}`,
@@ -113,8 +114,8 @@ export function buildBookingInvoice(booking, siteSettings) {
             { label: 'Payment Channel', value: b.gatewayCardType || methodPretty(b.paymentMethod) }
         ],
         items,
-        subtotal: courtPrice + addOnsSum,
-        discount: 0,
+        subtotal: courtPrice + discount + addOnsSum,
+        discount,
         tax: 0,
         totalAmount: total || (courtPrice + addOnsSum),
         paidLabel: 'Amount Paid',
@@ -162,14 +163,15 @@ export function buildTokenInvoice(booking, siteSettings) {
     const addOns = Array.isArray(b.addOns) ? b.addOns : [];
     const addOnsSum = addOns.reduce((s, a) => s + (Number(a?.price) || 0), 0);
     const courtPrice = Number(b.courtPrice ?? Math.max(0, total - addOnsSum)) || 0;
+    const discount = Number(b.discountAmount) || 0; // already taken off courtPrice
 
     const items = [
         {
             description: 'Turf Slot Booking',
             meta: `Slot #${b.slotNumber || '-'} (${slot || '-'})`,
             quantity: 1,
-            unitPrice: courtPrice || total,
-            amount: courtPrice || total
+            unitPrice: (courtPrice || total) + discount,
+            amount: (courtPrice || total) + discount
         },
         ...addOns.map(a => ({
             description: typeof a === 'string' ? a : (a?.name || 'Equipment Add-On'),
@@ -209,8 +211,8 @@ export function buildTokenInvoice(booking, siteSettings) {
             { label: 'Method', value: b.gatewayCardType || methodPretty(b.paymentMethod) }
         ],
         items,
-        subtotal: total || courtPrice + addOnsSum,
-        discount: 0,
+        subtotal: (total || courtPrice + addOnsSum) + discount,
+        discount,
         tax: 0,
         totalAmount: total || courtPrice + addOnsSum,
         paidLabel: 'Amount Verified',

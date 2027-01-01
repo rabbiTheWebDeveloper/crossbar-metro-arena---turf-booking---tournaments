@@ -13,11 +13,12 @@ import { requirePermission, cleanPhone } from '@/lib/apiAuth';
 import { actorId, actorLabel, stampCreate, stampUpdate } from '@/lib/audit';
 import { trackCustomer } from '@/lib/customers';
 import { expireStaleHolds, generateBookingCode, statusFromPayment, todayDhaka, addDays, isIsoDate, resolveRequestedSessions } from '@/lib/booking';
+import { slotRate } from '@/lib/pricing';
 import { safeSendSms, scheduleBookingReminderSms } from '@/service/sms-service';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-function buildPlanFromSessions({ sessions, slotPrices, weekendDays, takenMap, pricePerSlot, paidPerSlot, poolPaid = null }) {
+function buildPlanFromSessions({ sessions, slotPrices, weekendDays, discount, takenMap, pricePerSlot, paidPerSlot, poolPaid = null }) {
     const hasCustomPrice = pricePerSlot !== undefined && pricePerSlot !== null && pricePerSlot !== '';
     const perSlotPaid = Math.max(0, Number(paidPerSlot) || 0);
     let remainingPool = poolPaid !== null ? Math.max(0, Number(poolPaid) || 0) : null;
@@ -28,13 +29,13 @@ function buildPlanFromSessions({ sessions, slotPrices, weekendDays, takenMap, pr
     for (const { date, slotNumber } of sessions) {
         const dayIndex = parseLocalDate(date).getDay();
         const dayName = DAY_NAMES[dayIndex];
-        const isWeekend = weekendDays.includes(dayName);
         const def = slotPrices.find(s => Number(s.slotNumber) === slotNumber)
             || SCHEDULE_SLOTS_DEFINITION.find(s => s.slotNumber === slotNumber);
         if (!def) continue;
 
-        const autoPrice = Number(isWeekend ? def.weekendPrice : def.weekdayPrice) || 0;
-        const price = hasCustomPrice ? Math.max(0, Number(pricePerSlot) || 0) : autoPrice;
+        const rate = slotRate({ weekendDays, discount }, date, def);
+        const price = hasCustomPrice ? Math.max(0, Number(pricePerSlot) || 0) : rate.price;
+        const discountAmount = hasCustomPrice ? 0 : rate.discount;
 
         const clash = takenMap.get(`${date}#${slotNumber}`);
         const baseItem = {
@@ -45,7 +46,9 @@ function buildPlanFromSessions({ sessions, slotPrices, weekendDays, takenMap, pr
             startTime: def.startTime,
             endTime: def.endTime,
             displayTime: def.displayTime,
-            price
+            price,
+            discountAmount,
+            discountLabel: discountAmount > 0 ? (discount?.label || 'Discount') : ''
         };
 
         if (clash) {
@@ -127,6 +130,7 @@ export async function POST(request) {
             sessions,
             slotPrices,
             weekendDays,
+            discount: settings.discount,
             takenMap: taken,
             pricePerSlot,
             paidPerSlot
@@ -209,6 +213,8 @@ export async function POST(request) {
                 matchType,
                 addOns: [],
                 courtPrice: p.price,
+                discountAmount: p.discountAmount,
+                discountLabel: p.discountLabel,
                 addOnsPrice: 0,
                 totalPrice: p.price,
                 paymentType: advance >= p.price && p.price > 0 ? 'full_payment' : (advance > 0 ? 'advance_500' : 'pay_at_turf'),
@@ -389,6 +395,7 @@ export async function PATCH(request) {
             sessions,
             slotPrices,
             weekendDays,
+            discount: settings.discount,
             takenMap: taken,
             pricePerSlot,
             paidPerSlot: 0,
@@ -467,6 +474,8 @@ export async function PATCH(request) {
                 matchType,
                 addOns: [],
                 courtPrice: p.price,
+                discountAmount: p.discountAmount,
+                discountLabel: p.discountLabel,
                 addOnsPrice: 0,
                 totalPrice: p.price,
                 paymentType: advance >= p.price && p.price > 0 ? 'full_payment' : (advance > 0 ? 'advance_500' : 'pay_at_turf'),

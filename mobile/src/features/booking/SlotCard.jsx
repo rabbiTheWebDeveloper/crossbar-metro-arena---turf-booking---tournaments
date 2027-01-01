@@ -62,6 +62,7 @@ export function SlotCard({ slot, rateLabel, onBook }) {
             <Row justify="space-between" style={styles.footer}>
                 <View style={{ flex: 1 }}>
                     <Label>{rateLabel}</Label>
+                    {slot.actualPrice > 0 ? <Mono size="xs" tone="muted" style={{ textDecorationLine: 'line-through' }}>{formatMoney(slot.actualPrice)}</Mono> : null}
                     <Mono size="lg" tone="brand" weight="900">{formatMoney(slot.price)}</Mono>
                 </View>
                 {isAvail

@@ -8,6 +8,7 @@ import { spacing } from '@/theme';
 import { addDaysIso, isWeekendDate, weekendDaysLabel, formatIsoDate } from '@/lib/dateUtils';
 import { SLOT_COUNT, SLOT_SECTIONS } from '@/data/initialData';
 import { formatMoney } from '@/lib/format';
+import { discountSummary } from '@/lib/pricing';
 import { BOOKING_FAQ } from '@/data/faq';
 import { PageIntro } from '@/features/venue/PageIntro';
 import { FaqList } from '@/features/venue/FaqList';
@@ -37,6 +38,7 @@ export default function BookingScreen() {
     // Booking window (Dhaka calendar)
     const { today, nowMinutes } = useDhakaClock();
     const windowDays = bookingWindowDays(pricing);
+    const discount = discountSummary(pricing, today);
     const maxDate = useMemo(() => addDaysIso(today, windowDays), [today, windowDays]);
     const advance = formatMoney(advanceSetting(pricing));
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);
@@ -124,6 +126,8 @@ export default function BookingScreen() {
                 ) : null}
 
                 <RefreshIndicator onRefresh={refreshBookings} />
+
+                {discount ? <Notice type="success" title={`${discount.label} · ${discount.headline}`} message={discount.detail} /> : null}
 
                 <BookingDatePicker
                     selectedDate={selectedDate}

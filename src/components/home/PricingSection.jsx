@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import { useArena } from '../../context/ArenaContext';
 import { weekendDaysLabel } from '../../lib/dateUtils';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
+import { DiscountBanner } from '../DiscountBanner';
 import { PERIODS, bdt, maxDiscount, periodSummary, periodTiers } from './slots';
 
 /**
@@ -43,6 +44,7 @@ export function PricingSection({ onBook }) {
                                 <span className="font-bigs text-[24px] font-bold uppercase leading-none">Up to {bdt(discount)} off</span>
                             </p>
                         ) : null}
+                        <DiscountBanner look="ink" className="mt-5" />
                     </div>
                     <p className="max-w-[380px] text-[16px] leading-[1.55] text-ink/70 lg:pb-3">
                         Rates are for the whole pitch, per 90-minute slot — split it between the squad. {bdt(advance)} advance locks any slot; weekend rates apply on {weekendLabel}.
