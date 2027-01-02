@@ -1,8 +1,9 @@
 'use client';
 import React, { useMemo } from 'react';
 import { Check } from 'lucide-react';
-import { useArena } from '../../context/ArenaContext';
+import { useArena, todayDhaka } from '../../context/ArenaContext';
 import { weekendDaysLabel } from '../../lib/dateUtils';
+import { priceListOn } from '../../lib/offer';
 import { Container, Eyebrow, SectionTitle, Button } from './ui';
 import { DiscountBanner } from '../DiscountBanner';
 import { PERIODS, bdt, maxDiscount, periodSummary, periodTiers } from './slots';
@@ -14,7 +15,7 @@ import { PERIODS, bdt, maxDiscount, periodSummary, periodTiers } from './slots';
  */
 export function PricingSection({ onBook }) {
     const { pricing } = useArena();
-    const summary = useMemo(() => periodSummary(pricing), [pricing]);
+    const summary = useMemo(() => periodSummary({ ...pricing, slotPrices: priceListOn(pricing, todayDhaka()) }), [pricing]);
     const tiers = useMemo(() => periodTiers(pricing), [pricing]);
     const discount = useMemo(() => maxDiscount(pricing), [pricing]);
     const weekendLabel = weekendDaysLabel(pricing.weekendDays);

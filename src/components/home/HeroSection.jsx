@@ -5,6 +5,7 @@ import { useArena } from '../../context/ArenaContext';
 import { addDaysIso, nowDhakaMinutes } from '../../lib/dateUtils';
 import { Container, Button } from './ui';
 import { DiscountBanner } from '../DiscountBanner';
+import { OfferCard } from './OfferCard';
 import { PERIODS, PRIMARY_COURT, bdt, dayParts, maxDiscount, openingWindow, periodSummary } from './slots';
 
 const HERO_IMAGE_SRC = '/hero/hero_crossbar_arena_1795877110635.jpg';
@@ -59,9 +60,10 @@ const SelectField = ({ label, value, onChange, children, disabled }) => (
  * Hero: headline, live status pill, the "Find a free slot" form and the key numbers.
  *   availability: result of useAvailability()      ready: client has mounted (dates are known)
  *   onCheck(date, period): jump to the slot picker with that date / period applied
+ *   offer: the running discount (offerDetails) or null      onBookOffer(): open the picker on a discounted day
  */
-export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
-    const { pricing, isInitialized } = useArena();
+export function HeroSection({ availability, ready, onCheck, onViewPricing, offer, onBookOffer }) {
+    const { pricing, isInitialized, can } = useArena();
     const { today, todaySlots, lastDate } = availability;
     const [date, setDate] = useState(today);
     const [period, setPeriod] = useState('all');
@@ -116,6 +118,9 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
                             Football turf booking in Uttara, Dhaka
                         </h1>
 
+                        {/* straight under the headline, so phones show it without scrolling */}
+                        {offer ? <OfferCard offer={offer} onBook={onBookOffer} onViewPricing={onViewPricing} canEdit={can('pricing')} className="mt-5 sm:mt-7" /> : null}
+
                         <p className="mt-5 sm:mt-7 max-w-[560px] text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.55] text-paper drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]">
                             A floodlit {side}-a-side turf at Crossbar Metro Arena, right beside Uttara Center metro station. See what&apos;s free, lock your {slotMinutes}-minute slot in under a minute, and pay with bKash, Nagad or card.
                         </p>
@@ -127,12 +132,13 @@ export function HeroSection({ availability, ready, onCheck, onViewPricing }) {
                             </p>
                         ) : null}
 
-                        <DiscountBanner look="neon" className="mt-5 sm:mt-6" />
+                        {offer ? null : <DiscountBanner look="neon" className="mt-5 sm:mt-6" />}
 
-                        <div className="mt-6 sm:mt-8 flex flex-col min-[420px]:flex-row flex-wrap gap-3 sm:gap-3.5">
+                        {/* the offer card carries its own booking button */}
+                        {offer ? null : <div className="mt-6 sm:mt-8 flex flex-col min-[420px]:flex-row flex-wrap gap-3 sm:gap-3.5">
                             <Button onClick={() => onCheck(today, 'evening')} className="w-full min-[420px]:w-auto shadow-lg shadow-black/30">See tonight&apos;s slots</Button>
                             <Button variant="outline" onClick={onViewPricing} className="w-full min-[420px]:w-auto bg-ink/55 backdrop-blur-md">View pricing</Button>
-                        </div>
+                        </div>}
                     </div>
 
                     <form

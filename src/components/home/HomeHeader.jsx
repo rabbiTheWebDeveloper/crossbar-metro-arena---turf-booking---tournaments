@@ -78,15 +78,15 @@ export function HomeHeader() {
 
     return (
         <header className={`sticky top-0 z-40 transition-colors duration-200 ${overPhoto ? 'theme-dark' : ''} ${scrolled || menuOpen ? 'bg-ink/95 backdrop-blur-md border-b border-hairline' : 'bg-transparent border-b border-transparent'}`}>
-            <Container className="flex h-[76px] lg:h-[108px] items-center justify-between gap-2 sm:gap-4">
-                <Link href="/" className="flex items-center min-w-0 shrink" aria-label="Crossbar Metro Arena home">
+            <Container className="flex h-[76px] lg:h-[108px] items-center justify-between gap-2 sm:gap-4 xl:gap-8">
+                <Link href="/" className="flex items-center shrink-0" aria-label="Crossbar Metro Arena home">
                     {/* signed in, the account chip needs the room on a phone, so the emblem stands alone there */}
                     <CrossbarLogo size="header" compact={!isVisitor} />
                 </Link>
 
-                {/* the section links need a wide bar; below it they live in the menu */}
+                {/* the section links need a wide bar; below it they live in the menu. "Book a slot" is the green button here */}
                 <nav className="hidden xl:flex items-center gap-6 min-[1400px]:gap-9" aria-label="Sections">
-                    {SECTION_LINKS.map(link => (
+                    {SECTION_LINKS.filter(link => link.id !== 'book').map(link => (
                         <a key={link.id} href={sectionHref(link.id)} onClick={(e) => { e.preventDefault(); goSection(link.id); }} className="whitespace-nowrap text-[15px] font-medium text-paper/90 hover:text-neon transition-colors">
                             {link.label}
                         </a>
@@ -94,12 +94,12 @@ export function HomeHeader() {
                 </nav>
 
                 <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                    {/* the hotline shows once the bar has room for it; a signed-in name takes more of that room */}
-                    {telHref ? <a href={telHref} className={`hidden ${isVisitor ? 'min-[1400px]:inline' : 'min-[1520px]:inline'} whitespace-nowrap font-code text-[15px] text-paper hover:text-neon transition-colors mr-2`}>{phoneLabel}</a> : null}
+                    {/* the hotline shows once the bar has room for it; a signed-in name takes that room, so then it is in the menu only */}
+                    {telHref && isVisitor ? <a href={telHref} className="hidden min-[1400px]:inline whitespace-nowrap font-code text-[15px] text-paper hover:text-neon transition-colors mr-2">{phoneLabel}</a> : null}
 
                     <ThemeToggle className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl border border-hairline text-paper/80 hover:text-neon hover:border-neon/50" />
 
-                    <button type="button" onClick={() => setShowCartDrawer(true)} className="relative hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-xl border border-hairline text-paper/80 hover:text-neon hover:border-neon/50 transition-colors cursor-pointer" aria-label={`Shop bag, ${cartCount} items`}>
+                    <button type="button" onClick={() => setShowCartDrawer(true)} className="relative hidden md:inline-flex h-11 w-11 items-center justify-center rounded-xl border border-hairline text-paper/80 hover:text-neon hover:border-neon/50 transition-colors cursor-pointer" aria-label={`Shop bag, ${cartCount} items`}>
                         <ShoppingBag className="w-[18px] h-[18px]" />
                         {cartCount > 0 ? <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-neon text-ink text-[11px] font-bold flex items-center justify-center">{cartCount}</span> : null}
                     </button>
@@ -112,14 +112,14 @@ export function HomeHeader() {
                         </Link>
                     ) : (
                         <div className="inline-flex h-10 sm:h-11 items-center gap-1.5 pl-3 pr-2 rounded-xl border border-hairline text-[13px] sm:text-[14px] font-medium text-paper/90">
-                            <Link href={accountHref} className="inline-flex items-center gap-2 max-w-[84px] sm:max-w-[155px] hover:text-neon transition-colors" title="Open your dashboard">
+                            <Link href={accountHref} className="inline-flex items-center gap-2 max-w-[70px] min-[375px]:max-w-[84px] md:max-w-[155px] hover:text-neon transition-colors" title="Open your dashboard">
                                 <span className="w-2 h-2 rounded-full bg-neon shrink-0" />
                                 <span className="truncate">{currentUser.name}</span>
                             </Link>
                             <button
                                 type="button"
                                 onClick={() => logout()}
-                                className="p-1.5 rounded-lg text-paper/65 hover:text-rose-400 transition-colors cursor-pointer"
+                                className="max-[374px]:hidden p-1.5 rounded-lg text-paper/65 hover:text-rose-400 transition-colors cursor-pointer"
                                 title="Log out"
                                 aria-label="Log out"
                             >
@@ -128,7 +128,7 @@ export function HomeHeader() {
                         </div>
                     )}
 
-                    <span className="hidden sm:block"><Button onClick={() => goSection('book')} className="whitespace-nowrap">Book a slot</Button></span>
+                    <span className={`hidden ${isVisitor ? 'md:block' : 'lg:block'}`}><Button onClick={() => goSection('book')} className="whitespace-nowrap">Book a slot</Button></span>
 
                     <button type="button" onClick={() => setMenuOpen(o => !o)} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-hairline text-paper hover:border-neon/50 transition-colors cursor-pointer" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
                         {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -193,7 +193,7 @@ export function HomeHeader() {
                                 {isAdmin ? <li><button type="button" onClick={() => { setMenuOpen(false); setShowHandoverGuide(true); }} className="block py-1.5 text-[16px] text-paper/90 hover:text-neon cursor-pointer">Handover guide</button></li> : null}
                                 {canInstall ? <li><button type="button" onClick={() => { setMenuOpen(false); setShowInstallModal(true); }} className="block py-1.5 text-[16px] text-paper/90 hover:text-neon cursor-pointer">Install app</button></li> : null}
                             </ul>
-                            <div className="mt-4 sm:hidden"><Button onClick={() => goSection('book')} className="w-full">Book a slot</Button></div>
+                            <div className={`mt-4 ${isVisitor ? 'md:hidden' : 'lg:hidden'}`}><Button onClick={() => goSection('book')} className="w-full">Book a slot</Button></div>
                         </div>
                     </Container>
                 </div>

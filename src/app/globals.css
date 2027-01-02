@@ -516,7 +516,30 @@ html[data-theme='light'] .logo-on-dark:not(.theme-dark *) { display: none; }
   animation: radar-ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* Home page offer card (components/home/OfferCard.jsx): a glossy green match ticket.
+   The glow sits on the wrapper because the face clips its own corners and the moving sheen. */
+.offer-card { filter: drop-shadow(0 18px 34px rgb(0 0 0 / 0.5)) drop-shadow(0 0 26px rgb(110 230 20 / 0.38)); }
+.offer-card-face {
+  background:
+    radial-gradient(130% 110px at 32% -14px, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.2) 92%, transparent 94%),
+    linear-gradient(135deg, #a8f05c 0%, #6fdc1c 46%, #4cbf02 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.28), inset 0 -10px 22px rgb(2 67 2 / 0.28);
+}
+.offer-card-tear { border-top: 2px dashed rgb(10 18 14 / 0.4); }
+@media (min-width: 40rem) { .offer-card-tear { border-top: 0; border-left: 2px dashed rgb(10 18 14 / 0.4); } }
+@keyframes offer-sheen { 0%, 62% { transform: translateX(-160%) skewX(-18deg); } 100% { transform: translateX(420%) skewX(-18deg); } }
+.offer-card-sheen {
+  position: absolute; inset-block: 0; left: 0; width: 32%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: offer-sheen 5.5s ease-in-out infinite;
+}
+/* the copy that follows the scroll (FloatingOffer.jsx) drifts gently and holds still under the pointer */
+.offer-float { animation: float-kf 3.6s ease-in-out infinite; }
+.offer-float:hover, .offer-float:focus-within { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
+  .offer-float { animation: none; }
+  .offer-card-sheen { display: none; }
   .page-enter, .page-enter-2, .page-enter-3, .float-slow, .animate-in, .animate-fade-in, .animate-floodlight-left, .animate-floodlight-right, .animate-text-shimmer, .animate-neon-pulse, .animate-radar-ping { animation: none !important; }
 }
 

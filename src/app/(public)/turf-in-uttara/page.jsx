@@ -7,6 +7,8 @@ import { DiscountBanner } from '../../../components/DiscountBanner';
 import { ArenaFaq } from '../../../components/ArenaFaq';
 import { UTTARA_TURF_FAQ } from '../../../data/faq';
 import { fetchSiteSettings } from '../../../lib/seoData';
+import { todayDhakaIso } from '../../../lib/dateUtils';
+import { priceListOn } from '../../../lib/offer';
 import { VENUE_INFO, COURTS, SCHEDULE_SLOTS_DEFINITION } from '../../../data/initialData';
 
 /**
@@ -33,10 +35,12 @@ export const metadata = buildMetadata({
 
 const taka = (n) => `৳${Number(n || 0).toLocaleString('en-IN')}`;
 
+const Price = ({ price, actual }) => (<>{Number(actual) > Number(price) && <s className="mr-2 font-normal text-slate-400">{taka(actual)}</s>}{taka(price)}</>);
+
 export default async function TurfInUttaraPage() {
     const settings = await fetchSiteSettings();
     const venue = { ...VENUE_INFO, ...(settings || {}) };
-    const slots = Array.isArray(settings?.slotPrices) && settings.slotPrices.length ? settings.slotPrices : SCHEDULE_SLOTS_DEFINITION;
+    const slots = Array.isArray(settings?.slotPrices) && settings.slotPrices.length ? priceListOn(settings, todayDhakaIso()) : SCHEDULE_SLOTS_DEFINITION;
     const court = COURTS[0];
     const hours = String(venue.openingHours || VENUE_INFO.openingHours);
     const advance = Number(settings?.advanceAmount) || 1000;
@@ -126,8 +130,8 @@ export default async function TurfInUttaraPage() {
                 {slots.map(s => (<tr key={s.slotNumber} className="text-slate-300">
                     <td className="px-4 py-2.5 font-mono">{s.slotNumber}</td>
                     <td className="px-4 py-2.5 whitespace-nowrap">{s.displayTime}</td>
-                    <td className="px-4 py-2.5 text-right font-bold text-fg">{taka(s.weekdayPrice)}</td>
-                    <td className="px-4 py-2.5 text-right font-bold text-fg">{taka(s.weekendPrice)}</td>
+                    <td className="px-4 py-2.5 text-right font-bold text-fg"><Price price={s.weekdayPrice} actual={s.weekdayActualPrice}/></td>
+                    <td className="px-4 py-2.5 text-right font-bold text-fg"><Price price={s.weekendPrice} actual={s.weekendActualPrice}/></td>
                   </tr>))}
               </tbody>
             </table>

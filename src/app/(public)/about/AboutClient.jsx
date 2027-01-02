@@ -5,12 +5,14 @@ import { VenueLocationSection } from '../../../components/VenueLocationSection';
 import { ArenaFaq } from '../../../components/ArenaFaq';
 import { ABOUT_FAQ } from '../../../data/faq';
 import { DiscountBanner } from '../../../components/DiscountBanner';
-import { useArena } from '../../../context/ArenaContext';
+import { useArena, todayDhaka } from '../../../context/ArenaContext';
+import { priceListOn } from '../../../lib/offer';
 import { sectionLabel } from '../../../data/initialData';
 import { Info, MapPin, Train, ShieldCheck, Clock, CheckCircle2, Calendar } from 'lucide-react';
 import Link from 'next/link';
 export default function AboutPage() {
     const { pricing, activeBookingAddOns } = useArena();
+    const priceList = priceListOn(pricing, todayDhaka());
     const hasOffer = pricing.slotPrices.some(s => Number(s.weekdayActualPrice) > Number(s.weekdayPrice) || Number(s.weekendActualPrice) > Number(s.weekendPrice));
     return (<>
       <PageHero crumb="About Venue" eyebrow="Dhaka's Premier Sports Destination" eyebrowIcon={Info} title="Crossbar Metro" highlight="Arena & Pitches" description="Built for football lovers right next to Uttara Center Metro Station. 13 daily 90-minute slots, professional 400-lux stadium floodlights, and seamless online booking." stats={[
@@ -110,7 +112,7 @@ export default function AboutPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-veil/5 font-mono">
-                {pricing.slotPrices.map(s => (<tr key={s.slotNumber} className="hover:bg-veil/[0.02] transition-colors">
+                {priceList.map(s => (<tr key={s.slotNumber} className="hover:bg-veil/[0.02] transition-colors">
                     <td className="py-3 px-4 font-bold text-fg">#{s.slotNumber}</td>
                     <td className="py-3 px-4 font-sans font-bold text-fg">{s.displayTime}</td>
                     <td className="py-3 px-4 font-sans uppercase text-[11px] font-bold text-slate-400">

@@ -62,7 +62,7 @@ export const CrossbarLogo = ({ className = '', size = 'responsive', variant = 'f
         <span className={`inline-flex items-center gap-2 sm:gap-2.5 select-none ${className}`} role="img" aria-label={label}>
             <Art part="mark" heightClass={heights.mark} />
             {/* on the narrowest phones the emblem alone keeps the bar from overflowing */}
-            <Art part="wordmark" heightClass={heights.wordmark} className={compact ? 'max-sm:hidden' : 'max-[339px]:hidden'} />
+            <Art part="wordmark" heightClass={heights.wordmark} className={compact ? 'max-sm:hidden' : 'max-[349px]:hidden'} />
         </span>
     );
 };
